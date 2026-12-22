@@ -69,12 +69,12 @@ def test_grid_matches_exact():
 def test_deep_matches_exact(base):
     N = 10
     counts, worst = new_stats()
-    margin = deep_search(N, *map(float, base), counts, worst)
+    base_q1, base_q2 = deep_search(N, *map(float, base), counts, worst)
     checked, unproven, violations, smallest = brute(deep_cases(N, *map(F, base)))
     assert list(counts) == [checked, unproven, violations]
     assert worst[0] == pytest.approx(float(smallest), abs=1e-12)
     q1, q2 = exact_q(N, *map(F, base))
-    assert margin == pytest.approx(float(q1 - q2), abs=1e-12)
+    assert (base_q1, base_q2) == (pytest.approx(float(q1), abs=1e-12), pytest.approx(float(q2), abs=1e-12))
 
 
 def test_counts_match_first_implementation():
