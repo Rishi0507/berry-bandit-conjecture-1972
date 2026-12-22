@@ -73,13 +73,13 @@ def grid_search(L, o1, o2, o3, o4, counts, worst):
 def deep_search(N, o1, o2, o3, o4, counts, worst):
     """Every state base + (i, j, k, l) at depth t = i+j+k+l < N, with horizon n = N - t.
 
-    Solves one depth layer at a time, so memory grows as N^3. Returns Q1 - Q2 at the base.
+    Solves one depth layer at a time, so memory grows as N^3. Returns (Q1, Q2) at the base.
     """
     W = N + 1
     si, sj = W * W, W  # triple (i, j, k) -> i*si + j*sj + k, and l = t - i - j - k
     nxt = np.zeros(W * si)  # depth t + 1, so n - 1 pulls left; depth N has V_0 = 0
     cur = np.zeros(W * si)
-    margin = 0.0
+    base_q1 = base_q2 = 0.0
     checked = unproven = violations = 0  # counts: checked, not covered by a known proof, violations
     smallest = worst[0]
     for t in range(N - 1, -1, -1):
@@ -103,12 +103,12 @@ def deep_search(N, o1, o2, o3, o4, counts, worst):
                         if d < smallest:
                             smallest = d
                             worst[0], worst[1], worst[2], worst[3], worst[4], worst[5] = d, n, a1, b1, a2, b2
-                    margin = q1 - q2
+                    base_q1, base_q2 = q1, q2
         nxt, cur = cur, nxt
     counts[0] += checked
     counts[1] += unproven
     counts[2] += violations
-    return margin  # the last state visited is the base, at t = 0
+    return base_q1, base_q2  # the last state visited is the base, at t = 0
 
 
 def new_stats():

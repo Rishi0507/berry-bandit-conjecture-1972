@@ -16,7 +16,8 @@ STEP_TOL = 1e-12  # a decrease smaller than this is rounding
 
 def advantage(n, a1, b1, a2, b2):
     counts, worst = new_stats()
-    return deep_search(n, float(a1), float(b1), float(a2), float(b2), counts, worst)
+    q1, q2 = deep_search(n, float(a1), float(b1), float(a2), float(b2), counts, worst)
+    return q1 - q2
 
 
 def lemma_test(priors, means, horizons, concentrations):
