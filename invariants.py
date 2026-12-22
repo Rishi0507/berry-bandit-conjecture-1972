@@ -194,6 +194,51 @@ def small_horizon_check(count, seed):
     return count, mismatches
 
 
+def horizon_four_check(count, seed):
+    """Exact rational check of the n = 4 proof in PROOF.md, Step 6, at equal means p and s1 <= s2.
+    Returns the number of cases and of failed steps."""
+    from fractions import Fraction as F
+    from test_berry import exact_q
+
+    pos = lambda v: max(v, 0)
+    up = lambda X: ((X[0] * X[1] + 1) / (X[1] + 1), X[1] + 1)  # (mean, concentration) after a win
+    dn = lambda X: (X[0] * X[1] / (X[1] + 1), X[1] + 1)  # after a loss
+
+    def d(n, X, Y):
+        q1, q2 = exact_q(n, X[0] * X[1], (1 - X[0]) * X[1], Y[0] * Y[1], (1 - Y[0]) * Y[1])
+        return q1 - q2
+
+    rng = np.random.default_rng(seed)
+    fails = 0
+    for i in range(count):
+        p = [F(1, 3), F(1, 2), F(2, 3)][i % 3] if i % 5 == 0 else F(int(rng.integers(1, 1000)), 1000)
+        a = F(int(rng.integers(1, 601)), 60)
+        b = a + F(int(rng.integers(0, 601)), 60)
+        A, B = (p, a), (p, b)
+        Ap, Bp = up(A), up(B)
+        App, Apm, Bpp, Bpm = up(Ap), dn(Ap), up(Bp), dn(Bp)
+        pp, qp, ppp, qpp = Ap[0], Bp[0], App[0], Bpp[0]
+        G = d(2, App, B) + d(2, A, Bpp)
+        G_claim = ppp - qpp if p < F(2, 3) else ppp * (up(App)[0] - p) - qpp * (up(Bpp)[0] - p)
+        fails += G != G_claim + p * pos(pp - qpp)
+        Ta = pp * d(2, App, B) - qp * pos(-d(2, A, Bpp))
+        Tb = (1 - pp) * pos(d(2, Apm, B)) - (1 - qp) * pos(-d(2, A, Bpm))
+        Tc = p * d(2, Ap, Bp)
+        fails += d(3, Ap, B) + d(3, A, Bp) < Ta + Tb + Tc or Ta < 0 or Tc < 0
+        if p < F(1, 2):
+            N = pos(-d(2, A, Bpm))
+            U = Bpm[0] - p if p < F(1, 3) else Bpm[0] * (up(Bpm)[0] - p)
+            fails += d(2, Apm, B) + d(2, A, Bpm) < 0 or Tb < -(pp - qp) * N or N > U
+            fails += Ta < pp * (ppp - p) - qp * (qpp - p)
+            bracket = 2 * (p * a * b + a + b + 3 - 2 * p) / ((a + 2) * (b + 2)) - U
+            fails += pp * (ppp - p) - qp * (qpp - p) - (pp - qp) * U != (1 - p) * (b - a) / ((a + 1) * (b + 1)) * bracket
+            fails += bracket <= 0
+        else:
+            fails += Tb < 0
+        fails += d(4, A, B) < 0
+    return count, fails
+
+
 def dominance_test(count, seed):
     """Smallest D_n / (p1 - q) with equal concentrations and p1 > q (strict dominance asks > 0)."""
     rng = np.random.default_rng(seed)
@@ -235,6 +280,8 @@ if __name__ == "__main__":
     print(f"{'K_n, equal means, n <= 30':32s} cases    {count:6d}, D(A, B+) < 0 in {active:5d}, failures {fails:5d}")
     count, mismatches = small_horizon_check(150, seed=9)
     print(f"{'n <= 3 proof, exact check':32s} cases      {count:4d}, mismatches {mismatches:5d}")
+    count, fails = horizon_four_check(300, seed=10)
+    print(f"{'n = 4 proof, exact check':32s} cases      {count:4d}, failed steps {fails:3d}")
     print(f"{'strict dominance':32s} cases      3000, smallest D_n / (p1 - q) {dominance_test(3000, seed=6):.3f}")
     count, rises = value_test(**grid)
     print(f"{'V_n vs s (Yu 2011)':32s} sequences {count:5d}, rising {rises:5d}")

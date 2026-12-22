@@ -13,6 +13,7 @@ win term, q <= p1                sequences  2724, rising     0
 win term, q > p1                 sequences  3276, rising    14
 K_n, equal means, n <= 30        cases     20000, D(A, B+) < 0 in 14164, failures     0
 n <= 3 proof, exact check        cases       150, mismatches     0
+n = 4 proof, exact check         cases       300, failed steps   0
 strict dominance                 cases      3000, smallest D_n / (p1 - q) 0.144
 V_n vs s (Yu 2011)               sequences   760, rising     0
 identity D = T1 - T2             states      300, largest error 4.7e-15
