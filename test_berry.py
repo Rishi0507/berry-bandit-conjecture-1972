@@ -23,16 +23,16 @@ def exact_v(n, a1, b1, a2, b2):
 
 def brute(cases):
     """Counters and smallest margin over (n, a1, b1, a2, b2) cases, computed exactly."""
-    checked = beyond = violations = 0
+    checked = unproven = violations = 0
     smallest = None
     for n, a1, b1, a2, b2 in cases:
         if a1 / (a1 + b1) >= a2 / (a2 + b2) and a1 + b1 <= a2 + b2 and (a1, b1) != (a2, b2):
             q1, q2 = exact_q(n, a1, b1, a2, b2)
             checked += 1
-            beyond += n > a1 * b1 + 1
+            unproven += a1 < a2 and (n - 1) * b1 > a1  # outside both known proofs
             violations += q1 - q2 < -TOL
             smallest = q1 - q2 if smallest is None else min(smallest, q1 - q2)
-    return checked, beyond, violations, smallest
+    return checked, unproven, violations, smallest
 
 
 def grid_cases(L, offs):
@@ -60,8 +60,8 @@ def test_grid_matches_exact():
     counts, worst = new_stats()
     for o in product(offs, repeat=4):
         grid_search(L, *map(float, o), counts, worst)
-    checked, beyond, violations, smallest = brute(grid_cases(L, offs))
-    assert list(counts) == [checked, beyond, violations]
+    checked, unproven, violations, smallest = brute(grid_cases(L, offs))
+    assert list(counts) == [checked, unproven, violations]
     assert worst[0] == pytest.approx(float(smallest), abs=1e-12)
 
 
@@ -70,20 +70,20 @@ def test_deep_matches_exact(base):
     N = 10
     counts, worst = new_stats()
     margin = deep_search(N, *map(float, base), counts, worst)
-    checked, beyond, violations, smallest = brute(deep_cases(N, *map(F, base)))
-    assert list(counts) == [checked, beyond, violations]
+    checked, unproven, violations, smallest = brute(deep_cases(N, *map(F, base)))
+    assert list(counts) == [checked, unproven, violations]
     assert worst[0] == pytest.approx(float(smallest), abs=1e-12)
     q1, q2 = exact_q(N, *map(F, base))
     assert margin == pytest.approx(float(q1 - q2), abs=1e-12)
 
 
 def test_counts_match_first_implementation():
-    # Case counts recorded from the first (Java) implementation on 2026-12-22.
+    # Cases checked and violations, recorded from the first (Java) implementation on 2026-12-22.
     counts, worst = new_stats()
     for o in product([1.0, 0.5], repeat=4):
         grid_search(14, *o, counts, worst)
-    assert list(counts) == [368458, 35775, 0]
-    for base, expected in [((1.0, 1.0, 1.0, 1.0), [630, 159, 0]), ((0.5, 0.25, 0.75, 0.5), [677, 358, 0])]:
+    assert (counts[0], counts[2]) == (368458, 0)
+    for base, expected in [((1.0, 1.0, 1.0, 1.0), (630, 0)), ((0.5, 0.25, 0.75, 0.5), (677, 0))]:
         counts, worst = new_stats()
         deep_search(14, *base, counts, worst)
-        assert list(counts) == expected
+        assert (counts[0], counts[2]) == expected
