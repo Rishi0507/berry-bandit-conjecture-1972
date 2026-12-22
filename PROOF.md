@@ -20,7 +20,7 @@ An arrow points from a result to the result it helps prove.
 flowchart TD
     ID["Interchange identity<br/>Berry 1972"]
     H2["H2*<br/>T2 never rises where D > 0"]
-    H1["H1<br/>once D > 0<br/>it stays positive<br/>as s grows"]
+    H1["H1<br/>max(D, 0)<br/>never falls<br/>as s grows"]
     LS["Lemma S<br/>H1 when p ≥ q"]
     SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
     C["Berry's conjecture"]
@@ -79,7 +79,7 @@ Lemma S is H1 restricted to $p \ge q$. The induction needs H1 for any means, bec
 - On an interval where $D_n > 0$, H2\* makes $T_2$ nonincreasing, so $D_n = T_1 - T_2$ is nondecreasing there.
 - $D_n$ is continuous in $s$, so the set where $D_n > 0$ is open. Take one of its component intervals $(\alpha, \beta)$. If $\beta$ were finite, $D_n(\beta) = 0$, yet $D_n$ is positive and nondecreasing on $(\alpha, \beta)$, so $D_n(\beta) \ge D_n(s) > 0$ for any $s$ in the interval. So $\beta = \infty$.
 
-So $D_n \le 0$ up to some $\alpha$ and $D_n$ is positive and nondecreasing after it. That is H1 at $n$. $\square$
+Every component is unbounded above, and two disjoint intervals cannot both be, so the set where $D_n > 0$ is empty or a single interval $(\alpha, \infty)$. So $D_n \le 0$ up to $\alpha$, and $D_n$ is positive and nondecreasing after it. That is H1 at $n$. $\square$
 
 ```mermaid
 flowchart LR
@@ -92,11 +92,11 @@ flowchart LR
 
 ## What failed
 
-**Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. The coarse grid missed all of them: it never put $q$ this close to $p$ at small $s$.
+**Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
 
 **H2** was Lemma M's companion: $T_2$ never rises when $p \ge q$. Take $n = 5$, $A = \mathrm{Beta}(0.3164, 7.1336)$ with $p \approx 0.0425$, and $q = 0.0419$. Exact arithmetic gives $T_2 = 0.0182236$ at $s = 1.20$ and $0.0182904$ at $s = 1.30$. $D_5$ is negative at both points, so H2\* is untouched.
 
-**Splitting $T_2$.** Write $T_2 = q\,W + (1-q)\,L$, where $W = \max(-D_{n-1}(A, B_s^+), 0)$ follows a win of machine 2 and $L = \max(-D_{n-1}(A, B_s^-), 0)$ a loss. With $p \ge q$, $L$ rose with $s$ in every test sequence where it was nonzero (commit 9e8a03a). So the two terms cannot be bounded one at a time in general.
+**Splitting $T_2$.** Write $T_2 = q\,W + (1-q)\,L$, where $W = \max(-D_{n-1}(A, B_s^+), 0)$ follows a win of machine 2 and $L = \max(-D_{n-1}(A, B_s^-), 0)$ a loss. With $p \ge q$, $L$ rose with $s$ in all 38 test sequences where it was nonzero (`invariants.py` at commit 9e8a03a; those sequences did not require $D_n > 0$). $L$ can also rise where $D_n > 0$. At $n = 2$, $A = \mathrm{Beta}(1, 1)$ and $q = 0.54$, exact arithmetic gives $D_2 = 0.023333$ at both $s = 20$ and $s = 21$, while $L$ rises from 0.014286 to 0.015455 and $T_2$ stays at exactly $1/25$. So the two terms cannot be bounded one at a time.
 
 ## Evidence
 
@@ -113,11 +113,12 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
 | $V_n$ never rises in $s$ (Yu 2011a, a theorem) | coarse grid | 760 | 0 |
 
-The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30 and concentrations below 16. A claim that holds there could still fail elsewhere, as Lemma M did.
+The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30 and concentrations at or below 20. A claim that holds there could still fail elsewhere, as Lemma M did.
 
 ## What is open
 
-1. **H2\*.** You need machine 1's lead to cap how fast $T_2$ can grow. Three facts may help.
+1. **H2\*.** You need machine 1's lead to cap how fast $T_2$ can grow. Four facts may help.
+   - H2 holds at $n = 2$ for any means, so H2\* does too. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
    - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. So H2\* comes close to a claim about $W$ alone, and the rare points with $L > 0$ need their own argument.
    - $B_s^+$ and $B_s^-$ have the same concentration and differ by one pseudo-loss turned into a pseudo-win, so Zhang and Wu's Lemma 1 gives $D_{n-1}(A, B_s^+) \le D_{n-1}(A, B_s^-)$. Whenever $L > 0$, $W \ge L > 0$.
    - As $s$ grows, $B_s^+$ drifts toward lower means and $B_s^-$ toward higher means, and the drifts cancel on average: $q \, \frac{d m^+}{ds} + (1-q) \frac{d m^-}{ds} = 0$, where $m^\pm$ are their means. This is the martingale property of the posterior mean.
