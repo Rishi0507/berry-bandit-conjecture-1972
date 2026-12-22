@@ -150,17 +150,18 @@ def win_test(count, seed):
 
 def k_test(count, seed):
     """Equal means p, s1 <= s2. K_n: D_{n-1}(A+, B) + D_{n-1}(A, B+) >= 0 where D_{n-1}(A, B+) < 0.
-    Returns cases and failures."""
+    Returns cases, cases where D_{n-1}(A, B+) < 0, and failures there."""
     rng = np.random.default_rng(seed)
-    fails = 0
+    active = fails = 0
     for _ in range(count):
         p, s1 = rng.uniform(0.01, 0.99), rng.uniform(0.1, 15)
         s2 = s1 + rng.exponential(3)
         n = int(rng.integers(2, 31))
         a1, b1, a2, b2 = p * s1, (1 - p) * s1, p * s2, (1 - p) * s2
         d_b_plus = advantage(n - 1, a1, b1, a2 + 1, b2)
+        active += d_b_plus < 0
         fails += d_b_plus < 0 and advantage(n - 1, a1 + 1, b1, a2, b2) + d_b_plus < -STEP_TOL
-    return count, fails
+    return count, active, fails
 
 
 def small_horizon_check(count, seed):
@@ -230,8 +231,8 @@ if __name__ == "__main__":
     for side, (count, rises) in win_test(6000, seed=7).items():
         label = "win term, q <= p1" if side else "win term, q > p1"
         print(f"{label:32s} sequences {count:5d}, rising {rises:5d}")
-    count, fails = k_test(20000, seed=8)
-    print(f"{'K_n, equal means, n <= 30':32s} cases    {count:6d}, failures {fails:5d}")
+    count, active, fails = k_test(20000, seed=8)
+    print(f"{'K_n, equal means, n <= 30':32s} cases    {count:6d}, D(A, B+) < 0 in {active:5d}, failures {fails:5d}")
     count, mismatches = small_horizon_check(150, seed=9)
     print(f"{'n <= 3 proof, exact check':32s} cases      {count:4d}, mismatches {mismatches:5d}")
     print(f"{'strict dominance':32s} cases      3000, smallest D_n / (p1 - q) {dominance_test(3000, seed=6):.3f}")

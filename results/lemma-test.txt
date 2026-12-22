@@ -11,7 +11,7 @@ H2*, same sequences              sequences  1719, T2 rising where D > 0     0
   loss term positive             at 364 of 105486 points where D > 0
 win term, q <= p1                sequences  2724, rising     0
 win term, q > p1                 sequences  3276, rising    14
-K_n, equal means, n <= 30        cases     20000, failures     0
+K_n, equal means, n <= 30        cases     20000, D(A, B+) < 0 in 14164, failures     0
 n <= 3 proof, exact check        cases       150, mismatches     0
 strict dominance                 cases      3000, smallest D_n / (p1 - q) 0.144
 V_n vs s (Yu 2011)               sequences   760, rising     0

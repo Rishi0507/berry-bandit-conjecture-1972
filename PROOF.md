@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Step 5 proves it for horizons $n \le 3$ and all priors, which goes beyond the published range. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Step 5 proves it for horizons $n \le 3$ and all priors. Published proofs cover $n = 3$ only when $p \ge 2/3$ or $a_1 \ge a_2$, and we found no published proof for the remaining priors. The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -24,6 +24,7 @@ flowchart TD
     LS["Lemma S<br/>H1 when p ≥ q"]
     SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
     MON["Monotonicity<br/>Berry 1972"]
+    KN["K_n<br/>a win helps the<br/>less known machine"]
     C["Berry's conjecture"]
     ID --> H1
     ID --> SD
@@ -32,11 +33,12 @@ flowchart TD
     H1 --> LS
     LS --> C
     SD --> C
+    KN --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
     class ID,H1,LS,SD,MON proven
-    class H2 tested
+    class H2,KN tested
     class C goal
 ```
 
@@ -115,15 +117,15 @@ Lemma D strengthens Berry's dominance theorem (his Theorem 6.4) to a strict ineq
 
 > **Theorem.** Berry's conjecture holds for $n \le 3$ and all real Beta priors.
 
-Zhang and Wu (2023, Theorems 6 and 7) prove the conjecture for $n \le a_1/b_1 + 1$. That covers $n = 2$ only when $p \ge 1/2$, and $n = 3$ only when $p \ge 2/3$.
+Zhang and Wu (2023, Theorems 6 and 7) prove the conjecture for $n \le a_1/b_1 + 1$, and Berry (1972) proves it for $a_1 \ge a_2$. Together they cover $n = 2$ only when $p \ge 1/2$ or $a_1 \ge a_2$, and $n = 3$ only when $p \ge 2/3$ or $a_1 \ge a_2$. We found no published proof for the other priors at $n = 3$. Berry (1972) and Berry and Fristedt (1985) were not checked for one.
 
-For a prior with mean $m$ and concentration $t$, write $m^+ = \frac{mt + 1}{t + 1}$, $m^{++} = \frac{mt + 2}{t + 2}$ and $m^{+-} = \frac{mt + 1}{t + 2}$ for its mean after a win, two wins, and a win then a loss. Each falls as $t$ grows with $m$ fixed, because $\frac{mt + k}{t + k}$ moves toward $m$. Also $\mathrm{E}[\theta^2] = m \, m^+$.
+For a prior with mean $m$ and concentration $t$, write $m^+ = \frac{mt + 1}{t + 1}$, $m^- = \frac{mt}{t + 1}$, $m^{++} = \frac{mt + 2}{t + 2}$ and $m^{+-} = \frac{mt + 1}{t + 2}$ for its mean after a win, a loss, two wins, and a win then a loss. $m^+$ and $m^{++}$ fall as $t$ grows with $m$ fixed, because $\frac{mt + k}{t + k}$ moves toward $m$. Also $\mathrm{E}[\theta^2] = m \, m^+$.
 
 **n = 1.** $D_1 = p - q \ge 0$.
 
 **n = 2.** The identity gives $D_2 = p(p^+ - q)^+ + (1-p)(p^- - q)^+ - q(q^+ - p)^+ - (1-q)(q^- - p)^+$. With $p \ge q$, $p^+ > q$ and $q^- < p$, so $D_2 \ge p(p^+ - q) - q(q^+ - p)^+$. If $q^+ \le p$, this is positive. Otherwise $D_2 \ge p p^+ - q q^+ = \mathrm{E}[\theta_1^2] - \mathrm{E}[\theta_2^2]$. $\mathrm{E}[\theta^2] = \frac{m(mt + 1)}{t + 1}$ rises with $m$ and falls with $t$, so $p \ge q$ and $s_1 \le s_2$ make it nonnegative. $\square$
 
-**n = 3.** Zhang and Wu's Theorem 3 reduces the conjecture to equal means, and its proof works one horizon at a time: their Lemma 1 raises machine 2's mean to $p$ at fixed concentration without raising $D_n$. So take $q = p$ and $s_1 \le s_2$.
+**n = 3.** Zhang and Wu's Theorem 3 reduces the conjecture to equal means. The reduction works one horizon at a time through Berry's Theorem 5.1, used as in Step 4. With $\theta = (p - q) s_2$, add $\theta$ pseudo-wins to machine 2, then remove $\theta$ pseudo-losses. Neither step raises $D_n$, and together they move $B$ to $\mathrm{Beta}(p s_2, (1 - p) s_2)$. So take $q = p$ and $s_1 \le s_2$.
 
 - $B^-$ has a mean below $p$ and concentration $s_2 + 1 > s_1$, so the case $n = 2$ gives $D_2(A, B^-) \ge 0$, and the loss term of $T_2$ vanishes.
 - With $q^+ \le p^+$ and $q^- < p$, the formula for $D_2$ gives $D_2(A^+, B) = p^+(p^{++} - p) + (1 - p^+)(p^{+-} - p)^+ > 0$.
@@ -140,7 +142,7 @@ So $D_3 \ge 0$. $\square$
 
 ### A second route: K_n
 
-The $n = 3$ argument works at every horizon. Take equal means and $s_1 \le s_2$, and assume the conjecture at $n - 1$. Then $D_{n-1}(A, B^-) \ge 0$ as above. $D_{n-1}(A^+, B) \ge 0$ also holds: either $s_2 - s_1 \le 1/p$, and $A^+$ dominates $B$ (Lemma D), or $s_1 + 1 < s_2$, and the conjecture at $n - 1$ applies. The identity then gives $D_n \ge p \min\big(D_{n-1}(A^+, B), K\big)$ with
+The reduction in the $n = 3$ argument works at every horizon. Only the proof that $S \ge 0$ needs the closed forms of $D_2$. Take equal means and $s_1 \le s_2$, and assume the conjecture at $n - 1$. Then $D_{n-1}(A, B^-) \ge 0$ as above. $D_{n-1}(A^+, B) \ge 0$ also holds: either $s_2 - s_1 \le 1/p$, and $A^+$ dominates $B$ (Lemma D), or $s_1 + 1 < s_2$, and the conjecture at $n - 1$ applies. The identity then gives $D_n \ge p \min\big(D_{n-1}(A^+, B), K\big)$ with
 
 $$K = D_{n-1}(A^+, B) + D_{n-1}(A, B^+).$$
 
@@ -156,7 +158,7 @@ flowchart LR
     K["K_n"] --> E
     E -->|"Theorem 3 of<br/>Zhang and Wu"| C["Conjecture<br/>at n"]
 ```
- The $n = 3$ proof above proves $K_3$. K_n has the same shape as Zhang and Wu's inequality (43) with $m = 1$, which their induction carries only under a lower bound on $p/(1-p)$ that grows with $n$. It held in 20,000 random cases with $n \le 30$, and in about 600,000 more in a longer one-off run.
+ The $n = 3$ proof above proves $K_3$. K_n has the same shape as Zhang and Wu's inequality (43) with $m = 1$, which their induction carries only under a lower bound on $p/(1-p)$ that grows with $n$. It held in 20,000 random cases with $n \le 30$, and the condition $D_{n-1}(A, B^+) < 0$ was active in 14,164 of them.
 
 ## What failed
 
@@ -184,7 +186,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
 | $V_n$ never rises in $s$ (Yu 2011a, a theorem) | coarse grid | 760 | 0 |
 
-The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30 and concentrations at or below 20. A claim that holds there could still fail elsewhere, as Lemma M did.
+The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30, and concentrations at or below 20 except in the K_n test, where machine 2's can be larger. A claim that holds there could still fail elsewhere, as Lemma M did.
 
 ## What is open
 
