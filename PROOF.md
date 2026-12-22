@@ -24,6 +24,9 @@ flowchart TD
     LS["Lemma S<br/>H1 when p ≥ q"]
     SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
     MON["Monotonicity<br/>Berry 1972"]
+    HM["HM<br/>at gaps above 1"]
+    CO["Corner conditions"]
+    LN["Lemma N<br/>needed triples"]
     KN["K_n<br/>proven for n ≤ 7"]
     C["Berry's conjecture"]
     ID --> H1
@@ -33,16 +36,19 @@ flowchart TD
     H1 --> LS
     LS --> C
     SD --> C
+    HM --> KN
+    CO --> KN
+    LN --> KN
     KN --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class ID,H1,LS,SD,MON proven
-    class H2,KN tested
+    class ID,H1,LS,SD,MON,LN proven
+    class H2,KN,HM,CO tested
     class C goal
 ```
 
-Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test: H2\* has no proof, and K_n has one only for $n \le 7$. Blue is the goal.
+Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test. H2\*, HM at gaps above 1 and the corner conditions have no proof, and K_n has one only for $n \le 7$. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -299,6 +305,58 @@ So $K_7 \ge 0$, and the conjecture holds at $n = 7$. $\square$
 
 **Beyond n = 7.** Each larger $n$ leaves more open cases. The first one we found to fail is at $n = 12$, where the route needs $D_3(A + (1, 7), B^-) \ge 0$ for $p \le 1/8$. Exact arithmetic gives $D_3 = -2.87 \times 10^{-4}$ at $p = 0.1249$, $a = 3.256$ and $b = 4.188$. So Lemma F, unrolled this way, cannot prove the conjecture past $n = 11$. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one other case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. Taking this route to every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
 
+## Step 8. Needed triples, and a reduction for every n
+
+Lemma F asks for its conditions at every pair it reaches, but most of those pairs never matter. In its proof, a bracket whose $N$ term is zero is nonnegative on its own, so a pair below a bracket matters only where that $N$ term is positive.
+
+**Needed triples.** Fix $n$, $p$, $a$ and $b$. The triple $(n - 1, (1, 0), 0)$ is needed if $D_{n-1}(A, B^+) < 0$, the only case in which Step 5 uses $K_n$. If $(h, c, d)$ is needed and $h \ge 2$, then for $(u, v) = (c, d)$ and for $(u, v) = (d, c)$:
+
+- $(h - 1, u^+, v)$ is needed if $D_{h-1}(A + v, B + u^+) < 0$;
+- $(h - 1, u, v)$ is needed if $D_{h-1}(A + v, B + u^-) < 0$, and so is $(h - 1, u^-, v)$ if $u^-$ is good;
+- $(h - 1, c, d)$ is needed if the HM step below is used at $(h, c, d)$.
+
+Both offsets of a needed triple are good. Every needed triple also satisfies $D_h(A + d, B + c) \le 0$, those of the third rule given HM. For the first triple and the first two rules, this is the rule's own condition or follows from it by Berry's Theorem 5.1, since $B + u^-$ has one more pseudo-loss than $B + u$. For the third rule it is what HM gives in the HM step.
+
+> **Lemma N.** Let $h \ge 2$. Suppose $F_{h-1} \ge 0$ at every needed triple of horizon $h - 1$, and every needed $(h, c, d)$ satisfies, for both choices of $(u, v)$, $D_{h-1}(A + v, B + u^-) \ge 0$ whenever $u^-$ is bad. Then $F_h \ge 0$ at every needed triple of horizon $h$.
+
+*Proof.* Take the three brackets of each $\Sigma$ in the proof of Lemma F. A bracket whose $N$ term is zero is at least zero. Otherwise the bracket is at least $F_{h-1}$ at a triple that the first two rules make needed, or else $u^-$ is bad, and then the assumption makes the $N$ term zero. $\square$
+
+**Bad-branch conditions.** Each condition $D_{h-1}(A + v, B + u^-) \ge 0$ compares $A + v$, whose mean is at least $p$, with $B + u^-$, whose mean is below $p$. Four cases cover them.
+
+1. If $a + |v| \le b + |u| + 1$, then $A + v$ has no more data than $B + u^-$, and the conjecture at horizon $h - 1 < n$ gives the condition.
+2. If, after any common data of size at most $h - 2$, the posterior mean of $A + v$ is at least that of $B + u^-$, then Berry and Fristedt (1985, Corollary 4.3.7) give it.
+3. Otherwise, if $u = d$ and $v = c$, the HM step gives it.
+4. Otherwise $u = c$ and $v = d$. Call this a corner condition. It is open.
+
+**HM.** Let machine $X$ carry more data than machine $Y$ by more than one observation: $s_X > s_Y + 1$. HM says that $D_h(Y, X) \le 0$ implies $D_{h-1}(Y, X) \le 0$. If the better-informed machine is at least as good a first pull at horizon $h$, it stays so at horizon $h - 1$. The tests below check the form with $D_h(Y, X) < 0$. The two forms are equivalent: $D_h$ is continuous and strictly monotone in the mean of $X$ (Berry and Fristedt 1985, Theorem 4.3.6), so a tie can be broken by a small change of that mean. The same statement is false at a gap of 1/10, and searches found it failing at gaps up to 0.3 (see [What failed](#what-failed)).
+
+**The HM step.** In case 3, $a + |c| > b + |d| + 1$. So $B + c$ has more data than $A + d$ by $(b - a) + |c| - |d| > 2(b - a) + 1 \ge 1$. The triple satisfies $D_h(A + d, B + c) \le 0$, and HM gives $D_{h-1}(A + d, B + c) \le 0$. The third rule makes $(h - 1, c, d)$ needed, so $F_{h-1}(c, d) \ge 0$ at the level below. Hence $D_{h-1}(A + c, B + d) \ge 0$, and Theorem 5.1 gives $D_{h-1}(A + c, B + d^-) \ge D_{h-1}(A + c, B + d) \ge 0$.
+
+> **Conditional theorem.** Assume HM. (i) Berry's conjecture holds whenever $s_2 > s_1 + 1$. (ii) If every corner condition also holds, the conjecture holds for every $n$ and all priors.
+
+*Proof.* (i) Take $Y$ as machine 1 and $X$ as machine 2. If $D_h(Y, X) < 0$, HM applied $h - 1$ times gives $D_1(Y, X) = p - q \le 0$. So $p > q$ gives $D_h \ge 0$ at every $h$, and $p = q$ follows by continuity in $q$.
+
+(ii) Induction on $n$. By Step 5, horizon $n$ needs $K_n \ge 0$ at equal means wherever $D_{n-1}(A, B^+) < 0$. Start from $F_1 \ge 0$ and go up one horizon at a time. At horizon $h$, the four cases settle the bad-branch conditions of the needed triples: case 1 by the induction on $n$, case 2 by Corollary 4.3.7, case 3 by HM and $F_{h-1} \ge 0$ one level down, and case 4 by assumption. Lemma N then gives $F_h \ge 0$ at horizon $h$. At $h = n - 1$ this is $K_n \ge 0$. $\square$
+
+Part (i) is close to a restatement: HM for every mean of $X$ contains the conjecture for $s_2 > s_1 + 1$, so HM is at least as hard to prove there. The gain is in part (ii). It reaches gaps of 1 or less, where the statement of HM is false at a gap of 1/10, and it uses HM only at gaps above 1. By part (i), the corner conditions matter only when $s_2 - s_1 \le 1$.
+
+**Evidence.** `python large_n.py` builds the needed triples for 3,250 random cases and sorts every bad-branch condition. It draws $p$ uniformly from 0.03 to 0.97, $a$ as 0.05 plus an exponential with mean 3, and $b - a$ as an exponential with mean 2. The output is in [`results/large-n.txt`](results/large-n.txt).
+
+| | $n = 8$ to 16 | $n = 17$ to 20 |
+|---|---|---|
+| cases | 3,000 | 250 |
+| needed triples | 726,979 | 304,943 |
+| conditions settled by the conjecture | 34,816 | 4,010 |
+| settled by Berry's criterion | 213,832 | 62,599 |
+| settled by the HM step | 6,965 | 4,247 |
+| corner conditions | 10 | 13 |
+| conditions with a negative value | 0 | 0 |
+| needed triples with $F_h(c, d) < 0$ | 0 | 0 |
+
+$D_n \ge 0$ held in every case. At every HM step, the first two rules had already made $(h - 1, c, d)$ needed, so the third rule added nothing. The sign condition of that triple is the conclusion of HM, so the HM steps are not a separate test of HM. The tie-mean run below tests HM directly. Every corner condition had $c = (1, 0)$, so $c^- = (1, 1)$ is bad and $p > 1/2$, and every one had $b - a \le 1$. There $A + d$ had at least 2.7 more data than $B + c^-$, and $D_h(A + d, B + c^-) \ge 0$ held one horizon up. HM would turn that inequality into the corner condition, but the inequality has no proof either. In 250 more cases with gaps from 1 to 3, the tie mean $\mu_h$ of [What failed](#what-failed) never fell for $h \le 20$.
+
+The case of Step 7 that fails at $n = 12$ does not reach a needed triple. With those values of $p$, $a$ and $b$, all 659 needed triples have their conditions settled, none of them negative, and $D_3(A + (1, 7), B^-) < 0$ is never asked for.
+
 ## What failed
 
 **Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. With the machines swapped, Lemma M is the equal-means case of Berry's (1972) Conjecture C. His note added in proof reports a counterexample to Conjecture C at $n = 3$, found by Charles Schoenfeldt, and suggests a repair: require that the arm with more data is not ahead afterwards. In our notation that is $D_n(A, B_{s'}) \ge 0$ at the larger concentration $s'$, which is close to Lemma S. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
@@ -307,11 +365,11 @@ So $K_7 \ge 0$, and the conjecture holds at $n = 7$. $\square$
 
 **Splitting $T_2$.** Write $T_2 = q\,W + (1-q)\,L$, where $W = \max(-D_{n-1}(A, B_s^+), 0)$ follows a win of machine 2 and $L = \max(-D_{n-1}(A, B_s^-), 0)$ a loss. With $p \ge q$, $L$ rose with $s$ in all 38 test sequences where it was nonzero (`invariants.py` at commit 9e8a03a; those sequences did not require $D_n > 0$). $L$ can also rise where $D_n > 0$. At $n = 2$, $A = \mathrm{Beta}(1, 1)$ and $q = 0.54$, exact arithmetic gives $D_2 = 0.023333$ at both $s = 20$ and $s = 21$, while $L$ rises from 0.014286 to 0.015455 and $T_2$ stays at exactly $1/25$. So the two terms cannot be bounded one at a time.
 
-**Horizon monotonicity.** Fix machine 1 and give machine 2 at least as much data, $s_2 \ge s_1$. Let $\mu_h$ be the mean of machine 2 at which $D_h = 0$. $D_h$ falls as machine 2's mean rises (Berry and Fristedt 1985, Theorem 4.3.6), so $\mu_h$ is well defined, and $\mu_1$ is machine 1's mean. If $\mu_h$ never fell as $h$ grew, the conjecture would follow at once. It can fall. Take machine 1 as $\mathrm{Beta}(155583/400000,\ 434417/400000)$, with mean 0.2637 and $s_1 = 1.475$, and machine 2 with $s_2 = s_1 + 1/10$ and mean $120915/440228 \approx 0.27466$. Exact arithmetic gives $D_{15} = -1.21 \times 10^{-4}$, $D_{16} = 3.56 \times 10^{-5}$, $D_{17} = -3.02 \times 10^{-5}$ and $D_{18} = 5.36 \times 10^{-5}$. As the horizon runs from 15 to 18, the first pull goes to machine 2, 1, 2 and 1, and $\mu_{17} < \mu_{16}$. A one-off bisection search on the mean, not in `invariants.py`, found drops of up to $1.1 \times 10^{-4}$, all at gaps $s_2 - s_1 \le 0.25$. At gaps from 0.3 to 1.5 it found none in about 4,700 cases at horizons up to 40. Each drop spans about $10^{-4}$ in the mean, so random samples of the mean rarely land in one.
+**Horizon monotonicity.** Fix machine 1 and give machine 2 at least as much data, $s_2 \ge s_1$. Let $\mu_h$ be the mean of machine 2 at which $D_h = 0$. $D_h$ falls as machine 2's mean rises (Berry and Fristedt 1985, Theorem 4.3.6), so $\mu_h$ is well defined, and $\mu_1$ is machine 1's mean. If $\mu_h$ never fell as $h$ grew, the conjecture would follow at once. It can fall. Take machine 1 as $\mathrm{Beta}(155583/400000,\ 434417/400000)$, with mean 0.2637 and $s_1 = 1.475$, and machine 2 with $s_2 = s_1 + 1/10$ and mean $120915/440228 \approx 0.27466$. Exact arithmetic gives $D_{15} = -1.21 \times 10^{-4}$, $D_{16} = 3.56 \times 10^{-5}$, $D_{17} = -3.02 \times 10^{-5}$ and $D_{18} = 5.36 \times 10^{-5}$. As the horizon runs from 15 to 18, the first pull goes to machine 2, 1, 2 and 1, and $\mu_{17} < \mu_{16}$. One-off searches, not in `invariants.py`, found drops of up to $1.1 \times 10^{-4}$ at gaps $s_2 - s_1$ up to 0.3. In floating point, with machine 1 $\mathrm{Beta}(0.303 \cdot 3.088,\ 0.697 \cdot 3.088)$ and a gap of 0.3, $\mu_{26}$ is $5.3 \times 10^{-6}$ below $\mu_{25}$. At gaps from 0.35 to 5 the searches found no drop: about 900 sequences of tie means checked to horizons between 30 and 63, and 98,000 more to horizon 8 or 16, with concentrations up to 5,000. Each drop spans at most about $10^{-4}$ in the mean, so random samples of the mean rarely land in one.
 
 ## Evidence
 
-From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-test.txt). Each sequence fixes $A$, $q$ and $n$ and runs $s$ over a grid. A step smaller than $10^{-12}$ counts as rounding.
+From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-test.txt), and the Step 8 rows from `python large_n.py`, saved in [`results/large-n.txt`](results/large-n.txt). Each sequence fixes $A$, $q$ and $n$ and runs $s$ over a grid. A step smaller than $10^{-12}$ counts as rounding.
 
 | Claim | Test | Sequences | Failures |
 |---|---|---|---|
@@ -326,17 +384,20 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma F and the $n = 6$ inequality (Step 7) | equal means, exact rationals, $h = 2, 3$ | 400 cases | 0 |
 | $n = 7$ proof (Step 7) | equal means, exact rationals | 303 cases | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
+| Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
+| $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
+| HM: tie mean never falls, gaps 1 to 3 | $h \le 20$, `large_n.py` | 250 cases | 0 |
 | Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
 | Tie mean $\mu_h$ never falls as $h$ grows (false) | $s_2 = s_1 + 1/10$, exact rationals | 1 case | 1 |
 | $V_n$ never rises in $s$ (Yu 2011a, a theorem) | coarse grid | 760 | 0 |
 
-The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30, and concentrations at or below 20 except in the K_n and offset-family tests, where machine 2's can be larger. A claim that holds there could still fail elsewhere, as Lemma M did.
+The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30, and concentrations at or below 20 except in the K_n, offset-family and Step 8 tests, where they can be larger. A claim that holds there could still fail elsewhere, as Lemma M did.
 
 ## What is open
 
-Two claims are open, and either one would prove the conjecture: H2\* and K_n (Step 5). For H2\*, you need machine 1's lead to cap how fast $T_2$ can grow. Five facts may help.
+Two claims are open, and either one would prove the conjecture: H2\* and K_n (Step 5). Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. For H2\*, you need machine 1's lead to cap how fast $T_2$ can grow. Five facts may help.
 
 - H2 holds at $n = 2$ for any means, so H2\* does too. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
 - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. So H2\* comes close to a claim about $W$ alone, and the rare points with $L > 0$ need their own argument.
