@@ -398,6 +398,28 @@ def route_limit():
     return q1 - q2
 
 
+def horizon_counterexample():
+    """D_15 to D_18, exactly. Machine 1 is Beta(155583/400000, 434417/400000): mean 0.2637, s = 1.475.
+    Machine 2 is Beta(q s, (1 - q) s) with q = 120915/440228 and s = 63/40, so it has 1/10 more data.
+    Machine 2 goes first with 15 or 17 pulls left and machine 1 with 16 or 18, so the mean at which
+    the machine with more data ties can fall as the horizon grows."""
+    from fractions import Fraction as F
+    from functools import lru_cache
+
+    q, s = F(120915, 440228), F(63, 40)
+    a1, b1, a2, b2 = F(155583, 400000), F(434417, 400000), q * s, (1 - q) * s
+
+    @lru_cache(maxsize=None)
+    def values(n, k1, j1, k2, j2):
+        """(Q1, Q2) with n pulls left, after k1 wins and j1 losses on machine 1 and k2, j2 on machine 2."""
+        x, y = (a1 + k1) / (a1 + b1 + k1 + j1), (a2 + k2) / (a2 + b2 + k2 + j2)
+        v = lambda *state: max(values(n - 1, *state)) if n > 1 else 0
+        return (x * (1 + v(k1 + 1, j1, k2, j2)) + (1 - x) * v(k1, j1 + 1, k2, j2),
+                y * (1 + v(k1, j1, k2 + 1, j2)) + (1 - y) * v(k1, j1, k2, j2 + 1))
+
+    return [q1 - q2 for q1, q2 in (values(n, 0, 0, 0, 0) for n in range(15, 19))]
+
+
 def offset_family_test(count, seed):
     """Float test of the offset family at equal means, h < 13, offsets with at most 6 outcomes.
     Returns (good pairs, F < 0 among them, gap cases where D(A+d, B+c-) < 0 with c, d good and c- bad,
@@ -474,6 +496,8 @@ if __name__ == "__main__":
     count, fails = horizon_seven_check(300, seed=13)
     print(f"{'n = 7 proof, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
+    d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
+    print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
     pairs, negative, gaps, gap_negative = offset_family_test(60000, seed=12)
     print(f"{'F(c, d), good offsets, h < 13':32s} pairs   {pairs:6d}, negative {negative:5d}")
     print(f"{'gap D(A+d, B+c-) < 0':32s} cases   {gaps:6d}, F(c-, d) < 0 in {gap_negative:5d}")
