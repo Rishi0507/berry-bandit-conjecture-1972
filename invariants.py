@@ -9,7 +9,8 @@ where A' and B' are the beliefs after one pull of that machine.
 H1: max(D_n, 0) never decreases in s, for any means. With p1 >= q this is Lemma S, which gives the
 conjecture together with strict dominance (proven in PROOF.md, Step 4): D_n > 0 when p1 > q and both
 have the same concentration.
-H2*: where D_n > 0, T2 never increases in s. H1 at n - 1 and H2* at n give H1 at n.
+H2*: where D_n > 0, T2 never increases in s. H1 at n - 1 and H2* at n would give H1 at n, but H2* is
+false: see h2star_counterexample.
 Lemma M, which asked D_n itself never to decrease in s when p1 >= q, is false: see boundary_test.
 
 Known fact, checked here as a test of the solver: with the mean fixed, the total value
@@ -450,6 +451,22 @@ def horizon_counterexample():
 
     return [q1 - q2 for q1, q2 in (values(n, 0, 0, 0, 0) for n in range(15, 19))]
 
+def h2star_counterexample():
+    """T2 and D_4 at s = 12.09, 12.10, ..., 12.13, exactly. Machine 1 is Beta(6307/20000, 20193/20000), mean 119/500,
+    the belief after one loss from Beta(6307/20000, 193/20000), whose mean 0.970 is above q = 3/8. Machine 2 is
+    Beta(q s, (1 - q) s). H2* says T2 never rises where D_4 > 0. Returns the list of (T2, D_4)."""
+    from fractions import Fraction as F
+    from test_berry import exact_q
+
+    q, a1, b1 = F(3, 8), F(6307, 20000), F(20193, 20000)
+    d = lambda h, a2, b2: (lambda v: v[0] - v[1])(exact_q(h, a1, b1, a2, b2))
+    rows = []
+    for k in range(1209, 1214):
+        s = F(k, 100)
+        t2 = q * max(-d(3, q * s + 1, (1 - q) * s), 0) + (1 - q) * max(-d(3, q * s, (1 - q) * s + 1), 0)
+        rows.append((t2, d(4, q * s, (1 - q) * s)))
+    return rows
+
 
 def offset_family_test(count, seed):
     """Float test of the offset family at equal means, h < 13, offsets with at most 6 outcomes.
@@ -530,6 +547,10 @@ if __name__ == "__main__":
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
+    rows = h2star_counterexample()
+    steps = " ".join(f"{float(b[0] - a[0]):+.2e}" for a, b in zip(rows, rows[1:]))
+    flat = "the same at all five" if len({r[1] for r in rows}) == 1 else "NOT the same"
+    print(f"{'H2* counterexample, n = 4':32s} T2 steps {steps}; D_4 = {float(rows[0][1]):.3e}, {flat}")
     pairs, negative, gaps, gap_negative = offset_family_test(60000, seed=12)
     print(f"{'F(c, d), good offsets, h < 13':32s} pairs   {pairs:6d}, negative {negative:5d}")
     print(f"{'gap D(A+d, B+c-) < 0':32s} cases   {gaps:6d}, F(c-, d) < 0 in {gap_negative:5d}")
