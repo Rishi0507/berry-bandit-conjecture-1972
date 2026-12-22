@@ -35,7 +35,7 @@ flowchart LR
 - **1972.** Berry [states the conjecture](https://projecteuclid.org/euclid.aoms/1177692553).
 - **1975.** Joshi publishes [a proof in the Annals of Statistics](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full), later withdrawn.
 - **1992.** Gittins and Wang show that the version with an infinite horizon and discounting holds.
-- **2011.** Yu [shows](https://arxiv.org/abs/1101.4903) that the value falls as the prior weight grows.
+- **2011.** Yu [shows](https://arxiv.org/abs/1101.4903) that, with the mean fixed, the value falls as the prior weight grows.
 - **2023.** Jichen Zhang and Panyu Wu [show](https://www.mdpi.com/2227-7390/11/3/733) that the conjecture is equivalent to its equal-means case and prove it when $n \le a_1/b_1 + 1$. They cite Berry's result that $a_1 \ge a_2$ settles every $n$.
 - **Open.** Weber [lists the conjecture](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html) among unsolved problems.
 - **2026.** The search here finds no counterexample.
@@ -127,7 +127,7 @@ python invariants.py             # numerical tests behind PROOF.md
 ## References
 
 - D. A. Berry (1972). [A Bernoulli two-armed bandit](https://projecteuclid.org/euclid.aoms/1177692553). *Annals of Mathematical Statistics* 43, 871 to 897.
-- V. M. Joshi (1975). [A conjecture of Berry regarding a Bernoulli two-armed bandit](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full). *Annals of Statistics* 3(1). Later withdrawn.
+- Joshi (1975). [A conjecture of Berry regarding a Bernoulli two-armed bandit](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full). *Annals of Statistics* 3(1). Later withdrawn.
 - Y. Yu (2011). [Prior ordering and monotonicity in Dirichlet bandits](https://arxiv.org/abs/1101.4903).
 - J. Zhang and P. Wu (2023). [On the conjecture of Berry regarding a Bernoulli two-armed bandit](https://www.mdpi.com/2227-7390/11/3/733). *Mathematics* 11(3), 733.
 - R. Weber. [Unsolved problems in OR](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html).
