@@ -308,6 +308,90 @@ def offset_family_check(count, seed):
     return count, fails
 
 
+def horizon_seven_check(count, seed):
+    """Exact rational check of the n = 7 proof (PROOF.md, Step 7). Equal means p, s1 = a <= b = s2.
+    Each case checks that every bad-branch condition n = 7 needs is covered by h = 1, the conjecture,
+    dominance or one of the four open shapes, every step of the three new shape proofs, and K_7 >= 0
+    and D_7 >= 0. Returns the number of cases and of failed checks."""
+    from fractions import Fraction as F
+    from test_berry import exact_q
+
+    pos = lambda v: max(v, 0)
+    rng = np.random.default_rng(seed)
+    offs = [(k, j) for k in range(6) for j in range(6) if k + j <= 5]
+    shapes = ((2, (1, 2)), (2, (2, 2)), (2, (1, 3)), (3, (1, 2)))  # (h, d) with c = 0
+    fails = 0
+    for i in range(count):
+        if i % 5 == 0:
+            p = [F(1, 4), F(1, 3), F(1, 2)][i % 3]
+        else:
+            p = F(int(rng.integers(501, 1000)), 1000) if i % 5 == 1 else F(int(rng.integers(1, 501)), 1000)
+        a = F(int(rng.integers(1, 401)), 40)
+        b = a + F(int(rng.integers(0, 161)), 40)
+        A = lambda o: (p * a + o[0], (1 - p) * a + o[1])
+        B = lambda o: (p * b + o[0], (1 - p) * b + o[1])
+        good = lambda o: o[0] >= p * (o[0] + o[1])
+
+        def D(n, u, v):  # D_n(A + u, B + v)
+            q1, q2 = exact_q(n, *A(u), *B(v))
+            return q1 - q2
+
+        M = lambda u, v: pos(D(2, u, v))
+        N = lambda u, v: pos(-D(2, u, v))
+        for h in range(1, 6):  # conditions D_h(A + d, B + c-) >= 0, |c| + |d| <= 6 - h
+            for c in offs:
+                for d in offs:
+                    e = (c[0], c[1] + 1)
+                    if sum(c) + sum(d) > 6 - h or not (good(c) and good(d)) or good(e):
+                        continue
+                    if h == 1 or a + sum(d) <= b + sum(e):
+                        continue
+                    if p * (b - a) <= d[0] - c[0] and (1 - p) * (b - a) >= d[1] - c[1] - 1:
+                        continue
+                    fails += c != (0, 0) or (h, d) not in shapes or D(h, d, e) < 0
+                    fails += d == (1, 3) and b - a >= F(8, 3)
+        Y = (0, 1)
+        y, yp = p * b / (b + 1), (p * b + 1) / (b + 2)
+        if good((2, 2)):  # horizon 2, d = (2, 2): machine 2's win never passes x
+            x, xp = (p * a + 2) / (a + 4), (p * a + 3) / (a + 5)
+            fails += yp > (p * a + 1) / (a + 2) or (p * a + 1) / (a + 2) > x or D(2, (2, 2), Y) < x * (xp - y)
+        if good((1, 3)) and b - a < F(8, 3):  # horizon 2, d = (1, 3): second moments
+            x, xp = (p * a + 1) / (a + 4), (p * a + 2) / (a + 5)
+            lower = x * (xp - y) - y * pos(yp - x)
+            fails += D(2, (1, 3), Y) < lower or lower != (x * (xp - y) if yp <= x else x * xp - y * yp)
+            ybound = p * (3 * a + 8) / (3 * a + 11)
+            fails += y >= ybound or yp > (p * a + 1) / (a + 2) or x * xp < ybound * (p * a + 1) / (a + 2)
+            phi = lambda t: (t * a + 2) * (3 * a + 11) * (a + 2) - t * (3 * a + 8) * (a + 4) * (a + 5)
+            fails += phi(p) != 2 * (3 * a + 11) * (a + 2) - p * (18 * a ** 2 + 110 * a + 160)
+            fails += phi(F(1, 4)) != (6 * a ** 2 + 26 * a + 16) / 4
+        if good((1, 2)):  # horizon 3, d = (1, 2): one expansion
+            X = (1, 2)
+            x, x2 = (p * a + 1) / (a + 3), (p * a + 2) / (a + 4)
+            d3 = D(3, X, Y)
+            fails += d3 != x * M((2, 2), Y) + (1 - x) * M((1, 3), Y) - y * N(X, (1, 1)) - (1 - y) * N(X, (0, 2))
+            fails += (p * b + 1) / (b + 3) > x or N(X, (0, 2)) != 0
+            fails += yp > x2 or (p * a + 2) / (a + 5) < p or D(2, (2, 2), Y) != x2 - y
+            u = (1 - 2 * p) / (b + 2)
+            U = yp * pos((p * b + 2) / (b + 3) - p) + (1 - yp) * pos((p * b + 1) / (b + 3) - p)  # E[(y' - p)+]
+            fails += U != u or yp - p != u or N(X, (1, 1)) > u
+            fails += b / ((b + 1) * (b + 2)) > 1 / (a + 3) or x2 - p != 2 * (1 - 2 * p) / (a + 4)
+            crude = (1 - 2 * p) * (2 * x / (a + 4) - p / (a + 3))
+            fails += d3 < x * (x2 - y) - y * u or x * (x2 - y) - y * u < crude
+            fails += crude != (1 - 2 * p) * (p * a + 2 - 4 * p) / ((a + 3) * (a + 4)) or crude <= 0
+        fails += D(6, (1, 0), (0, 0)) + D(6, (0, 0), (1, 0)) < 0 or D(7, (0, 0), (0, 0)) < 0
+    return count, fails
+
+
+def route_limit():
+    """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
+    from fractions import Fraction as F
+    from test_berry import exact_q
+
+    p, a, b = F(1249, 10000), F(3256, 1000), F(4188, 1000)
+    q1, q2 = exact_q(3, p * a + 1, (1 - p) * a + 7, p * b, (1 - p) * b + 1)
+    return q1 - q2
+
+
 def offset_family_test(count, seed):
     """Float test of the offset family at equal means, h < 13, offsets with at most 6 outcomes.
     Returns (good pairs, F < 0 among them, gap cases where D(A+d, B+c-) < 0 with c, d good and c- bad,
@@ -381,6 +465,9 @@ if __name__ == "__main__":
     print(f"{'n = 4 proof, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
     count, fails = offset_family_check(400, seed=11)
     print(f"{'Lemma F and n = 6, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
+    count, fails = horizon_seven_check(300, seed=13)
+    print(f"{'n = 7 proof, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
+    print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     pairs, negative, gaps, gap_negative = offset_family_test(60000, seed=12)
     print(f"{'F(c, d), good offsets, h < 13':32s} pairs   {pairs:6d}, negative {negative:5d}")
     print(f"{'gap D(A+d, B+c-) < 0':32s} cases   {gaps:6d}, F(c-, d) < 0 in {gap_negative:5d}")
