@@ -1,0 +1,2 @@
+deep 400: 271,390,281 cases (16,974,862 with n > a1*b1 + 1), 0 violations, smallest margin 0.000e+00 at n=1, Beta(1,12) vs Beta(30,360)
+time 12.4 s
