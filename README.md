@@ -96,7 +96,7 @@ flowchart TD
 
 For longer horizons, PROOF.md reduces the conjecture to either of two claims, Lemma S and K_n. Both pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
-Lemma S says that once machine 1 is ahead, giving machine 2 more data at the same mean never shrinks machine 1's lead. An induction on the number of pulls derived Lemma S from a stronger claim, H2\*, which turned out false at $n = 4$ (exact counterexample in PROOF.md). Lemma S itself held in every test. The induction uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
+Lemma S says that once machine 1 is ahead, giving machine 2 more data at the same mean never shrinks machine 1's lead. An induction on the number of pulls derived Lemma S from a stronger claim, H2\*, which turned out false at $n = 4$ (exact counterexample in PROOF.md), so the diagram below draws that step dotted. Lemma S itself held in every test. The induction uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
 
 Step 8 extends the K_n route to every horizon. It proves the conjecture for all $n$ from two claims that held in every test but have no proof. HM says that when one machine has more than one observation's worth of extra data and is at least as good a first pull, it stays so with one pull fewer. The corner conditions are the inequalities that the HM step does not reach: 23 of the 326,492 conditions checked. The HM statement fails at small gaps, exactly at 1/10 and in floating point at 0.3. At gaps above 1, HM already implies the conjecture for priors whose concentrations differ by more than 1, so HM is the hard part. In 3,250 random cases up to $n = 20$, both claims held everywhere the argument uses them.
 
@@ -106,7 +106,7 @@ Step 10 proves the conjecture for every horizon $n$ once $s_2 - s_1 \ge \max(0, 
 
 ```mermaid
 flowchart LR
-    I["Identity<br/>Berry 1972"] --> S["Lemma S<br/>tested, unproven"]
+    I["Identity<br/>Berry 1972"] -.-> S["Lemma S<br/>tested, unproven"]
     S --> C["Conjecture"]
     D["Strict dominance<br/>proven"] --> C
     K["K_n, all priors<br/>n ≤ 10 proven,<br/>open beyond"] --> C
