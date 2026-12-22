@@ -25,12 +25,14 @@ import numpy as np
 from numba import njit
 
 TOL = 1e-9
+EPS = 1e-9  # rounding slack for offsets like 0.1; real gaps between grid values are at least 0.01
 
 
 @njit(cache=True, inline="always")
 def _meets_hypotheses(a1, b1, a2, b2):
-    # Exact for integer and dyadic parameters. Identical arms give q1 == q2, so skip them.
-    return a1 * (a2 + b2) >= a2 * (a1 + b1) and a1 + b1 <= a2 + b2 and not (a1 == a2 and b1 == b2)
+    # EPS keeps boundary cases (equal means or sums) that rounding would drop. Identical arms give q1 == q2: skip them.
+    return (a1 * (a2 + b2) >= a2 * (a1 + b1) - EPS and a1 + b1 <= a2 + b2 + EPS
+            and not (abs(a1 - a2) < EPS and abs(b1 - b2) < EPS))
 
 
 @njit(cache=True, error_model="numpy")
@@ -55,7 +57,7 @@ def grid_search(L, o1, o2, o3, o4, counts, worst):
                         cur[x] = max(q1, q2)
                         if _meets_hypotheses(a1, b1, a2, b2):
                             checked += 1
-                            if a1 < a2 and (n - 1) * b1 > a1:  # outside both known proofs
+                            if a1 < a2 - EPS and (n - 1) * b1 > a1 + EPS:  # outside both known proofs
                                 unproven += 1
                             d = q1 - q2
                             if d < -TOL:
@@ -95,7 +97,7 @@ def deep_search(N, o1, o2, o3, o4, counts, worst):
                     cur[x] = max(q1, q2)
                     if _meets_hypotheses(a1, b1, a2, b2):
                         checked += 1
-                        if a1 < a2 and (n - 1) * b1 > a1:  # outside both known proofs
+                        if a1 < a2 - EPS and (n - 1) * b1 > a1 + EPS:  # outside both known proofs
                             unproven += 1
                         d = q1 - q2
                         if d < -TOL:
