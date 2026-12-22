@@ -148,6 +148,51 @@ def win_test(count, seed):
     return sides
 
 
+def k_test(count, seed):
+    """Equal means p, s1 <= s2. K_n: D_{n-1}(A+, B) + D_{n-1}(A, B+) >= 0 where D_{n-1}(A, B+) < 0.
+    Returns cases and failures."""
+    rng = np.random.default_rng(seed)
+    fails = 0
+    for _ in range(count):
+        p, s1 = rng.uniform(0.01, 0.99), rng.uniform(0.1, 15)
+        s2 = s1 + rng.exponential(3)
+        n = int(rng.integers(2, 31))
+        a1, b1, a2, b2 = p * s1, (1 - p) * s1, p * s2, (1 - p) * s2
+        d_b_plus = advantage(n - 1, a1, b1, a2 + 1, b2)
+        fails += d_b_plus < 0 and advantage(n - 1, a1 + 1, b1, a2, b2) + d_b_plus < -STEP_TOL
+    return count, fails
+
+
+def small_horizon_check(count, seed):
+    """Exact rational check of the n = 2 and n = 3 proofs in PROOF.md, Step 5. Returns the number of
+    cases and of mismatches: closed forms of D_2(A+, B) and D_2(A, B+), the formula for S, D_3 >= 0,
+    and E[theta^2] ordering with D_2 >= 0 for general means."""
+    from fractions import Fraction as F
+    from test_berry import exact_q
+
+    def d(n, *prior):
+        q1, q2 = exact_q(n, *prior)
+        return q1 - q2
+
+    rng = np.random.default_rng(seed)
+    mismatches = 0
+    for _ in range(count):
+        p, s1 = F(int(rng.integers(1, 100)), 100), F(int(rng.integers(1, 401)), 40)
+        s2 = s1 + F(int(rng.integers(0, 401)), 40)
+        a1, b1, a2, b2 = p * s1, (1 - p) * s1, p * s2, (1 - p) * s2
+        pp, qp = (a1 + 1) / (s1 + 1), (a2 + 1) / (s2 + 1)
+        ppp, ppm, qpp, qpm = (a1 + 2) / (s1 + 2), (a1 + 1) / (s1 + 2), (a2 + 2) / (s2 + 2), (a2 + 1) / (s2 + 2)
+        win1, win2 = d(2, a1 + 1, b1, a2, b2), d(2, a1, b1, a2 + 1, b2)
+        mismatches += win1 != pp * (ppp - p) + (1 - pp) * max(ppm - p, 0)
+        mismatches += win2 != p * (pp - qp) - qp * (qpp - p) - (1 - qp) * max(qpm - p, 0)
+        mismatches += win1 + win2 != ((1 + p) * (pp - qp) if p < F(1, 2) else pp * ppp - qp * qpp)
+        mismatches += d(3, a1, b1, a2, b2) < 0
+        q = p * F(int(rng.integers(1, 101)), 100)
+        second = lambda m, t: m * (m * t + 1) / (t + 1)
+        mismatches += second(p, s1) < second(q, s2) or d(2, a1, b1, q * s2, (1 - q) * s2) < 0
+    return count, mismatches
+
+
 def dominance_test(count, seed):
     """Smallest D_n / (p1 - q) with equal concentrations and p1 > q (strict dominance asks > 0)."""
     rng = np.random.default_rng(seed)
@@ -185,6 +230,10 @@ if __name__ == "__main__":
     for side, (count, rises) in win_test(6000, seed=7).items():
         label = "win term, q <= p1" if side else "win term, q > p1"
         print(f"{label:32s} sequences {count:5d}, rising {rises:5d}")
+    count, fails = k_test(20000, seed=8)
+    print(f"{'K_n, equal means, n <= 30':32s} cases    {count:6d}, failures {fails:5d}")
+    count, mismatches = small_horizon_check(150, seed=9)
+    print(f"{'n <= 3 proof, exact check':32s} cases      {count:4d}, mismatches {mismatches:5d}")
     print(f"{'strict dominance':32s} cases      3000, smallest D_n / (p1 - q) {dominance_test(3000, seed=6):.3f}")
     count, rises = value_test(**grid)
     print(f"{'V_n vs s (Yu 2011)':32s} sequences {count:5d}, rising {rises:5d}")
