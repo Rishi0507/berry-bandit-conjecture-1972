@@ -1,0 +1,2 @@
+p1 >= q (lemma applies)      sequences  395, decreasing    0, worst step -2.665e-15
+p1 < q (lemma not claimed)   sequences  365, decreasing  184, worst step -2.528e-03
