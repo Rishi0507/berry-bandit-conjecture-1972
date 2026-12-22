@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 9$ with an exact computer check. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 9$ with an exact computer check. Step 10 proves it for every $n$ when $s_2 \ge s_1 + n - 4$. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -28,6 +28,7 @@ flowchart TD
     CO["Corner conditions"]
     LN["Lemma N<br/>needed triples"]
     KN["K_n<br/>proven for n ≤ 9"]
+    LG["Every n when<br/>s2 − s1 ≥ n − 4"]
     C["Berry's conjecture"]
     ID --> H1
     ID --> SD
@@ -40,15 +41,16 @@ flowchart TD
     CO --> KN
     LN --> KN
     KN --> C
+    LG --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class ID,H1,LS,SD,MON,LN proven
+    class ID,H1,LS,SD,MON,LN,LG proven
     class H2,KN,HM,CO tested
     class C goal
 ```
 
-Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test. H2\*, HM at gaps above 1 and the corner conditions have no proof, and K_n has one only for $n \le 9$. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Blue is the goal.
+Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test. H2\*, HM at gaps above 1 and the corner conditions have no proof, and K_n has one only for $n \le 9$. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n$ for priors whose concentrations differ by at least $n - 4$. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -391,6 +393,24 @@ Every shape that needed corner values has $c = 0$, so each reads $D_h(A + d, B^-
 Three checks guard the method, and the script stops if any fails. First, the condition that fails at $n = 12$, $D_3(A + (1, 7), B^-)$, must not pass. At depth 5 the script leaves 3,582 of its 5,857 boxes open, among them every box around the exact negative value of Step 7. Second, the polynomial $g$ must equal the cross-multiplied difference of the posterior means at 300 random points, and the data must reach $s + f = h - 1$: $\mathrm{Beta}(5, 5)$ against $\mathrm{Beta}(0.49, 0.51)$ has ordered means and $D_2 < 0$, and the criterion must reject it. Third, in 300 random boxes, the worst corner must have machine 1's $\alpha$ and machine 2's $\beta$ at most, and the other two parameters at least, their values at all 8 vertices, and $D_h$ must move the right way as each corner parameter grows. Eight deliberate errors in the code each made one of these checks fail: three in $g$ or the range of data, and five in the corner.
 
 The route cannot prove the conjecture past $n = 11$, since one of its conditions fails at $n = 12$, and $n = 10$ and $11$ are untested. Each horizon also costs more: $n = 9$ needed ten times the boxes of $n = 8$.
+
+## Step 10. Every n, when s2 − s1 ≥ n − 4
+
+> **Theorem.** For every horizon $n$, Berry's conjecture holds whenever $s_2 \ge s_1 + n - 4$.
+
+Put the other way round: if $p \ge q$ and machine 2 has $\Gamma = s_2 - s_1 \ge 0$ more data, the conjecture holds at every horizon $n \le \Gamma + 4$, and with Step 9 at every $n \le \max(9, \Gamma + 4)$. At equal means, Berry's dominance theorem needs $s_1 = s_2$, and Zhang and Wu need $p \ge (n - 1)/n$. This theorem needs neither.
+
+*Proof.* Induction on $n$. For $n \le 4$ the condition reads $s_2 \ge s_1$, which Steps 5 and 6 cover. Take $n \ge 5$, assume the theorem below $n$, and take priors with $p \ge q$ and $s_2 - s_1 \ge n - 4$. Step 5 moves machine 2 to mean $p$ without changing $s_2$, so take equal means, with $a = s_1$, $b = s_2$ and $b - a \ge n - 4$. The K_n route of Step 5 then needs three facts.
+
+- $D_{n-1}(A, B^-) \ge 0$. $B^-$ has a mean below $p$ and $b - a + 1 \ge (n - 1) - 4$ more data than $A$, so the theorem at $n - 1$ applies.
+- $D_{n-1}(A^+, B) \ge 0$. $A^+$ has a mean above $p$, and $B$ has $b - a - 1 \ge (n - 1) - 4 \ge 0$ more data than $A^+$, so the theorem at $n - 1$ applies again.
+- $K_n \ge 0$. By Step 7, Lemma F gives it from the bad-branch conditions $D_h(A + d, B + c^-) \ge 0$, where $c$ and $d$ are good, $c^-$ is bad, $|c| + |d| \le n - 1 - h$ and $2 \le h \le n - 2$. $A + d$ has a mean of at least $p$, and $B + c^-$ has a mean below $p$ and more data than $A + d$ by
+
+$$(b - a) + |c| + 1 - |d| \ge (n - 4) + |c| + 1 - (n - 1 - h - |c|) = h - 2 + 2|c| \ge h - 2.$$
+
+Since $h - 2 \ge \max(0, h - 4)$, the theorem at horizon $h < n$ gives every condition. $\square$
+
+The bound $n - 4$ comes from $h = 2$, $c = 0$ and $|d| = n - 3$, where the gap is exactly $h - 2 = 0$. Enumerating the conditions for $n = 5$ to $40$ confirms that the gap never falls below $h - 2$ and reaches it at every $n$. HM would give the conjecture at every $n$ once $s_2 > s_1 + 1$ (Step 8). This theorem gets a weaker version of that unconditionally: the required gap grows with $n$, but nothing is assumed.
 
 ## What failed
 
