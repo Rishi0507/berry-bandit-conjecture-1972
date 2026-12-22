@@ -10,6 +10,10 @@ Both searches solve the Bellman recursion in floating point:
     Q2 = the same for arm 2,  V_n = max(Q1, Q2)
 A state that meets the hypotheses is a violation when Q2 exceeds Q1 by more than TOL.
 
+Known proofs cover part of the hypotheses: every n when a1 >= a2 (Berry 1972, Corollary 2 in
+Zhang and Wu 2023), and n <= a1/b1 + 1 (Zhang and Wu 2023, Theorem 7). The searches also count
+the cases outside both.
+
 Usage:
     python berry.py grid L [OFFSETS]      priors o+k on a grid, every horizon n < L
     python berry.py deep N [O1 O2 O3 O4]  states reachable from one base prior, horizons up to N
@@ -33,7 +37,7 @@ def _meets_hypotheses(a1, b1, a2, b2):
 def grid_search(L, o1, o2, o3, o4, counts, worst):
     """Priors (o1+i1, o2+j1, o3+i2, o4+j2) and every horizon n < L, with each index below L - n."""
     s1, s2, s3 = L, L * L, L * L * L
-    checked = beyond = violations = 0  # counts: checked, beyond the 2023 proof, violations
+    checked = unproven = violations = 0  # counts: checked, not covered by a known proof, violations
     smallest = worst[0]
     prev = np.zeros(L * s3)  # V_{n-1}, valid on indices below L - n + 1
     cur = np.zeros(L * s3)
@@ -51,8 +55,8 @@ def grid_search(L, o1, o2, o3, o4, counts, worst):
                         cur[x] = max(q1, q2)
                         if _meets_hypotheses(a1, b1, a2, b2):
                             checked += 1
-                            if n > a1 * b1 + 1:  # Zhang and Wu (2023) prove the case n <= a1*b1 + 1
-                                beyond += 1
+                            if a1 < a2 and (n - 1) * b1 > a1:  # outside both known proofs
+                                unproven += 1
                             d = q1 - q2
                             if d < -TOL:
                                 violations += 1
@@ -61,7 +65,7 @@ def grid_search(L, o1, o2, o3, o4, counts, worst):
                                 worst[0], worst[1], worst[2], worst[3], worst[4], worst[5] = d, n, a1, b1, a2, b2
         prev, cur = cur, prev
     counts[0] += checked
-    counts[1] += beyond
+    counts[1] += unproven
     counts[2] += violations
 
 
@@ -76,7 +80,7 @@ def deep_search(N, o1, o2, o3, o4, counts, worst):
     nxt = np.zeros(W * si)  # depth t + 1, so n - 1 pulls left; depth N has V_0 = 0
     cur = np.zeros(W * si)
     margin = 0.0
-    checked = beyond = violations = 0  # counts: checked, beyond the 2023 proof, violations
+    checked = unproven = violations = 0  # counts: checked, not covered by a known proof, violations
     smallest = worst[0]
     for t in range(N - 1, -1, -1):
         n = N - t
@@ -91,8 +95,8 @@ def deep_search(N, o1, o2, o3, o4, counts, worst):
                     cur[x] = max(q1, q2)
                     if _meets_hypotheses(a1, b1, a2, b2):
                         checked += 1
-                        if n > a1 * b1 + 1:  # Zhang and Wu (2023) prove the case n <= a1*b1 + 1
-                            beyond += 1
+                        if a1 < a2 and (n - 1) * b1 > a1:  # outside both known proofs
+                            unproven += 1
                         d = q1 - q2
                         if d < -TOL:
                             violations += 1
@@ -102,13 +106,13 @@ def deep_search(N, o1, o2, o3, o4, counts, worst):
                     margin = q1 - q2
         nxt, cur = cur, nxt
     counts[0] += checked
-    counts[1] += beyond
+    counts[1] += unproven
     counts[2] += violations
     return margin  # the last state visited is the base, at t = 0
 
 
 def new_stats():
-    """Counters (checked, beyond the 2023 proof, violations) and the worst case (margin, n, a1, b1, a2, b2)."""
+    """Counters (checked, not covered by a known proof, violations) and the worst case (margin, n, a1, b1, a2, b2)."""
     return np.zeros(3, np.int64), np.full(6, np.inf)
 
 
@@ -129,7 +133,7 @@ def main(argv):
     else:
         sys.exit(__doc__)
     d, n, a1, b1, a2, b2 = worst
-    print(f"{mode} {' '.join(argv[2:])}: {counts[0]:,} cases ({counts[1]:,} with n > a1*b1 + 1), "
+    print(f"{mode} {' '.join(argv[2:])}: {counts[0]:,} cases ({counts[1]:,} not covered by a known proof), "
           f"{counts[2]} violations, smallest margin {d:.3e} at n={n:.0f}, "
           f"Beta({a1:g},{b1:g}) vs Beta({a2:g},{b2:g})")
     print(f"time {time.perf_counter() - start:.1f} s")

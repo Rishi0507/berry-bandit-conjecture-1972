@@ -1,2 +1,2 @@
-grid 30 0.25,0.5,0.75,1: 287,782,673 cases (23,773,665 with n > a1*b1 + 1), 0 violations, smallest margin 0.000e+00 at n=1, Beta(0.25,0.25) vs Beta(1.25,1.25)
-time 9.9 s
+grid 30 0.25,0.5,0.75,1: 287,782,673 cases (75,071,756 not covered by a known proof), 0 violations, smallest margin 0.000e+00 at n=1, Beta(0.25,0.25) vs Beta(1.25,1.25)
+time 10.2 s
