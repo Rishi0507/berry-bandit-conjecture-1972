@@ -133,7 +133,7 @@ python berry.py deep 500         # deep search
 python charts.py                 # redraw figures/
 python invariants.py             # numerical tests behind PROOF.md
 python large_n.py                # needed-triples check, PROOF.md Step 8
-python boxes.py                  # proof of n = 8, PROOF.md Step 9; boxes.py 8 9 10 adds n = 9 and 10 (1 min)
+python boxes.py                  # proof of n = 8, PROOF.md Step 9; boxes.py 8 9 10 adds n = 9 and 10 (80 s)
 ```
 
 ## Limits
