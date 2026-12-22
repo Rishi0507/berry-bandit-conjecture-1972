@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture and an unfinished attempt at a proof. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 3, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -90,7 +90,9 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) reduces the conjecture to one claim, H2\*. It passes every numerical test but has no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 3$ and all priors. Published proofs cover $n = 3$ only when $p \ge 2/3$ or $a_1 \ge a_2$, and we found no published proof for the remaining priors. The $n = 2$ case is short and likely known.
+
+For longer horizons, PROOF.md reduces the conjecture to either of two claims, H2\* and K_n. Both pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
 The reduction runs through Lemma S: once machine 1 is ahead, giving machine 2 more data at the same mean never shrinks machine 1's lead. An induction on the number of pulls derives Lemma S from H2\*. It uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
 
@@ -100,6 +102,7 @@ flowchart LR
     H["H2*<br/>tested, unproven"] --> S
     S --> C["Conjecture"]
     D["Strict dominance<br/>proven"] --> C
+    K["K_n<br/>tested, unproven"] --> C
 ```
 
 ## Run it
