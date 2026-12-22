@@ -1,0 +1,147 @@
+"""Draw the README figures from the search code and the saved results. Run: python charts.py"""
+import re
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import LinearSegmentedColormap, LogNorm
+from numba import njit
+
+from berry import _meets_hypotheses, deep_search, new_stats
+
+# Light-mode reference palette from the data-viz guide.
+BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+SERIES = ["#257de0", "#f47230", "#00b894"]
+INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+OUT = Path("figures")
+
+plt.rcParams.update({
+    "font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 10,
+    "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
+    "axes.edgecolor": AXIS, "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 1, "axes.axisbelow": True,
+    "axes.titlesize": 11, "axes.titleweight": "bold", "axes.titlelocation": "left",
+    "lines.linewidth": 2, "lines.solid_capstyle": "round", "savefig.dpi": 200,
+})
+
+
+@njit(cache=True)
+def coverage(N, lo, hi, bins):
+    """Cases of the deep search from Beta(1,1) vs Beta(1,1) that Berry (1972) leaves open (a1 < a2),
+    counted by pulls left n and by log10 of the odds a1/b1."""
+    H = np.zeros((N + 1, bins), np.int64)
+    width = (hi - lo) / bins
+    for t in range(N):
+        for i in range(t + 1):
+            for j in range(t - i + 1):
+                for k in range(t - i - j + 1):
+                    a1, b1, a2, b2 = 1.0 + i, 1.0 + j, 1.0 + k, 1.0 + t - i - j - k
+                    if a1 < a2 and _meets_hypotheses(a1, b1, a2, b2):
+                        H[N - t, int((np.log10(a1 / b1) - lo) / width)] += 1
+    return H
+
+
+def coverage_map(N=500, step=5):
+    lo, hi, bins = -2.75, 2.75, 55
+    H = coverage(N, lo, hi, bins)[1:].reshape(N // step, step, bins).sum(axis=1)
+    x, y = np.logspace(lo, hi, bins + 1), np.arange(0, N + 1, step) + 0.5
+    fig, ax = plt.subplots(figsize=(8, 5))
+    cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP)
+    mesh = ax.pcolormesh(x, y, np.ma.masked_equal(H, 0), cmap=cmap, norm=LogNorm(), rasterized=True)
+    ax.set_xscale("log")
+    odds = np.logspace(lo, np.log10(N - 1), 200)
+    ax.plot(odds, odds + 1, color=INK2, linewidth=1.5, linestyle=(0, (6, 4)))
+    ax.annotate("n = a1/b1 + 1: Zhang and Wu (2023)\nprove the cases below this line", xy=(120, 121),
+                xytext=(0.7, 140), color=INK, fontsize=9, ha="center",
+                bbox=dict(boxstyle="round,pad=0.4", facecolor="white", edgecolor=AXIS),
+                arrowprops=dict(arrowstyle="-", color=INK2, linewidth=1))
+    ax.set(xlabel="odds of machine 1, a1/b1 (log scale)", ylabel="pulls left, n", ylim=(0, N))
+    ax.set_title("Where the search looked: cases that Berry (1972) leaves open", pad=22)
+    ax.text(0, 1.015, "500-pull search from Beta(1,1) vs Beta(1,1). Every shaded cell above the dashed line "
+            "is outside both known proofs.", transform=ax.transAxes, color=INK2, fontsize=9, va="bottom")
+    bar = fig.colorbar(mesh, ax=ax, pad=0.02)
+    bar.set_label("checked cases in the cell", color=INK2)
+    bar.outline.set_visible(False)
+    ax.grid(False)
+    save(fig, "coverage.png")
+    return H.sum()
+
+
+def margins(prior, horizons):
+    """Q1 - Q2 at the given prior for each horizon."""
+    out = []
+    for n in horizons:
+        counts, worst = new_stats()
+        out.append(deep_search(n, *map(float, prior), counts, worst))
+    return np.array(out)
+
+
+def exploration_bonus(n_max=150):
+    ns = np.arange(1, n_max + 1)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10, 4.2), sharex=True)
+    pairs = [((1, 1, 2, 2), "Beta(1,1) vs Beta(2,2)"), ((1, 1, 5, 5), "Beta(1,1) vs Beta(5,5)"),
+             ((2, 1, 4, 2), "Beta(2,1) vs Beta(4,2)")]
+    for (prior, name), color in zip(pairs, SERIES):
+        m = margins(prior, ns)
+        left.plot(ns, m, color=color, label=name)
+        left.annotate(f"{m[-1]:.3f}", (ns[-1], m[-1]), xytext=(4, 0), textcoords="offset points",
+                      va="center", fontsize=9, color=INK)
+    left.set_title("Berry's conditions hold: equal means,\nmachine 1 tried less")
+    left.set(xlabel="pulls left, n", ylabel="Q1 - Q2, extra expected wins\nfrom pulling machine 1 first")
+    left.legend(frameon=False, fontsize=9, loc="lower right")
+    left.set_ylim(bottom=0)
+
+    m = margins((3, 2, 1, 1), ns)
+    flip = int(ns[np.argmax(m < 0)])
+    right.axhline(0, color=INK2, linewidth=1.5, linestyle=(0, (6, 4)))
+    right.plot(ns, m, color=SERIES[0], label="Beta(3,2) vs Beta(1,1)")
+    right.plot([flip], [m[flip - 1]], "o", color=SERIES[0], markersize=8, markeredgecolor="white", markeredgewidth=2)
+    right.annotate(f"from n = {flip}, machine 2 is the better first pull", (flip, m[flip - 1]),
+                   xytext=(12, 14), textcoords="offset points", fontsize=9, color=INK)
+    right.set_title("Conditions fail: machine 1 looks better (0.6 vs 0.5)\nbut has more data (a + b: 5 vs 2)")
+    right.set(xlabel="pulls left, n")
+    right.legend(frameon=False, fontsize=9, loc="upper right")
+    fig.tight_layout()
+    save(fig, "exploration-bonus.png")
+    return flip
+
+
+def run_summary():
+    names = {"grid-100": "Grid, whole numbers, n up to 99", "grid-30-quarters": "Grid, quarters, n up to 29",
+             "grid-30-tenths": "Grid, tenths, n up to 29", "deep-500": "Long, whole numbers, n up to 500",
+             "deep-400": "Long, whole numbers, n up to 400", "deep-300-half": "Long, halves, n up to 300"}
+    rows = []
+    for stem, label in names.items():
+        text = Path("results", stem + ".txt").read_text()
+        unproven = int(re.search(r"\(([\d,]+) not covered", text).group(1).replace(",", ""))
+        rows.append((unproven / 1e6, label))
+    rows.sort()
+    fig, ax = plt.subplots(figsize=(8, 3.4))
+    y = np.arange(len(rows))
+    ax.barh(y, [r[0] for r in rows], height=0.5, color=SERIES[0])
+    for yi, (value, _) in zip(y, rows):
+        ax.text(value + 4, yi, f"{value:.0f}M", va="center", fontsize=9, color=INK)
+    ax.set_yticks(y, [r[1] for r in rows])
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("checked cases outside both known proofs, millions")
+    ax.set_title("No counterexample in any run")
+    ax.set_xlim(0, max(r[0] for r in rows) * 1.12)
+    fig.tight_layout()
+    save(fig, "runs.png")
+
+
+def save(fig, name):
+    OUT.mkdir(exist_ok=True)
+    fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    print("coverage map cases:", f"{coverage_map():,}")
+    print("exploration bonus flips at n =", exploration_bonus())
+    run_summary()
+    print("figures written to", OUT.resolve())
