@@ -75,7 +75,8 @@ def margins(prior, horizons):
     out = []
     for n in horizons:
         counts, worst = new_stats()
-        out.append(deep_search(n, *map(float, prior), counts, worst))
+        q1, q2 = deep_search(n, *map(float, prior), counts, worst)
+        out.append(q1 - q2)
     return np.array(out)
 
 
