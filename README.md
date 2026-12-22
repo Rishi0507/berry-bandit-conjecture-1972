@@ -98,6 +98,8 @@ For longer horizons, PROOF.md reduces the conjecture to either of two claims, H2
 
 The reduction runs through Lemma S: once machine 1 is ahead, giving machine 2 more data at the same mean never shrinks machine 1's lead. An induction on the number of pulls derives Lemma S from H2\*. It uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
 
+Step 8 extends the K_n route to every horizon. It proves the conjecture for all $n$ from two claims that held in every test but have no proof. HM says that when one machine has more than one observation's worth of extra data and is at least as good a first pull, it stays so with one pull fewer. The corner conditions are a few inequalities that the HM step does not reach. At a gap of 1/10 the HM statement is false, and above a gap of 1 it already implies the conjecture, so HM is the hard part. In 3,250 random cases up to $n = 20$, both claims held everywhere the argument uses them.
+
 ```mermaid
 flowchart LR
     I["Identity<br/>Berry 1972"] --> S["Lemma S"]
@@ -105,6 +107,7 @@ flowchart LR
     S --> C["Conjecture"]
     D["Strict dominance<br/>proven"] --> C
     K["K_n<br/>proven for n ≤ 7,<br/>open beyond"] --> C
+    M["HM and corners<br/>tested, unproven"] -->|"Step 8"| K
 ```
 
 ## Run it
@@ -123,6 +126,7 @@ python berry.py grid 100         # grid search
 python berry.py deep 500         # deep search
 python charts.py                 # redraw figures/
 python invariants.py             # numerical tests behind PROOF.md
+python large_n.py                # needed-triples check, PROOF.md Step 8
 ```
 
 ## Limits
