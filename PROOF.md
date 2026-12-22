@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 5)$. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -28,7 +28,7 @@ flowchart TD
     CO["Corner conditions"]
     LN["Lemma N<br/>needed triples"]
     KN["K_n, all priors<br/>proven for n ≤ 10"]
-    LG["Every n when<br/>s2 − s1 ≥ n − 5"]
+    LG["Every n when<br/>s2 − s1 ≥ n − 6"]
     C["Berry's conjecture"]
     ID --> H1
     ID --> SD
@@ -50,7 +50,7 @@ flowchart TD
     class C goal
 ```
 
-Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test. H2\*, HM at gaps above 1 and the corner conditions have no proof, and K_n has one for all priors only for $n \le 10$. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 5$ when machine 2 has at least $n - 5$ more data than machine 1. Blue is the goal.
+Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test. H2\*, HM at gaps above 1 and the corner conditions have no proof, and K_n has one for all priors only for $n \le 10$. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -410,23 +410,51 @@ $$D_3 = L + (1 - p) \max(-\varphi, 0), \quad L = \frac{2(m + 1) - (m - 3)a}{(m +
 
 $L$ changes sign at $a_L = 2(m + 1)/(m - 3)$, and $\varphi$ at $a_\varphi = (m + 1)(1 + \sqrt{8m + 1})/(2m)$. If $a_\varphi < a_L$, as at $m = 5$, then $D_3 > 0$ near $a_L$. If $a_\varphi > a_L$, as at $m = 7$, then $D_3 = L < 0$ just above $a_L$: $D_3 = -2.0 \times 10^{-4}$ at $a = 4.1$. The two points meet exactly when $8m(m - 1)(m - 6) = 0$, so only at $m = 6$, which is $n = 11$. A one-off check in exact rationals, not part of any script, confirmed the formula at $m = 5$, 6 and 7 for seven values of $a$ each, from $a_L - 1/2$ to $a_L + 1/2$. So boxes prove $n = 10$, the route touches 0 at $n = 11$, and it fails at $n = 12$. Proving $n = 11$ this way needs a separate argument near that point.
 
-## Step 10. Every n, when s2 − s1 ≥ n − 5
+## Step 10. Every n, when s2 − s1 ≥ n − 6
 
-> **Theorem.** For every horizon $n$, Berry's conjecture holds whenever $s_2 - s_1 \ge \max(0, n - 5)$.
+> **Theorem.** For every horizon $n$, Berry's conjecture holds whenever $s_2 - s_1 \ge \max(0, n - 6)$.
 
-Put the other way round: if $p \ge q$ and machine 2 has $\Gamma = s_2 - s_1 \ge 0$ more data, the conjecture holds at every horizon $n \le \Gamma + 5$, and with Step 9 at every $n \le \max(10, \Gamma + 5)$. At equal means, Berry's dominance theorem needs $s_1 = s_2$, and Zhang and Wu need $p \ge (n - 1)/n$. This theorem needs neither.
+Put the other way round: if $p \ge q$ and machine 2 has $\Gamma = s_2 - s_1 \ge 0$ more data, the conjecture holds at every horizon $n \le \Gamma + 6$, and with Step 9 at every $n \le \max(10, \Gamma + 6)$. At equal means, Berry's dominance theorem needs $s_1 = s_2$, and Zhang and Wu need $p \ge (n - 1)/n$. This theorem needs neither.
 
-*Proof.* Induction on $n$. For $n \le 5$ the condition reads $s_2 \ge s_1$, which Steps 5 to 7 cover. Take $n \ge 6$, assume the theorem below $n$, and take priors with $p \ge q$ and $s_2 - s_1 \ge n - 5$, which is positive. Step 5 moves machine 2 to mean $p$ without changing $s_2$, so take equal means, with $a = s_1$, $b = s_2$ and $b - a \ge n - 5$. The K_n route of Step 5 then needs three facts.
+The proof uses Lemma 2 of Step 9 and one more closed-form lemma at horizon 3. As in Step 5, $B = \mathrm{Beta}(pb, (1 - p)b)$, and $B^-$ is $B$ after a loss.
 
-- $D_{n-1}(A, B^-) \ge 0$. $B^-$ has a mean below $p$ and $b - a + 1 \ge (n - 1) - 5$ more data than $A$, so the theorem at $n - 1$ applies.
-- $D_{n-1}(A^+, B) \ge 0$. $A^+$ has a mean above $p$, and $B$ has $b - a - 1 \ge (n - 1) - 5 \ge 0$ more data than $A^+$, so the theorem at $n - 1$ applies again.
-- $K_n \ge 0$. By Step 7, Lemma F gives it from the bad-branch conditions $D_h(A + d, B + c^-) \ge 0$, where $c$ and $d$ are good, $c^-$ is bad, $|c| + |d| \le n - 1 - h$ and $2 \le h \le n - 2$. If $h = 2$ and $c = 0$, Lemma 2 of Step 9 gives the condition. Otherwise $A + d$ has a mean of at least $p$, and $B + c^-$ has a mean below $p$ and more data than $A + d$ by
+> **Lemma 3.** If $Z$ has mean $z \ge p$ and at most $b + 2$ data, one more than $B^-$, then $D_3(Z, B^-) > 0$.
 
-$$(b - a) + |c| + 1 - |d| \ge (n - 5) + |c| + 1 - (n - 1 - h - |c|) = h - 3 + 2|c|.$$
+*Proof.* Lowering $z$ with $s_Z$ fixed lowers machine 1's $\alpha$ and raises its $\beta$, which lowers $D_3$ (Theorem 4.3.6). So take $z = p$ and $Z = \mathrm{Beta}(ps, (1 - p)s)$ with $s \le b + 2$. Write $W = B^-$, and $w = pb/(b + 1)$, $w^+ = (pb + 1)/(b + 2)$ and $z^+ = (ps + 1)/(s + 1)$ for the means of $W$, $W^+$ and $Z^+$. The identity of Step 2 gives
 
-This is at least $h - 3$ when $h \ge 3$, and at least 1 when $h = 2$ and $c \ne 0$. Since $h - 3 \ge \max(0, h - 5)$, the theorem at horizon $h < n$ gives every condition. $\square$
+$$D_3(Z, W) = p\,M_2(Z^+, W) + (1 - p)\,M_2(Z^-, W) - w\,N_2(Z, W^+) - (1 - w)\,N_2(Z, W^-).$$
 
-Two places leave no slack. At $h = 3$, $c = 0$ and $|d| = n - 4$, the gap is exactly 0, and $D_{n-1}(A^+, B)$ has gap exactly $(n - 1) - 5$. A one-off enumeration of the conditions for $n = 6$ to $30$, not part of any script, confirms that every condition outside Lemma 2's family has a gap of at least $\max(0, h - 5)$, with equality at every $n$. At $n = 12$ the tight conditions are the eight $D_3(A + d, B^-)$ with $|d| = 8$, among them $D_3(A + (1, 7), B^-)$, which ends the route in Step 9. Here they compare machines with equal data, so the conjecture at horizon 3 settles them. Step 9 already covers $n \le 10$ for all priors, so the new cases are $n \ge 11$. HM would give the conjecture at every $n$ once $s_2 > s_1 + 1$ (Step 8). This theorem gets a weaker version of that unconditionally: the required gap grows with $n$, but nothing is assumed.
+$W^-$ is $B$ after two losses, with mean $w^- = pb/(b + 2)$. The proof of Lemma 2 gives $D_2(Z, W^-) \ge 2p/(b + 2) - w^-(1 - 3p)^+/(b + 3) > 0$, so the last term vanishes. It also gives $D_2(Z^+, W) \ge z^+ - w - w(w^+ - z^+)^+$.
+
+If $p \ge 1/2$, then $w^+ \le p$, and $W^+$ has $b + 2 \ge s$ data, so the case $n = 2$ of Step 5 gives $D_2(Z, W^+) \ge 0$. Then $D_3 \ge p\,D_2(Z^+, W) > 0$ by Lemma 2.
+
+If $p < 1/2$, then $z^- < p < w^+$. After a win, $W^+$ has mean $(pb + 2)/(b + 3) > p$, and after a loss $(pb + 1)/(b + 3) = p + (1 - 3p)/(b + 3)$. So
+
+$$N_2(Z, W^+) = \Big(\frac{E}{b + 3} - p(z^+ - w^+)^+\Big)^+, \qquad E = w^+(2 - 3p) + (1 - w^+)(1 - 3p)^+.$$
+
+The term in $Z^-$ is at least 0. Dropping it,
+
+$$D_3 \ge S = p\big(z^+ - w - w(w^+ - z^+)^+\big) - w\Big(\frac{E}{b + 3} - p(z^+ - w^+)^+\Big)^+.$$
+
+$S$ rises with $z^+$, and $z^+$ falls as $s$ grows, so take $s = b + 2$. There $z^+ - w = (b + 1 + 2p)/((b + 1)(b + 3))$ and $z^+ - w^+ = (p(b + 4) - 1)/((b + 2)(b + 3))$. If the last bracket is negative, then $z^+ > w^+$ and $S = p(z^+ - w) > 0$. Otherwise $S = p(z^+ - w) + pw(z^+ - w^+) - wE/(b + 3)$, whichever of $z^+$ and $w^+$ is larger. With $w = pb/(b + 1)$ this gives
+
+$$\frac{(b + 1)(b + 2)(b + 3)}{p}\,S = \begin{cases} p^2 b^2 + 4p^2 b + 2p b^2 + 7pb + 4p + 2, & p < 1/3, \\ (1 - 2p + 4p^2)\,b^2 + (1 + 2p)^2\,b + 2 + 4p, & 1/3 \le p < 1/2. \end{cases}$$
+
+Both are positive. $\square$
+
+The bound on the data is sharp: at $p = 3/200$ and $b = 19/4$, $D_3(Z, B^-)$ is $+1.6 \times 10^{-4}$ when $Z$ has one more datum than $B^-$ and $-5.9 \times 10^{-5}$ when it has two, in exact arithmetic. `python invariants.py` checks Lemma 3 in exact rationals on 3,000 random cases: the sign of $D_3$, the bound $D_3 \ge S$ and both polynomials.
+
+*Proof of the theorem.* Induction on $n$. For $n \le 6$ the condition reads $s_2 \ge s_1$, which Steps 5 to 7 cover. Take $n \ge 7$, assume the theorem below $n$, and take priors with $p \ge q$ and $s_2 - s_1 \ge n - 6$, which is positive. Step 5 moves machine 2 to mean $p$ without changing $s_2$, so take equal means, with $a = s_1$, $b = s_2$ and $b - a \ge n - 6$. The K_n route of Step 5 then needs three facts.
+
+- $D_{n-1}(A, B^-) \ge 0$. $B^-$ has a mean below $p$ and $b - a + 1 \ge (n - 1) - 6$ more data than $A$, so the theorem at $n - 1$ applies.
+- $D_{n-1}(A^+, B) \ge 0$. $A^+$ has a mean above $p$, and $B$ has $b - a - 1 \ge (n - 1) - 6 \ge 0$ more data than $A^+$, so the theorem at $n - 1$ applies again.
+- $K_n \ge 0$. By Step 7, Lemma F gives it from the bad-branch conditions $D_h(A + d, B + c^-) \ge 0$, where $c$ and $d$ are good, $c^-$ is bad, $|c| + |d| \le n - 1 - h$ and $2 \le h \le n - 2$. If $h = 2$ and $c = 0$, Lemma 2 gives the condition. If $h = 3$ and $c = 0$, then $|d| \le n - 4$, so $A + d$ has at most $a + n - 4 \le b + 2$ data, and Lemma 3 gives it. Otherwise $A + d$ has a mean of at least $p$, and $B + c^-$ has a mean below $p$ and more data than $A + d$ by
+
+$$(b - a) + |c| + 1 - |d| \ge (n - 6) + |c| + 1 - (n - 1 - h - |c|) = h - 4 + 2|c|.$$
+
+This is at least $h - 4$ when $h \ge 4$, and at least 0 when $h \le 3$ and $c \ne 0$. Since $h - 4 \ge \max(0, h - 6)$, the theorem at horizon $h < n$ gives every condition. $\square$
+
+Four places leave no slack. Lemma 3 is used at its limit when $h = 3$, $c = 0$ and $|d| = n - 4$. The gap is exactly 0 at $h = 2$ with $c = (1, 0)$ and $|d| = n - 4$, and at $h = 4$ with $c = 0$ and $|d| = n - 5$. And $D_{n-1}(A^+, B)$ has gap exactly $(n - 1) - 6$. A one-off enumeration of the conditions for $n = 7$ to $30$, not part of any script, confirms that Lemma 2, Lemma 3 or a gap of at least $\max(0, h - 6)$ settles every condition. Going on to $n - 7$ would need new lemmas at $h = 2$, 3 and 4 for negative gaps, and Lemma 3 itself fails with two extra data. Step 9 already covers $n \le 10$ for all priors, so the new cases are $n \ge 11$. HM would give the conjecture at every $n$ once $s_2 > s_1 + 1$ (Step 8). This theorem gets a weaker version of that unconditionally: the required gap grows with $n$, but nothing is assumed.
 
 ## What failed
 
@@ -454,6 +482,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | $n = 4$ proof, every step (Step 6) | equal means, exact rationals | 300 cases | 0 |
 | Lemma F and the $n = 6$ inequality (Step 7) | equal means, exact rationals, $h = 2, 3$ | 400 cases | 0 |
 | $n = 7$ proof (Step 7) | equal means, exact rationals | 303 cases | 0 |
+| Lemma 3, every step (Step 10) | random priors, exact rationals; 3 planted code errors all caught | 3,000 cases | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
