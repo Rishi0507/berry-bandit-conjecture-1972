@@ -15,7 +15,7 @@ flowchart LR
     P -->|"loss"| L["Beta(a, b+1)"]
 ```
 
-Berry conjectured: if machine 1 looks at least as good as machine 2 and you know less about it, pull machine 1 first.
+Berry conjectured: if machine 1 looks at least as good as machine 2 and you have no more data on it, pull machine 1 first.
 
 Precisely, let $Q_i$ be the best expected number of wins when you pull machine $i$ first and play optimally afterwards. The conjecture says that for every $n \ge 1$,
 
@@ -92,7 +92,7 @@ flowchart TD
 
 [PROOF.md](PROOF.md) reduces the conjecture to one claim, H2\*, plus a strict form of Berry's dominance theorem. Both pass every numerical test and neither has a proof, so **this is not a proof of the conjecture**.
 
-The reduction runs through Lemma S: once machine 1 is ahead, giving machine 2 more data at the same mean keeps machine 1 ahead. An induction on the number of pulls derives Lemma S from H2\*. It uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
+The reduction runs through Lemma S: once machine 1 is ahead, giving machine 2 more data at the same mean never shrinks machine 1's lead. An induction on the number of pulls derives Lemma S from H2\*. It uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
 
 ```mermaid
 flowchart LR
