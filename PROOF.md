@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 6$ and all priors. The published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors, but we could not check Berry (1972) or Berry and Fristedt (1985). The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 6$ and all priors. The published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. We could not check Berry and Fristedt (1985). The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -117,7 +117,7 @@ Lemma D strengthens Berry's dominance theorem (his Theorem 6.4) to a strict ineq
 
 > **Theorem.** Berry's conjecture holds for $n \le 3$ and all real Beta priors.
 
-Zhang and Wu (2023, Theorems 6 and 7) prove the conjecture for $n \le a_1/b_1 + 1$, and Berry (1972) proves it for $a_1 \ge a_2$. Together they cover $n = 2$ only when $p \ge 1/2$ or $a_1 \ge a_2$, and $n = 3$ only when $p \ge 2/3$ or $a_1 \ge a_2$. We found no published proof for the other priors at $n = 3$. Berry (1972) and Berry and Fristedt (1985) were not checked for one.
+Zhang and Wu (2023, Theorems 6 and 7) prove the conjecture for $n \le a_1/b_1 + 1$, and Berry (1972) proves it for $a_1 \ge a_2$. Together they cover $n = 2$ only when $p \ge 1/2$ or $a_1 \ge a_2$, and $n = 3$ only when $p \ge 2/3$ or $a_1 \ge a_2$. We found no published proof for the other priors at $n = 3$. Berry's (1972) result that depends on $n$, his Theorem 8.2, needs $a_1/(s_1 + n - 1) \ge a_2/(s_2 + n - 1)$, which at equal means holds only when $s_1 = s_2$. We could not check Berry and Fristedt (1985).
 
 For a prior with mean $m$ and concentration $t$, write $m^+ = \frac{mt + 1}{t + 1}$, $m^- = \frac{mt}{t + 1}$, $m^{++} = \frac{mt + 2}{t + 2}$ and $m^{+-} = \frac{mt + 1}{t + 2}$ for its mean after a win, a loss, two wins, and a win then a loss. $m^+$ and $m^{++}$ fall as $t$ grows with $m$ fixed, because $\frac{mt + k}{t + k}$ moves toward $m$. Also $\mathrm{E}[\theta^2] = m \, m^+$.
 
@@ -164,7 +164,7 @@ The $n = 3$ proof above proves $K_3$, and Step 6 proves $K_4$. K_n has the same 
 
 > **Theorem.** Berry's conjecture holds for $n = 4$ and all real Beta priors.
 
-Published proofs cover $n = 4$ only when $p \ge 3/4$ or $a_1 \ge a_2$. We found no published proof for the other priors, but Berry (1972) and Berry and Fristedt (1985) were not checked. By the K_n route of Step 5 and the case $n = 3$, you need only $K_4 \ge 0$ at equal means $p$ with $s_1 \le s_2$. Write $a = s_1$ and $b = s_2$. A string of signs on a mean lists outcomes in order, so $p^{+-}$ is machine 1's mean after a win and then a loss. Write $M(X, Y) = \max(D_2(X, Y), 0)$ and $N(X, Y) = \max(-D_2(X, Y), 0)$.
+Published proofs cover $n = 4$ only when $p \ge 3/4$ or $a_1 \ge a_2$. We found no published proof for the other priors, and we could not check Berry and Fristedt (1985). By the K_n route of Step 5 and the case $n = 3$, you need only $K_4 \ge 0$ at equal means $p$ with $s_1 \le s_2$. Write $a = s_1$ and $b = s_2$. A string of signs on a mean lists outcomes in order, so $p^{+-}$ is machine 1's mean after a win and then a loss. Write $M(X, Y) = \max(D_2(X, Y), 0)$ and $N(X, Y) = \max(-D_2(X, Y), 0)$.
 
 **Expansion.** The identity at $n = 3$, applied to both terms of $K_4 = D_3(A^+, B) + D_3(A, B^+)$, gives
 
@@ -267,7 +267,7 @@ This argument also covers $n \le 4$ again, without the closed forms of Step 6. `
 
 ## What failed
 
-**Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
+**Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. With the machines swapped, Lemma M is the equal-means case of Berry's (1972) Conjecture C. His note added in proof reports a counterexample to Conjecture C at $n = 3$, found by Charles Schoenfeldt, and suggests a repair: require that the arm with more data is not ahead afterwards. In our notation that is $D_n(A, B_{s'}) \ge 0$ at the larger concentration $s'$, which is close to Lemma S. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
 
 **H2** was Lemma M's companion: $T_2$ never rises when $p \ge q$. Take $n = 5$, $A = \mathrm{Beta}(0.3164, 7.1336)$ with $p \approx 0.0425$, and $q = 0.0419$. Exact arithmetic gives $T_2 = 0.0182236$ at $s = 1.20$ and $0.0182904$ at $s = 1.30$. $D_5$ is negative at both points, so H2\* is untouched.
 
