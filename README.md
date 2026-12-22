@@ -90,14 +90,16 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) reduces the conjecture to a monotonicity lemma (Lemma M) and tests the two claims, H1 and H2, that would prove it. The advantage $D_n = Q_1 - Q_2$ satisfies an identity $D_n = T_1 - T_2$. The identity is due to Berry (1972), as stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. This repository contributes the reduction to Lemma M and the tests. H1 and H2 have passed the numerical tests but have no proof, so **this is not a proof of the conjecture**.
+[PROOF.md](PROOF.md) reduces the conjecture to one claim, H2\*, plus a strict form of Berry's dominance theorem. Both pass every numerical test and neither has a proof, so **this is not a proof of the conjecture**.
+
+The reduction runs through Lemma S: once machine 1 is ahead, giving machine 2 more data at the same mean keeps machine 1 ahead. An induction on the number of pulls derives Lemma S from H2\*. It uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
 
 ```mermaid
 flowchart LR
-    H["H1 and H2<br/>tested, unproven"] --> M["Lemma M"]
-    I["Identity<br/>Berry 1972"] --> M
-    M --> C["Conjecture"]
-    B["Berry's dominance<br/>theorem"] --> C
+    I["Identity<br/>Berry 1972"] --> S["Lemma S"]
+    H["H2*<br/>tested, unproven"] --> S
+    S --> C["Conjecture"]
+    D["Strict dominance<br/>tested, unproven"] --> C
 ```
 
 ## Run it
