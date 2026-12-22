@@ -1,6 +1,14 @@
-p1 >= q (lemma applies)      sequences  395, decreasing    0, worst step -2.665e-15
-p1 < q (lemma not claimed)   sequences  365, decreasing  184, worst step -2.528e-03
-V_n vs s (Yu 2011)           sequences  760, rising    0
-identity D = T1 - T2         states    300, largest error 4.7e-15
-H1 (any means)               sequences  270, decreasing    0
-H2 (p1 >= q)                 sequences  140, increasing    0
+Lemma M, grid, p1 >= q           sequences   395, decreasing     0, worst step -2.665e-15
+Lemma M, grid, p1 < q            sequences   365, decreasing   184, worst step -2.528e-03
+Lemma M, q just below p1         sequences  3000, decreasing   117, worst step -1.086e-03
+  largest drop                   n=7, Beta(0.9288, 11.7944), q=0.0715, from s=0.65 to s=0.70
+  drops while D > 0                  0
+  drops at s >= a1 + b1              0
+H1, same sequences               sequences  3000, decreasing     0
+H1, means within 25%             sequences  1719, decreasing     0
+H2*, same sequences              sequences  1719, T2 rising where D > 0     0
+  win term alone                 sequences  1719, rising where D > 0     0
+  loss term positive             at 364 of 105486 points where D > 0
+strict dominance                 cases      3000, smallest D_n / (p1 - q) 0.144
+V_n vs s (Yu 2011)               sequences   760, rising     0
+identity D = T1 - T2             states      300, largest error 4.7e-15

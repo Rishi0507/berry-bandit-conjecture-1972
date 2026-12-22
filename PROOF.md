@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof.** The notes below give one reduction and one identity, both proven, and two claims that hold in every numerical test. If those two claims are proven, Berry's conjecture follows.
+**Status: not a proof.** Berry's conjecture follows from two claims, H2\* and strict dominance, that hold in every numerical test. Every other step below is proven. An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -18,97 +18,116 @@ An arrow points from a result to the result it helps prove.
 
 ```mermaid
 flowchart TD
-    DOM["Dominance<br/>Berry 1972"]
-    ID["Interchange identity<br/>D = T1 − T2"]
-    H1["H1<br/>positive part of D never falls"]
-    H2["H2<br/>T2 never rises when p ≥ q"]
-    M["Lemma M<br/>D never falls as machine 2<br/>gets more data, when p ≥ q"]
+    ID["Interchange identity<br/>Berry 1972"]
+    H2["H2*<br/>T2 never rises where D > 0"]
+    H1["H1<br/>max(D, 0)<br/>never falls<br/>as s grows"]
+    LS["Lemma S<br/>H1 when p ≥ q"]
+    SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
     C["Berry's conjecture"]
-    ID --> M
-    H1 --> M
-    H2 --> M
-    M --> C
-    DOM --> C
+    ID --> H1
+    H2 --> H1
+    H1 --> LS
+    LS --> C
+    SD --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class DOM,ID proven
-    class H1,H2,M tested
+    class ID,H1,LS proven
+    class H2,SD tested
     class C goal
 ```
 
-Green boxes are proven. Yellow boxes hold in every test but have no proof. Blue is the goal.
+Green boxes are proven, H1 and Lemma S given H2\*. Yellow boxes hold in every test but have no proof. Blue is the goal.
 
-## Step 1. Reduce the conjecture to Lemma M
+## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
-> **Lemma M.** If $p \ge q$, then $D_n(A, B_s)$ is nondecreasing in $s$, for every $n$.
+> **Lemma S.** If $p \ge q$, then $\max\big(D_n(A, B_s), 0\big)$ is nondecreasing in $s$, for every $n$.
+>
+> **Strict dominance.** If $p > q$ and machine 2 has machine 1's concentration $s_1 = a_1 + b_1$, then $D_n(A, B_{s_1}) > 0$ for every $n$.
 
-**Lemma M implies the conjecture.** Take $A$ and $B$ that meet Berry's conditions, with $s_1 = a_1 + b_1 \le s_2 = a_2 + b_2$. Compare $B$ with $B_{s_1}$, the prior with machine 2's mean and machine 1's concentration. Because $p \ge q$, machine 1 has at least as many pseudo-wins and at most as many pseudo-losses:
+Berry's dominance theorem (Berry 1972, Theorem 6.4, quoted as Theorem 2 in Zhang and Wu 2023) gives $D_n(A, B_{s_1}) \ge 0$. At equal concentration, $p > q$ means $a_1 > q s_1$ and $b_1 < (1-q) s_1$, which is the theorem's hypothesis. Zhang and Wu state the theorem for real parameters and apply it with a real shift in their proof of Theorem 3. Strict dominance asks for the strict inequality.
 
-$$a_1 = p s_1 \ge q s_1, \qquad b_1 = (1-p) s_1 \le (1-q) s_1.$$
+**The two claims imply the conjecture.** Take $A$ and $B$ with $p \ge q$ and $s_1 \le s_2 = a_2 + b_2$.
 
-Berry's dominance theorem (Berry 1972, Theorem 6.4, quoted as Theorem 2 in Zhang and Wu 2023) then gives $D_n(A, B_{s_1}) \ge 0$. Lemma M, applied from $s_1$ up to $s_2$, gives $D_n(A, B) = D_n(A, B_{s_2}) \ge D_n(A, B_{s_1}) \ge 0$. $\square$
+- If $p > q$, strict dominance gives $D_n(A, B_{s_1}) > 0$. Lemma S, applied from $s_1$ up to $s_2$, gives $\max\big(D_n(A, B), 0\big) \ge D_n(A, B_{s_1}) > 0$, so $D_n(A, B) > 0$.
+- If $p = q$, apply the first case to $\mathrm{Beta}(q' s_2, (1-q') s_2)$ with $q' < q$. $D_n$ is a finite composition of sums, products and maxima of continuous functions of the parameters, so it is continuous, and letting $q' \to q$ gives $D_n(A, B) \ge 0$. $\square$
 
-Lemma M asks for more than the conjecture, and its condition $p \ge q$ is needed: with $p < q$, $D_n$ fell as $s$ grew in 184 of 365 test sequences.
+## Step 2. The interchange identity
 
-## Step 2. An interchange identity
-
-> **Identity.** For $n \ge 2$,
+> **Identity** (Berry 1972). For $n \ge 2$,
 > $$D_n(A, B) = \mathrm{E}\left[\max\big(D_{n-1}(A', B), 0\big)\right] - \mathrm{E}\left[\max\big(-D_{n-1}(A, B'), 0\big)\right] = T_1 - T_2.$$
 
-**Proof.** For any $x$, $\max(x, y) = y + \max(x - y, 0)$. Apply it after a pull of machine 1:
+Yu (2011b, equations 7 to 9) states this for general discount sequences and credits Berry (1972). Zhang and Wu (2023, equation 12) state it for the Bernoulli case. A short proof follows.
 
-$$V_{n-1}(A', B) = Q_2(A', B) + \max\big(D_{n-1}(A', B), 0\big), \qquad Q_2(A', B) = q + \mathrm{E}\left[V_{n-2}(A', B')\right].$$
+**Proof.** Pulling machine 1 first gives $Q_1(A, B) = p + \mathrm{E}\left[V_{n-1}(A', B)\right]$. For any $x$ and $y$, $\max(x, y) = y + \max(x - y, 0)$, so
 
-So $Q_1(A, B) = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right] + T_1$. The same step after a pull of machine 2 gives $Q_2(A, B) = q + p + \mathrm{E}\left[V_{n-2}(A', B')\right] + T_2$. The two machines are independent, so the double expectation is the same in both orders. Subtract. $\square$
+$$V_{n-1}(A', B) = Q_2(A', B) + \max\big(D_{n-1}(A', B), 0\big), \qquad Q_2(A', B) = q + \mathrm{E}\left[V_{n-2}(A', B')\right],$$
 
-Zhang and Wu also work with positive and negative parts of the advantage. The identity may be standard, but I have not found it stated in this form.
+with $V_0 = 0$. So $Q_1(A, B) = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right] + T_1$. The same step after a pull of machine 2 gives $Q_2(A, B) = q + p + \mathrm{E}\left[V_{n-2}(A', B')\right] + T_2$. The two machines are independent, so the double expectation is the same in both orders. Subtract. $\square$
 
-## Step 3. Split Lemma M into H1 and H2
+## Step 3. H2\* implies H1, by induction on n
 
-> **H1.** $\max\big(D_n(A, B_s), 0\big)$ is nondecreasing in $s$, for every $A$ and $q$.
+> **H1.** $\max\big(D_n(A, B_s), 0\big)$ is nondecreasing in $s$, for every $A$, $q$ and $n$.
 >
-> **H2.** If $p \ge q$, then $T_2(s) = q \max\big(-D_{n-1}(A, B_s^+), 0\big) + (1-q) \max\big(-D_{n-1}(A, B_s^-), 0\big)$ is nonincreasing in $s$.
+> **H2\*.** For every $A$, $q$ and $n \ge 2$, $T_2(s) = q \max\big(-D_{n-1}(A, B_s^+), 0\big) + (1-q) \max\big(-D_{n-1}(A, B_s^-), 0\big)$ is nonincreasing on every interval of $s$ where $D_n(A, B_s) > 0$.
 
-Machine 1's beliefs $A^+$ and $A^-$ do not depend on $s$, so H1 at $n - 1$ makes $T_1(s)$ nondecreasing. H1 must hold for any means here, because $A^-$ can have a lower mean than $q$. H2 makes $T_2(s)$ nonincreasing. The identity then gives Lemma M at $n$.
+Lemma S is H1 restricted to $p \ge q$. The induction needs H1 for any means, because machine 1's belief after a loss, $A^-$, can have a lower mean than $q$.
+
+**H2\* implies H1.** At $n = 1$, $D_1 = p - q$ does not depend on $s$. Assume H1 at $n - 1$.
+
+- $T_1(s) = p \max\big(D_{n-1}(A^+, B_s), 0\big) + (1-p) \max\big(D_{n-1}(A^-, B_s), 0\big)$. The weights and the beliefs $A^\pm$ do not depend on $s$, so H1 at $n - 1$ makes $T_1$ nondecreasing.
+- On an interval where $D_n > 0$, H2\* makes $T_2$ nonincreasing, so $D_n = T_1 - T_2$ is nondecreasing there.
+- $D_n$ is continuous in $s$, so the set where $D_n > 0$ is open. Take one of its component intervals $(\alpha, \beta)$. If $\beta$ were finite, $D_n(\beta) = 0$, yet $D_n$ is positive and nondecreasing on $(\alpha, \beta)$, so $D_n(\beta) \ge D_n(s) > 0$ for any $s$ in the interval. So $\beta = \infty$.
+
+Every component is unbounded above, and two disjoint intervals cannot both be, so the set where $D_n > 0$ is empty or a single interval $(\alpha, \infty)$. So $D_n \le 0$ up to $\alpha$, and $D_n$ is positive and nondecreasing after it. That is H1 at $n$. $\square$
 
 ```mermaid
 flowchart LR
-    A["H1 at n − 1<br/>for any means"] --> T1["T1 never falls"]
-    B["H2 at n"] --> T2["T2 never rises"]
-    T1 --> M["Lemma M at n"]
-    T2 --> M
-    M --> P["H1 at n<br/>when p ≥ q"]
-    M -.->|open| Q["H1 at n<br/>when p < q"]
+    A["H1 at n − 1<br/>any means"] --> T1["T1 never falls"]
+    B["H2* at n"] --> T2["T2 never rises<br/>where D > 0"]
+    T1 --> D["D never falls<br/>where D > 0"]
+    T2 --> D
+    D -->|continuity| H["H1 at n"]
 ```
 
-Lemma M at $n$ gives H1 at $n$ whenever $p \ge q$. The case $p < q$ needs its own argument, and so does H2. A joint induction on $n$ that proves both would finish the proof.
+## What failed
+
+**Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
+
+**H2** was Lemma M's companion: $T_2$ never rises when $p \ge q$. Take $n = 5$, $A = \mathrm{Beta}(0.3164, 7.1336)$ with $p \approx 0.0425$, and $q = 0.0419$. Exact arithmetic gives $T_2 = 0.0182236$ at $s = 1.20$ and $0.0182904$ at $s = 1.30$. $D_5$ is negative at both points, so H2\* is untouched.
+
+**Splitting $T_2$.** Write $T_2 = q\,W + (1-q)\,L$, where $W = \max(-D_{n-1}(A, B_s^+), 0)$ follows a win of machine 2 and $L = \max(-D_{n-1}(A, B_s^-), 0)$ a loss. With $p \ge q$, $L$ rose with $s$ in all 38 test sequences where it was nonzero (`invariants.py` at commit 9e8a03a; those sequences did not require $D_n > 0$). $L$ can also rise where $D_n > 0$. At $n = 2$, $A = \mathrm{Beta}(1, 1)$ and $q = 0.54$, exact arithmetic gives $D_2 = 0.023333$ at both $s = 20$ and $s = 21$, while $L$ rises from 0.014286 to 0.015455 and $T_2$ stays at exactly $1/25$. So the two terms cannot be bounded one at a time.
 
 ## Evidence
 
 From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-test.txt). Each sequence fixes $A$, $q$ and $n$ and runs $s$ over a grid. A step smaller than $10^{-12}$ counts as rounding.
 
-| Claim | Sequences | Failures |
-|---|---|---|
-| Lemma M ($p \ge q$) | 395 | 0 |
-| Same monotonicity with $p < q$ (not claimed) | 365 | 184 |
-| $V_n$ never rises in $s$ (Yu 2011, a theorem) | 760 | 0 |
-| H1 (any means) | 270 | 0 |
-| H2 ($p \ge q$) | 140 | 0 |
+| Claim | Test | Sequences | Failures |
+|---|---|---|---|
+| H1 | $q$ just below $p$, $s$ step 0.05 up to 16 | 3,000 | 0 |
+| H1 | means within 25%, either order, $D > 0$ somewhere | 1,719 | 0 |
+| H2\* | the same 1,719 sequences | 1,719 | 0 |
+| Win term $W$ alone never rises where $D > 0$ | the same 1,719 sequences | 1,719 | 0 |
+| Strict dominance | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
+| Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
+| Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
+| $V_n$ never rises in $s$ (Yu 2011a, a theorem) | coarse grid | 760 | 0 |
 
-The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$.
-
-The grids cover $n \le 25$ and $s \le 12$. A claim that holds there could still fail elsewhere.
+The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30 and concentrations at or below 20. A claim that holds there could still fail elsewhere, as Lemma M did.
 
 ## What is open
 
-1. **H2.** As $s$ grows, $B_s^+ = \mathrm{Beta}(qs + 1, (1-q)s)$ gains data and moves its mean toward $q$ at the same time. Yu's result holds the mean fixed and dominance holds the concentration fixed, so neither applies directly. H2 needs a new idea.
-2. **H1 when $p < q$.** Machine 2 looks better here, yet the positive part of $D_n$ never fell in testing.
-3. **The joint induction.** One induction on $n$ has to carry H1 and H2 together.
+1. **H2\*.** You need machine 1's lead to cap how fast $T_2$ can grow. Four facts may help.
+   - H2 holds at $n = 2$ for any means, so H2\* does too. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
+   - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. So H2\* comes close to a claim about $W$ alone, and the rare points with $L > 0$ need their own argument.
+   - $B_s^+$ and $B_s^-$ have the same concentration and differ by one pseudo-loss turned into a pseudo-win, so Zhang and Wu's Lemma 1 gives $D_{n-1}(A, B_s^+) \le D_{n-1}(A, B_s^-)$. Whenever $L > 0$, $W \ge L > 0$.
+   - As $s$ grows, $B_s^+$ drifts toward lower means and $B_s^-$ toward higher means, and the drifts cancel on average: $q \, \frac{d m^+}{ds} + (1-q) \frac{d m^-}{ds} = 0$, where $m^\pm$ are their means. This is the martingale property of the posterior mean.
+2. **Strict dominance.** Berry's proof gives $\ge 0$. A strict version may follow from the same argument, since $D_1 = p - q > 0$.
 
 ## References
 
 - D. A. Berry (1972). A Bernoulli two-armed bandit. *Annals of Mathematical Statistics* 43, 871 to 897. https://projecteuclid.org/euclid.aoms/1177692553
 - J. Zhang and P. Wu (2023). On the conjecture of Berry regarding a Bernoulli two-armed bandit. *Mathematics* 11(3), 733. https://www.mdpi.com/2227-7390/11/3/733
-- Y. Yu (2011). Prior ordering and monotonicity in Dirichlet bandits. https://arxiv.org/abs/1101.4903
+- Y. Yu (2011a). Prior ordering and monotonicity in Dirichlet bandits. https://arxiv.org/abs/1101.4903
+- Y. Yu (2011b). Structural properties of Bayesian bandits with exponential family distributions. https://arxiv.org/abs/1103.3089
 - R. Weber. Unsolved problems in OR. https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html
