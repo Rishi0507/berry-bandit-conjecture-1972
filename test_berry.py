@@ -55,8 +55,9 @@ def test_two_pulls_by_hand():
     assert exact_v(2, F(1), F(1), F(1), F(1)) == F(1, 2) * (1 + F(2, 3)) + F(1, 2) * F(1, 2) == F(13, 12)
 
 
-def test_grid_matches_exact():
-    L, offs = 8, [F(1), F(1, 2)]
+@pytest.mark.parametrize("offs", [[F(1), F(1, 2)], [F(1, 10), F(3, 10)]])
+def test_grid_matches_exact(offs):
+    L = 8
     counts, worst = new_stats()
     for o in product(offs, repeat=4):
         grid_search(L, *map(float, o), counts, worst)
