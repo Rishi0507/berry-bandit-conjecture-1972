@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof.** Berry's conjecture follows from two claims, H2\* and strict dominance, that hold in every numerical test. Every other step below is proven. An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof.** Berry's conjecture follows from one claim, H2\*, that holds in every numerical test. Every other step below is proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -23,8 +23,11 @@ flowchart TD
     H1["H1<br/>max(D, 0)<br/>never falls<br/>as s grows"]
     LS["Lemma S<br/>H1 when p ≥ q"]
     SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
+    MON["Monotonicity<br/>Berry 1972"]
     C["Berry's conjecture"]
     ID --> H1
+    ID --> SD
+    MON --> SD
     H2 --> H1
     H1 --> LS
     LS --> C
@@ -32,12 +35,12 @@ flowchart TD
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class ID,H1,LS proven
-    class H2,SD tested
+    class ID,H1,LS,SD,MON proven
+    class H2 tested
     class C goal
 ```
 
-Green boxes are proven, H1 and Lemma S given H2\*. Yellow boxes hold in every test but have no proof. Blue is the goal.
+Green boxes are proven, with H1 and Lemma S resting on H2\*. The yellow box holds in every test but has no proof. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -45,7 +48,7 @@ Green boxes are proven, H1 and Lemma S given H2\*. Yellow boxes hold in every te
 >
 > **Strict dominance.** If $p > q$ and machine 2 has machine 1's concentration $s_1 = a_1 + b_1$, then $D_n(A, B_{s_1}) > 0$ for every $n$.
 
-Berry's dominance theorem (Berry 1972, Theorem 6.4, quoted as Theorem 2 in Zhang and Wu 2023) gives $D_n(A, B_{s_1}) \ge 0$. At equal concentration, $p > q$ means $a_1 > q s_1$ and $b_1 < (1-q) s_1$, which is the theorem's hypothesis. Zhang and Wu state the theorem for real parameters and apply it with a real shift in their proof of Theorem 3. Strict dominance asks for the strict inequality.
+Berry's dominance theorem (Berry 1972, Theorem 6.4, quoted as Theorem 2 in Zhang and Wu 2023) gives $D_n(A, B_{s_1}) \ge 0$: at equal concentration, $p > q$ means $a_1 > q s_1$ and $b_1 < (1-q) s_1$. Step 4 proves the strict inequality.
 
 **The two claims imply the conjecture.** Take $A$ and $B$ with $p \ge q$ and $s_1 \le s_2 = a_2 + b_2$.
 
@@ -90,6 +93,24 @@ flowchart LR
     D -->|continuity| H["H1 at n"]
 ```
 
+## Step 4. Strict dominance
+
+> **Lemma D.** If $a_1 \ge a_2$ and $b_1 \le b_2$, and the two priors differ, then $D_n(A, B) > 0$ for every $n$.
+
+Strict dominance is the case of equal concentration: there $p > q$ means $a_1 > a_2$ and $b_1 < b_2$.
+
+The proof uses Berry's monotonicity theorem (Berry 1972, Theorem 5.1, quoted as Theorem 1 in Zhang and Wu 2023, for real parameters). $D_n$ never falls when machine 1 gains pseudo-wins, and never rises when machine 1 gains pseudo-losses. Swapping the machines negates $D_n$, so $D_n$ never rises when machine 2 gains pseudo-wins and never falls when machine 2 gains pseudo-losses.
+
+**Proof.** Induction on $n$. At $n = 1$, $D_1 = p - q$. The mean $a/(a+b)$ rises with $a$ and falls with $b$, strictly, and the priors differ, so $p > q$. For $n \ge 2$, use the identity of Step 2.
+
+- $A^+ = \mathrm{Beta}(a_1 + 1, b_1)$ and $B$ meet the conditions, so $D_{n-1}(A^+, B) > 0$ by induction, and $T_1 \ge p \, D_{n-1}(A^+, B)$.
+- $A$ and $B^- = \mathrm{Beta}(a_2, b_2 + 1)$ meet them too, so $D_{n-1}(A, B^-) > 0$ and the loss term of $T_2$ is zero. With $D_{n-1}(A, B^+) = -D_{n-1}(B^+, A)$, this leaves $T_2 = q \max\big(D_{n-1}(B^+, A), 0\big)$.
+- Turning machine 1 from $B^+$ into $A^+$ adds $a_1 - a_2$ pseudo-wins and removes $b_2 - b_1$ pseudo-losses. Turning machine 2 from $A$ into $B$ removes pseudo-wins and adds pseudo-losses. By monotonicity, $D_{n-1}(B^+, A) \le D_{n-1}(A^+, A) \le D_{n-1}(A^+, B)$.
+
+So $T_2 \le q \, D_{n-1}(A^+, B)$, and $D_n = T_1 - T_2 \ge (p - q) \, D_{n-1}(A^+, B) > 0$. $\square$
+
+Lemma D strengthens Berry's dominance theorem (his Theorem 6.4) to a strict inequality. Berry's Theorem 5.2, a strict form of his monotonicity theorem, may give it directly. The proof above needs only Theorem 5.1.
+
 ## What failed
 
 **Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
@@ -108,7 +129,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | H1 | means within 25%, either order, $D > 0$ somewhere | 1,719 | 0 |
 | H2\* | the same 1,719 sequences | 1,719 | 0 |
 | Win term $W$ alone never rises where $D > 0$ | the same 1,719 sequences | 1,719 | 0 |
-| Strict dominance | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
+| Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
 | $V_n$ never rises in $s$ (Yu 2011a, a theorem) | coarse grid | 760 | 0 |
@@ -117,12 +138,12 @@ The identity matched the solver at 300 random states, with a largest error of $4
 
 ## What is open
 
-1. **H2\*.** You need machine 1's lead to cap how fast $T_2$ can grow. Four facts may help.
-   - H2 holds at $n = 2$ for any means, so H2\* does too. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
-   - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. So H2\* comes close to a claim about $W$ alone, and the rare points with $L > 0$ need their own argument.
-   - $B_s^+$ and $B_s^-$ have the same concentration and differ by one pseudo-loss turned into a pseudo-win, so Zhang and Wu's Lemma 1 gives $D_{n-1}(A, B_s^+) \le D_{n-1}(A, B_s^-)$. Whenever $L > 0$, $W \ge L > 0$.
-   - As $s$ grows, $B_s^+$ drifts toward lower means and $B_s^-$ toward higher means, and the drifts cancel on average: $q \, \frac{d m^+}{ds} + (1-q) \frac{d m^-}{ds} = 0$, where $m^\pm$ are their means. This is the martingale property of the posterior mean.
-2. **Strict dominance.** Berry's proof gives $\ge 0$. A strict version may follow from the same argument, since $D_1 = p - q > 0$.
+H2\* is the one open step. You need machine 1's lead to cap how fast $T_2$ can grow. Four facts may help.
+
+- H2 holds at $n = 2$ for any means, so H2\* does too. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
+- Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. So H2\* comes close to a claim about $W$ alone, and the rare points with $L > 0$ need their own argument.
+- $B_s^+$ and $B_s^-$ have the same concentration and differ by one pseudo-loss turned into a pseudo-win, so Zhang and Wu's Lemma 1 gives $D_{n-1}(A, B_s^+) \le D_{n-1}(A, B_s^-)$. Whenever $L > 0$, $W \ge L > 0$.
+- As $s$ grows, $B_s^+$ drifts toward lower means and $B_s^-$ toward higher means, and the drifts cancel on average: $q \, \frac{d m^+}{ds} + (1-q) \frac{d m^-}{ds} = 0$, where $m^\pm$ are their means. This is the martingale property of the posterior mean.
 
 ## References
 
