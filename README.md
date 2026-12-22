@@ -90,12 +90,12 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) reduces the conjecture to a monotonicity lemma and splits that lemma into two claims with the help of an interchange identity. The reduction and the identity have proofs. The two claims have passed the numerical tests but have no proof, so **this is not a proof of the conjecture**.
+[PROOF.md](PROOF.md) reduces the conjecture to a monotonicity lemma (Lemma M) and tests the two claims, H1 and H2, that would prove it. The advantage $D_n = Q_1 - Q_2$ satisfies an identity $D_n = T_1 - T_2$. The identity is due to Berry (1972), as stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. This repository contributes the reduction to Lemma M and the tests. H1 and H2 have passed the numerical tests but have no proof, so **this is not a proof of the conjecture**.
 
 ```mermaid
 flowchart LR
     H["H1 and H2<br/>tested, unproven"] --> M["Lemma M"]
-    I["Identity<br/>proven"] --> M
+    I["Identity<br/>Berry 1972"] --> M
     M --> C["Conjecture"]
     B["Berry's dominance<br/>theorem"] --> C
 ```
@@ -129,6 +129,7 @@ python invariants.py             # numerical tests behind PROOF.md
 - D. A. Berry (1972). [A Bernoulli two-armed bandit](https://projecteuclid.org/euclid.aoms/1177692553). *Annals of Mathematical Statistics* 43, 871 to 897.
 - Joshi (1975). [A conjecture of Berry regarding a Bernoulli two-armed bandit](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full). *Annals of Statistics* 3(1). Later withdrawn.
 - Y. Yu (2011). [Prior ordering and monotonicity in Dirichlet bandits](https://arxiv.org/abs/1101.4903).
+- Y. Yu (2011). [Structural properties of Bayesian bandits with exponential family distributions](https://arxiv.org/abs/1103.3089).
 - J. C. Gittins and Y.-G. Wang (1992). [The learning component of dynamic allocation indices](https://doi.org/10.1214/aos/1176348788). *Annals of Statistics* 20, 1625 to 1636.
 - J. Zhang and P. Wu (2023). [On the conjecture of Berry regarding a Bernoulli two-armed bandit](https://www.mdpi.com/2227-7390/11/3/733). *Mathematics* 11(3), 733.
 - R. Weber. [Unsolved problems in OR](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html).
