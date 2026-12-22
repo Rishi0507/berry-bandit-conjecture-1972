@@ -388,6 +388,37 @@ def horizon_seven_check(count, seed):
     return len(cases), fails
 
 
+def lemma_three_check(count, seed):
+    """Exact rational check of Lemma 3 (PROOF.md, Step 10): D_3(Z, B-) > 0 when Z has mean z >= p and at most
+    b + 2 data. At z = p < 1/2 it also checks D_3 >= S, the bound in the proof, and at b + 2 data that the last
+    bracket is positive and the two polynomials. With two extra data the lemma fails at p = 3/200, b = 19/4, and
+    the check asks for that too. Returns the number of failed checks."""
+    from fractions import Fraction as F
+    from test_berry import exact_q
+
+    pos = lambda v: max(v, 0)
+    rng = np.random.default_rng(seed)
+    q1, q2 = exact_q(3, F(3, 200) * F(31, 4), F(197, 200) * F(31, 4), F(3, 200) * F(19, 4), F(197, 200) * F(19, 4) + 1)
+    fails = q1 >= q2
+    for i in range(count):
+        p, b = F(int(rng.integers(1, 1000)), 1000), F(int(rng.integers(1, 4001)), 200)
+        s = b + 2 if i % 2 == 0 else (b + 2) * F(int(rng.integers(1, 1001)), 1000)
+        z = p if i % 5 else p + (1 - p) * F(int(rng.integers(1, 51)), 100)
+        q1, q2 = exact_q(3, z * s, (1 - z) * s, p * b, (1 - p) * b + 1)
+        fails += q1 <= q2
+        if z > p or p >= F(1, 2):
+            continue
+        w, wp, zp = p * b / (b + 1), (p * b + 1) / (b + 2), (p * s + 1) / (s + 1)
+        bracket = (wp * (2 - 3 * p) + (1 - wp) * pos(1 - 3 * p)) / (b + 3) - p * pos(zp - wp)
+        bound = p * (zp - w - w * pos(wp - zp)) - w * pos(bracket)
+        fails += not q1 - q2 >= bound > 0
+        if s == b + 2:
+            poly = (p * p * b * b + 4 * p * p * b + 2 * p * b * b + 7 * p * b + 4 * p + 2 if p < F(1, 3)
+                    else (1 - 2 * p + 4 * p * p) * b * b + (1 + 2 * p) ** 2 * b + 2 + 4 * p)
+            fails += bracket <= 0 or bound * (b + 1) * (b + 2) * (b + 3) / p != poly
+    return fails
+
+
 def route_limit():
     """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
     from fractions import Fraction as F
@@ -495,6 +526,7 @@ if __name__ == "__main__":
     print(f"{'Lemma F and n = 6, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
     count, fails = horizon_seven_check(300, seed=13)
     print(f"{'n = 7 proof, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
+    print(f"{'Lemma 3, exact check':32s} cases      3000, failed checks {lemma_three_check(3000, seed=14):3d}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
