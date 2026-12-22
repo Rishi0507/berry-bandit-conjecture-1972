@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: Lemma S (Step 1) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -19,7 +19,6 @@ An arrow points from a result to the result it helps prove.
 ```mermaid
 flowchart TD
     ID["Interchange identity<br/>Berry 1972"]
-    H2["H2*<br/>T2 never rises where D > 0"]
     H1["H1<br/>max(D, 0)<br/>never falls<br/>as s grows"]
     LS["Lemma S<br/>H1 when p ≥ q"]
     SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
@@ -30,10 +29,9 @@ flowchart TD
     KN["K_n, all priors<br/>proven for n ≤ 10"]
     LG["Every n when<br/>s2 − s1 ≥ n − 6"]
     C["Berry's conjecture"]
-    ID --> H1
+    ID -.-> H1
     ID --> SD
     MON --> SD
-    H2 --> H1
     H1 --> LS
     LS --> C
     SD --> C
@@ -45,12 +43,12 @@ flowchart TD
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class ID,H1,LS,SD,MON,LN,LG proven
-    class H2,KN,HM,CO tested
+    class ID,SD,MON,LN,LG proven
+    class H1,LS,KN,HM,CO tested
     class C goal
 ```
 
-Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test. H2\*, HM at gaps above 1 and the corner conditions have no proof, and K_n has one for all priors only for $n \le 10$. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Blue is the goal.
+Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -79,6 +77,8 @@ $$V_{n-1}(A', B) = Q_2(A', B) + \max\big(D_{n-1}(A', B), 0\big), \qquad Q_2(A', 
 with $V_0 = 0$. So $Q_1(A, B) = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right] + T_1$. The same step after a pull of machine 2 gives $Q_2(A, B) = q + p + \mathrm{E}\left[V_{n-2}(A', B')\right] + T_2$. The two machines are independent, so the double expectation is the same in both orders. Subtract. $\square$
 
 ## Step 3. H2\* implies H1, by induction on n
+
+**H2\* is false** (see [What failed](#what-failed)), so this step proves nothing about H1 as it stands. The implication itself is correct, and H1 held in every test.
 
 > **H1.** $\max\big(D_n(A, B_s), 0\big)$ is nondecreasing in $s$, for every $A$, $q$ and $n$.
 >
@@ -460,7 +460,9 @@ Four places leave no slack. Lemma 3 is used at its limit when $h = 3$, $c = 0$ a
 
 **Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. With the machines swapped, Lemma M is the equal-means case of Berry's (1972) Conjecture C. His note added in proof reports a counterexample to Conjecture C at $n = 3$, found by Charles Schoenfeldt, and suggests a repair: require that the arm with more data is not ahead afterwards. In our notation that is $D_n(A, B_{s'}) \ge 0$ at the larger concentration $s'$, which is close to Lemma S. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
 
-**H2** was Lemma M's companion: $T_2$ never rises when $p \ge q$. Take $n = 5$, $A = \mathrm{Beta}(0.3164, 7.1336)$ with $p \approx 0.0425$, and $q = 0.0419$. Exact arithmetic gives $T_2 = 0.0182236$ at $s = 1.20$ and $0.0182904$ at $s = 1.30$. $D_5$ is negative at both points, so H2\* is untouched.
+**H2** was Lemma M's companion: $T_2$ never rises when $p \ge q$. Take $n = 5$, $A = \mathrm{Beta}(0.3164, 7.1336)$ with $p \approx 0.0425$, and $q = 0.0419$. Exact arithmetic gives $T_2 = 0.0182236$ at $s = 1.20$ and $0.0182904$ at $s = 1.30$. $D_5$ is negative at both points, so this example does not test H2\*.
+
+**H2\*** fails too. Take $n = 4$, $q = 3/8$ and $A = \mathrm{Beta}(6307/20000,\ 20193/20000)$, with mean $p = 119/500$ and $s_1 = 53/40$. $A$ is the belief after one loss from $\mathrm{Beta}(6307/20000,\ 193/20000)$, whose mean 0.970 is above $q$, so the induction of Step 3 meets this case on its way to Lemma S. Exact arithmetic at $s = 12.09, 12.10, \dots, 12.13$ gives the same $D_4 = 3.617 \times 10^{-3}$ at every point, while $T_2$ rises by $1.41 \times 10^{-6}$ at each step (`python invariants.py` prints both). Per step the loss part of $T_2$, $(1 - q)\max(-D_3(A, B_s^-), 0)$ with $D_3(A, B_s^-) \approx -0.004$, rises by $2.0 \times 10^{-5}$, and the win part, $q\max(-D_3(A, B_s^+), 0)$ with $D_3(A, B_s^+) \approx -0.114$, falls by $1.9 \times 10^{-5}$. Machine 2's outcomes never change a decision here: pulling machine 2 first earns $4q$, and after pulling machine 1 first the strategy pulls machine 2 only once machine 1 has lost its first pull, or at the last pull. So $D_4$ cannot depend on $s$, $T_1$ rises exactly as fast as $T_2$, and H1 holds. A one-off float search over $q > p$ with $n \le 12$ found $T_2$ rising where $D_n > 0$ in 32 of 108,098 sequences with $s_1 < 1$, a class the induction never reaches, and in 3 of 44,512 with $s_1 \ge 1$.
 
 **Splitting $T_2$.** Write $T_2 = q\,W + (1-q)\,L$, where $W = \max(-D_{n-1}(A, B_s^+), 0)$ follows a win of machine 2 and $L = \max(-D_{n-1}(A, B_s^-), 0)$ a loss. With $p \ge q$, $L$ rose with $s$ in all 38 test sequences where it was nonzero (`invariants.py` at commit 9e8a03a; those sequences did not require $D_n > 0$). $L$ can also rise where $D_n > 0$. At $n = 2$, $A = \mathrm{Beta}(1, 1)$ and $q = 0.54$, exact arithmetic gives $D_2 = 0.023333$ at both $s = 20$ and $s = 21$, while $L$ rises from 0.014286 to 0.015455 and $T_2$ stays at exactly $1/25$. So the two terms cannot be bounded one at a time.
 
@@ -478,7 +480,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 |---|---|---|---|
 | H1 | $q$ just below $p$, $s$ step 0.05 up to 16 | 3,000 | 0 |
 | H1 | means within 25%, either order, $D > 0$ somewhere | 1,719 | 0 |
-| H2\* | the same 1,719 sequences | 1,719 | 0 |
+| H2\* (false, see [What failed](#what-failed)) | the same 1,719 sequences | 1,719 | 0 |
 | Lemma W, $q \le p$ | no condition on $D$, half in the small-mean corner | 2,724 | 0 |
 | Same with $q > p$ (not claimed) | as above | 3,276 | 14 |
 | Win term $W$ alone never rises where $D > 0$ | the same 1,719 sequences | 1,719 | 0 |
@@ -503,11 +505,11 @@ The identity matched the solver at 300 random states, with a largest error of $4
 
 ## What is open
 
-Two claims are open, and either one would prove the conjecture: H2\* and K_n (Step 5). Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. For H2\*, you need machine 1's lead to cap how fast $T_2$ can grow. Five facts may help.
+Two claims are open, and either one would prove the conjecture: Lemma S (Step 1) and K_n (Step 5). Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant, so an argument for H1 has to treat the two terms together. Five facts about $T_2$ may still help.
 
-- H2 holds at $n = 2$ for any means, so H2\* does too. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
-- Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. So H2\* comes close to a claim about $W$ alone, and the rare points with $L > 0$ need their own argument.
-- A candidate for the claim about $W$, **Lemma W**: if $q \le p$, then $W(s)$ never rises as $s$ grows, with no condition on $D_n$. It held in 2,724 test sequences, half of them in the small-mean corner where Lemma M fails. With $q > p$ it rose in 14 of 3,276, so H2\* for $q > p$ needs the condition $D_n > 0$.
+- H2 holds at $n = 2$ for any means, so H2\* holds at $n = 2$. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
+- Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. The counterexample to H2\* is one of the rare points with $L > 0$.
+- A candidate claim about $W$, **Lemma W**: if $q \le p$, then $W(s)$ never rises as $s$ grows, with no condition on $D_n$. It held in 2,724 test sequences, half of them in the small-mean corner where Lemma M fails. With $q > p$ it rose in 14 of 3,276.
 - $B_s^+$ and $B_s^-$ have the same concentration and differ by one pseudo-loss turned into a pseudo-win, so Zhang and Wu's Lemma 1 gives $D_{n-1}(A, B_s^+) \le D_{n-1}(A, B_s^-)$. Whenever $L > 0$, $W \ge L > 0$.
 - As $s$ grows, $B_s^+$ drifts toward lower means and $B_s^-$ toward higher means, and the drifts cancel on average: $q \, \frac{d m^+}{ds} + (1-q) \frac{d m^-}{ds} = 0$, where $m^\pm$ are their means. This is the martingale property of the posterior mean.
 

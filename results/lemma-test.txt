@@ -19,6 +19,7 @@ n = 7 proof, exact check         cases       303, failed checks   0
 Lemma 3, exact check             cases      3000, failed checks   0
 route limit, n = 12              D_3(A+(1,7), B-) = -2.868e-04
 tie mean vs horizon, gap 1/10    D_15 to D_18 = -1.213e-04, +3.557e-05, -3.019e-05, +5.362e-05
+H2* counterexample, n = 4        T2 steps +1.41e-06 +1.41e-06 +1.41e-06 +1.41e-06; D_4 = 3.617e-03, the same at all five
 F(c, d), good offsets, h < 13    pairs    18171, negative     0
 gap D(A+d, B+c-) < 0             cases        1, F(c-, d) < 0 in     0
 strict dominance                 cases      3000, smallest D_n / (p1 - q) 0.144
