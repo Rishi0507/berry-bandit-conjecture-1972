@@ -44,10 +44,13 @@ def needed_triples(n, p, a, b, tally):
         stack.append((n - 1, (1, 0), (0, 0)))
     while stack:
         h, c, d = stack.pop()
-        if (h, c, d) in seen or h == 1:
+        if (h, c, d) in seen:
             continue
         seen.add((h, c, d))
         tally["sign condition fails"] += D(h, d, c) >= -TOL  # every triple has D_h(A+d, B+c) < 0
+        tally["F negative"] += D(h, c, d) + D(h, d, c) < -TOL  # Lemma N's conclusion; K_n at the first triple
+        if h == 1:
+            continue
         for side, (u, v) in (("same", (c, d)), ("swap", (d, c))):  # offset u moves, v stays
             if D(h - 1, v, win(u)) < -TOL:
                 stack.append((h - 1, win(u), v))
@@ -75,6 +78,7 @@ def needed_triples(n, p, a, b, tally):
                 if good(loss(u)):
                     stack.append((h - 1, loss(u), v))
     tally["triples"] += len(seen)
+    tally["D_n negative"] += advantage(n, *A, *B) < -TOL
     tally["HM triple not needed"] += sum(triple not in seen for triple in hm_triples)
     return corner_gaps
 
@@ -110,7 +114,8 @@ if __name__ == "__main__":
             gaps += needed_triples(n, p, a, a + rng.exponential(2), tally)
         total = sum(tally[k] for k in ("conjecture", "Berry", "HM step", "corner"))
         print(f"{f'needed triples, n = {lo} to {hi}':32s} cases {count:5d}, triples {tally['triples']:8d}, "
-              f"sign condition fails {tally['sign condition fails']}")
+              f"sign condition fails {tally['sign condition fails']}, F negative {tally['F negative']}, "
+              f"D_n negative {tally['D_n negative']}")
         print(f"{'  bad-branch conditions':32s} {total:7d}: conjecture {tally['conjecture']}, Berry {tally['Berry']}, "
               f"HM step {tally['HM step']}, corner {tally['corner']}, negative {tally['negative']}")
         print(f"{'  HM step':32s} fails {tally['HM step fails']}, gap <= 1 {tally['HM gap <= 1']}, "

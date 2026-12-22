@@ -1,12 +1,12 @@
-needed triples, n = 8 to 16      cases  3000, triples   512852, sign condition fails 0
+needed triples, n = 8 to 16      cases  3000, triples   726979, sign condition fails 0, F negative 0, D_n negative 0
   bad-branch conditions           255623: conjecture 34816, Berry 213832, HM step 6965, corner 10, negative 0
   HM step                        fails 0, gap <= 1 0, triple (h-1, c, d) not needed 0
   corner                         one horizon up negative 0, smallest gap 2.786, with b - a > 1 0
   corner offsets c               (1, 0): 10
-needed triples, n = 17 to 20     cases   250, triples   234402, sign condition fails 0
+needed triples, n = 17 to 20     cases   250, triples   304943, sign condition fails 0, F negative 0, D_n negative 0
   bad-branch conditions            70869: conjecture 4010, Berry 62599, HM step 4247, corner 13, negative 0
   HM step                        fails 0, gap <= 1 0, triple (h-1, c, d) not needed 0
   corner                         one horizon up negative 0, smallest gap 3.616, with b - a > 1 0
   corner offsets c               (1, 0): 13
-Step 7 failure, n = 12           triples 454, negative 0
+Step 7 failure, n = 12           triples 659, negative 0
 HM, gaps 1 to 3, h <= 20         cases   250, tie mean falls 0, smallest step +4.398e-05
