@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 7, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 9, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -92,7 +92,7 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 7$ and all priors. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 9$ and all priors: $n \le 7$ by hand, and $n = 8$ and $9$ by an exact computer check. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
 For longer horizons, PROOF.md reduces the conjecture to either of two claims, H2\* and K_n. Both pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
@@ -100,14 +100,17 @@ The reduction runs through Lemma S: once machine 1 is ahead, giving machine 2 mo
 
 Step 8 extends the K_n route to every horizon. It proves the conjecture for all $n$ from two claims that held in every test but have no proof. HM says that when one machine has more than one observation's worth of extra data and is at least as good a first pull, it stays so with one pull fewer. The corner conditions are the inequalities that the HM step does not reach: 23 of the 326,492 conditions checked. The HM statement fails at small gaps, exactly at 1/10 and in floating point at 0.3. At gaps above 1, HM already implies the conjecture for priors whose concentrations differ by more than 1, so HM is the hard part. In 3,250 random cases up to $n = 20$, both claims held everywhere the argument uses them.
 
+Step 9 proves $n = 8$ and $n = 9$ with [`boxes.py`](boxes.py). It cuts the space of priors into boxes and settles each box in exact rational arithmetic. Either Berry's criterion holds at all 8 corners of the box, or the value of $D$ at the box's worst corner is at least 0, which bounds $D$ on the whole box. Boxes that fail split in 8. At $n = 9$ that took 126,908 boxes, with none left open. The route cannot go past $n = 11$, because one of its conditions fails at $n = 12$.
+
 ```mermaid
 flowchart LR
     I["Identity<br/>Berry 1972"] --> S["Lemma S"]
     H["H2*<br/>tested, unproven"] --> S
     S --> C["Conjecture"]
     D["Strict dominance<br/>proven"] --> C
-    K["K_n<br/>proven for n ≤ 7,<br/>open beyond"] --> C
+    K["K_n<br/>proven for n ≤ 9,<br/>open beyond"] --> C
     M["HM and corners<br/>tested, unproven"] -->|"Step 8"| K
+    B["Exact boxes<br/>n = 8 and 9"] -->|"Step 9"| K
 ```
 
 ## Run it
@@ -127,6 +130,7 @@ python berry.py deep 500         # deep search
 python charts.py                 # redraw figures/
 python invariants.py             # numerical tests behind PROOF.md
 python large_n.py                # needed-triples check, PROOF.md Step 8
+python boxes.py                  # exact proof of n = 8, PROOF.md Step 9; boxes.py 8 9 adds n = 9 (5 min)
 ```
 
 ## Limits
