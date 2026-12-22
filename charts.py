@@ -12,11 +12,12 @@ from numba import njit
 
 from berry import _meets_hypotheses, deep_search, new_stats
 
-# Light-mode reference palette from the data-viz guide.
+# Light-mode reference palette.
 BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 SERIES = ["#257de0", "#f47230", "#00b894"]
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
-OUT = Path("figures")
+ROOT = Path(__file__).parent
+OUT = ROOT / "figures"
 
 plt.rcParams.update({
     "font.family": ["Segoe UI", "DejaVu Sans"], "font.size": 10,
@@ -116,7 +117,7 @@ def run_summary():
              "deep-400": "Long, whole numbers, n up to 400", "deep-300-half": "Long, halves, n up to 300"}
     rows = []
     for stem, label in names.items():
-        text = Path("results", stem + ".txt").read_text()
+        text = (ROOT / "results" / (stem + ".txt")).read_text()
         unproven = int(re.search(r"\(([\d,]+) not covered", text).group(1).replace(",", ""))
         rows.append((unproven / 1e6, label))
     rows.sort()

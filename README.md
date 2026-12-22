@@ -34,8 +34,8 @@ flowchart LR
 
 - **1972.** Berry [states the conjecture](https://projecteuclid.org/euclid.aoms/1177692553).
 - **1975.** Joshi publishes [a proof in the Annals of Statistics](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full), later withdrawn.
-- **1992.** Gittins and Wang show that the version with an infinite horizon and discounting holds.
-- **2011.** Yu [shows](https://arxiv.org/abs/1101.4903) that, with the mean fixed, the value falls as the prior weight grows.
+- **1992.** Gittins and Wang [show](https://doi.org/10.1214/aos/1176348788) that the version with an infinite horizon and discounting holds.
+- **2011.** Yu [shows](https://arxiv.org/abs/1101.4903) that, with the mean fixed, the value never rises as the prior weight grows.
 - **2023.** Jichen Zhang and Panyu Wu [show](https://www.mdpi.com/2227-7390/11/3/733) that the conjecture is equivalent to its equal-means case and prove it when $n \le a_1/b_1 + 1$. They cite Berry's result that $a_1 \ge a_2$ settles every $n$.
 - **Open.** Weber [lists the conjecture](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html) among unsolved problems.
 - **2026.** The search here finds no counterexample.
@@ -57,15 +57,13 @@ The saved output of each run is in [`results/`](results).
 
 ![Cases outside both known proofs, by run](figures/runs.png)
 
-The bars show how many cases each run checked where neither known proof applies. The 500-pull run contributes the most.
-
 ![Map of the cases checked by the 500-pull search](figures/coverage.png)
 
-The map places the cases of the 500-pull search that have $a_1 < a_2$ by the odds of machine 1 and the pulls left. Shaded cells above the dashed line lie outside both known proofs.
+The map covers the cases of the 500-pull search with $a_1 < a_2$, the ones Berry's result leaves open.
 
 ![Advantage of pulling machine 1 first as the number of pulls grows](figures/exploration-bonus.png)
 
-On the left, Berry's conditions hold and $Q_1 - Q_2$ stays at or above zero. On the right they fail: machine 1 has the higher mean but more data, and from 8 pulls on you do better to pull machine 2 first.
+On the left, Berry's conditions hold and $Q_1 - Q_2$ stays at or above zero for up to 150 pulls. On the right they fail: machine 1 has the higher mean but more data, and from 8 to 150 pulls you do better to pull machine 2 first.
 
 ## Method
 
@@ -104,10 +102,12 @@ flowchart LR
 
 ## Run it
 
-You need Python 3.12.
+You need Python 3.12. On Linux and macOS, create the venv with `python3`. `grid 100` needs about 1.6 GB of memory (two arrays of $100^4$ doubles) and `deep 500` about 2 GB (two arrays of $501^3$ doubles).
 
 ```bash
-python -m venv .venv
+git clone https://github.com/Rishi0507/berry-bandit-conjecture-1972.git
+cd berry-bandit-conjecture-1972
+python -m venv .venv              # Linux and macOS: python3 -m venv .venv
 source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
@@ -129,5 +129,6 @@ python invariants.py             # numerical tests behind PROOF.md
 - D. A. Berry (1972). [A Bernoulli two-armed bandit](https://projecteuclid.org/euclid.aoms/1177692553). *Annals of Mathematical Statistics* 43, 871 to 897.
 - Joshi (1975). [A conjecture of Berry regarding a Bernoulli two-armed bandit](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full). *Annals of Statistics* 3(1). Later withdrawn.
 - Y. Yu (2011). [Prior ordering and monotonicity in Dirichlet bandits](https://arxiv.org/abs/1101.4903).
+- J. C. Gittins and Y.-G. Wang (1992). [The learning component of dynamic allocation indices](https://doi.org/10.1214/aos/1176348788). *Annals of Statistics* 20, 1625 to 1636.
 - J. Zhang and P. Wu (2023). [On the conjecture of Berry regarding a Bernoulli two-armed bandit](https://www.mdpi.com/2227-7390/11/3/733). *Mathematics* 11(3), 733.
 - R. Weber. [Unsolved problems in OR](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html).
