@@ -1,0 +1,133 @@
+# Berry's two-armed bandit conjecture (1972)
+
+This repository holds a computer search for counterexamples to Berry's conjecture and an unfinished attempt at a proof. The search checked about 2.1 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+
+## The problem
+
+You face two slot machines. Each pays 1 or 0, and you do not know either win rate. You get $n$ pulls and want as many expected wins as possible, with no discounting.
+
+You describe what you believe about machine $i$ with a $\mathrm{Beta}(a_i, b_i)$ distribution. Its mean is $a_i / (a_i + b_i)$. The sum $a_i + b_i$ says how much data stands behind that mean. After a win you add 1 to $a_i$, and after a loss you add 1 to $b_i$.
+
+```mermaid
+flowchart LR
+    S["Machine belief<br/>Beta(a, b)"] --> P["Pull it"]
+    P -->|"win, prob. a/(a+b)"| W["Beta(a+1, b)"]
+    P -->|"loss"| L["Beta(a, b+1)"]
+```
+
+Berry conjectured: if machine 1 looks at least as good as machine 2 and you know less about it, pull machine 1 first.
+
+Precisely, let $Q_i$ be the best expected number of wins when you pull machine $i$ first and play optimally afterwards. The conjecture says that for every $n \ge 1$,
+
+$$\frac{a_1}{a_1+b_1} \ge \frac{a_2}{a_2+b_2} \quad \text{and} \quad a_1+b_1 \le a_2+b_2 \quad \Longrightarrow \quad Q_1 \ge Q_2.$$
+
+## History
+
+```mermaid
+flowchart LR
+    A["1972<br/>Berry states it"] --> B["1975<br/>Joshi's proof,<br/>later withdrawn"]
+    B --> C["1992<br/>Discounted case<br/>proven"]
+    C --> D["2011<br/>Yu: monotonicity"]
+    D --> E["2023<br/>Zhang and Wu:<br/>partial proof"]
+    E --> F["2026<br/>This search"]
+```
+
+- **1972.** Berry [states the conjecture](https://projecteuclid.org/euclid.aoms/1177692553).
+- **1975.** Joshi publishes [a proof in the Annals of Statistics](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full), later withdrawn.
+- **1992.** Gittins and Wang show that the version with an infinite horizon and discounting holds.
+- **2011.** Yu [shows](https://arxiv.org/abs/1101.4903) that the value falls as the prior weight grows.
+- **2023.** Jichen Zhang and Panyu Wu [show](https://www.mdpi.com/2227-7390/11/3/733) that the conjecture is equivalent to its equal-means case and prove it when $n \le a_1/b_1 + 1$. They cite Berry's result that $a_1 \ge a_2$ settles every $n$.
+- **Open.** Weber [lists the conjecture](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html) among unsolved problems.
+- **2026.** The search here finds no counterexample.
+
+## What this repo found
+
+"Outside known proofs" counts the cases with $a_1 < a_2$ and $n > a_1/b_1 + 1$.
+
+| Run | Command | Cases | Outside known proofs | Violations | Time |
+|---|---|---|---|---|---|
+| Grid, whole numbers | `grid 100` | 491,812,634 | 189,797,004 | 0 | 14.5 s |
+| Grid, quarters | `grid 30 0.25,0.5,0.75,1` | 287,782,673 | 75,071,756 | 0 | 10.2 s |
+| Grid, tenths | `grid 30 0.1,0.3,0.6,1` | 286,569,947 | 73,336,887 | 0 | 10.2 s |
+| Deep, whole numbers | `deep 500` | 660,248,825 | 308,509,700 | 0 | 27.5 s |
+| Deep, whole numbers | `deep 400` | 271,390,281 | 125,164,065 | 0 | 12.2 s |
+| Deep, halves | `deep 300 0.5 0.5 0.5 0.5` | 86,362,219 | 38,415,489 | 0 | 4.6 s |
+
+The saved output of each run is in [`results/`](results).
+
+![Cases outside both known proofs, by run](figures/runs.png)
+
+The bars show how many cases each run checked where neither known proof applies. The 500-pull run contributes the most.
+
+![Map of the cases checked by the 500-pull search](figures/coverage.png)
+
+The map places the cases of the 500-pull search that have $a_1 < a_2$ by the odds of machine 1 and the pulls left. Shaded cells above the dashed line lie outside both known proofs.
+
+![Advantage of pulling machine 1 first as the number of pulls grows](figures/exploration-bonus.png)
+
+On the left, Berry's conditions hold and $Q_1 - Q_2$ stays at or above zero. On the right they fail: machine 1 has the higher mean but more data, and from 8 pulls on you do better to pull machine 2 first.
+
+## Method
+
+With no pulls left, $V_0 = 0$. With $n$ pulls left and $p_1 = a_1/(a_1+b_1)$,
+
+$$Q_1 = p_1 \big(1 + V_{n-1}(a_1+1, b_1, a_2, b_2)\big) + (1-p_1)\, V_{n-1}(a_1, b_1+1, a_2, b_2),$$
+
+$Q_2$ is the same for machine 2, and $V_n = \max(Q_1, Q_2)$. [`berry.py`](berry.py) solves this recursion with Numba and reports a violation when a case meets the conditions and $Q_2$ exceeds $Q_1$ by more than $10^{-9}$.
+
+It searches in two ways:
+
+- **Grid mode** tries priors on a grid of offsets plus whole numbers, at each horizon below $L$.
+- **Deep mode** starts from one prior and checks each state you can reach from it, with horizons up to $N$. It keeps one depth layer at a time, so memory grows as $N^3$.
+
+```mermaid
+flowchart TD
+    R["Bellman recursion"] --> G["Grid mode<br/>many priors"]
+    R --> D["Deep mode<br/>long horizons"]
+    E["Exact solver<br/>in fractions"] -->|"checks"| G
+    E -->|"checks"| D
+```
+
+[`test_berry.py`](test_berry.py) compares both modes on small sizes with an exact solver that uses Python fractions. It also checks case counts against those recorded from a first implementation in Java.
+
+## Proof attempt
+
+[PROOF.md](PROOF.md) reduces the conjecture to a monotonicity lemma and splits that lemma into two claims with the help of an interchange identity. The reduction and the identity have proofs. The two claims have passed the numerical tests but have no proof, so **this is not a proof of the conjecture**.
+
+```mermaid
+flowchart LR
+    H["H1 and H2<br/>tested, unproven"] --> M["Lemma M"]
+    I["Identity<br/>proven"] --> M
+    M --> C["Conjecture"]
+    B["Berry's dominance<br/>theorem"] --> C
+```
+
+## Run it
+
+You need Python 3.12.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+python -m pytest -q              # tests
+python berry.py grid 100         # grid search
+python berry.py deep 500         # deep search
+python charts.py                 # redraw figures/
+python invariants.py             # numerical tests behind PROOF.md
+```
+
+## Limits
+
+- The search uses floating point with a tolerance of $10^{-9}$. A difference smaller than that counts as a tie. The tenths grid records a smallest margin of -1.110e-16, which is rounding.
+- A search can disprove the conjecture, but it cannot prove it.
+- The grids and horizons are finite. A counterexample could sit beyond them.
+
+## References
+
+- D. A. Berry (1972). [A Bernoulli two-armed bandit](https://projecteuclid.org/euclid.aoms/1177692553). *Annals of Mathematical Statistics* 43, 871 to 897.
+- V. M. Joshi (1975). [A conjecture of Berry regarding a Bernoulli two-armed bandit](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full). *Annals of Statistics* 3(1). Later withdrawn.
+- Y. Yu (2011). [Prior ordering and monotonicity in Dirichlet bandits](https://arxiv.org/abs/1101.4903).
+- J. Zhang and P. Wu (2023). [On the conjecture of Berry regarding a Bernoulli two-armed bandit](https://www.mdpi.com/2227-7390/11/3/733). *Mathematics* 11(3), 733.
+- R. Weber. [Unsolved problems in OR](https://www.dpmms.cam.ac.uk/~rrw1/research/unsolved.html).
