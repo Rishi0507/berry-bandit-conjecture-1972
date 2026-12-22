@@ -25,15 +25,17 @@ $$\frac{a_1}{a_1+b_1} \ge \frac{a_2}{a_2+b_2} \quad \text{and} \quad a_1+b_1 \le
 
 ```mermaid
 flowchart LR
-    A["1972<br/>Berry states it"] --> B["1975<br/>Joshi's proof,<br/>later withdrawn"]
-    B --> C["1992<br/>Discounted case<br/>proven"]
+    A["1972<br/>Berry states it"] --> B["1975<br/>Joshi's proof"]
+    B --> G["1985<br/>Error found,<br/>still open"]
+    G --> C["1992<br/>Discounted case<br/>proven"]
     C --> D["2011<br/>Yu: monotonicity"]
     D --> E["2023<br/>Zhang and Wu:<br/>partial proof"]
     E --> F["2026<br/>This search"]
 ```
 
 - **1972.** Berry [states the conjecture](https://projecteuclid.org/euclid.aoms/1177692553).
-- **1975.** Joshi publishes [a proof in the Annals of Statistics](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full), later withdrawn.
+- **1975.** Joshi publishes [a proof in the Annals of Statistics](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full).
+- **1985.** Berry and Fristedt's book *Bandit Problems* reports an error in Joshi's proof, which Joshi accepted, and calls the conjecture unresolved. The book also solves the case $n = 2$, using a criterion of Bradt, Johnson and Karlin (1956).
 - **1992.** Gittins and Wang [show](https://doi.org/10.1214/aos/1176348788) that the version with an infinite horizon and discounting holds.
 - **2011.** Yu [shows](https://arxiv.org/abs/1101.4903) that, with the mean fixed, the value never rises as the prior weight grows.
 - **2023.** Jichen Zhang and Panyu Wu [show](https://www.mdpi.com/2227-7390/11/3/733) that the conjecture is equivalent to its equal-means case and prove it when $n \le a_1/b_1 + 1$. They cite Berry's result that $a_1 \ge a_2$ settles every $n$.
@@ -90,7 +92,7 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 6$ and all priors. The published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. We could not check Berry and Fristedt (1985). The $n = 2$ case is short and likely known.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 6$ and all priors. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
 For longer horizons, PROOF.md reduces the conjecture to either of two claims, H2\* and K_n. Both pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
@@ -132,7 +134,9 @@ python invariants.py             # numerical tests behind PROOF.md
 ## References
 
 - D. A. Berry (1972). [A Bernoulli two-armed bandit](https://projecteuclid.org/euclid.aoms/1177692553). *Annals of Mathematical Statistics* 43, 871 to 897.
-- Joshi (1975). [A conjecture of Berry regarding a Bernoulli two-armed bandit](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full). *Annals of Statistics* 3(1). Later withdrawn.
+- Joshi (1975). [A conjecture of Berry regarding a Bernoulli two-armed bandit](https://projecteuclid.org/journals/annals-of-statistics/volume-3/issue-1/A-Conjecture-of-Berry-Regarding-A-Bernoulli-Two-Armed-Bandit/10.1214/aos/1176343007.full). *Annals of Statistics* 3(1). Berry and Fristedt (1985, p. 236) report an error in it.
+- D. A. Berry and B. Fristedt (1985). [*Bandit Problems: Sequential Allocation of Experiments*](https://doi.org/10.1007/978-94-015-3711-7). Chapman and Hall, London.
+- R. N. Bradt, S. M. Johnson and S. Karlin (1956). On sequential designs for maximizing the sum of $n$ observations. *Annals of Mathematical Statistics* 27, 1060 to 1074.
 - Y. Yu (2011). [Prior ordering and monotonicity in Dirichlet bandits](https://arxiv.org/abs/1101.4903).
 - Y. Yu (2011). [Structural properties of Bayesian bandits with exponential family distributions](https://arxiv.org/abs/1103.3089).
 - J. C. Gittins and Y.-G. Wang (1992). [The learning component of dynamic allocation indices](https://doi.org/10.1214/aos/1176348788). *Annals of Statistics* 20, 1625 to 1636.
