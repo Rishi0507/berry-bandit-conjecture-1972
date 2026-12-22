@@ -19,5 +19,6 @@ n = 9, shapes that needed corner values:
   h 4  c (0, 0)  d (2, 2)  p in (0, 1/2]  a_max  3.0  boxes    73  Berry    38  corner    26  open 0  smallest corner value 1.56e-02
   h 5  c (0, 0)  d (1, 2)  p in (0, 1/3]  a_max 10.0  boxes  2169  Berry   363  corner  1535  open 0  smallest corner value 2.17e-04
 n = 9: 210 shapes, 126908 boxes, 0 open
-control, D_3(A + (1, 7), B-) at n = 12, depth 5: 5857 boxes, 3582 open, open around the exact negative value: True
-corner test, 300 random boxes in n = 8 shapes: point below its corner value 0 times
+control, D_3(A + (1, 7), B-) at n = 12, depth 5: 5857 boxes, 3582 open, including those around the exact negative value
+Berry check: berry_gap matches the posterior means at 300 random points, and the data reach h - 1
+corner check: in 300 random boxes the worst corner bounds all 8 vertices, and D_h moves the right way
