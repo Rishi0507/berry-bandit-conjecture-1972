@@ -92,7 +92,7 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 5$, it proves the conjecture when machine 2 has at least $n - 5$ more observations than machine 1. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
 For longer horizons, PROOF.md reduces the conjecture to either of two claims, H2\* and K_n. Both pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
@@ -102,7 +102,7 @@ Step 8 extends the K_n route to every horizon. It proves the conjecture for all 
 
 Step 9 proves $n = 8$ to $10$ with [`boxes.py`](boxes.py). It cuts the space of priors into boxes and settles each box. Either Berry's criterion holds at all 8 corners of the box, or the value of $D$ at the box's worst corner is at least 0, which bounds $D$ on the whole box. The script computes both in floating point with a proven error bound, and in exact rational arithmetic near 0. Boxes that fail split in 8. At $n = 10$ that took 665,593 boxes and 57 seconds, with none left open. At $n = 11$ one condition reaches 0 at the prior $p = 1/7$, $a = b = 14/3$, so no box around that prior can pass, and at $n = 12$ the next member of the same family turns negative. A closed form for that family shows the switch happens exactly at $n = 11$. So the route cannot prove every prior past $n = 11$.
 
-Step 10 proves the conjecture for every horizon $n$ once $s_2 - s_1 \ge \max(0, n - 5)$. In the K_n route, a closed-form lemma settles one family of conditions at horizon 2, and each other condition compares machines whose data differ by at least $h - 3$, where $h$ is the condition's horizon. So the theorem at lower horizons settles every condition, and the induction closes without HM. For priors whose concentrations differ by $\Gamma$, the conjecture holds for every horizon up to $\max(10, \Gamma + 5)$.
+Step 10 proves the conjecture for every horizon $n$ once $s_2 - s_1 \ge \max(0, n - 6)$. In the K_n route, two closed-form lemmas settle one family of conditions at horizon 2 and one at horizon 3, and each other condition compares machines whose data differ by at least $\max(0, h - 4)$, where $h$ is the condition's horizon. So the theorem at lower horizons settles every condition, and the induction closes without HM. For priors whose concentrations differ by $\Gamma$, the conjecture holds for every horizon up to $\max(10, \Gamma + 6)$.
 
 ```mermaid
 flowchart LR
@@ -113,7 +113,7 @@ flowchart LR
     K["K_n, all priors<br/>n ≤ 10 proven,<br/>open beyond"] --> C
     M["HM and corners<br/>tested, unproven"] -->|"Step 8"| K
     B["Computer proof<br/>n = 8 to 10"] -->|"Step 9"| K
-    G["Every n when<br/>s2 − s1 ≥ n − 5<br/>proven"] -->|"Step 10"| C
+    G["Every n when<br/>s2 − s1 ≥ n − 6<br/>proven"] -->|"Step 10"| C
 ```
 
 ## Run it
