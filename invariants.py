@@ -102,10 +102,11 @@ def boundary_test(count, seed):
 
 def h2_test(count, seed):
     """Means within 25% of each other, any order. Returns sequences with D > 0 somewhere and how many
-    of them break H1, and break H2* (T2 rises between two points where D > 0)."""
+    of them break H1, break H2* (T2 rises between two points where D > 0), and have the win term of
+    T2 rise there; then points with D > 0 and how many of them have a positive loss term."""
     rng = np.random.default_rng(seed)
     concentrations = np.arange(1, 121) / 10
-    nontrivial = h1_fails = h2_fails = 0
+    nontrivial = h1_fails = h2_fails = win_rises = points = loss_points = 0
     for _ in range(count):
         a1, b1 = rng.uniform(0.1, 6), rng.uniform(0.1, 12)
         q = min(max(a1 / (a1 + b1) * rng.uniform(0.8, 1.25), 0.005), 0.995)
@@ -116,9 +117,13 @@ def h2_test(count, seed):
             continue
         nontrivial += 1
         h1_fails += np.diff(np.maximum(d, 0)).min() < -STEP_TOL
-        t2 = np.diff([split(n, a1, b1, q * s, (1 - q) * s)[1] for s in concentrations])
-        h2_fails += bool((t2[positive] > STEP_TOL).any())
-    return nontrivial, h1_fails, h2_fails
+        win = np.array([max(-advantage(n - 1, a1, b1, q * s + 1, (1 - q) * s), 0) for s in concentrations])
+        loss = np.array([max(-advantage(n - 1, a1, b1, q * s, (1 - q) * s + 1), 0) for s in concentrations])
+        h2_fails += bool((np.diff(q * win + (1 - q) * loss)[positive] > STEP_TOL).any())
+        win_rises += bool((np.diff(win)[positive] > STEP_TOL).any())
+        points += int((d > STEP_TOL).sum())
+        loss_points += int(((d > STEP_TOL) & (loss > STEP_TOL)).sum())
+    return nontrivial, h1_fails, h2_fails, win_rises, points, loss_points
 
 
 def dominance_test(count, seed):
@@ -150,9 +155,11 @@ if __name__ == "__main__":
     print(f"{'  drops while D > 0':32s} {positive:5d}")
     print(f"{'  drops at s >= a1 + b1':32s} {covered:5d}")
     print(f"{'H1, same sequences':32s} sequences  3000, decreasing {h1_fails:5d}")
-    nontrivial, h1_fails, h2_fails = h2_test(3000, seed=5)
+    nontrivial, h1_fails, h2_fails, win_rises, points, loss_points = h2_test(3000, seed=5)
     print(f"{'H1, means within 25%':32s} sequences {nontrivial:5d}, decreasing {h1_fails:5d}")
     print(f"{'H2*, same sequences':32s} sequences {nontrivial:5d}, T2 rising where D > 0 {h2_fails:5d}")
+    print(f"{'  win term alone':32s} sequences {nontrivial:5d}, rising where D > 0 {win_rises:5d}")
+    print(f"{'  loss term positive':32s} at {loss_points} of {points} points where D > 0")
     print(f"{'strict dominance':32s} cases      3000, smallest D_n / (p1 - q) {dominance_test(3000, seed=6):.3f}")
     count, rises = value_test(**grid)
     print(f"{'V_n vs s (Yu 2011)':32s} sequences {count:5d}, rising {rises:5d}")
