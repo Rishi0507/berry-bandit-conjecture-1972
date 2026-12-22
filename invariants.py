@@ -195,8 +195,8 @@ def small_horizon_check(count, seed):
 
 
 def horizon_four_check(count, seed):
-    """Exact rational check of the n = 4 proof in PROOF.md, Step 6, at equal means p and s1 <= s2.
-    Returns the number of cases and of failed steps."""
+    """Exact rational check of each closed form, identity and inequality in the n = 4 proof (PROOF.md,
+    Step 6), at equal means p and s1 <= s2. Returns the number of cases and of failed checks."""
     from fractions import Fraction as F
     from test_berry import exact_q
 
@@ -215,26 +215,41 @@ def horizon_four_check(count, seed):
         a = F(int(rng.integers(1, 601)), 60)
         b = a + F(int(rng.integers(0, 601)), 60)
         A, B = (p, a), (p, b)
-        Ap, Bp = up(A), up(B)
+        Ap, Am, Bp, Bm = up(A), dn(A), up(B), dn(B)
         App, Apm, Bpp, Bpm = up(Ap), dn(Ap), up(Bp), dn(Bp)
-        pp, qp, ppp, qpp = Ap[0], Bp[0], App[0], Bpp[0]
+        pp, qp, ppp, qpp, ppm, qpm = Ap[0], Bp[0], App[0], Bpp[0], Apm[0], Bpm[0]
+        M = lambda X, Y: pos(d(2, X, Y))
+        N = lambda X, Y: pos(-d(2, X, Y))
+        K4 = d(3, Ap, B) + d(3, A, Bp)
+        fails += K4 != (pp * M(App, B) + (1 - pp) * M(Apm, B) - p * N(Ap, Bp) - (1 - p) * N(Ap, Bm)
+                        + p * M(Ap, Bp) + (1 - p) * M(Am, Bp) - qp * N(A, Bpp) - (1 - qp) * N(A, Bpm))
+        fails += N(Ap, Bp) != 0 or N(Ap, Bm) != 0
+        fails += d(2, App, B) != ppp * (up(App)[0] - p) + (1 - ppp) * pos(dn(App)[0] - p) or d(2, App, B) <= 0
+        fails += d(2, A, Bpp) != p * pos(pp - qpp) - qpp * (up(Bpp)[0] - p) - (1 - qpp) * pos(dn(Bpp)[0] - p)
         G = d(2, App, B) + d(2, A, Bpp)
         G_claim = ppp - qpp if p < F(2, 3) else ppp * (up(App)[0] - p) - qpp * (up(Bpp)[0] - p)
-        fails += G != G_claim + p * pos(pp - qpp)
-        Ta = pp * d(2, App, B) - qp * pos(-d(2, A, Bpp))
-        Tb = (1 - pp) * pos(d(2, Apm, B)) - (1 - qp) * pos(-d(2, A, Bpm))
+        fails += G != G_claim + p * pos(pp - qpp) or G < 0
+        Ta = pp * M(App, B) - qp * N(A, Bpp)
+        Tb = (1 - pp) * M(Apm, B) - (1 - qp) * N(A, Bpm)
         Tc = p * d(2, Ap, Bp)
-        fails += d(3, Ap, B) + d(3, A, Bp) < Ta + Tb + Tc or Ta < 0 or Tc < 0
-        if p < F(1, 2):
-            N = pos(-d(2, A, Bpm))
-            U = Bpm[0] - p if p < F(1, 3) else Bpm[0] * (up(Bpm)[0] - p)
-            fails += d(2, Apm, B) + d(2, A, Bpm) < 0 or Tb < -(pp - qp) * N or N > U
-            fails += Ta < pp * (ppp - p) - qp * (qpp - p)
+        fails += Ta < 0 or Tc < 0
+        if p >= F(1, 2):
+            fails += N(A, Bpm) != 0
+        else:
+            H = d(2, Apm, B) + d(2, A, Bpm)
+            H_claim = ppm - qpm if p < F(1, 3) else ppm * (up(Apm)[0] - p) - qpm * (up(Bpm)[0] - p)
+            fails += H != H_claim + p * (pp - qpm) - p * pos(qp - ppm) or H < 0
+            fails += Tb < -(pp - qp) * N(A, Bpm)
+            fails += N(A, Bpp) > qpp - p or Ta < pp * (ppp - p) - qp * (qpp - p)
+            U = qpm * pos(up(Bpm)[0] - p) + (1 - qpm) * pos(dn(Bpm)[0] - p)  # E[(q' - p)+]
+            fails += U != ((1 - 2 * p) / (b + 2) if p < F(1, 3) else (p * b + 1) * (2 - 3 * p) / ((b + 2) * (b + 3)))
+            fails += N(A, Bpm) > U
             bracket = 2 * (p * a * b + a + b + 3 - 2 * p) / ((a + 2) * (b + 2)) - U
             fails += pp * (ppp - p) - qp * (qpp - p) - (pp - qp) * U != (1 - p) * (b - a) / ((a + 1) * (b + 1)) * bracket
+            fails += pp - qp != (1 - p) * (b - a) / ((a + 1) * (b + 1))
             fails += bracket <= 0
-        else:
-            fails += Tb < 0
+            if p < F(1, 3):
+                fails += bracket != (2 * p * a * b + 2 * p * a + a + 2 * b + 4) / ((a + 2) * (b + 2))
         fails += d(4, A, B) < 0
     return count, fails
 
@@ -281,7 +296,7 @@ if __name__ == "__main__":
     count, mismatches = small_horizon_check(150, seed=9)
     print(f"{'n <= 3 proof, exact check':32s} cases      {count:4d}, mismatches {mismatches:5d}")
     count, fails = horizon_four_check(300, seed=10)
-    print(f"{'n = 4 proof, exact check':32s} cases      {count:4d}, failed steps {fails:3d}")
+    print(f"{'n = 4 proof, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
     print(f"{'strict dominance':32s} cases      3000, smallest D_n / (p1 - q) {dominance_test(3000, seed=6):.3f}")
     count, rises = value_test(**grid)
     print(f"{'V_n vs s (Yu 2011)':32s} sequences {count:5d}, rising {rises:5d}")

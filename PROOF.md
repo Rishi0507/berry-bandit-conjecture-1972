@@ -42,7 +42,7 @@ flowchart TD
     class C goal
 ```
 
-Green boxes are proven, with H1 and Lemma S resting on H2\*. The yellow box holds in every test but has no proof. Blue is the goal.
+Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test: H2\* has no proof, and K_n has one only for $n \le 4$. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -164,7 +164,7 @@ The $n = 3$ proof above proves $K_3$, and Step 6 proves $K_4$. K_n has the same 
 
 > **Theorem.** Berry's conjecture holds for $n = 4$ and all real Beta priors.
 
-Published proofs cover $n = 4$ only when $p \ge 3/4$ or $a_1 \ge a_2$. By the K_n route of Step 5 and the case $n = 3$, you need only $K_4 \ge 0$ at equal means $p$ with $s_1 \le s_2$. Write $a = s_1$ and $b = s_2$. A string of signs on a mean lists outcomes in order, so $p^{+-}$ is machine 1's mean after a win and then a loss. Write $M(X, Y) = \max(D_2(X, Y), 0)$ and $N(X, Y) = \max(-D_2(X, Y), 0)$.
+Published proofs cover $n = 4$ only when $p \ge 3/4$ or $a_1 \ge a_2$. We found no published proof for the other priors, but Berry (1972) and Berry and Fristedt (1985) were not checked. By the K_n route of Step 5 and the case $n = 3$, you need only $K_4 \ge 0$ at equal means $p$ with $s_1 \le s_2$. Write $a = s_1$ and $b = s_2$. A string of signs on a mean lists outcomes in order, so $p^{+-}$ is machine 1's mean after a win and then a loss. Write $M(X, Y) = \max(D_2(X, Y), 0)$ and $N(X, Y) = \max(-D_2(X, Y), 0)$.
 
 **Expansion.** The identity at $n = 3$, applied to both terms of $K_4 = D_3(A^+, B) + D_3(A, B^+)$, gives
 
@@ -190,7 +190,7 @@ Where $N(A, B^{++}) > 0$, $G \ge 0$ gives $M(A^{++}, B) \ge N(A, B^{++})$, and $
 - For $p < 1/3$, the martingale identity gives $H = (p^{+-} - q^{+-}) + p(p^+ - q^{+-}) - p(q^+ - p^{+-})^+$.
 - For $1/3 \le p < 1/2$, $H = g(a) - g(b) + p(p^+ - q^{+-}) - p(q^+ - p^{+-})^+$ with $g(t) = m^{+-}(m^{+-+} - p)$, again a product of two positive functions that fall as $t$ grows, since $m < 1/2$.
 
-Both forms are nonnegative, because $p^{+-} \ge q^{+-}$, $p^+ > q^{+-}$ and $(p^+ - q^+) + (p^{+-} - q^{+-}) \ge 0$. Where $N(A, B^{+-}) > 0$, $H \ge 0$ gives $M(A^{+-}, B) \ge N(A, B^{+-})$. The weights $1 - p^+ \le 1 - q^+$ point the wrong way, so all you get is $T_b \ge -(p^+ - q^+) N(A, B^{+-})$, and $T_a$ has to cover the rest.
+Both forms are nonnegative. $m^{+-}$ falls as $t$ grows when $m < 1/2$, so $p^{+-} \ge q^{+-}$ and $g(a) \ge g(b)$. Also $p^+ > q^{+-}$. If $q^+ \le p^{+-}$, the last term vanishes. Otherwise the last two terms sum to $p\big((p^+ - q^+) + (p^{+-} - q^{+-})\big) \ge 0$. Where $N(A, B^{+-}) > 0$, $H \ge 0$ gives $M(A^{+-}, B) \ge N(A, B^{+-})$. The weights $1 - p^+ \le 1 - q^+$ point the wrong way, so all you get is $T_b \ge -(p^+ - q^+) N(A, B^{+-})$, and $T_a$ has to cover the rest.
 
 Two upper bounds finish the case. First, $N(A, B^{++}) \le q^{++} - p$, and $D_2(A^{++}, B) = p^{++} - p$ when $p < 2/3$, so
 
@@ -207,7 +207,7 @@ The bracket is positive.
 
 So $K_4 \ge 0$, and the K_n route gives $D_4 \ge 0$. $\square$
 
-`python invariants.py` checks each closed form and inequality of this step in exact rational arithmetic on 300 equal-means cases, a fifth of them at $p = 1/3$, $1/2$ or $2/3$. A one-off run checked 22,288 more, including $s_1 = s_2$ and tiny $s_1$. Changing one formula in the check makes every case fail.
+`python invariants.py` checks this step in exact rational arithmetic on 300 equal-means cases, a fifth of them at $p = 1/3$, $1/2$ or $2/3$. It tests the eight-term expansion, each closed form, both forms of $G$ and $H$, $U$ against its definition, and each inequality. Breaking any one of ten checked formulas makes the check fail.
 
 At $n = 5$ the same expansion needs $G$ and $H$ at horizon 3, where $D_3$ has no short closed form.
 
