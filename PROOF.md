@@ -365,7 +365,7 @@ The case of Step 7 that fails at $n = 12$ does not reach a needed triple. With t
 
 $$D_h(A + d, B + e) \ge 0, \quad e = c^- \text{ bad}, \quad c, d \text{ good}, \quad |c| + |d| \le n - 1 - h, \quad 2 \le h \le n - 2,$$
 
-since $D_1$ is the difference of the means. `python boxes.py` proves each condition in exact rational arithmetic. Fix a shape $(h, c, d)$ and write $b = a + t$ with $t \ge 0$. The shape applies for $p$ in $\big(k_c/|e|, \min(k_c/|c|, k_d/|d|)\big]$. Three rules settle it.
+since $D_1$ is the difference of the means. `python boxes.py` proves each condition in exact rational arithmetic. Fix a shape $(h, c, d)$ and write $b = a + t$ with $t \ge 0$. The shape applies for $p$ in $\big(k_c/|e|, \min(k_c/|c|, k_d/|d|)\big]$, with $k/0$ read as 1. Three rules settle it.
 
 - **Conjecture.** If $|d| \le |e|$, or $t \ge |d| - |e|$, then $A + d$, with mean at least $p$, has no more data than $B + e$, with mean below $p$. The conjecture at horizon $h \le n - 2$ gives the condition. So $t$ runs over $[0, |d| - |e|]$.
 - **Berry's criterion.** Let $x_{sf}$ and $y_{sf}$ be the posterior means of $A + d$ and $B + e$ after $s$ wins and $f$ losses. If $x_{sf} \ge y_{sf}$ whenever $s + f \le h - 1$, Corollary 4.3.7 of Berry and Fristedt (1985) gives the condition. With denominators cleared, $x_{sf} - y_{sf}$ has the sign of a polynomial $g$ that is affine in each of $p$, $a$ and $t$, so $g \ge 0$ at the 8 corners of a box gives $g \ge 0$ on the whole box. The coefficient of $a$ in $g$ is $(k_d - p|d|) - (k_e - p|e|)$ for every $s$ and $f$. It is positive, because $d$ is good and $e$ is bad. So past an explicit $a_{\max}$, $g > 0$ for every $p$ and $t$ in range, and the boxes need to cover only $0 \le a \le a_{\max}$.
@@ -384,13 +384,13 @@ Each shape starts as one box. A box passes when $g \ge 0$ at its corners for eve
 | boxes | 12,300 | 126,908 |
 | open boxes | 0 | 0 |
 | smallest corner value used | $1.4 \times 10^{-6}$ | $8.7 \times 10^{-8}$ |
-| run time | 25 s | about 5 min |
+| time for the proof alone | about 15 s | about 5 min |
 
-Every shape that needed corner values has $c = 0$, so each reads $D_h(A + d, B^-) \ge 0$, the family of Step 7's three hand proofs. The hardest at $n = 9$ is $D_2(A + (1, 5), B^-)$ for $p \le 1/6$. The output is in [`results/boxes.txt`](results/boxes.txt).
+Every shape that needed corner values has $c = 0$, so each reads $D_h(A + d, B^-) \ge 0$, the family of Step 7's three hand proofs. At $n = 9$, $D_2(A + (1, 5), B^-)$ for $p \le 1/6$ has the smallest corner value, and $D_3(A + (1, 4), B^-)$ needs the most boxes, 60,817. The output is in [`results/boxes.txt`](results/boxes.txt).
 
-Two checks guard the method. First, the condition that fails at $n = 12$, $D_3(A + (1, 7), B^-)$, must not pass. At depth 5 the script leaves 3,582 of its 5,857 boxes open, among them every box around the exact negative value of Step 7. Second, in 300 random boxes inside $n = 8$ shapes, $D_h$ at a random point of the box never fell below the box's corner value.
+Three checks guard the method, and the script stops if any fails. First, the condition that fails at $n = 12$, $D_3(A + (1, 7), B^-)$, must not pass. At depth 5 the script leaves 3,582 of its 5,857 boxes open, among them every box around the exact negative value of Step 7. Second, the polynomial $g$ must equal the cross-multiplied difference of the posterior means at 300 random points, and the data must reach $s + f = h - 1$: $\mathrm{Beta}(5, 5)$ against $\mathrm{Beta}(0.49, 0.51)$ has ordered means and $D_2 < 0$, and the criterion must reject it. Third, in 300 random boxes, the worst corner must have machine 1's $\alpha$ and machine 2's $\beta$ at most, and the other two parameters at least, their values at all 8 vertices, and $D_h$ must move the right way as each corner parameter grows. Eight deliberate errors in the code each made one of these checks fail: three in $g$ or the range of data, and five in the corner.
 
-The route ends at $n = 11$, since one of its conditions fails at $n = 12$. Each horizon also costs more: $n = 9$ needed ten times the boxes of $n = 8$.
+The route cannot prove the conjecture past $n = 11$, since one of its conditions fails at $n = 12$, and $n = 10$ and $11$ are untested. Each horizon also costs more: $n = 9$ needed ten times the boxes of $n = 8$.
 
 ## What failed
 
@@ -423,7 +423,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
 | HM: tie mean never falls, gaps 1 to 3 | $h \le 20$, `large_n.py` | 250 cases | 0 |
 | Bad-branch conditions, $n = 8$ and 9 (Step 9, a proof) | every prior, exact rationals over boxes | 327 shapes, 139,208 boxes | 0 open |
-| Corner value bounds $D_h$ on its box (Step 9) | random boxes and points, $n = 8$ shapes, exact | 300 boxes | 0 |
+| Worst corner and Berry's criterion as coded (Step 9) | random boxes and points, exact; 8 code errors all caught | 300 boxes, 300 points | 0 |
 | Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |

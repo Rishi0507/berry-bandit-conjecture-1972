@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 7, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 9, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -100,7 +100,7 @@ The reduction runs through Lemma S: once machine 1 is ahead, giving machine 2 mo
 
 Step 8 extends the K_n route to every horizon. It proves the conjecture for all $n$ from two claims that held in every test but have no proof. HM says that when one machine has more than one observation's worth of extra data and is at least as good a first pull, it stays so with one pull fewer. The corner conditions are the inequalities that the HM step does not reach: 23 of the 326,492 conditions checked. The HM statement fails at small gaps, exactly at 1/10 and in floating point at 0.3. At gaps above 1, HM already implies the conjecture for priors whose concentrations differ by more than 1, so HM is the hard part. In 3,250 random cases up to $n = 20$, both claims held everywhere the argument uses them.
 
-Step 9 proves $n = 8$ and $n = 9$ with [`boxes.py`](boxes.py). It cuts the space of priors into boxes and settles each box in exact rational arithmetic. Either Berry's criterion holds at all 8 corners of the box, or the value of $D$ at the box's worst corner is at least 0, which bounds $D$ on the whole box. Boxes that fail split in 8. At $n = 9$ that took 126,908 boxes, with none left open. The route stops at $n = 11$, because one of its conditions fails at $n = 12$.
+Step 9 proves $n = 8$ and $n = 9$ with [`boxes.py`](boxes.py). It cuts the space of priors into boxes and settles each box in exact rational arithmetic. Either Berry's criterion holds at all 8 corners of the box, or the value of $D$ at the box's worst corner is at least 0, which bounds $D$ on the whole box. Boxes that fail split in 8. At $n = 9$ that took 126,908 boxes, with none left open. The route cannot go past $n = 11$, because one of its conditions fails at $n = 12$.
 
 ```mermaid
 flowchart LR
