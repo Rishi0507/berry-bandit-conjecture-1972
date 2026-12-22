@@ -7,7 +7,8 @@ Identity (Berry 1972): D_n(A, B) = E[max(D_{n-1}(A', B), 0)] - E[max(-D_{n-1}(A,
 where A' and B' are the beliefs after one pull of that machine.
 
 H1: max(D_n, 0) never decreases in s, for any means. With p1 >= q this is Lemma S, which gives the
-conjecture together with strict dominance: D_n > 0 when p1 > q and both have the same concentration.
+conjecture together with strict dominance (proven in PROOF.md, Step 4): D_n > 0 when p1 > q and both
+have the same concentration.
 H2*: where D_n > 0, T2 never increases in s. H1 at n - 1 and H2* at n give H1 at n.
 Lemma M, which asked D_n itself never to decrease in s when p1 >= q, is false: see boundary_test.
 
