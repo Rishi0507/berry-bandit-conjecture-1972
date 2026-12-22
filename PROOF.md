@@ -265,7 +265,7 @@ This argument also covers $n \le 4$ again, without the closed forms of Step 6. `
 
 **n = 7.** Now $|c| + |d| \le 6 - h$, one more outcome at each horizon than at $n = 6$. The new conditions:
 
-- $h = 4$ and $5$: $|c| + |d| \le 2$, covered as at $n = 5$.
+- $h = 4$: $|c| + |d| \le 2$, and $h = 5$: $|c| + |d| \le 1$. Both are covered as at $n = 5$.
 - $h = 3$: $|c| + |d| \le 3$. As at $n = 6$ with $h = 2$, only $c = 0$ with $d = (1, 2)$ stays open, now at horizon 3.
 - $h = 2$: $|c| + |d| \le 4$. With $c = (1, 0)$, $c^-$ is bad only when $p > 1/2$. The good $d$ of size 3 are then $(3, 0)$ and $(2, 1)$, and dominance covers both, since $b - a < 1$. With $c = 0$ and $|d| = 4$, the conjecture covers $b - a \ge 3$, and dominance covers $(4, 0)$ and $(3, 1)$. Every other split has $|d| \le |c| + 1$. That leaves $d = (2, 2)$ for $p \le 1/2$, and $d = (1, 3)$ for $p \le 1/4$ with $(1 - p)(b - a) < 2$, so $b - a < 8/3$.
 
@@ -273,9 +273,9 @@ So beyond $n = 6$ you need three inequalities. Take $X = A + d$ with mean $x$, a
 
 **$D_2(A + (2, 2), B^-) \ge 0$.** Here $x = \frac{pa + 2}{a + 4} \ge \frac{pa + 1}{a + 2} \ge y^+$, because the first inequality reduces to $a(1 - 2p) \ge 0$. So $D_2(X, Y) \ge x(x^+ - y) > 0$.
 
-**$D_2(A + (1, 3), B^-) \ge 0$.** Now $x = \frac{pa + 1}{a + 4}$, and $y^+$ can pass it, so you need $x x^+ \ge y y^+$ and a sharper bound on $y$. $y$ rises with $b$, so $b - a < 8/3$ gives $y < \frac{p(3a + 8)}{3a + 11}$. Together with the bound on $y^+$, $x x^+ \ge y y^+$ follows from
+**$D_2(A + (1, 3), B^-) \ge 0$.** Now $x = \frac{pa + 1}{a + 4}$, and $y^+$ can pass it, so you need $x x^+ \ge y y^+$ and a sharper bound on $y$. $y$ rises with $b$, so $b - a < 8/3$ gives $y < \frac{p(3a + 8)}{3a + 11}$. Together with the bound on $y^+$, $x x^+ \ge y y^+$ follows from $x x^+ \ge \frac{p(3a + 8)}{3a + 11} \cdot \frac{pa + 1}{a + 2}$. The left side minus the right side is $\frac{(pa + 1)\,\Phi(p)}{(a + 2)(a + 4)(a + 5)(3a + 11)}$, where
 
-$$\Phi(p) = (pa + 2)(3a + 11)(a + 2) - p(3a + 8)(a + 4)(a + 5) \ge 0.$$
+$$\Phi(p) = (pa + 2)(3a + 11)(a + 2) - p(3a + 8)(a + 4)(a + 5).$$
 
 $\Phi$ is linear in $p$ with slope $-(18a^2 + 110a + 160) < 0$, so $\Phi(p) \ge \Phi(1/4) = (6a^2 + 26a + 16)/4 > 0$.
 
@@ -295,9 +295,9 @@ $$D_3(X, Y) \ge x(x_2 - y) - y \, \frac{1 - 2p}{b + 2} \ge (1 - 2p)\left[\frac{2
 
 So $K_7 \ge 0$, and the conjecture holds at $n = 7$. $\square$
 
-`python invariants.py` checks this case in exact rational arithmetic on 300 cases, a fifth of them at $p = 1/4$, $1/3$ or $1/2$. For each case it lists every bad-branch condition that $n = 7$ needs and confirms that $h = 1$, the conjecture, dominance or one of the four open cases covers it: the case of $n = 6$ and the three above. Then it checks each step of the three proofs above, $K_7 \ge 0$ and $D_7 \ge 0$. Breaking any one of 14 checked formulas makes the check fail.
+`python invariants.py` checks this case in exact rational arithmetic on 303 cases. Of the 300 random ones, a fifth sit at $p = 1/4$, $1/3$ or $1/2$. The other three have $p \le 1/50$ and $b - a = 21/8$, where $y^+ \le x$ for $d = (1, 3)$, which no random case reaches. For each case the check lists every bad-branch condition that $n = 7$ needs and confirms that $h = 1$, the conjecture, dominance or one of the four open cases covers it: the case of $n = 6$ and the three above. Then it checks each step of the three proofs above, including the identity behind $\Phi$, and $K_7 \ge 0$ and $D_7 \ge 0$. Breaking any one of 18 checked formulas makes the check fail.
 
-**Beyond n = 7.** Each larger $n$ leaves more open cases, and the route breaks at $n = 12$. There it needs $D_3(A + (1, 7), B^-) \ge 0$ for $p \le 1/8$, and exact arithmetic gives $D_3 = -2.87 \times 10^{-4}$ at $p = 0.1249$, $a = 3.256$ and $b = 4.188$. So Lemma F, unrolled this way, cannot prove the conjecture past $n = 11$. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one other case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. Taking this route to every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
+**Beyond n = 7.** Each larger $n$ leaves more open cases. The first one we found to fail is at $n = 12$, where the route needs $D_3(A + (1, 7), B^-) \ge 0$ for $p \le 1/8$. Exact arithmetic gives $D_3 = -2.87 \times 10^{-4}$ at $p = 0.1249$, $a = 3.256$ and $b = 4.188$. So Lemma F, unrolled this way, cannot prove the conjecture past $n = 11$. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one other case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. Taking this route to every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
 
 ## What failed
 
@@ -322,7 +322,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | K_n | equal means, $s_1 \le s_2$, $n \le 30$ | 20,000 cases | 0 |
 | $n = 4$ proof, every step (Step 6) | equal means, exact rationals | 300 cases | 0 |
 | Lemma F and the $n = 6$ inequality (Step 7) | equal means, exact rationals, $h = 2, 3$ | 400 cases | 0 |
-| $n = 7$ proof, every step (Step 7) | equal means, exact rationals | 300 cases | 0 |
+| $n = 7$ proof (Step 7) | equal means, exact rationals | 303 cases | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
