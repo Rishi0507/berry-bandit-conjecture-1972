@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 6$ and all priors. The published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. We could not check Berry and Fristedt (1985). The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 6$ and all priors. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -62,7 +62,7 @@ Berry's dominance theorem (Berry 1972, Theorem 6.4, quoted as Theorem 2 in Zhang
 > **Identity** (Berry 1972). For $n \ge 2$,
 > $$D_n(A, B) = \mathrm{E}\left[\max\big(D_{n-1}(A', B), 0\big)\right] - \mathrm{E}\left[\max\big(-D_{n-1}(A, B'), 0\big)\right] = T_1 - T_2.$$
 
-Yu (2011b, equations 7 to 9) states this for general discount sequences and credits Berry (1972). Zhang and Wu (2023, equation 12) state it for the Bernoulli case. A short proof follows.
+Yu (2011b, equations 7 to 9) states this for general discount sequences and credits Berry (1972). Berry and Fristedt (1985, Lemma 4.2.1) and Zhang and Wu (2023, equation 12) state it for the Bernoulli case. A short proof follows.
 
 **Proof.** Pulling machine 1 first gives $Q_1(A, B) = p + \mathrm{E}\left[V_{n-1}(A', B)\right]$. For any $x$ and $y$, $\max(x, y) = y + \max(x - y, 0)$, so
 
@@ -117,13 +117,13 @@ Lemma D strengthens Berry's dominance theorem (his Theorem 6.4) to a strict ineq
 
 > **Theorem.** Berry's conjecture holds for $n \le 3$ and all real Beta priors.
 
-Zhang and Wu (2023, Theorems 6 and 7) prove the conjecture for $n \le a_1/b_1 + 1$, and Berry (1972) proves it for $a_1 \ge a_2$. Together they cover $n = 2$ only when $p \ge 1/2$ or $a_1 \ge a_2$, and $n = 3$ only when $p \ge 2/3$ or $a_1 \ge a_2$. We found no published proof for the other priors at $n = 3$. Berry's (1972) result that depends on $n$, his Theorem 8.2, needs $a_1/(s_1 + n - 1) \ge a_2/(s_2 + n - 1)$, which at equal means holds only when $s_1 = s_2$. We could not check Berry and Fristedt (1985).
+Zhang and Wu (2023, Theorems 6 and 7) prove the conjecture for $n \le a_1/b_1 + 1$, and Berry (1972) proves it for $a_1 \ge a_2$. Together they cover $n = 3$ only when $p \ge 2/3$ or $a_1 \ge a_2$. We found no published proof for the other priors at $n = 3$. Berry's (1972) result that depends on $n$, his Theorem 8.2, needs $a_1/(s_1 + n - 1) \ge a_2/(s_2 + n - 1)$, which at equal means holds only when $s_1 = s_2$. Berry and Fristedt (1985, Corollary 7.3.5) prove the same condition. The case $n = 2$ is older: Bradt, Johnson and Karlin (1956, Lemma 3.1) characterize the optimal first pull at $n = 2$ for any priors, as quoted in Berry and Fristedt (1985, Section 7.2).
 
 For a prior with mean $m$ and concentration $t$, write $m^+ = \frac{mt + 1}{t + 1}$, $m^- = \frac{mt}{t + 1}$, $m^{++} = \frac{mt + 2}{t + 2}$ and $m^{+-} = \frac{mt + 1}{t + 2}$ for its mean after a win, a loss, two wins, and a win then a loss. $m^+$ and $m^{++}$ fall as $t$ grows with $m$ fixed, because $\frac{mt + k}{t + k}$ moves toward $m$. Also $\mathrm{E}[\theta^2] = m \, m^+$.
 
 **n = 1.** $D_1 = p - q \ge 0$.
 
-**n = 2.** The identity gives $D_2 = p(p^+ - q)^+ + (1-p)(p^- - q)^+ - q(q^+ - p)^+ - (1-q)(q^- - p)^+$. With $p \ge q$, $p^+ > q$ and $q^- < p$, so $D_2 \ge p(p^+ - q) - q(q^+ - p)^+$. If $q^+ \le p$, this is positive. Otherwise $D_2 \ge p p^+ - q q^+ = \mathrm{E}[\theta_1^2] - \mathrm{E}[\theta_2^2]$. $\mathrm{E}[\theta^2] = \frac{m(mt + 1)}{t + 1}$ rises with $m$ and falls with $t$, so $p \ge q$ and $s_1 \le s_2$ make it nonnegative. $\square$
+**n = 2.** The identity gives $D_2 = p(p^+ - q)^+ + (1-p)(p^- - q)^+ - q(q^+ - p)^+ - (1-q)(q^- - p)^+$. With $p \ge q$, $p^+ > q$ and $q^- < p$, so $D_2 \ge p(p^+ - q) - q(q^+ - p)^+$. If $q^+ \le p$, this is positive. Otherwise $D_2 \ge p p^+ - q q^+ = \mathrm{E}[\theta_1^2] - \mathrm{E}[\theta_2^2]$. $\mathrm{E}[\theta^2] = \frac{m(mt + 1)}{t + 1}$ rises with $m$ and falls with $t$, so $p \ge q$ and $s_1 \le s_2$ make it nonnegative. The criterion of Bradt, Johnson and Karlin gives the same result, since $p \ge q$ and $\mathrm{E}[\theta_1^2] \ge \mathrm{E}[\theta_2^2]$ are enough for it. $\square$
 
 **n = 3.** Zhang and Wu's Theorem 3 reduces the conjecture to equal means. The reduction works one horizon at a time through Berry's Theorem 5.1, used as in Step 4. With $\theta = (p - q) s_2$, add $\theta$ pseudo-wins to machine 2, then remove $\theta$ pseudo-losses. Neither step raises $D_n$, and together they move $B$ to $\mathrm{Beta}(p s_2, (1 - p) s_2)$. So take $q = p$ and $s_1 \le s_2$.
 
@@ -164,7 +164,7 @@ The $n = 3$ proof above proves $K_3$, and Step 6 proves $K_4$. K_n has the same 
 
 > **Theorem.** Berry's conjecture holds for $n = 4$ and all real Beta priors.
 
-Published proofs cover $n = 4$ only when $p \ge 3/4$ or $a_1 \ge a_2$. We found no published proof for the other priors, and we could not check Berry and Fristedt (1985). By the K_n route of Step 5 and the case $n = 3$, you need only $K_4 \ge 0$ at equal means $p$ with $s_1 \le s_2$. Write $a = s_1$ and $b = s_2$. A string of signs on a mean lists outcomes in order, so $p^{+-}$ is machine 1's mean after a win and then a loss. Write $M(X, Y) = \max(D_2(X, Y), 0)$ and $N(X, Y) = \max(-D_2(X, Y), 0)$.
+Published proofs cover $n = 4$ only when $p \ge 3/4$ or $a_1 \ge a_2$. We found no published proof for the other priors. By the K_n route of Step 5 and the case $n = 3$, you need only $K_4 \ge 0$ at equal means $p$ with $s_1 \le s_2$. Write $a = s_1$ and $b = s_2$. A string of signs on a mean lists outcomes in order, so $p^{+-}$ is machine 1's mean after a win and then a loss. Write $M(X, Y) = \max(D_2(X, Y), 0)$ and $N(X, Y) = \max(-D_2(X, Y), 0)$.
 
 **Expansion.** The identity at $n = 3$, applied to both terms of $K_4 = D_3(A^+, B) + D_3(A, B^+)$, gives
 
@@ -309,6 +309,9 @@ Two claims are open, and either one would prove the conjecture: H2\* and K_n (St
 ## References
 
 - D. A. Berry (1972). A Bernoulli two-armed bandit. *Annals of Mathematical Statistics* 43, 871 to 897. https://projecteuclid.org/euclid.aoms/1177692553
+- D. A. Berry and B. Fristedt (1985). *Bandit Problems: Sequential Allocation of Experiments*. Chapman and Hall, London. https://doi.org/10.1007/978-94-015-3711-7
+- R. N. Bradt, S. M. Johnson and S. Karlin (1956). On sequential designs for maximizing the sum of $n$ observations. *Annals of Mathematical Statistics* 27, 1060 to 1074.
+- V. M. Joshi (1975). A conjecture of Berry regarding a Bernoulli two-armed bandit. *Annals of Statistics* 3, 189 to 202. https://doi.org/10.1214/aos/1176343007
 - J. Zhang and P. Wu (2023). On the conjecture of Berry regarding a Bernoulli two-armed bandit. *Mathematics* 11(3), 733. https://www.mdpi.com/2227-7390/11/3/733
 - Y. Yu (2011a). Prior ordering and monotonicity in Dirichlet bandits. https://arxiv.org/abs/1101.4903
 - Y. Yu (2011b). Structural properties of Bayesian bandits with exponential family distributions. https://arxiv.org/abs/1103.3089
