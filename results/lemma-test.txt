@@ -2,5 +2,8 @@ p1 >= q (lemma applies)      sequences  395, decreasing    0, worst step -2.665e
 p1 < q (lemma not claimed)   sequences  365, decreasing  184, worst step -2.528e-03
 V_n vs s (Yu 2011)           sequences  760, rising    0
 identity D = T1 - T2         states    300, largest error 4.7e-15
-H1 (any means)               sequences  270, decreasing    0
+H1 (p1 < q, D > 0 somewhere) sequences   20, decreasing    0
 H2 (p1 >= q)                 sequences  140, increasing    0
+GM (random, p1 >= q)         sequences 2000, decreasing    0
+T2 loss term, where nonzero  sequences   38, increasing   38
+H1 (random, p1 < q)          sequences  531, decreasing    0

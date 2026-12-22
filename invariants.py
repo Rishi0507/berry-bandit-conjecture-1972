@@ -12,6 +12,9 @@ where A' and B' are the beliefs after one pull of that machine. The lemma follow
 H1: max(D_n, 0) never decreases in s, for any means, and
 H2: T2 never increases in s when p1 >= q.
 
+Wider candidate GM: if p1 >= q and machine 2 is Beta(c1 + q s, c2 + (1 - q) s) with an offset (c1, c2)
+of mean at least q, then D_n never decreases in s. Lemma M is the offset (0, 0).
+
 Known companion fact, checked here as a test of the solver: with the mean fixed, the total value
 V_n = max(Q1, Q2) never rises as s grows (Yu 2011, result (ii), https://arxiv.org/abs/1101.4903).
 """
@@ -50,21 +53,48 @@ def identity_test(states):
 
 
 def split_test(priors, means, horizons, concentrations):
-    """Count sequences where H1 fails (any means) and where H2 fails (p1 >= q)."""
+    """Count H1 failures where H1 is new (p1 < q and D > 0 somewhere), and H2 failures (p1 >= q)."""
     h1 = [0, 0]
     h2 = [0, 0]
     for a1, b1 in priors:
         p1 = a1 / (a1 + b1)
         for q in means:
             for n in horizons:
-                d = np.diff([max(advantage(n, a1, b1, q * s, (1 - q) * s), 0) for s in concentrations])
-                h1[0] += 1
-                h1[1] += d.min() < -STEP_TOL
+                d = [max(advantage(n, a1, b1, q * s, (1 - q) * s), 0) for s in concentrations]
+                if q > p1 and max(d) > STEP_TOL:
+                    h1[0] += 1
+                    h1[1] += np.diff(d).min() < -STEP_TOL
                 if q <= p1 and n >= 2:
                     t2 = np.diff([split(n, a1, b1, q * s, (1 - q) * s)[1] for s in concentrations])
                     h2[0] += 1
                     h2[1] += t2.max() > STEP_TOL
     return h1, h2
+
+
+def random_test(count, seed):
+    """Random sequences: GM failures (p1 >= q), the loss term of T2 where it is nonzero (p1 >= q),
+    and H1 failures where H1 is new (q a little above p1, D > 0 somewhere)."""
+    rng = np.random.default_rng(seed)
+    concentrations = np.arange(1, 65) / 4
+    gm_fails = loss_nonzero = loss_rises = h1_nontrivial = h1_fails = 0
+    for _ in range(count):
+        a1, b1 = rng.uniform(0.2, 8, 2)
+        q = a1 / (a1 + b1) * rng.uniform(0.3, 1)
+        n = int(rng.integers(2, 20))
+        c1 = rng.uniform(0, 3)
+        c2 = rng.uniform(0, 1) * c1 * (1 - q) / q  # offset mean c1 / (c1 + c2) >= q
+        d = [advantage(n, a1, b1, c1 + q * s, c2 + (1 - q) * s) for s in concentrations]
+        gm_fails += np.diff(d).min() < -STEP_TOL
+        loss = [max(-advantage(n - 1, a1, b1, q * s, (1 - q) * s + 1), 0) for s in concentrations]
+        if max(loss) > STEP_TOL:
+            loss_nonzero += 1
+            loss_rises += np.diff(loss).max() > STEP_TOL
+        q = min(a1 / (a1 + b1) + rng.uniform(0.002, 0.15), 0.98)
+        pos = [max(advantage(n, a1, b1, q * s, (1 - q) * s), 0) for s in concentrations]
+        if max(pos) > STEP_TOL:
+            h1_nontrivial += 1
+            h1_fails += np.diff(pos).min() < -STEP_TOL
+    return gm_fails, loss_nonzero, loss_rises, h1_nontrivial, h1_fails
 
 
 def value_test(priors, means, horizons, concentrations):
@@ -111,5 +141,9 @@ if __name__ == "__main__":
     small = dict(grid, priors=grid["priors"][:6], means=np.round(np.arange(0.1, 0.91, 0.1), 10),
                  horizons=(2, 3, 5, 10, 20))
     (n1, f1), (n2, f2) = split_test(**small)
-    print(f"{'H1 (any means)':28s} sequences {n1:4d}, decreasing {f1:4d}")
+    print(f"{'H1 (p1 < q, D > 0 somewhere)':28s} sequences {n1:4d}, decreasing {f1:4d}")
     print(f"{'H2 (p1 >= q)':28s} sequences {n2:4d}, increasing {f2:4d}")
+    gm_fails, loss_nonzero, loss_rises, h1_nontrivial, h1_fails = random_test(2000, seed=2)
+    print(f"{'GM (random, p1 >= q)':28s} sequences 2000, decreasing {gm_fails:4d}")
+    print(f"{'T2 loss term, where nonzero':28s} sequences {loss_nonzero:4d}, increasing {loss_rises:4d}")
+    print(f"{'H1 (random, p1 < q)':28s} sequences {h1_nontrivial:4d}, decreasing {h1_fails:4d}")
