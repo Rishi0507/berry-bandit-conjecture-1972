@@ -420,11 +420,11 @@ The proof uses Lemma 2 of Step 9 and one more closed-form lemma at horizon 3. As
 
 > **Lemma 3.** If $Z$ has mean $z \ge p$ and at most $b + 2$ data, one more than $B^-$, then $D_3(Z, B^-) > 0$.
 
-*Proof.* Lowering $z$ with $s_Z$ fixed lowers machine 1's $\alpha$ and raises its $\beta$, which lowers $D_3$ (Theorem 4.3.6). So take $z = p$ and $Z = \mathrm{Beta}(ps, (1 - p)s)$ with $s \le b + 2$. Write $W = B^-$, and $w = pb/(b + 1)$, $w^+ = (pb + 1)/(b + 2)$ and $z^+ = (ps + 1)/(s + 1)$ for the means of $W$, $W^+$ and $Z^+$. The identity of Step 2 gives
+*Proof.* Lowering $z$ with $s_Z$ fixed lowers machine 1's $\alpha$ and raises its $\beta$, which lowers $D_3$ (Berry and Fristedt 1985, Theorem 4.3.6). So take $z = p$ and $Z = \mathrm{Beta}(ps, (1 - p)s)$ with $s \le b + 2$. Write $W = B^-$, and $w = pb/(b + 1)$, $w^+ = (pb + 1)/(b + 2)$ and $z^+ = (ps + 1)/(s + 1)$ for the means of $W$, $W^+$ and $Z^+$. The identity of Step 2, with $M_2 = \max(D_2, 0)$ and $N_2 = \max(-D_2, 0)$, gives
 
 $$D_3(Z, W) = p\,M_2(Z^+, W) + (1 - p)\,M_2(Z^-, W) - w\,N_2(Z, W^+) - (1 - w)\,N_2(Z, W^-).$$
 
-$W^-$ is $B$ after two losses, with mean $w^- = pb/(b + 2)$. The proof of Lemma 2 gives $D_2(Z, W^-) \ge 2p/(b + 2) - w^-(1 - 3p)^+/(b + 3) > 0$, so the last term vanishes. It also gives $D_2(Z^+, W) \ge z^+ - w - w(w^+ - z^+)^+$.
+$W^-$ is $B$ after two losses. Since $W = \mathrm{Beta}(w(b + 1), (1 - w)(b + 1))$ and $z = p > w$, Lemma 2 with $w$ for $p$ and $b + 1$ for $b$ gives $D_2(Z, W^-) > 0$, so the last term vanishes. The proof of Lemma 2 with $Z^+$ for $Z$ gives $D_2(Z^+, W) \ge z^+ - w - w(w^+ - z^+)^+$.
 
 If $p \ge 1/2$, then $w^+ \le p$, and $W^+$ has $b + 2 \ge s$ data, so the case $n = 2$ of Step 5 gives $D_2(Z, W^+) \ge 0$. Then $D_3 \ge p\,D_2(Z^+, W) > 0$ by Lemma 2.
 
@@ -436,13 +436,13 @@ The term in $Z^-$ is at least 0. Dropping it,
 
 $$D_3 \ge S = p\big(z^+ - w - w(w^+ - z^+)^+\big) - w\Big(\frac{E}{b + 3} - p(z^+ - w^+)^+\Big)^+.$$
 
-$S$ rises with $z^+$, and $z^+$ falls as $s$ grows, so take $s = b + 2$. There $z^+ - w = (b + 1 + 2p)/((b + 1)(b + 3))$ and $z^+ - w^+ = (p(b + 4) - 1)/((b + 2)(b + 3))$. If the last bracket is negative, then $z^+ > w^+$ and $S = p(z^+ - w) > 0$. Otherwise $S = p(z^+ - w) + pw(z^+ - w^+) - wE/(b + 3)$, whichever of $z^+$ and $w^+$ is larger. With $w = pb/(b + 1)$ this gives
+$S$ rises with $z^+$, and $z^+$ falls as $s$ grows, so take $s = b + 2$. There $z^+ - w = (b + 1 + 2p)/((b + 1)(b + 3))$ and $z^+ - w^+ = (p(b + 4) - 1)/((b + 2)(b + 3))$. The last bracket is positive there. Times $(b + 2)(b + 3)$ it equals $E(b + 2)$ if $z^+ \le w^+$, and otherwise $(1 - 2p - p^2)b + 3 - 5p - 4p^2$ for $p < 1/3$ and $2(1 - 2p)(pb + p + 1)$ for $1/3 \le p < 1/2$. So $S = p(z^+ - w) + pw(z^+ - w^+) - wE/(b + 3)$, whichever of $z^+$ and $w^+$ is larger. With $w = pb/(b + 1)$ this gives
 
 $$\frac{(b + 1)(b + 2)(b + 3)}{p}\,S = \begin{cases} p^2 b^2 + 4p^2 b + 2p b^2 + 7pb + 4p + 2, & p < 1/3, \\ (1 - 2p + 4p^2)\,b^2 + (1 + 2p)^2\,b + 2 + 4p, & 1/3 \le p < 1/2. \end{cases}$$
 
 Both are positive. $\square$
 
-The bound on the data is sharp: at $p = 3/200$ and $b = 19/4$, $D_3(Z, B^-)$ is $+1.6 \times 10^{-4}$ when $Z$ has one more datum than $B^-$ and $-5.9 \times 10^{-5}$ when it has two, in exact arithmetic. `python invariants.py` checks Lemma 3 in exact rationals on 3,000 random cases: the sign of $D_3$, the bound $D_3 \ge S$ and both polynomials.
+The bound on the data is sharp: at $p = 3/200$ and $b = 19/4$, with $Z = \mathrm{Beta}(ps, (1 - p)s)$, $D_3(Z, B^-)$ is $+1.6 \times 10^{-4}$ when $Z$ has one more datum than $B^-$ and $-5.9 \times 10^{-5}$ when it has two, in exact arithmetic. `python invariants.py` checks Lemma 3 in exact rationals on 3,000 random cases: the sign of $D_3$, the bound $D_3 \ge S$, and at $s = b + 2$ the sign of the last bracket and both polynomials. It also requires $D_3 < 0$ at the sharpness point with two extra data. Three deliberate errors each made the check fail: a wrong coefficient in a polynomial, the sharpness point moved to one extra datum, and $S$ without its term $w(w^+ - z^+)^+$.
 
 *Proof of the theorem.* Induction on $n$. For $n \le 6$ the condition reads $s_2 \ge s_1$, which Steps 5 to 7 cover. Take $n \ge 7$, assume the theorem below $n$, and take priors with $p \ge q$ and $s_2 - s_1 \ge n - 6$, which is positive. Step 5 moves machine 2 to mean $p$ without changing $s_2$, so take equal means, with $a = s_1$, $b = s_2$ and $b - a \ge n - 6$. The K_n route of Step 5 then needs three facts.
 
@@ -482,7 +482,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | $n = 4$ proof, every step (Step 6) | equal means, exact rationals | 300 cases | 0 |
 | Lemma F and the $n = 6$ inequality (Step 7) | equal means, exact rationals, $h = 2, 3$ | 400 cases | 0 |
 | $n = 7$ proof (Step 7) | equal means, exact rationals | 303 cases | 0 |
-| Lemma 3, every step (Step 10) | random priors, exact rationals; 3 planted code errors all caught | 3,000 cases | 0 |
+| Lemma 3 (Step 10): sign of $D_3$, bound $S$, last bracket, both polynomials | random priors, exact rationals; 3 planted code errors all caught | 3,000 cases | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |

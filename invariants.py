@@ -390,9 +390,9 @@ def horizon_seven_check(count, seed):
 
 def lemma_three_check(count, seed):
     """Exact rational check of Lemma 3 (PROOF.md, Step 10): D_3(Z, B-) > 0 when Z has mean z >= p and at most
-    b + 2 data. At z = p < 1/2 it also checks D_3 >= S, the bound in the proof, and at b + 2 data the two
-    polynomials. With two extra data the lemma fails at p = 3/200, b = 19/4, and the check asks for that too.
-    Returns the number of failed checks."""
+    b + 2 data. At z = p < 1/2 it also checks D_3 >= S, the bound in the proof, and at b + 2 data that the last
+    bracket is positive and the two polynomials. With two extra data the lemma fails at p = 3/200, b = 19/4, and
+    the check asks for that too. Returns the number of failed checks."""
     from fractions import Fraction as F
     from test_berry import exact_q
 
@@ -412,10 +412,10 @@ def lemma_three_check(count, seed):
         bracket = (wp * (2 - 3 * p) + (1 - wp) * pos(1 - 3 * p)) / (b + 3) - p * pos(zp - wp)
         bound = p * (zp - w - w * pos(wp - zp)) - w * pos(bracket)
         fails += not q1 - q2 >= bound > 0
-        if s == b + 2 and bracket > 0:
+        if s == b + 2:
             poly = (p * p * b * b + 4 * p * p * b + 2 * p * b * b + 7 * p * b + 4 * p + 2 if p < F(1, 3)
                     else (1 - 2 * p + 4 * p * p) * b * b + (1 + 2 * p) ** 2 * b + 2 + 4 * p)
-            fails += bound * (b + 1) * (b + 2) * (b + 3) / p != poly
+            fails += bracket <= 0 or bound * (b + 1) * (b + 2) * (b + 3) / p != poly
     return fails
 
 
