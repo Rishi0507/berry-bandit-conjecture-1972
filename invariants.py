@@ -127,6 +127,27 @@ def h2_test(count, seed):
     return nontrivial, h1_fails, h2_fails, win_rises, points, loss_points
 
 
+def win_test(count, seed):
+    """Win term W(s) = max(-D_{n-1}(A, B_s^+), 0) with no condition on D_n, half the priors in the
+    small-mean corner where Lemma M fails. Returns {q <= p1: [sequences, sequences where W rises]}."""
+    rng = np.random.default_rng(seed)
+    concentrations = np.arange(1, 201) / 20
+    sides = {True: [0, 0], False: [0, 0]}
+    for _ in range(count):
+        if rng.random() < 0.5:
+            a1, b1 = rng.uniform(0.1, 1.5), rng.uniform(3, 15)
+        else:
+            a1, b1 = rng.uniform(0.2, 8, 2)
+        p1 = a1 / (a1 + b1)
+        q = min(max(p1 * rng.uniform(0.85, 1.18), 0.002), 0.998)
+        n = int(rng.integers(2, 15))
+        w = [max(-advantage(n - 1, a1, b1, q * s + 1, (1 - q) * s), 0) for s in concentrations]
+        row = sides[bool(q <= p1)]
+        row[0] += 1
+        row[1] += np.diff(w).max() > STEP_TOL
+    return sides
+
+
 def dominance_test(count, seed):
     """Smallest D_n / (p1 - q) with equal concentrations and p1 > q (strict dominance asks > 0)."""
     rng = np.random.default_rng(seed)
@@ -161,6 +182,9 @@ if __name__ == "__main__":
     print(f"{'H2*, same sequences':32s} sequences {nontrivial:5d}, T2 rising where D > 0 {h2_fails:5d}")
     print(f"{'  win term alone':32s} sequences {nontrivial:5d}, rising where D > 0 {win_rises:5d}")
     print(f"{'  loss term positive':32s} at {loss_points} of {points} points where D > 0")
+    for side, (count, rises) in win_test(6000, seed=7).items():
+        label = "win term, q <= p1" if side else "win term, q > p1"
+        print(f"{label:32s} sequences {count:5d}, rising {rises:5d}")
     print(f"{'strict dominance':32s} cases      3000, smallest D_n / (p1 - q) {dominance_test(3000, seed=6):.3f}")
     count, rises = value_test(**grid)
     print(f"{'V_n vs s (Yu 2011)':32s} sequences {count:5d}, rising {rises:5d}")

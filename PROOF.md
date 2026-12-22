@@ -128,6 +128,8 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | H1 | $q$ just below $p$, $s$ step 0.05 up to 16 | 3,000 | 0 |
 | H1 | means within 25%, either order, $D > 0$ somewhere | 1,719 | 0 |
 | H2\* | the same 1,719 sequences | 1,719 | 0 |
+| Lemma W, $q \le p$ | no condition on $D$, half in the small-mean corner | 2,724 | 0 |
+| Same with $q > p$ (not claimed) | as above | 3,276 | 14 |
 | Win term $W$ alone never rises where $D > 0$ | the same 1,719 sequences | 1,719 | 0 |
 | Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
@@ -138,10 +140,11 @@ The identity matched the solver at 300 random states, with a largest error of $4
 
 ## What is open
 
-H2\* is the one open step. You need machine 1's lead to cap how fast $T_2$ can grow. Four facts may help.
+H2\* is the one open step. You need machine 1's lead to cap how fast $T_2$ can grow. Five facts may help.
 
 - H2 holds at $n = 2$ for any means, so H2\* does too. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
 - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. So H2\* comes close to a claim about $W$ alone, and the rare points with $L > 0$ need their own argument.
+- A candidate for the claim about $W$, **Lemma W**: if $q \le p$, then $W(s)$ never rises as $s$ grows, with no condition on $D_n$. It held in 2,724 test sequences, half of them in the small-mean corner where Lemma M fails. With $q > p$ it rose in 14 of 3,276, so H2\* for $q > p$ needs the condition $D_n > 0$.
 - $B_s^+$ and $B_s^-$ have the same concentration and differ by one pseudo-loss turned into a pseudo-win, so Zhang and Wu's Lemma 1 gives $D_{n-1}(A, B_s^+) \le D_{n-1}(A, B_s^-)$. Whenever $L > 0$, $W \ge L > 0$.
 - As $s$ grows, $B_s^+$ drifts toward lower means and $B_s^-$ toward higher means, and the drifts cancel on average: $q \, \frac{d m^+}{ds} + (1-q) \frac{d m^-}{ds} = 0$, where $m^\pm$ are their means. This is the martingale property of the posterior mean.
 

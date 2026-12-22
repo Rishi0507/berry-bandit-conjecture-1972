@@ -9,6 +9,8 @@ H1, means within 25%             sequences  1719, decreasing     0
 H2*, same sequences              sequences  1719, T2 rising where D > 0     0
   win term alone                 sequences  1719, rising where D > 0     0
   loss term positive             at 364 of 105486 points where D > 0
+win term, q <= p1                sequences  2724, rising     0
+win term, q > p1                 sequences  3276, rising    14
 strict dominance                 cases      3000, smallest D_n / (p1 - q) 0.144
 V_n vs s (Yu 2011)               sequences   760, rising     0
 identity D = T1 - T2             states      300, largest error 4.7e-15
