@@ -1,0 +1,2 @@
+deep 300 0.5 0.5 0.5 0.5: 86,362,219 cases (7,932,986 with n > a1*b1 + 1), 0 violations, smallest margin 4.452e-07 at n=3, Beta(0.5,148.5) vs Beta(0.5,149.5)
+time 4.5 s
