@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 4, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 6, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -90,7 +90,7 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 4$ and all priors. Published proofs cover $n = 3$ only when $p \ge 2/3$ and $n = 4$ only when $p \ge 3/4$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. The $n = 2$ case is short and likely known.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 6$ and all priors. The published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors, but we could not check Berry (1972) or Berry and Fristedt (1985). The $n = 2$ case is short and likely known.
 
 For longer horizons, PROOF.md reduces the conjecture to either of two claims, H2\* and K_n. Both pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
@@ -102,7 +102,7 @@ flowchart LR
     H["H2*<br/>tested, unproven"] --> S
     S --> C["Conjecture"]
     D["Strict dominance<br/>proven"] --> C
-    K["K_n<br/>proven for n ≤ 4,<br/>open beyond"] --> C
+    K["K_n<br/>proven for n ≤ 6,<br/>open beyond"] --> C
 ```
 
 ## Run it

@@ -254,6 +254,88 @@ def horizon_four_check(count, seed):
     return count, fails
 
 
+def offset_family_check(count, seed):
+    """Exact rational check of Lemma F (PROOF.md, Step 7) at h = 2 and 3, and of the extra horizon-2
+    inequality behind n = 6. Equal means p, s1 = a <= b = s2, random good offsets c and d.
+    Returns the number of cases and of failed checks."""
+    from fractions import Fraction as F
+    from test_berry import exact_q
+
+    pos = lambda v: max(v, 0)
+    rng = np.random.default_rng(seed)
+    fails = 0
+    for i in range(count):
+        p = F(int(rng.integers(1, 100)), 100)
+        a = F(int(rng.integers(1, 241)), 40)
+        b = a + F(int(rng.integers(0, 241)), 40)
+        h = 2 + i % 2
+        good = lambda o: o[0] >= p * (o[0] + o[1])
+        pick = lambda: next(o for o in iter(lambda: (int(rng.integers(0, 4)), int(rng.integers(0, 4))), None) if good(o))
+        c, d = pick(), pick()
+        A = lambda o: (p * a + o[0], (1 - p) * a + o[1])
+        B = lambda o: (p * b + o[0], (1 - p) * b + o[1])
+        win = lambda o: (o[0] + 1, o[1])
+        loss = lambda o: (o[0], o[1] + 1)
+
+        def D(n, u, v):  # D_n(A + u, B + v)
+            q1, q2 = exact_q(n, *A(u), *B(v))
+            return q1 - q2
+
+        M = lambda u, v: pos(D(h - 1, u, v))
+        N = lambda u, v: pos(-D(h - 1, u, v))
+        mean = lambda base, o: (p * base + o[0]) / (base + o[0] + o[1])
+        Fh = lambda n, u, v: D(n, u, v) + D(n, v, u)
+        total = 0
+        for u, v in ((c, d), (d, c)):
+            x, y = mean(a, u), mean(b, u)
+            fails += x - y != (b - a) * (u[0] - p * (u[0] + u[1])) / ((a + u[0] + u[1]) * (b + u[0] + u[1]))
+            branch = x * M(win(u), v) + (1 - x) * M(loss(u), v) - y * N(v, win(u)) - (1 - y) * N(v, loss(u))
+            t1 = M(win(u), v) - N(v, win(u))
+            t2 = M(win(u), v) - N(v, loss(u))
+            t3 = M(loss(u), v) - N(v, loss(u))
+            fails += branch != y * t1 + (x - y) * t2 + (1 - x) * t3
+            fails += Fh(h - 1, win(u), v) < 0 or Fh(h - 1, u, v) < 0
+            fails += D(h - 1, win(u), v) < D(h - 1, u, v) or D(h - 1, v, loss(u)) < D(h - 1, v, u)
+            fails += Fh(h - 1, loss(u), v) < 0 if good(loss(u)) else D(h - 1, v, loss(u)) < 0
+            fails += t1 < 0 or t2 < 0 or t3 < 0
+            total += branch
+        fails += total != Fh(h, c, d) or total < 0
+        if p <= F(1, 3):  # n = 6: D_2(A + (1, 2), B-) >= 0 through second moments
+            x, xp = (p * a + 1) / (a + 3), (p * a + 2) / (a + 4)
+            y, yp = p * b / (b + 1), (p * b + 1) / (b + 2)
+            fails += D(2, (1, 2), (0, 1)) < 0 or x * xp < p * (p * a + 1) / (a + 2) or p * (p * a + 1) / (a + 2) <= y * yp
+            fails += (p * a + 2) * (a + 2) - p * (a + 3) * (a + 4) != (2 - 5 * p) * a + 4 - 12 * p
+    return count, fails
+
+
+def offset_family_test(count, seed):
+    """Float test of the offset family at equal means, h < 13, offsets with at most 6 outcomes.
+    Returns (good pairs, F < 0 among them, gap cases where D(A+d, B+c-) < 0 with c, d good and c- bad,
+    F(c-, d) < 0 among the gap cases)."""
+    rng = np.random.default_rng(seed)
+    offs = [(k, j) for k in range(7) for j in range(7) if k + j <= 6]
+    pairs = negative = gaps = gap_negative = 0
+    for _ in range(count):
+        p, a = rng.uniform(0.01, 0.99), rng.exponential(2)
+        b = a + rng.exponential(2)
+        h = int(rng.integers(2, 13))
+        c, d = offs[rng.integers(len(offs))], offs[rng.integers(len(offs))]
+        good = lambda o: o[0] >= p * (o[0] + o[1]) - 1e-12
+        if not (good(c) and good(d)):
+            continue
+        A = lambda o: (p * a + o[0], (1 - p) * a + o[1])
+        B = lambda o: (p * b + o[0], (1 - p) * b + o[1])
+        pairs += 1
+        negative += advantage(h, *A(c), *B(d)) + advantage(h, *A(d), *B(c)) < -STEP_TOL
+        e = (c[0], c[1] + 1)
+        if not good(e):
+            v = advantage(h, *A(d), *B(e))
+            if v < -STEP_TOL:
+                gaps += 1
+                gap_negative += advantage(h, *A(e), *B(d)) + v < -STEP_TOL
+    return pairs, negative, gaps, gap_negative
+
+
 def dominance_test(count, seed):
     """Smallest D_n / (p1 - q) with equal concentrations and p1 > q (strict dominance asks > 0)."""
     rng = np.random.default_rng(seed)
@@ -297,6 +379,11 @@ if __name__ == "__main__":
     print(f"{'n <= 3 proof, exact check':32s} cases      {count:4d}, mismatches {mismatches:5d}")
     count, fails = horizon_four_check(300, seed=10)
     print(f"{'n = 4 proof, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
+    count, fails = offset_family_check(400, seed=11)
+    print(f"{'Lemma F and n = 6, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
+    pairs, negative, gaps, gap_negative = offset_family_test(60000, seed=12)
+    print(f"{'F(c, d), good offsets, h < 13':32s} pairs   {pairs:6d}, negative {negative:5d}")
+    print(f"{'gap D(A+d, B+c-) < 0':32s} cases   {gaps:6d}, F(c-, d) < 0 in {gap_negative:5d}")
     print(f"{'strict dominance':32s} cases      3000, smallest D_n / (p1 - q) {dominance_test(3000, seed=6):.3f}")
     count, rises = value_test(**grid)
     print(f"{'V_n vs s (Yu 2011)':32s} sequences {count:5d}, rising {rises:5d}")
