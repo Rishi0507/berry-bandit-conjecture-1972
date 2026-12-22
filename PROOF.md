@@ -307,6 +307,8 @@ So $K_7 \ge 0$, and the conjecture holds at $n = 7$. $\square$
 
 **Splitting $T_2$.** Write $T_2 = q\,W + (1-q)\,L$, where $W = \max(-D_{n-1}(A, B_s^+), 0)$ follows a win of machine 2 and $L = \max(-D_{n-1}(A, B_s^-), 0)$ a loss. With $p \ge q$, $L$ rose with $s$ in all 38 test sequences where it was nonzero (`invariants.py` at commit 9e8a03a; those sequences did not require $D_n > 0$). $L$ can also rise where $D_n > 0$. At $n = 2$, $A = \mathrm{Beta}(1, 1)$ and $q = 0.54$, exact arithmetic gives $D_2 = 0.023333$ at both $s = 20$ and $s = 21$, while $L$ rises from 0.014286 to 0.015455 and $T_2$ stays at exactly $1/25$. So the two terms cannot be bounded one at a time.
 
+**Horizon monotonicity.** Fix machine 1 and give machine 2 at least as much data, $s_2 \ge s_1$. Let $\mu_h$ be the mean of machine 2 at which $D_h = 0$. $D_h$ falls as machine 2's mean rises (Berry and Fristedt 1985, Theorem 4.3.6), so $\mu_h$ is well defined, and $\mu_1$ is machine 1's mean. If $\mu_h$ never fell as $h$ grew, the conjecture would follow at once. It can fall. Take machine 1 as $\mathrm{Beta}(155583/400000,\ 434417/400000)$, with mean 0.2637 and $s_1 = 1.475$, and machine 2 with $s_2 = s_1 + 1/10$ and mean $120915/440228 \approx 0.27466$. Exact arithmetic gives $D_{15} = -1.21 \times 10^{-4}$, $D_{16} = 3.56 \times 10^{-5}$, $D_{17} = -3.02 \times 10^{-5}$ and $D_{18} = 5.36 \times 10^{-5}$. As the horizon runs from 15 to 18, the first pull goes to machine 2, 1, 2 and 1, and $\mu_{17} < \mu_{16}$. A one-off bisection search on the mean, not in `invariants.py`, found drops of up to $1.1 \times 10^{-4}$, all at gaps $s_2 - s_1 \le 0.25$. At gaps from 0.3 to 1.5 it found none in about 4,700 cases at horizons up to 40. Each drop spans about $10^{-4}$ in the mean, so random samples of the mean rarely land in one.
+
 ## Evidence
 
 From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-test.txt). Each sequence fixes $A$, $q$ and $n$ and runs $s$ over a grid. A step smaller than $10^{-12}$ counts as rounding.
@@ -327,6 +329,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
+| Tie mean $\mu_h$ never falls as $h$ grows (false) | $s_2 = s_1 + 1/10$, exact rationals | 1 case | 1 |
 | $V_n$ never rises in $s$ (Yu 2011a, a theorem) | coarse grid | 760 | 0 |
 
 The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30, and concentrations at or below 20 except in the K_n and offset-family tests, where machine 2's can be larger. A claim that holds there could still fail elsewhere, as Lemma M did.
