@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 6$ and all priors. Published proofs cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 6$ and all priors. The published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors, but we could not check Berry (1972) or Berry and Fristedt (1985). The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -263,7 +263,7 @@ So $K_6 \ge 0$, and the conjecture holds at $n = 6$. $\square$
 
 This argument also covers $n \le 4$ again, without the closed forms of Step 6. `python invariants.py` checks Lemma F at $h = 2$ and $3$ in exact rational arithmetic on 400 cases. The check covers the split into $\Sigma_c$ and $\Sigma_d$, the regrouping, the formula for $x_c - y_c$, both monotonicity steps, and the $n = 6$ inequality. Breaking any one of five checked formulas makes the check fail.
 
-**Beyond n = 6.** At $n = 7$ the same count leaves three more conditions: $D_2(A + d, B^-) \ge 0$ for $d = (2, 2)$ and $(1, 3)$, and $D_3(A + (1, 2), B^-) \ge 0$. The bad-branch condition does fail for long horizons. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. A proof for every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
+**Beyond n = 6.** At $n = 7$ the same count leaves three more conditions: $D_2(A + d, B^-) \ge 0$ for $d = (2, 2)$ and $(1, 3)$, and $D_3(A + (1, 2), B^-) \ge 0$. The bad-branch condition does fail for long horizons. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. Taking this route to every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
 
 ## What failed
 
@@ -294,7 +294,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
 | $V_n$ never rises in $s$ (Yu 2011a, a theorem) | coarse grid | 760 | 0 |
 
-The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30, and concentrations at or below 20 except in the K_n test, where machine 2's can be larger. A claim that holds there could still fail elsewhere, as Lemma M did.
+The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30, and concentrations at or below 20 except in the K_n and offset-family tests, where machine 2's can be larger. A claim that holds there could still fail elsewhere, as Lemma M did.
 
 ## What is open
 
