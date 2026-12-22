@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture and an unfinished attempt at a proof. The search checked about 2.1 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture and an unfinished attempt at a proof. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -48,7 +48,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | Grid, whole numbers | `grid 100` | 491,812,634 | 189,797,004 | 0 | 14.5 s |
 | Grid, quarters | `grid 30 0.25,0.5,0.75,1` | 287,782,673 | 75,071,756 | 0 | 10.2 s |
-| Grid, tenths | `grid 30 0.1,0.3,0.6,1` | 286,569,947 | 73,336,887 | 0 | 10.2 s |
+| Grid, tenths | `grid 30 0.1,0.3,0.6,1` | 286,760,826 | 73,293,889 | 0 | 9.5 s |
 | Deep, whole numbers | `deep 500` | 660,248,825 | 308,509,700 | 0 | 27.5 s |
 | Deep, whole numbers | `deep 400` | 271,390,281 | 125,164,065 | 0 | 12.2 s |
 | Deep, halves | `deep 300 0.5 0.5 0.5 0.5` | 86,362,219 | 38,415,489 | 0 | 4.6 s |
@@ -120,7 +120,7 @@ python invariants.py             # numerical tests behind PROOF.md
 
 ## Limits
 
-- The search uses floating point with a tolerance of $10^{-9}$. A difference smaller than that counts as a tie. The tenths grid records a smallest margin of -1.110e-16, which is rounding.
+- The search uses floating point with a tolerance of $10^{-9}$. A difference smaller than that counts as a tie. The tenths grid records a smallest margin of -2.220e-16, which is rounding.
 - A search can disprove the conjecture, but it cannot prove it.
 - The grids and horizons are finite. A counterexample could sit beyond them.
 
