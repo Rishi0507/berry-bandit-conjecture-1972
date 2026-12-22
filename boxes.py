@@ -1,4 +1,4 @@
-"""Exact proof of the bad-branch conditions of PROOF.md Step 7 at horizon n. Run: python boxes.py [n ...]
+"""Computer proof of the bad-branch conditions of PROOF.md Step 7 at horizon n. Run: python boxes.py [n ...]
 
 Lemma F, unrolled from K_n, needs D_h(A + d, B + e) >= 0 for 2 <= h <= n - 2, good offsets c and d,
 e = c- bad, and |c| + |d| <= n - 1 - h. Equal means p, A = Beta(pa, (1 - p) a), B = Beta(pb, (1 - p) b),
@@ -81,8 +81,10 @@ def rounded(v, direction):
 
 
 def corner_value(h, w):
-    """D_h at the corner w = (alpha1, beta1, alpha2, beta2), or a lower bound with the same sign: the float value at
-    the corner rounded with LOWERS, unless it lies within TAU of 0, where the exact value is used."""
+    """A value that is at least 0 only if D_h is at the corner w = (alpha1, beta1, alpha2, beta2): the float value at
+    the corner rounded with LOWERS (Lemma R: error below 3e-13 for h <= 12), unless it lies within TAU of 0, where the
+    exact value is used."""
+    assert h <= 12  # the range of Lemma R
     v = float_advantage(h, *[rounded(x, sign) for x, sign in zip(w, LOWERS)])
     return v if abs(v) >= TAU else exact_advantage(h, *w)
 

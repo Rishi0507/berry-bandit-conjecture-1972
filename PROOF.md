@@ -305,7 +305,7 @@ So $K_7 \ge 0$, and the conjecture holds at $n = 7$. $\square$
 
 `python invariants.py` checks this case in exact rational arithmetic on 303 cases. Of the 300 random ones, a fifth sit at $p = 1/4$, $1/3$ or $1/2$. The other three have $p \le 1/50$ and $b - a = 21/8$, where $y^+ \le x$ for $d = (1, 3)$, which no random case reaches. For each case the check lists every bad-branch condition that $n = 7$ needs and confirms that $h = 1$, the conjecture, dominance or one of the four open cases covers it: the case of $n = 6$ and the three above. Then it checks each step of the three proofs above, including the identity behind $\Phi$, and $K_7 \ge 0$ and $D_7 \ge 0$. Breaking any one of 18 checked formulas makes the check fail.
 
-**Beyond n = 7.** Step 9 settles $n = 8$ to $10$ with a computer proof, and finds one condition at $n = 11$ that equals 0 exactly at one prior. The first one we found to fail is at $n = 12$, where the route needs $D_3(A + (1, 7), B^-) \ge 0$ for $p \le 1/8$. Exact arithmetic gives $D_3 = -2.87 \times 10^{-4}$ at $p = 0.1249$, $a = 3.256$ and $b = 4.188$. So Lemma F, unrolled this way, cannot prove the conjecture for all priors past $n = 11$. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one other case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. Taking this route to every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
+**Beyond n = 7.** Step 9 settles $n = 8$ to $10$ with a computer proof, and finds one condition at $n = 11$ that reaches 0 at the prior $p = 1/7$, $a = b = 14/3$. The first one we found to fail is at $n = 12$, where the route needs $D_3(A + (1, 7), B^-) \ge 0$ for $p \le 1/8$. Exact arithmetic gives $D_3 = -2.87 \times 10^{-4}$ at $p = 0.1249$, $a = 3.256$ and $b = 4.188$. So Lemma F, unrolled this way, cannot prove the conjecture for all priors past $n = 11$. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one other case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. Taking this route to every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
 
 ## Step 8. Needed triples, and a reduction for every n
 
@@ -376,11 +376,11 @@ since $D_1$ is the difference of the means. `python boxes.py` proves each condit
 
 $$D_h(A + d, B + e) \ge D_h\Big(\mathrm{Beta}\big(p_0 a_0 + k_d,\ (1 - p_0) a_1 + j_d\big),\ \mathrm{Beta}\big(p_1 (a_1 + t_1) + k_e,\ (1 - p_1)(a_0 + t_0) + j_e\big)\Big).$$
 
-The script rounds the four parameters on the right to doubles, each in the direction that lowers $D_h$, so the bound still holds, and computes $D_h$ there in floating point. By Lemma R below, a float value of at least $\tau = 10^{-10}$ proves the box and a value at most $-\tau$ fails it. A value in between is recomputed in exact rationals. The script evaluates $g$ the same way. Its float error is at most $9u$ times the sum of the absolute values of its four terms, which is below $4X^2$ with $X = 1 + a + t + |d| + |e| + 2h$, so a float value beyond $10^{-12} X^2$ has the right sign, and closer values are recomputed exactly.
+The script rounds the four parameters on the right to doubles, each in the direction that lowers $D_h$, so the bound still holds, and computes $D_h$ there in floating point. By Lemma R below, a float value of at least $\tau = 10^{-10}$ proves the box and a value at most $-\tau$ fails it. A value in between is recomputed in exact rationals. The script evaluates $g$ the same way. Its float error is at most $9u/(1 - 9u)$ times the sum of the absolute values of its four terms, which is below $4X^2$ with $X = 1 + a + t + |d| + |e| + 2h$, so a float value beyond $10^{-12} X^2$ has the right sign, and closer values are recomputed exactly.
 
 Each shape starts as one box. A box passes when $g \ge 0$ at its corners for every $s + f \le h - 1$, or when its corner value is at least 0. Otherwise it splits into 8 halves, down to a depth of 12. A box that still fails there stays open. No box stays open for $n \le 10$. $\square$
 
-> **Lemma 2.** If $Z$ has mean $z \ge p$, then $D_2(Z, B^-) \ge 2p/((b + 1)(b + 2)) > 0$, whatever $Z$'s concentration.
+> **Lemma 2** (named for its horizon). If $Z$ has mean $z \ge p$, then $D_2(Z, B^-) \ge 2p/((b + 1)(b + 2)) > 0$, whatever $Z$'s concentration.
 
 *Proof.* With $z'$ and $w'$ the posterior means after one pull, $D_2(Z, W) = E(z' - w)^+ - E(w' - z)^+$. Take $W = B^-$, with mean $w = pb/(b + 1)$. A loss gives $w^- < w < p \le z$, and a win gives $w^+ = (pb + 1)/(b + 2)$, so $E(w' - z)^+ = w(w^+ - z)^+$. Also $E(z' - w)^+ \ge z - w$. The bound $z - w - w(w^+ - z)^+$ rises with $z$, and at $z = p$ it equals
 
@@ -426,7 +426,7 @@ $$(b - a) + |c| + 1 - |d| \ge (n - 5) + |c| + 1 - (n - 1 - h - |c|) = h - 3 + 2|
 
 This is at least $h - 3$ when $h \ge 3$, and at least 1 when $h = 2$ and $c \ne 0$. Since $h - 3 \ge \max(0, h - 5)$, the theorem at horizon $h < n$ gives every condition. $\square$
 
-Two places leave no slack. At $h = 3$, $c = 0$ and $|d| = n - 4$, the gap is exactly 0, and $D_{n-1}(A^+, B)$ has gap exactly $(n - 1) - 5$. A one-off enumeration of the conditions for $n = 6$ to $30$, not part of any script, confirms that every gap is at least $\max(0, h - 5)$, with equality at every $n$. At $n = 12$ the tight conditions are $D_3(A + (1, 7), B^-)$ and $D_3(A + (2, 6), B^-)$, the family that ends the route in Step 9. Here they compare machines with equal data, so the conjecture at horizon 3 settles them. Step 9 already covers $n \le 10$ for all priors, so the new cases are $n \ge 11$. HM would give the conjecture at every $n$ once $s_2 > s_1 + 1$ (Step 8). This theorem gets a weaker version of that unconditionally: the required gap grows with $n$, but nothing is assumed.
+Two places leave no slack. At $h = 3$, $c = 0$ and $|d| = n - 4$, the gap is exactly 0, and $D_{n-1}(A^+, B)$ has gap exactly $(n - 1) - 5$. A one-off enumeration of the conditions for $n = 6$ to $30$, not part of any script, confirms that every condition outside Lemma 2's family has a gap of at least $\max(0, h - 5)$, with equality at every $n$. At $n = 12$ the tight conditions are the eight $D_3(A + d, B^-)$ with $|d| = 8$, among them $D_3(A + (1, 7), B^-)$, which ends the route in Step 9. Here they compare machines with equal data, so the conjecture at horizon 3 settles them. Step 9 already covers $n \le 10$ for all priors, so the new cases are $n \ge 11$. HM would give the conjecture at every $n$ once $s_2 > s_1 + 1$ (Step 8). This theorem gets a weaker version of that unconditionally: the required gap grows with $n$, but nothing is assumed.
 
 ## What failed
 
@@ -440,7 +440,7 @@ Two places leave no slack. At $h = 3$, $c = 0$ and $|d| = n - 4$, the gap is exa
 
 ## Evidence
 
-From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-test.txt), the Step 8 rows from `python large_n.py`, saved in [`results/large-n.txt`](results/large-n.txt), and the Step 9 rows from `python boxes.py 8 9`, saved in [`results/boxes.txt`](results/boxes.txt). Each sequence fixes $A$, $q$ and $n$ and runs $s$ over a grid. A step smaller than $10^{-12}$ counts as rounding.
+From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-test.txt), the Step 8 rows from `python large_n.py`, saved in [`results/large-n.txt`](results/large-n.txt), and the Step 9 rows from `python boxes.py 8 9 10`, saved in [`results/boxes.txt`](results/boxes.txt). Each sequence fixes $A$, $q$ and $n$ and runs $s$ over a grid. A step smaller than $10^{-12}$ counts as rounding.
 
 | Claim | Test | Sequences | Failures |
 |---|---|---|---|
