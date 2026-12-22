@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 and 6 prove it for horizons $n \le 4$ and all priors. Published proofs cover $n = 3$ only when $p \ge 2/3$ and $n = 4$ only when $p \ge 3/4$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 6$ and all priors. Published proofs cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -24,7 +24,7 @@ flowchart TD
     LS["Lemma S<br/>H1 when p ≥ q"]
     SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
     MON["Monotonicity<br/>Berry 1972"]
-    KN["K_n<br/>proven for n ≤ 4"]
+    KN["K_n<br/>proven for n ≤ 6"]
     C["Berry's conjecture"]
     ID --> H1
     ID --> SD
@@ -42,7 +42,7 @@ flowchart TD
     class C goal
 ```
 
-Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test: H2\* has no proof, and K_n has one only for $n \le 4$. Blue is the goal.
+Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test: H2\* has no proof, and K_n has one only for $n \le 6$. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -209,7 +209,61 @@ So $K_4 \ge 0$, and the K_n route gives $D_4 \ge 0$. $\square$
 
 `python invariants.py` checks this step in exact rational arithmetic on 300 equal-means cases, a fifth of them at $p = 1/3$, $1/2$ or $2/3$. It tests the eight-term expansion, each closed form, both forms of $G$ and $H$, $U$ against its definition, and each inequality. Breaking any one of ten checked formulas makes the check fail.
 
-At $n = 5$ the same expansion needs $G$ and $H$ at horizon 3, where $D_3$ has no short closed form.
+At $n = 5$ the same expansion needs $G$ and $H$ at horizon 3, where $D_3$ has no short closed form. Step 7 handles $n = 5$ and $6$ another way.
+
+## Step 7. An offset family, and n ≤ 6
+
+> **Theorem.** Berry's conjecture holds for $n \le 6$ and all real Beta priors.
+
+Keep equal means $p$ and write $a = s_1 \le b = s_2$. An offset $c = (k, j)$ adds $k$ pseudo-wins and $j$ pseudo-losses, so $A + c = \mathrm{Beta}(pa + k, (1-p)a + j)$, and likewise for $B + c$. Write $|c| = k + j$, $c^+ = (k + 1, j)$ and $c^- = (k, j + 1)$. Call $c$ good when $k \ge p|c|$. The zero offset is good. The means of $A + c$ and $B + c$ are $x_c = \frac{pa + k}{a + |c|}$ and $y_c = \frac{pb + k}{b + |c|}$, and
+
+$$x_c - y_c = \frac{(b - a)(k - p|c|)}{(a + |c|)(b + |c|)},$$
+
+so $x_c \ge y_c$ when $c$ is good. Define
+
+$$F_h(c, d) = D_h(A + c, B + d) + D_h(A + d, B + c).$$
+
+Then $K_n = F_{n-1}((1, 0), 0)$, and $F_1(c, d) = (x_c - y_c) + (x_d - y_d) \ge 0$ for good $c$ and $d$.
+
+> **Lemma F.** Let $c$ and $d$ be good. Then $F_h(c, d) \ge 0$ if two things hold at horizon $h - 1$. First, $F_{h-1} \ge 0$ at $(c, d)$, $(c^+, d)$ and $(d^+, c)$. Second, $F_{h-1}(c^-, d) \ge 0$ if $c^-$ is good, and $D_{h-1}(A + d, B + c^-) \ge 0$ if $c^-$ is bad, with the same for $d^-$ and the roles of $c$ and $d$ swapped.
+
+*Proof.* Write $M(u, v)$ and $N(u, v)$ for $\max(D_{h-1}(A + u, B + v), 0)$ and $\max(-D_{h-1}(A + u, B + v), 0)$. The identity, applied to both terms of $F_h(c, d)$ and grouped by the offset that moves, gives $F_h(c, d) = \Sigma_c + \Sigma_d$ with
+
+$$\Sigma_c = x_c M(c^+, d) + (1 - x_c) M(c^-, d) - y_c N(d, c^+) - (1 - y_c) N(d, c^-),$$
+
+and $\Sigma_d$ the same with $c$ and $d$ swapped. Regrouping,
+
+$$\Sigma_c = y_c\big[M(c^+, d) - N(d, c^+)\big] + (x_c - y_c)\big[M(c^+, d) - N(d, c^-)\big] + (1 - x_c)\big[M(c^-, d) - N(d, c^-)\big].$$
+
+The weights are nonnegative because $c$ is good. A bracket $M(u, v) - N(u', v')$ is nonnegative when $D_{h-1}(A + u, B + v) + D_{h-1}(A + u', B + v') \ge 0$, or when $N(u', v') = 0$.
+
+- The first bracket uses $F_{h-1}(c^+, d) \ge 0$.
+- The second uses Berry's Theorem 5.1: a pseudo-win for machine 1 or a pseudo-loss for machine 2 never lowers $D$. So $D_{h-1}(A + c^+, B + d) + D_{h-1}(A + d, B + c^-) \ge F_{h-1}(c, d) \ge 0$.
+- The third uses $F_{h-1}(c^-, d) \ge 0$ if $c^-$ is good, and $N(d, c^-) = 0$ if $c^-$ is bad.
+
+$\Sigma_d$ works the same way. $\square$
+
+**Using Lemma F.** Apply Lemma F to $K_n = F_{n-1}((1, 0), 0)$, then to each pair it needs, down to horizon 1. A pair at horizon $h$ has $|c| + |d| \le n - h$. So the only input beyond Lemma F is the bad-branch condition
+
+$$D_h(A + d, B + c^-) \ge 0 \quad \text{for good } c, d \text{ with } c^- \text{ bad}, \quad |c| + |d| \le n - 1 - h, \quad h \le n - 2.$$
+
+$A + d$ has mean at least $p$ and $B + c^-$ has mean below $p$, so the condition holds in three cases:
+
+- at $h = 1$, where $D_1$ is the difference of the means;
+- by the conjecture at horizon $h$ when $a + |d| \le b + |c| + 1$, which covers $|d| \le |c| + 1$;
+- by Berry's dominance theorem when $p(b - a) \le k_d - k_c$ and $(1 - p)(b - a) \ge j_d - j_c - 1$.
+
+**n = 5.** With $2 \le h \le 3$, the sizes obey $|c| + |d| \le 2$, so the conjecture leaves only $c = 0$ with $|d| = 2$ and $b - a < 1$. Both good offsets of size 2, $(2, 0)$ and $(1, 1)$, meet the dominance test there, since $p(b - a) < 1 \le k_d$ and $j_d \le 1$. So $K_5 \ge 0$, and the K_n route gives the conjecture at $n = 5$.
+
+**n = 6.** Now $h = 2$ also allows $c = 0$ with $|d| = 3$, which the conjecture covers unless $b - a < 2$. Dominance covers $(3, 0)$ and $(2, 1)$. That leaves $d = (1, 2)$, good only when $p \le 1/3$, with $(1 - p)(b - a) < 1$. Take $X = A + (1, 2)$ and $Y = B^-$, with means $x \ge p > y$. The formula for $D_2$ gives $D_2(X, Y) \ge x(x^+ - y) - y(y^+ - x)^+$. This is positive if $y^+ \le x$ and at least $x x^+ - y y^+$ otherwise. Since $y < p$, and $y^+ = \frac{pb + 1}{b + 2}$ falls as $b$ grows when $p < 1/2$, $y y^+ < p \, \frac{pa + 1}{a + 2}$. And
+
+$$x x^+ - p \, \frac{pa + 1}{a + 2} = \frac{(pa + 1)\big((2 - 5p)a + 4 - 12p\big)}{(a + 2)(a + 3)(a + 4)} \ge 0 \quad \text{for } p \le 1/3.$$
+
+So $K_6 \ge 0$, and the conjecture holds at $n = 6$. $\square$
+
+This argument also covers $n \le 4$ again, without the closed forms of Step 6. `python invariants.py` checks Lemma F at $h = 2$ and $3$ in exact rational arithmetic on 400 cases. The check covers the split into $\Sigma_c$ and $\Sigma_d$, the regrouping, the formula for $x_c - y_c$, both monotonicity steps, and the $n = 6$ inequality. Breaking any one of five checked formulas makes the check fail.
+
+**Beyond n = 6.** At $n = 7$ the same count leaves three more conditions: $D_2(A + d, B^-) \ge 0$ for $d = (2, 2)$ and $(1, 3)$, and $D_3(A + (1, 2), B^-) \ge 0$. The bad-branch condition does fail for long horizons. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. A proof for every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
 
 ## What failed
 
@@ -233,6 +287,8 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Win term $W$ alone never rises where $D > 0$ | the same 1,719 sequences | 1,719 | 0 |
 | K_n | equal means, $s_1 \le s_2$, $n \le 30$ | 20,000 cases | 0 |
 | $n = 4$ proof, every step (Step 6) | equal means, exact rationals | 300 cases | 0 |
+| Lemma F and the $n = 6$ inequality (Step 7) | equal means, exact rationals, $h = 2, 3$ | 400 cases | 0 |
+| $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
