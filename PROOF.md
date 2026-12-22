@@ -101,13 +101,13 @@ Strict dominance is the case of equal concentration: there $p > q$ means $a_1 > 
 
 The proof uses Berry's monotonicity theorem (Berry 1972, Theorem 5.1, quoted as Theorem 1 in Zhang and Wu 2023, for real parameters). $D_n$ never falls when machine 1 gains pseudo-wins, and never rises when machine 1 gains pseudo-losses. Swapping the machines negates $D_n$, so $D_n$ never rises when machine 2 gains pseudo-wins and never falls when machine 2 gains pseudo-losses.
 
-**Proof.** Induction on $n$. At $n = 1$, $D_1 = p - q$. The mean $a/(a+b)$ rises with $a$ and falls with $b$, strictly, and the priors differ, so $p > q$. For $n \ge 2$, use the identity of Step 2.
+**Proof.** Induction on $n$, with the claim for every pair of priors that meets the conditions. At $n = 1$, $D_1 = p - q$. The mean $a/(a+b)$ rises with $a$ and falls with $b$, strictly, and the priors differ, so $p > q$. For $n \ge 2$, use the identity of Step 2.
 
 - $A^+ = \mathrm{Beta}(a_1 + 1, b_1)$ and $B$ meet the conditions, so $D_{n-1}(A^+, B) > 0$ by induction, and $T_1 \ge p \, D_{n-1}(A^+, B)$.
 - $A$ and $B^- = \mathrm{Beta}(a_2, b_2 + 1)$ meet them too, so $D_{n-1}(A, B^-) > 0$ and the loss term of $T_2$ is zero. With $D_{n-1}(A, B^+) = -D_{n-1}(B^+, A)$, this leaves $T_2 = q \max\big(D_{n-1}(B^+, A), 0\big)$.
-- Turning machine 1 from $B^+$ into $A^+$ adds $a_1 - a_2$ pseudo-wins and removes $b_2 - b_1$ pseudo-losses. Turning machine 2 from $A$ into $B$ removes pseudo-wins and adds pseudo-losses. By monotonicity, $D_{n-1}(B^+, A) \le D_{n-1}(A^+, A) \le D_{n-1}(A^+, B)$.
+- Turn machine 1 from $B^+$ into $A^+$ through $\mathrm{Beta}(a_1 + 1, b_2)$: first add $a_1 - a_2$ pseudo-wins, then remove $b_2 - b_1$ pseudo-losses. Then turn machine 2 from $A$ into $B$ through $\mathrm{Beta}(a_2, b_1)$: first remove $a_1 - a_2$ pseudo-wins, then add $b_2 - b_1$ pseudo-losses. Each move is one use of monotonicity, and none of them lowers machine 1's advantage, so $D_{n-1}(B^+, A) \le D_{n-1}(A^+, A) \le D_{n-1}(A^+, B)$.
 
-So $T_2 \le q \, D_{n-1}(A^+, B)$, and $D_n = T_1 - T_2 \ge (p - q) \, D_{n-1}(A^+, B) > 0$. $\square$
+Because $\max(x, 0)$ is nondecreasing in $x$ and $D_{n-1}(A^+, B) > 0$, $T_2 \le q \max\big(D_{n-1}(A^+, B), 0\big) = q \, D_{n-1}(A^+, B)$. So $D_n = T_1 - T_2 \ge (p - q) \, D_{n-1}(A^+, B) > 0$. $\square$
 
 Lemma D strengthens Berry's dominance theorem (his Theorem 6.4) to a strict inequality. Berry's Theorem 5.2, a strict form of his monotonicity theorem, may give it directly. The proof above needs only Theorem 5.1.
 
