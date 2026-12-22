@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Step 5 proves it for horizons $n \le 3$ and all priors. Published proofs cover $n = 3$ only when $p \ge 2/3$ or $a_1 \ge a_2$, and we found no published proof for the remaining priors. The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
+**Status: not a proof of the conjecture.** Steps 5 and 6 prove it for horizons $n \le 4$ and all priors. Published proofs cover $n = 3$ only when $p \ge 2/3$ and $n = 4$ only when $p \ge 3/4$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. The $n = 2$ case is short and likely known. For every horizon, the conjecture follows from either of two claims that hold in every numerical test: H2\* (Steps 1 to 3) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). An earlier version of this file rested on Lemma M, which turned out to be false. The section [What failed](#what-failed) gives the counterexample.
 
 ## Setup
 
@@ -24,7 +24,7 @@ flowchart TD
     LS["Lemma S<br/>H1 when p ≥ q"]
     SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
     MON["Monotonicity<br/>Berry 1972"]
-    KN["K_n<br/>a win helps the<br/>less known machine"]
+    KN["K_n<br/>proven for n ≤ 4"]
     C["Berry's conjecture"]
     ID --> H1
     ID --> SD
@@ -42,7 +42,7 @@ flowchart TD
     class C goal
 ```
 
-Green boxes are proven, with H1 and Lemma S resting on H2\*. The yellow box holds in every test but has no proof. Blue is the goal.
+Green boxes are proven, with H1 and Lemma S resting on H2\*. Yellow boxes hold in every test: H2\* has no proof, and K_n has one only for $n \le 4$. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -158,7 +158,58 @@ flowchart LR
     K["K_n"] --> E
     E -->|"Theorem 3 of<br/>Zhang and Wu"| C["Conjecture<br/>at n"]
 ```
- The $n = 3$ proof above proves $K_3$. K_n has the same shape as Zhang and Wu's inequality (43) with $m = 1$, which their induction carries only under a lower bound on $p/(1-p)$ that grows with $n$. It held in 20,000 random cases with $n \le 30$, and the condition $D_{n-1}(A, B^+) < 0$ was active in 14,164 of them.
+The $n = 3$ proof above proves $K_3$, and Step 6 proves $K_4$. K_n has the same shape as Zhang and Wu's inequality (43) with $m = 1$, which their induction carries only under a lower bound on $p/(1-p)$ that grows with $n$. It held in 20,000 random cases with $n \le 30$, and the condition $D_{n-1}(A, B^+) < 0$ was active in 14,164 of them.
+
+## Step 6. The conjecture holds for n = 4
+
+> **Theorem.** Berry's conjecture holds for $n = 4$ and all real Beta priors.
+
+Published proofs cover $n = 4$ only when $p \ge 3/4$ or $a_1 \ge a_2$. We found no published proof for the other priors, but Berry (1972) and Berry and Fristedt (1985) were not checked. By the K_n route of Step 5 and the case $n = 3$, you need only $K_4 \ge 0$ at equal means $p$ with $s_1 \le s_2$. Write $a = s_1$ and $b = s_2$. A string of signs on a mean lists outcomes in order, so $p^{+-}$ is machine 1's mean after a win and then a loss. Write $M(X, Y) = \max(D_2(X, Y), 0)$ and $N(X, Y) = \max(-D_2(X, Y), 0)$.
+
+**Expansion.** The identity at $n = 3$, applied to both terms of $K_4 = D_3(A^+, B) + D_3(A, B^+)$, gives
+
+$$\begin{aligned} K_4 = {} & p^+ M(A^{++}, B) + (1 - p^+) M(A^{+-}, B) - p N(A^+, B^+) - (1 - p) N(A^+, B^-) \\ & + p M(A^+, B^+) + (1 - p) M(A^-, B^+) - q^+ N(A, B^{++}) - (1 - q^+) N(A, B^{+-}). \end{aligned}$$
+
+$A^+$ has at least the mean and at most the concentration of both $B^+$ and $B^-$, so the case $n = 2$ removes both $N$ terms with $A^+$. Dropping $(1 - p) M(A^-, B^+) \ge 0$ leaves $K_4 \ge T_a + T_b + T_c$, with
+
+$$T_a = p^+ M(A^{++}, B) - q^+ N(A, B^{++}), \qquad T_b = (1 - p^+) M(A^{+-}, B) - (1 - q^+) N(A, B^{+-}), \qquad T_c = p \, D_2(A^+, B^+) \ge 0.$$
+
+$T_a$ and $T_b$ each pair a state where machine 1 got some outcomes with the state where machine 2 got them: two wins in $T_a$, a win and then a loss in $T_b$. They are versions of K with a longer offset, at horizon 2, so the formula for $D_2$ settles them.
+
+**The pair T_a.** Since $q^+ \le p^{++}$ (because $a \le 2b$), the formula gives $D_2(A^{++}, B) = p^{++}(p^{+++} - p) + (1 - p^{++})(p^{++-} - p)^+ > 0$ and $D_2(A, B^{++}) = p(p^+ - q^{++})^+ - q^{++}(q^{+++} - p) - (1 - q^{++})(q^{++-} - p)^+$. Let $G$ be their sum. $p^{++-} > p$ and $q^{++-} > p$ exactly when $p < 2/3$.
+
+- If $p < 2/3$, the martingale identity collapses $G$ to $p^{++} - q^{++} + p(p^+ - q^{++})^+ \ge 0$.
+- If $p \ge 2/3$, $G = f(a) - f(b) + p(p^+ - q^{++})^+$ with $f(t) = m^{++}(m^{+++} - p)$, a product of two positive functions that fall as $t$ grows. So $G \ge 0$.
+
+Where $N(A, B^{++}) > 0$, $G \ge 0$ gives $M(A^{++}, B) \ge N(A, B^{++})$, and $p^+ \ge q^+$ then gives $T_a \ge 0$.
+
+**Case p ≥ 1/2.** $B^{+-}$ has mean $q^{+-} \le p$ and concentration $b + 2 > a$, so the case $n = 2$ gives $N(A, B^{+-}) = 0$ and $T_b \ge 0$. So $K_4 \ge T_a + T_c \ge 0$.
+
+**Case p < 1/2.** Now $p^{+-} > p$ and $q^{+-} > p$. Let $H = D_2(A^{+-}, B) + D_2(A, B^{+-})$. The formula for $D_2$ gives two forms.
+
+- For $p < 1/3$, the martingale identity gives $H = (p^{+-} - q^{+-}) + p(p^+ - q^{+-}) - p(q^+ - p^{+-})^+$.
+- For $1/3 \le p < 1/2$, $H = g(a) - g(b) + p(p^+ - q^{+-}) - p(q^+ - p^{+-})^+$ with $g(t) = m^{+-}(m^{+-+} - p)$, again a product of two positive functions that fall as $t$ grows, since $m < 1/2$.
+
+Both forms are nonnegative. $m^{+-}$ falls as $t$ grows when $m < 1/2$, so $p^{+-} \ge q^{+-}$ and $g(a) \ge g(b)$. Also $p^+ > q^{+-}$. If $q^+ \le p^{+-}$, the last term vanishes. Otherwise the last two terms sum to $p\big((p^+ - q^+) + (p^{+-} - q^{+-})\big) \ge 0$. Where $N(A, B^{+-}) > 0$, $H \ge 0$ gives $M(A^{+-}, B) \ge N(A, B^{+-})$. The weights $1 - p^+ \le 1 - q^+$ point the wrong way, so all you get is $T_b \ge -(p^+ - q^+) N(A, B^{+-})$, and $T_a$ has to cover the rest.
+
+Two upper bounds finish the case. First, $N(A, B^{++}) \le q^{++} - p$, and $D_2(A^{++}, B) = p^{++} - p$ when $p < 2/3$, so
+
+$$T_a \ge p^+(p^{++} - p) - q^+(q^{++} - p) = 2(1 - p)\big(h(a) - h(b)\big), \qquad h(t) = \frac{pt + 1}{(t + 1)(t + 2)}.$$
+
+Second, $N(A, B^{+-}) \le U$, the expected positive part of $q' - p$, where $q'$ is the mean of $B^{+-}$ after one more pull. $U = \frac{1 - 2p}{b + 2}$ for $p < 1/3$, and $U = \frac{(pb + 1)(2 - 3p)}{(b + 2)(b + 3)}$ for $1/3 \le p < 1/2$. With $p^+ - q^+ = \frac{(1 - p)(b - a)}{(a + 1)(b + 1)}$ and $h(a) - h(b) = \frac{(b - a)(pab + a + b + 3 - 2p)}{(a + 1)(a + 2)(b + 1)(b + 2)}$,
+
+$$K_4 \ge T_a - (p^+ - q^+) U \ge \frac{(1 - p)(b - a)}{(a + 1)(b + 1)} \left[\frac{2(pab + a + b + 3 - 2p)}{(a + 2)(b + 2)} - U\right].$$
+
+The bracket is positive.
+
+- For $p < 1/3$, it equals $\frac{2pab + 2pa + a + 2b + 4}{(a + 2)(b + 2)}$.
+- For $1/3 \le p < 1/2$, $2(pab + a + b + 3 - 2p) \ge 2(pb + 1)(a + 2)$ because $b \ge 2pb$ and $3 - 2p \ge 2$. Meanwhile $U (a + 2)(b + 2) \le (pb + 1)(a + 2)/3$ because $2 - 3p \le 1$ and $b + 3 \ge 3$.
+
+So $K_4 \ge 0$, and the K_n route gives $D_4 \ge 0$. $\square$
+
+`python invariants.py` checks this step in exact rational arithmetic on 300 equal-means cases, a fifth of them at $p = 1/3$, $1/2$ or $2/3$. It tests the eight-term expansion, each closed form, both forms of $G$ and $H$, $U$ against its definition, and each inequality. Breaking any one of ten checked formulas makes the check fail.
+
+At $n = 5$ the same expansion needs $G$ and $H$ at horizon 3, where $D_3$ has no short closed form.
 
 ## What failed
 
@@ -181,6 +232,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Same with $q > p$ (not claimed) | as above | 3,276 | 14 |
 | Win term $W$ alone never rises where $D > 0$ | the same 1,719 sequences | 1,719 | 0 |
 | K_n | equal means, $s_1 \le s_2$, $n \le 30$ | 20,000 cases | 0 |
+| $n = 4$ proof, every step (Step 6) | equal means, exact rationals | 300 cases | 0 |
 | Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
 | Lemma M (false) | coarse grid, $p \ge q$ | 395 | 0 |
