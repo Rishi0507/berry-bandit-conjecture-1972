@@ -20,7 +20,7 @@ An arrow points from a result to the result it helps prove.
 flowchart TD
     ID["Interchange identity<br/>Berry 1972"]
     H2["H2*<br/>T2 never rises where D > 0"]
-    H1["H1<br/>once D > 0, it stays<br/>positive and grows"]
+    H1["H1<br/>once D > 0<br/>it stays positive<br/>as s grows"]
     LS["Lemma S<br/>H1 when p ≥ q"]
     SD["Strict dominance<br/>D > 0 when p > q<br/>at equal concentration"]
     C["Berry's conjecture"]
