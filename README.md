@@ -94,7 +94,7 @@ flowchart TD
 
 [PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For machine 2 priors that stay a fixed distance from machine 1, it proves the conjecture at every large enough $n$, without saying how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
-For longer horizons, PROOF.md reduces the conjecture to either of two claims, Lemma S and K_n. Both pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
+For longer horizons, PROOF.md reduces the conjecture to any one of three claims: Lemma S, K_n and claim P. All three pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
 Lemma S says that once machine 1 is ahead, giving machine 2 more data at the same mean never shrinks machine 1's lead. An induction on the number of pulls derived Lemma S from a stronger claim, H2\*, which turned out false at $n = 4$ (exact counterexample in PROOF.md), so the diagram below draws that step dotted. Lemma S itself held in every test. The induction uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
 
@@ -107,6 +107,8 @@ Step 10 proves the conjecture for every horizon $n$ once $s_2 - s_1 \ge \max(0, 
 Step 11 looks at long horizons. If machine 1 has fewer pseudo-losses, $b_1 < b_2$, then $D_n$ is positive for every large enough $n$ and falls at the rate $n^{-r}$ with $r = b_1/(1 + b_2)$. Berry's conditions force $b_1 < b_2$ unless the priors are equal, so any fixed pair of priors can violate his conjecture at only finitely many horizons. The result also settles his Conjecture A for each fixed pair of Beta priors with $b_1 \ne b_2$: once enough pulls are left, pull the machine with fewer pseudo-losses. The proof compares strategies by moving machine 1's pulls to the front, which changes the reward only through the number of pulls each machine gets.
 
 Step 12 makes the bound uniform. Fix machine 1 and a distance $\gamma > 0$. One $N$ then works for every machine 2 prior that meets Berry's conditions and has a mean lower by at least $\gamma$ or at least $\gamma$ more data. So at long horizons the conjecture can fail only when the two priors are close to each other.
+
+Step 13 gives an exact formula for $D_n$ at equal means, the case that decides the conjecture. Compare two plans. One pulls machine 1 until a stopping rule fires and then turns to machine 2. The other does the same with the machines swapped. The formula splits $D_n$ into a main term, which is proven nonnegative, and a sum over pairs of histories. Claim P says that each pair adds a nonnegative amount, and it would prove the conjecture for every horizon. It held at all 30,229 pairs met in a random run up to $n = 30$ ([`results/transitive.txt`](results/transitive.txt)).
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
@@ -122,6 +124,7 @@ flowchart LR
     B["Computer proof<br/>n = 8 to 10"] -->|"Step 9"| K
     G["Every n when<br/>s2 − s1 ≥ n − 6<br/>proven"] -->|"Step 10"| C
     N["Every large n<br/>unless priors<br/>are close<br/>proven"] -->|"Steps 11, 12"| C
+    P["Claim P<br/>tested, unproven"] -->|"Step 13"| C
 ```
 
 ## Run it
@@ -142,6 +145,7 @@ python charts.py                 # redraw figures/
 python invariants.py             # numerical tests behind PROOF.md
 python large_n.py                # needed-triples check, PROOF.md Step 8
 python long_horizons/rate.py     # decay rates, PROOF.md Step 11 (6 min)
+python long_horizons/transitive.py  # exact formula and claim P, PROOF.md Step 13 (40 s)
 python boxes.py                  # proof of n = 8, PROOF.md Step 9; boxes.py 8 9 10 adds n = 9 and 10 (80 s)
 ```
 
