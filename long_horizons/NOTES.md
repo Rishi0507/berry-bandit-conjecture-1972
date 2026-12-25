@@ -54,3 +54,24 @@ Script `gauss.py`: unit noise, priors N(m_i, 1/tau_i). D_n depends only on delta
 - Conjecture G (delta >= 0, tau2 >= tau1 => D_n >= 0): 0 failures, and Lemma S (max(D, 0) nondecreasing in tau2 for delta >= 0): 0 falls. 30 random sequences, n 3 to 12, tau1 = 0.3 + Exp(2), 11 values of tau2 from tau1 e^-1 to tau1 e^1.5, every delta >= 0 on the grid.
 - HM fails. tau1 = 1, tau2 = 1.1: the tie delta_h (D_h = 0) falls from -0.0196 (h = 2) to -0.05853 (h = 17), then rises to -0.05745 at h = 18 (fine grid; coarse grid -0.05822 -> -0.05738). The conjecture's margin D_h(0) peaks at 0.0381 near h = 12 and falls to 0.0295 at h = 25.
 - HM held at tau2 = 1.4 and 2.5 (tau1 = 1, h <= 25, coarse grid): no rise. Same pattern as Bernoulli (HM fails below gap ~0.3, holds above).
+
+## 5. The leading constant (heuristic, 2026-12-25)
+
+PROOF.md, Step 11 gives the order n^(-r), r = b1/(1 + b2), for b1 < b2. A heuristic gives the constant too.
+
+- With many pulls left, machine 1's loss rate eta gets known at almost no cost. A test of machine 2 that runs to its first loss costs 1 expected win. It gains n E(eta - zeta)^+. So machine 1 is kept for good when eta < x_n, where n E(x_n - zeta)^+ = 1.
+- Write G = (eta/x_n)^(1 + b2) for the gain of a test. If machine 2 goes first, it loses with probability 1 - q and is then dropped. After a win the test goes on when G > q. Pulling it first therefore costs 1 - q - (G - q)^+.
+- Averaging over eta < x_n gives D_n ~ P(eta < x_n) (1 - q^(1 + r)) / (1 + r).
+
+D_n divided by this prediction, from `constant.py`:
+
+| Priors | n = 20 | 40 | 80 | 160 | 320 | 640 |
+|---|---|---|---|---|---|---|
+| Beta(1, 0.1) vs Beta(1, 0.3) | 0.898 | 0.916 | 0.928 | 0.938 | 0.946 | 0.953 |
+| Beta(1, 0.3) vs Beta(1, 0.6) | 0.757 | 0.799 | 0.833 | 0.861 | 0.885 | 0.904 |
+| Beta(1, 0.5) vs Beta(1, 1) | 0.660 | 0.719 | 0.769 | 0.812 | 0.850 | 0.880 |
+| Beta(1, 1) vs Beta(1, 2) | 0.483 | 0.558 | 0.629 | 0.694 | 0.752 | 0.804 |
+| Beta(1, 2) vs Beta(2, 4) | 0.248 | 0.313 | 0.383 | 0.454 | 0.539 | 0.623 |
+| Beta(1, 2) vs Beta(1.5, 3) | 0.206 | 0.295 | 0.392 | 0.465 | 0.536 | 0.608 |
+
+The ratios climb toward 1 in all six rows, with no fitted number. That fits the constant and does not prove it.
