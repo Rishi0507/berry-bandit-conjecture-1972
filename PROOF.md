@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -32,6 +32,7 @@ flowchart TD
     LN2["Every n ≥ N<br/>unless B is<br/>close to A"]
     MB["Mirror bound<br/>and path lemmas"]
     LN3["Every B,<br/>every n ≥ N(A)"]
+    FL["Every B,<br/>n ≤ 3/(1 − p)"]
     LT["Main term L0 ≥ 0"]
     CP["Claim P<br/>pairs of histories"]
     C["Berry's conjecture"]
@@ -54,16 +55,18 @@ flowchart TD
     LN3 --> C
     MON --> LT
     LT --> C
+    LT --> FL
+    FL --> C
     CP --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class ID,SD,MON,LN,LG,EX,LN2,LT,MB,LN3 proven
+    class ID,SD,MON,LN,LG,EX,LN2,LT,MB,LN3,FL proven
     class H1,LS,KN,HM,CO,CP tested
     class C goal
 ```
 
-Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1, and Step 14 removes that condition. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Blue is the goal.
+Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1, and Step 14 removes that condition. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Step 15 shows that no pair has $v > 0$ when $n \le 3/(1 - p)$, so claim P is settled there. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -922,6 +925,55 @@ If $\tau\log n \le 1$, the bracket is $\tau(c\log n - C) > 0$ for $n$ large. If 
 **Checks.** `mirror_check` in [`invariants.py`](invariants.py) confirms Lemma W, $G \ge 0$, the symmetry of $G$, that $\pi$ earns the optimal value of pulling machine 2 first, and that $\rho$ earns no more than that of machine 1. It works in exact rational arithmetic at 60 random equal-mean priors with $n \le 4$, over all results. It caught 9 of 10 planted errors. The tenth lowers the reward of $\rho$, which an upper bound cannot reveal. In a one-off float run, Lemma C held at each of 4,429 random pairs of machines with 3 to 18 pulls left, for each whole $K \le m/2$, and Lemma W at every state below them. The right side of Lemma C exceeded the left by a factor of 21 or more in a search for the tightest pair with up to 60 pulls left, so this run could only have caught a large error in the lemma. [`long_horizons/near_diagonal.py`](long_horizons/near_diagonal.py) estimates the gain and the loss per unit of $\tau$ as $\tau \to 0$, by Monte Carlo ([`results/near-diagonal.txt`](results/near-diagonal.txt)). For five priors $A$ the loss is 0.14 to 0.19 of the gain at $n = 10$ and 0.04 to 0.07 at $n = 60$. Paths that Lemmas L and R rule out for large $n$ occur in 0.8 to 7.4 percent of the runs at $n = 10$ and in 0.01 to 0.41 percent at $n = 60$. These runs agree with the proof and are not part of it.
 
 
+## Step 15. Every n up to about three times s₁/b₁
+
+Zhang and Wu (2023) prove the conjecture for $n \le e$, where $e = s_1/b_1 = 1 + a_1/b_1 = 1/(1 - p)$. This step reaches $n \le 3e$. It uses the exact formula of Step 13: at these horizons each pair has $v = 0$.
+
+> **Theorem.** Let $q \le p$, $s_2 \ge s_1$ and $B \ne A$. If $2 \le n \le \lfloor e \rfloor + \lfloor 2e \rfloor + 2$, then $D_n(A, B) > 0$.
+
+Since $\lfloor e \rfloor + \lfloor 2e \rfloor > 3e - 2$, every $n \le 3/(1 - p)$ is covered.
+
+| Machine 1's mean | Zhang and Wu | Step 15 |
+|---|---|---|
+| any $p > 0$ | $n \le 1$ | $n \le 5$ |
+| $p \ge 1/2$ | $n \le 2$ | $n \le 8$ |
+| $p \ge 2/3$ | $n \le 3$ | $n \le 11$ |
+| $p \ge 3/4$ | $n \le 4$ | $n \le 14$ |
+| $p \ge 9/10$ | $n \le 10$ | $n \le 32$ |
+| $p \ge 99/100$ | $n \le 100$ | $n \le 302$ |
+
+The first row gives $n \le 5$ for all priors without the calculations of Steps 5 to 7. From $p = 2/3$ on, the horizons go past the $n \le 10$ of Step 9.
+
+*Proof.* Induction on $n$. Write $N(p)$ for the upper limit, which does not fall as $p$ grows. The theorem at smaller horizons, with $D_1 = p - q$, gives:
+
+> (\*) If $m < n$, the mean of $X$ is at least $p$ and at least the mean of $Y$, and $Y$ has at least as much data as $X$, then $D_m(X, Y) \ge 0$. If also $m \ge 2$ and $X \ne Y$, then $D_m(X, Y) > 0$.
+
+**Reduction.** If $s_2 = s_1$, then $p > q$ and strict dominance (Step 4) applies. If $s_2 > s_1$ and $q < p$, the reduction of Step 5 moves machine 2 to mean $p$ without raising $D_n$ or changing $s_2$. So let $p = q$ and $s_2 = \lambda s_1$ with $\lambda > 1$, which makes $b_2 = \lambda b_1$. **Suppose $D_n(A, B) \le 0$.**
+
+**The formula with ties.** Let the stopping rule of Step 13 leave a machine only when the other one is strictly better: with results $\eta$ of length $v$, it stops at the first $v \ge 1$ with $D_{n-v}(A, B + \eta) > 0$, or at $v = n$. The proof of the formula goes through, because $D(0, j) \le 0$ for $1 \le j < \sigma_2$ and $D(0, \sigma_2) > 0$ when $\sigma_2 < n$. So does the proof of $L_0 \ge 0$. By Lemma W (Step 14) and $D_n(A, B) \le 0$, every string of fewer than $n$ wins is live.
+
+**The main term is positive.** In $L_0 = \sum_k \mathrm{E}\left[(\theta_1 - \theta_2) f_k(\theta_1) f_{n+1-k}(\theta_2)\right]$, each pair of terms $k$ and $n + 1 - k$ has a nonnegative sum by Lemma T. For $k = 1$ and $k = n$, $f_1 = 1$ and the sum is
+
+$$\mathrm{E}\left[(\theta_1 - p) f_n(\theta_1)\right] - \mathrm{E}\left[(\theta_2 - p) f_n(\theta_2)\right] = \int_0^1 h(c)\,f_n'(c)\,dc,$$
+
+with $h = a - b$ from part (i) of the proof of Lemma T. There $h(p) > 0$, because the integrand $(1 - \rho)(\phi - \ell)$ is positive outside $[u_1, u_2]$, and the signs of $h'$ then give $h > 0$ on $(0, 1)$. The polynomial $f_n$ does not decrease and is not constant: $f_n(1) = 1$ because strings of wins are live, and $f_n(0) = 0$ because after $n - 1$ losses $D_1 > 0$. So $L_0 > 0$.
+
+**It remains to show $v(\xi, \eta) = 0$ for each pair**, since then $D_n(A, B) \ge L_0 > 0$, a contradiction. Let $\xi$ be live with $i$ results and $l$ losses, let $\eta$ be stopped with $j$ results and $l'$ losses, and let $m = n - i - j \ge 1$. We show $D_m(A + \xi, B + \eta) \ge 0$. The belief $A + \xi$, or $B + \xi$, has a mean above $p$ exactly when the share of losses in $\xi$ is below $1/e$, that is when $i > le$.
+
+- **$i > le$.** Since $\xi$ is live, $D_{n-i}(A, B + \xi) \le 0$, and $n - i \ge 2$. If $i \le le$, the mean of $B + \xi$ is at most $p$, and (\*) gives $D_{n-i}(A, B + \xi) > 0$.
+- **$l = 0$.** Since $\eta$ is stopped, $D_{n-j}(A, B + \eta) > 0$. Lemma W, applied to $i$ wins of machine 1, gives $D_m(A + \xi, B + \eta) \ge 0$.
+- **$l' = 0$** does not occur, because strings of wins are live.
+- **$1 \le l \le l'$.** Suppose $D_m(A + \xi, B + \eta) < 0$. The second parameters satisfy $b_1 + l \le b_2 + l'$. If the first parameter of $B + \eta$ is at most that of $A + \xi$, Lemma D (Step 4) gives a contradiction. Otherwise $B + \eta$ has more data, so by (\*) its mean exceeds that of $A + \xi$, which exceeds $p$. Hence $j > l'e$.
+  - *If $l' = l$*, comparing the two loss rates, $\frac{\lambda b_1 + l}{\lambda s_1 + j} < \frac{b_1 + l}{s_1 + i}$, which rearranges to
+    $$(\lambda - 1)(b_1 i - l s_1) + (b_1 + l)(i - j) < 0.$$
+    Here $b_1 i > l s_1$ because $i > le$, so $j > i$. Then $B + \eta$ is $B + \xi$ after $j - i$ further wins, and Lemma W turns $D_{n-i}(A, B + \xi) \le 0$ into $D_{n-j}(A, B + \eta) \le 0$. But $\eta$ is stopped.
+  - *If $l' > l$*, then $i \ge \lfloor le \rfloor + 1$ and $j \ge \lfloor l'e \rfloor + 1$, so $n \ge i + j + 1 \ge \lfloor e \rfloor + \lfloor 2e \rfloor + 3$, which is too large.
+- **$l > l' \ge 1$.** Here $l \ge 2$, so $i \ge \lfloor 2e \rfloor + 1$ and $j + m = n - i \le \lfloor e \rfloor + 1$. We show by induction on $h$ that $D_h(A + \xi, B + \eta') \ge 0$ for every record $\eta'$ with at least one loss and $k$ results, whenever $h \ge 1$ and $k + h \le \lfloor e \rfloor + 1$. Since $k \le \lfloor e \rfloor$, the mean of $B + \eta'$ is at most $p$, which settles $h = 1$. For $h \ge 2$, both beliefs that can follow $B + \eta'$ satisfy the claim at horizon $h - 1$, so $T_2 = 0$ in the identity of Step 2 and $D_h = T_1 \ge 0$. Take $\eta' = \eta$ and $h = m$. $\square$
+
+**Where the argument stops.** The limit on $n$ enters only through (\*) and the loss counts. So if the conjecture holds at every horizon below $n$, with $D > 0$ for $B \ne A$ from horizon 2 on, the same steps give a rule for each pair with $v > 0$: $l$ and $l'$ are at least 1 and differ, $i > le$, and $n \ge \lfloor le \rfloor + \lfloor l'e \rfloor + 3$. This does not need $D_n(A, B) \le 0$. If $D_{n-1}(A, B^+) > 0$, the rule stops on every first result by Theorem 5.1, and there are no pairs. If not, Lemma W keeps strings of wins live. For $l > l'$ the induction runs over records with at least $l'$ losses and $k + h \le \lfloor l'e \rfloor + 1$. Pairs with $v > 0$ do appear past the limit, so $D_n \ge L_0$ is no longer guaranteed there, and claim P is what is left to prove.
+
+**Checks.** [`long_horizons/few_losses.py`](long_horizons/few_losses.py) lists the pairs with $v > 0$ in floating point and tests the rule ([`results/few-losses.txt`](results/few-losses.txt)). It met 920 such pairs in 424,981 random priors with $n = 8$ to 22, and none broke the rule. For $(l, l') = (3, 1)$ and $(1, 3)$, among others, a pair appears at the smallest $n$ the rule allows. `formula_check` in [`invariants.py`](invariants.py) tests the same rule in exact rational arithmetic. These runs are not part of the proof.
+
 ## What failed
 
 **Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. With the machines swapped, Lemma M is the equal-means case of Berry's (1972) Conjecture C. His note added in proof reports a counterexample to Conjecture C at $n = 3$, found by Charles Schoenfeldt, and suggests a repair: require that the arm with more data is not ahead afterwards. In our notation that is $D_n(A, B_{s'}) \ge 0$ at the larger concentration $s'$, which is close to Lemma S. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
@@ -956,8 +1008,9 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | $n = 7$ proof (Step 7) | equal means, exact rationals | 303 cases | 0 |
 | Lemma 3 (Step 10): sign of $D_3$, bound $S$, last bracket, both polynomials | random priors, exact rationals; 3 planted code errors all caught | 3,000 cases | 0 |
 | Lemma E (Step 11): pull count, extra reward, (E1), (E2) | random priors and stopping rules, exact rationals, $n \le 4$; 7 planted code errors all caught | 200 cases | 0 |
-| Exact formula, $L_0 \ge 0$ and claim P (Step 13) | exact rationals, $n \le 9$; 10 planted code errors all caught | 90 equal-mean cases, 15 with $v > 0$; 30 with unequal means, formula only | 0 |
+| Exact formula, $L_0 \ge 0$, claim P (Step 13) and the pair rule (Step 15) | exact rationals, $n \le 9$; 10 planted code errors all caught | 90 equal-mean cases, 15 with $v > 0$; 30 with unequal means, formula only | 0 |
 | Lemma W and the mirror bound (Step 14) | equal means, exact rationals, $n \le 4$ | 60 cases | 0 |
+| Rule for pairs with $v > 0$ (Step 15) | equal means, $n = 8$ to 22, `long_horizons/few_losses.py` | 920 pairs from 424,981 priors | 0 |
 | Claim P (Step 13) | equal means, $n = 7$ to 30, `long_horizons/transitive.py` | 30,229 pairs of history groups from 984,658 priors | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
@@ -975,7 +1028,7 @@ The identity matched the solver at 300 random states, with a largest error of $4
 
 ## What is open
 
-Step 14 leaves finitely many horizons open for each machine 1 prior, and one finite range serves each compact set of priors, but the proof does not say how long it is. An explicit $N$ is the natural next goal, together with a treatment of machine 1 priors that leave every compact set: $s_1$ near 0 or very large, and $p$ near 0 or 1. Three other claims are open, and any one of them would prove the conjecture: Lemma S (Step 1), K_n (Step 5) and claim P (Step 13). Claim P asks for one weighted inequality between two values of $D_m$ with the same number of pulls left, at each pair of histories in the sum of Step 13. Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
+For each machine 1 prior, Steps 9, 14 and 15 leave the horizons from $\max(11, \lfloor e \rfloor + \lfloor 2e \rfloor + 3)$, with $e = 1/(1 - p)$, up to some $N(A)$. One $N$ serves each compact set of priors, but the proof does not say how large it is. An explicit $N$ is the natural next goal, together with a treatment of machine 1 priors that leave every compact set: $s_1$ near 0 or very large, and $p$ near 0 or 1. Three other claims are open, and any one of them would prove the conjecture: Lemma S (Step 1), K_n (Step 5) and claim P (Step 13). Claim P asks for one weighted inequality between two values of $D_m$ with the same number of pulls left, at each pair of histories in the sum of Step 13. Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
 
 - H2 holds at $n = 2$ for any means, so H2\* holds at $n = 2$. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
 - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. The counterexample to H2\* is one of the rare points with $L > 0$.

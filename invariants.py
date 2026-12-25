@@ -477,7 +477,7 @@ def formula_check(count, seed):
     """The formula D_n = L0 + G - V of PROOF.md (Step 13) in exact rational arithmetic. Random priors in four
     groups: equal means with s1 < s2 at n <= 7, at n = 8 and at n = 9 (narrow ranges where V is often positive),
     and unequal means at n <= 7, where only the formula is checked. Returns the number of failed checks (the
-    formula, L0 >= 0, claim P), the number of equal-mean priors with V > 0 and the number of priors where the
+    formula, L0 >= 0, claim P, and the rule of Step 15 for pairs with v > 0), the number of equal-mean priors with V > 0 and the number of priors where the
     first sum of G0 is positive."""
     from fractions import Fraction as F
     from itertools import product
@@ -524,6 +524,9 @@ def formula_check(count, seed):
                 swapped = law[0, x][0] * law[1, y][0] * max(lead(x, y), 0)
                 term = law[0, y][0] * law[1, x][0] * max(-lead(y, x), 0) if y else 0
                 gain, loss, fails = gain + swapped, loss + term, fails + (equal and swapped < term)
+                if equal and term > 0:
+                    l, k = len(y) - sum(y), len(x) - sum(x)
+                    fails += min(l, k) < 1 or l == k or (1 - p) * len(y) <= l or n < l // (1 - p) + k // (1 - p) + 3
         fails += lead((), ()) != main + gain - loss
         fails += equal and main < 0
         positive += equal and loss > 0
