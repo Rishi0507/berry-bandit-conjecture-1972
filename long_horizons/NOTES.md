@@ -27,7 +27,7 @@ So the earlier note that the conjecture's margin grows with h holds only for som
 
 - Beta(1, 2) vs Beta(1.1, 2.2): D_n = 0.00868 (n = 20), 0.00627 (320), 0.00549 (480), 0.00500 (640). About -0.0013 per doubling of n. If that went on, D would cross 0 near n = 10^4. Too slow to compute directly (DP cost ~ n^4/24).
 - p = 1/3, s1 = 10, g = 0.01: D_n falls in steps (lattice effects): 6.2e-5 at n = 150, 3.0e-5 at 280 to 320, 2.9e-5 at 360, 2.6e-5 at 560. It flattens, which looks like decay to 0 from above, not a sign change.
-- Berry's Conjecture A (least failures) predicts D_n > 0 for large n whenever b1 < b2. Equal means with s1 < s2 gives b1 < b2, so Conjecture A predicts no sign change.
+- Berry's Conjecture A (least failures) predicts D_n > 0 for large n whenever b1 < b2. Equal means with s1 < s2 gives b1 < b2, so Conjecture A predicts no sign change. PROOF.md, Step 11 now proves this for Beta priors, with the decay rate n^(-b1/(1 + b2)). `rate.py` measures that rate.
 
 ## 3. Diffusion scaling
 

@@ -136,6 +136,33 @@ def run_summary():
     save(fig, "runs.png")
 
 
+def decay_rate():
+    """Measured decay exponents of Q1 - Q2 and the proven long-run rate r, from results/decay-rate.txt."""
+    rows = {}
+    for line in (ROOT / "results" / "decay-rate.txt").read_text().splitlines():
+        name, r, rates = re.match(r"(.+?)  r ([\d.]+)  exponents ([\d. ]+?)  D_n", line).groups()
+        rows[name] = float(r), [float(x) for x in rates.split()]
+    ns = [20, 40, 80, 160, 320]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    names = ["Beta(1, 1) vs Beta(1, 2)", "Beta(1, 0.5) vs Beta(1, 1)", "Beta(1, 0.1) vs Beta(1, 0.3)"]
+    for name, color in zip(names, SERIES):
+        r, rates = rows[name]
+        ax.axhline(r, color=color, linewidth=1.5, linestyle=(0, (6, 4)))
+        ax.plot(ns, rates, "o-", color=color, label=name, markersize=8, markeredgecolor="white", markeredgewidth=2)
+        ax.annotate(f"proven rate {r:.3f}", (20, r), xytext=(0, 4), textcoords="offset points", fontsize=9, color=INK)
+        ax.annotate(f"{rates[-1]:.3f}", (320, rates[-1]), xytext=(8, 0), textcoords="offset points",
+                    va="center", fontsize=9, color=INK)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(ns, [f"{n} to {2 * n}" for n in ns])
+    ax.set_xlim(18, 400)
+    ax.set_ylim(0, 0.38)
+    ax.set(xlabel="pulls left, n (log scale)", ylabel="decay exponent of Q1 - Q2")
+    ax.set_title("The lead of machine 1 decays, at rates that climb toward the proven ones", pad=30)
+    ax.legend(frameon=False, fontsize=9, loc="lower left", bbox_to_anchor=(-0.01, 0.995), ncols=3)
+    fig.tight_layout()
+    save(fig, "decay-rate.png")
+
+
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
@@ -146,4 +173,5 @@ if __name__ == "__main__":
     print("coverage map cases:", f"{coverage_map():,}")
     print("exploration bonus flips at n =", exploration_bonus())
     run_summary()
+    decay_rate()
     print("figures written to", OUT.resolve())

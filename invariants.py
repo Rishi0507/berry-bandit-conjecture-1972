@@ -420,6 +420,59 @@ def lemma_three_check(count, seed):
     return fails
 
 
+def exchange_check(count, seed):
+    """Lemma E of PROOF.md (Step 11) in exact rational arithmetic, over all results of n <= 4 pulls of each
+    machine. pi is the best strategy that starts with machine 2, or in odd cases the best strategy. rho pulls
+    machine 1 until a random stopping rule fires, then follows pi and reuses the results it holds. The check
+    compares rho's pull count with max(N, T), its extra reward with E[(T - N)^+ (theta1 - theta2)], and that
+    value with D_n (or with 0, for the best strategy). Returns the number of failed checks."""
+    from fractions import Fraction as F
+    from itertools import product
+    from test_berry import exact_q
+
+    rng = np.random.default_rng(seed)
+    fails = 0
+    for case in range(count):
+        n = int(rng.integers(2, 5))
+        a1, b1, a2, b2 = (F(int(k), 20) for k in rng.integers(1, 61, 4))
+
+        def first(i, j, x, y):
+            """Whether pi pulls machine 1 after i pulls of machine 1 and j of machine 2."""
+            if case % 2 == 0 and i + j == 0:
+                return False
+            w1, w2 = sum(x[:i]), sum(y[:j])
+            q1, q2 = exact_q(n - i - j, a1 + w1, b1 + i - w1, a2 + w2, b2 + j - w2)
+            return q1 >= q2
+
+        def weigh(a, b, results):
+            """Probability of the results, and the mean win rate given them."""
+            chance = F(1)
+            for win in results:
+                chance *= (a if win else b) / (a + b)
+                a, b = a + win, b + 1 - win
+            return chance, a / (a + b)
+
+        stops, gain, value = {}, 0, 0
+        for x in product((0, 1), repeat=n):
+            t = next((k for k in range(1, n) if stops.setdefault(x[:k], rng.random() < 0.35)), n)
+            chance1, mean1 = weigh(a1, b1, x)
+            for y in product((0, 1), repeat=n):
+                chance2, mean2 = weigh(a2, b2, y)
+                i = j = 0
+                while i + j < n:
+                    i, j = (i + 1, j) if first(i, j, x, y) else (i, j + 1)
+                u = v = 0  # pulls pi has asked for: rho has made max(u, t) and v
+                while max(u, t) + v < n:
+                    u, v = (u + 1, v) if first(u, v, x, y) else (u, v + 1)
+                fails += max(u, t) != max(i, t)
+                gain += chance1 * chance2 * (sum(x[:max(u, t)]) + sum(y[:v]) - sum(x[:i]) - sum(y[:j]))
+                value += chance1 * chance2 * max(t - i, 0) * (mean1 - mean2)
+        q1, q2 = exact_q(n, a1, b1, a2, b2)
+        fails += gain != value
+        fails += value > (q1 - q2 if case % 2 == 0 else 0)
+    return fails
+
+
 def route_limit():
     """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
     from fractions import Fraction as F
@@ -544,6 +597,7 @@ if __name__ == "__main__":
     count, fails = horizon_seven_check(300, seed=13)
     print(f"{'n = 7 proof, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
     print(f"{'Lemma 3, exact check':32s} cases      3000, failed checks {lemma_three_check(3000, seed=14):3d}")
+    print(f"{'Lemma E, exact check':32s} cases       200, failed checks {exchange_check(200, seed=15):3d}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")

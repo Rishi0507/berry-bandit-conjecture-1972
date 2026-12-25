@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: Lemma S (Step 1) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Step 11 proves it for each fixed pair of priors once $n$ is large enough, with no usable bound on how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: Lemma S (Step 1) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -28,6 +28,8 @@ flowchart TD
     LN["Lemma N<br/>needed triples"]
     KN["K_n, all priors<br/>proven for n ≤ 10"]
     LG["Every n when<br/>s2 − s1 ≥ n − 6"]
+    EX["Exchange lemma"]
+    LN2["Each pair of priors<br/>for n ≥ N(A, B)"]
     C["Berry's conjecture"]
     ID -.-> H1
     ID --> SD
@@ -40,15 +42,17 @@ flowchart TD
     LN --> KN
     KN --> C
     LG --> C
+    EX --> LN2
+    LN2 --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class ID,SD,MON,LN,LG proven
+    class ID,SD,MON,LN,LG,EX,LN2 proven
     class H1,LS,KN,HM,CO tested
     class C goal
 ```
 
-Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Blue is the goal.
+Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Step 11 proves it for each pair of priors at every large enough $n$. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -456,6 +460,112 @@ This is at least $h - 4$ when $h \ge 4$, and at least 0 when $h \le 3$ and $c \n
 
 Four places leave no slack. Lemma 3 is used at its limit when $h = 3$, $c = 0$ and $|d| = n - 4$. The gap is exactly 0 at $h = 2$ with $c = (1, 0)$ and $|d| = n - 4$, and at $h = 4$ with $c = 0$ and $|d| = n - 5$. And $D_{n-1}(A^+, B)$ has gap exactly $(n - 1) - 6$. A one-off enumeration of the conditions for $n = 7$ to $30$, not part of any script, confirms that Lemma 2, Lemma 3 or a gap of at least $\max(0, h - 6)$ settles every condition. Going on to $n - 7$ would need new lemmas at $h = 2$, 3 and 4 for negative gaps, and Lemma 3 itself fails with two extra data. Step 9 already covers $n \le 10$ for all priors, so the new cases are $n \ge 11$. HM would give the conjecture at every $n$ once $s_2 > s_1 + 1$ (Step 8). This theorem gets a weaker version of that unconditionally: the required gap grows with $n$, but nothing is assumed.
 
+## Step 11. Every pair of priors, once n is large
+
+> **Theorem.** Let $b_1 < b_2$ and $r = b_1/(1 + b_2)$. There are constants $0 < c \le C$ and $N$, which depend only on $a_1, b_1, a_2, b_2$, such that
+> $$c\,n^{-r} \le D_n(A, B) \le C\,n^{-r} \quad \text{for every } n \ge N.$$
+
+With many pulls left, the machine with fewer pseudo-losses is the better first pull, whatever $a_1$ and $a_2$ are. Berry (1972, p. 892) conjectured this as Conjecture A, for a wider class of priors. $N$ has to depend on $a_1$ and $a_2$: at a fixed $n$, a large enough $a_2$ makes machine 2 the better first pull. The case $b_1 = b_2$ needs no theorem, since Lemma D gives the sign of $a_1 - a_2$ at every $n$. Kelly (1981) proved the matching rule, "least failures", for discounted rewards as the discount factor tends to 1. We found no published proof for a fixed number of pulls.
+
+> **Corollary.** For each pair of priors with $p \ge q$ and $s_1 \le s_2$ there is an $N$ such that $D_n(A, B) \ge 0$ for every $n \ge N$.
+
+*Proof.* $b_1 = (1 - p)s_1 \le (1 - q)s_2 = b_2$. If $b_1 < b_2$, the theorem applies. If $b_1 = b_2$, then $p = q$ and $s_1 = s_2$, so the priors are equal and $D_n = 0$. $\square$
+
+So a fixed pair of priors can violate Berry's conjecture at only finitely many horizons. This does not prove the conjecture: the proof gives no usable value of $N$, and no bound on $N$ as $B$ approaches $A$.
+
+```mermaid
+flowchart LR
+    E["Lemma E<br/>reorder the pulls"] --> U["Lemma U<br/>an optimal strategy<br/>seldom neglects<br/>a machine"]
+    E --> L["Lower bound<br/>on D_n"]
+    U --> L
+    E --> H["Upper bound<br/>on D_n"]
+    U --> H
+    L --> C["Berry's conjecture<br/>for n ≥ N(A, B)"]
+```
+
+Write $\theta_1$ and $\theta_2$ for the two win rates, and $\eta = 1 - \theta_1$ and $\zeta = 1 - \theta_2$ for the loss rates, so $\eta \sim \mathrm{Beta}(b_1, a_1)$ and $\zeta \sim \mathrm{Beta}(b_2, a_2)$. Think of each machine's results as a stack fixed in advance, from which each pull takes the next card. The proof uses one fact about Beta priors throughout: if $\eta \sim \mathrm{Beta}(\beta, \alpha)$ with $\alpha, \beta > 0$, there are constants $0 < c \le C$ with $c x^\beta \le \mathrm{P}(\eta \le x) \le C x^\beta$ for $0 < x \le 1$.
+
+### Reordering pulls
+
+> **Lemma E.** Take any state with $m$ pulls left and any strategy $\pi$, and let $N$ be the number of times $\pi$ pulls machine 1. Let $T$, with $0 \le T \le m$, be a stopping time of machine 1's own results. Some strategy $\rho$ pulls machine 1 first $T$ times in a row and earns $\mathrm{E}\left[(T - N)^+(\theta_1 - \theta_2)\right]$ more than $\pi$.
+
+*Proof.* $\rho$ pulls machine 1 $T$ times and then follows $\pi$ from the start. Whenever $\pi$ asks for a result of machine 1 that $\rho$ already holds, $\rho$ uses it and spends no pull. $\rho$ stops after $m$ pulls. After $\pi$ has asked for $i$ results of machine 1 and $j$ of machine 2, $\rho$ has made $\max(i, T) + j$ pulls. If $N \ge T$, $\rho$ ends with the same counts as $\pi$. If $N < T$, $\rho$ runs out of pulls first, with $T$ pulls of machine 1. So $\rho$ pulls machine 1 $\max(N, T)$ times in both cases. A strategy with $M_1$ and $M_2$ pulls of the machines earns $\mathrm{E}[\theta_1 M_1 + \theta_2 M_2]$ on average, because each pull wins with the machine's win rate given the past. The counts of $\rho$ and $\pi$ differ by $(T - N)^+$, moved from machine 2 to machine 1. $\square$
+
+This gives two inequalities.
+
+- **At the root.** Let $\pi$ be optimal among strategies that pull machine 2 first, let $N$ be its count of machine 1 pulls, and let $T \ge 1$. Then $\rho$ pulls machine 1 first, so
+$$D_n(A, B) \ge \mathrm{E}\left[(T - N)^+(\theta_1 - \theta_2)\right]. \tag{E1}$$
+- **At a state where $\pi$ is optimal.** $\rho$ cannot beat $\pi$, so $\mathrm{E}\left[(T - N)^+(\theta_1 - \theta_2)\right] \le 0$, with the expectation taken at that state. $\qquad$ (E2)
+
+### An optimal strategy seldom neglects a machine
+
+> **Lemma U.** Let machine $X$ have prior $\mathrm{Beta}(\alpha, \beta)$ and machine $Y$ prior $\mathrm{Beta}(\alpha', \beta')$. Let $\pi$ be optimal among the strategies for $n$ pulls that pull $Y$ first, and let $1 \le K \le n/4$. Let $S$ be the event that $\pi$ pulls $X$ fewer than $K$ times and that all those pulls win. With $\delta = n^{-1/(1 + \beta)}$,
+> $$\mathrm{P}(S) \le C\,\delta^{\beta'} + \frac{C}{n}\sum_{i \ge 0,\ 2^i\delta < 1}(2^i\delta)^{\beta' - 1 - \beta},$$
+> where $C$ depends only on the two priors, and not on $n$ or $K$.
+
+*Proof.* $C$ and $c > 0$ stand for constants that depend only on the priors and may change from line to line. Here $\eta$ is the loss rate of $X$ and $\zeta$ that of $Y$.
+
+*Setup.* Stop $\pi$ after $\lceil n/2 \rceil$ pulls, with $m = \lfloor n/2 \rfloor$ left, and let $H$ be the history. $S$ can still happen only if $H$ has fewer than $K$ pulls of $X$, all wins. Call such $H$ quiet. $Y$ then has at least $n/4$ pulls. Given $H$, $\zeta$ has a Beta distribution. Let $z$ be its mean. The variance is at most $4z/n$.
+
+*A test of $X$.* From $H$, let $F_k$ count the losses in the next $k$ pulls of $X$, and let $T$ be the first $k \ge 1$ with $F_k > 1 + zk/2$, or $m$ if there is none. $\pi$ is optimal at $H$, so (E2) gives
+
+$$\mathrm{E}\left[(T - N)^+(\zeta - \eta)^+ \mid H\right] \le \mathrm{E}\left[(T - N)^+(\eta - \zeta)^+ \mid H\right] \le \mathrm{E}\left[T(\eta - \zeta)^+ \mid H\right],$$
+
+where $N$ counts the pulls of $X$ after $H$.
+
+*The right side is at most 38.* Just before $T$ the count obeys $F \le 1 + zk/2$, so $F_T - zT/2 \le 2$. $F_k - \eta k$ is a martingale given $\eta$, so $(\eta - z/2)\,\mathrm{E}[T \mid \eta] \le 2$.
+
+- If $\eta \ge 3z/4$, then $\eta - z/2 \ge \eta/3$, so $\mathrm{E}[T \mid \eta] \le 6/\eta$ and this part adds at most 6.
+- If $\eta < 3z/4$, then $(\eta - \zeta)^+ \le z$, and it is 0 unless $\zeta < 3z/4$. By Chebyshev, that has probability at most $\frac{4z/n}{(z/4)^2} = \frac{64}{nz}$. With $T \le n/2$ this part adds at most $\frac{n}{2} \cdot z \cdot \frac{64}{nz} = 32$.
+
+*The left side is large if $S$ is likely.* On $S$, $N \le K - 1$, so $(T - N)^+ \ge n/4$ when $T = m$. Fix the full record $G$ of the $n$ pulls of $\pi$, with $S$ true. Given $G$, $\eta$ and $\zeta$ are independent, and the results of $X$ beyond the record are independent pulls with loss rate $\eta$. The results of $X$ inside the record are wins, and turning losses into wins cannot make $T$ smaller, so $\mathrm{P}(T = m \mid G, \eta) \ge \mathrm{P}(T = m \mid \eta)$. For $\eta \le z/4$, $\mathrm{E}[e^{F_1}] = 1 + (e - 1)\eta \le e^{z/2}$, so $e^{F_k - zk/2}$ is a supermartingale that starts at 1, and it reaches $e$ with probability at most $1/e$. So $\mathrm{P}(T = m \mid \eta) \ge 1 - 1/e$. Given $G$, the distribution of $\eta$ is the prior updated by wins alone, which is stochastically smaller than the prior, so $\mathrm{P}(\eta \le z/4 \mid G) \ge \mathrm{P}(\eta \le z/4) \ge c z^\beta$. Where $\zeta \ge z/2$ and $\eta \le z/4$, $\zeta - \eta \ge z/4$. Together,
+
+$$\mathrm{E}\left[(T - N)^+(\zeta - \eta)^+ \mid H\right] \ge c\,n\,z^{1 + \beta}\,\mathrm{P}(S,\ \zeta \ge z/2 \mid H).$$
+
+*Bound at one history.* Chebyshev gives $\mathrm{P}(\zeta < z/2 \mid H) \le 16/(nz)$, and $z \le 1$, so
+
+$$\mathrm{P}(S \mid H) \le \frac{16}{nz} + \frac{38}{c\,n\,z^{1 + \beta}} \le \frac{C}{n\,z^{1 + \beta}}.$$
+
+*Average over histories.* By Markov, $\mathrm{P}(\zeta < 2z \mid H) \ge 1/2$. So $\mathrm{P}(H \text{ quiet},\ z < x) \le 2\,\mathrm{P}(\zeta < 2x) \le C x^{\beta'}$ for every $x > 0$. Use $\mathrm{P}(S \mid H) \le 1$ where $z < \delta$, and split the rest into the ranges $2^i\delta \le z < 2^{i + 1}\delta$. This gives the claim. $\square$
+
+Two cases of the sum matter. Note that $n\,\delta^{1 + \beta} = 1$.
+
+- If $\beta' \le \beta$, the exponent is at most $-1$, the sum is at most $2\,\delta^{\beta' - 1 - \beta}$, and $\mathrm{P}(S) \le C\,n^{-\beta'/(1 + \beta)}$. $\qquad$ (U1)
+- In general the sum has at most $1 + \log_2 n$ terms, each at most $1 + \delta^{\beta' - 1 - \beta}$, so $\mathrm{P}(S) \le C \log n \left(n^{-\beta'/(1 + \beta)} + n^{-1}\right)$. $\qquad$ (U2)
+
+### Proof of the theorem
+
+**Upper bound.** Swap the machines in (E1): $\pi$ is optimal among strategies that pull machine 1 first, $N$ counts its pulls of machine 2, and $T = 1$. This gives $-D_n(A, B) \ge \mathrm{E}\left[(1 - N)^+(\theta_2 - \theta_1)\right]$, so $D_n(A, B) \le \mathrm{P}(N = 0)$. Lemma U with $X$ as machine 2, $Y$ as machine 1 and $K = 1$ has $\beta' = b_1 < b_2 = \beta$, and (U1) gives $D_n(A, B) \le C\,n^{-b_1/(1 + b_2)}$.
+
+**Lower bound.** Let $\varepsilon = \kappa\,n^{-1/(1 + b_2)}$, with a constant $\kappa \in (0, 1]$ chosen at the end, and $K = \lceil 1/(2\varepsilon) \rceil$. Take $n$ large enough that $\varepsilon \le 1/8$ and $K \le n/4$. Let $F_k$ count the losses in machine 1's first $k$ results. Let $T$ be the first $k \ge 1$ with $F_k > 2\varepsilon k$, or $n$ if there is none. In words, stay on machine 1 while its loss rate looks like at most $2\varepsilon$. Since $2\varepsilon k < 1$ for $k \le K - 1$, $T > k$ means there that the first $k$ results are all wins. Let $\pi$ be optimal among strategies that pull machine 2 first, and let $N$ count its pulls of machine 1. By (E1),
+
+$$D_n(A, B) \ge \mathrm{E}\left[(T - N)^+(\zeta - \eta)^+\right] - \mathrm{E}\left[(T - N)^+(\eta - \zeta)^+\right].$$
+
+*The gain is at least $c_1\varepsilon^{b_1}$*, with $c_1$ free of $\kappa$. $\pi$ pulls machine 2 at least once, so $N \le n - 1$, and $T - N \ge 1$ when $T = n$. Take $\eta \le \varepsilon$. The first $K$ results are all wins with probability at least $1 - K\varepsilon \ge 1/2 - \varepsilon \ge 3/8$. After that, $T < n$ requires $F' > 1 + 2\varepsilon i$ for the count $F'$ of losses in the next $i$ results, for some $i$. As in Lemma U, $e^{F' - 2\varepsilon i}$ is a supermartingale, since $(e - 1)\eta \le 2\varepsilon$, so this has probability at most $1/e$. So $\mathrm{P}(T = n \mid \eta) \ge \frac{3}{8}(1 - 1/e) \ge 1/5$. $T$ and $\eta$ are independent of $\zeta$, and the gain is at least $\frac{1}{5}\,\mathrm{P}(\eta \le \varepsilon)\,\mathrm{P}(\zeta \ge 1/2)\left(\frac{1}{2} - \varepsilon\right) \ge c_1\varepsilon^{b_1}$.
+
+*The loss.* Write $(T - N)^+ = \sum_{k \ge 0} 1\{N \le k < T\}$ and split the sum at $K$.
+
+*Terms with $k \ge K$.* They add up to at most $\mathrm{E}\left[(T - K)^+(\eta - \zeta)^+\right]$. Since $(\eta - \zeta)^+ \le \eta\,1\{\zeta < \eta\}$ and $\zeta$ is independent of $T$ and $\eta$, this is at most $C\,\mathrm{E}\left[(T - K)^+\eta^{1 + b_2}\right]$.
+
+- Where $\eta < 4\varepsilon$, use $T \le n$. This part is at most $C n\,(4\varepsilon)^{1 + b_2}\,\mathrm{P}(\eta < 4\varepsilon) \le C_2\,n\,\varepsilon^{1 + b_2 + b_1} = C_2\,\kappa^{1 + b_2}\,\varepsilon^{b_1}$, with $C_2$ free of $\kappa$.
+- Where $\eta \ge 4\varepsilon$, $T > K - 1$ needs $K - 1$ wins in a row, which has probability $(1 - \eta)^{K - 1} \le e^{\eta - \eta/(2\varepsilon)} \le 3e^{-\eta/(2\varepsilon)}$. If $T$ comes $i$ pulls later, one pull earlier there were at most $2\varepsilon(K - 1) + 2\varepsilon(i - 1)$ further losses, so at $T$ there are at most $1 + 2\varepsilon(K - 1) + 2\varepsilon(i - 1) < 2 + 2\varepsilon i$. The martingale argument of Lemma U then gives a mean of at most $2/(\eta - 2\varepsilon) \le 4/\eta$ further pulls. This part is at most $C\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\eta^{b_2}\right] \le C_3\,\varepsilon^{b_1 + b_2}$: the range $\eta \le 1/2$, where the density of $\eta$ is at most $C\eta^{b_1 - 1}$, gives this order, and $\eta > 1/2$ adds at most $Ce^{-1/(4\varepsilon)}$.
+
+*Terms with $k < K$.* Here $k < T$ means that the first $k$ results of machine 1 are wins. Fix the record of $\pi$, with $N = j \le K - 1$ wins and no loss on machine 1. The later results of machine 1 are independent pulls with loss rate $\eta$, so these terms add up to at most
+
+$$\mathrm{E}\left[1_S\,(\eta - \zeta)^+\sum_{i \ge 0}(1 - \eta)^i\right] = \mathrm{E}\left[1_S\,\frac{(\eta - \zeta)^+}{\eta}\right] \le \mathrm{P}(S),$$
+
+with $S$ as in Lemma U for $X$ as machine 1 and $Y$ as machine 2. (U2) bounds $\mathrm{P}(S)$ by $C_4\log n\left(n^{-b_2/(1 + b_1)} + n^{-1}\right)$, with $C_4$ free of $\kappa$.
+
+*Conclusion.* Choose $\kappa$ with $C_2\,\kappa^{1 + b_2} \le c_1/4$. Then
+
+$$D_n(A, B) \ge \tfrac{3}{4}c_1\varepsilon^{b_1} - C_3\,\varepsilon^{b_1 + b_2} - C_4\log n\left(n^{-b_2/(1 + b_1)} + n^{-1}\right).$$
+
+$\varepsilon^{b_1} = \kappa^{b_1}n^{-r}$ with $r = b_1/(1 + b_2)$. Because $b_1 < b_2$, both $r < b_2/(1 + b_1)$ and $r < 1$ hold, so the negative terms are of smaller order, and $D_n(A, B) \ge \frac{c_1}{2}\kappa^{b_1}n^{-r}$ for every large $n$. $\square$
+
+**What the theorem adds.** Steps 9 and 10 settle each pair of priors up to $n = \max(10, \Gamma + 6)$, with $\Gamma = s_2 - s_1$. Step 11 settles all but finitely many of the horizons after that. What stays open is the stretch between, whose length the proof does not bound for priors close to each other. On a compact subset of $(0, \infty)^4$ where $b_1 < b_2$, one choice of $c$, $C$ and $N$ works for the whole set. The constants, $c_1$ and $C_2$ among them, come from bounds on Beta densities and tails that hold uniformly there, so one $\kappa$ serves the whole set, and $b_2/(1 + b_1) - r$ and $1 - r$ stay above a positive number. A set that reaches $A = B$ is not covered. The upper bound shows that $D_n$ tends to 0, so any proof for every $n$ has to work with a margin that vanishes.
+
+**Checks.** `python invariants.py` tests Lemma E in exact rationals on 200 random priors with $n \le 4$ and random stopping rules, over every sequence of results: the count $\max(N, T)$, the extra reward, (E1) and (E2). Seven deliberate errors in the check each made it fail. `python long_horizons/rate.py` measures the decay exponent $\log_2(D_n/D_{2n})$ for six pairs up to $n = 640$ ([`results/decay-rate.txt`](results/decay-rate.txt)). For $\mathrm{Beta}(1, 0.1)$ against $\mathrm{Beta}(1, 0.3)$ it climbs from 0.049 to 0.067, against $r = 0.077$. For $\mathrm{Beta}(1, 1)$ against $\mathrm{Beta}(1, 2)$ it climbs from 0.125 to 0.237, against $r = 0.333$. No pair has reached $r$ by $n = 640$, so the runs agree with the rate and do not confirm it.
+
 ## What failed
 
 **Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. With the machines swapped, Lemma M is the equal-means case of Berry's (1972) Conjecture C. His note added in proof reports a counterexample to Conjecture C at $n = 3$, found by Charles Schoenfeldt, and suggests a repair: require that the arm with more data is not ahead afterwards. In our notation that is $D_n(A, B_{s'}) \ge 0$ at the larger concentration $s'$, which is close to Lemma S. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
@@ -489,6 +599,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma F and the $n = 6$ inequality (Step 7) | equal means, exact rationals, $h = 2, 3$ | 400 cases | 0 |
 | $n = 7$ proof (Step 7) | equal means, exact rationals | 303 cases | 0 |
 | Lemma 3 (Step 10): sign of $D_3$, bound $S$, last bracket, both polynomials | random priors, exact rationals; 3 planted code errors all caught | 3,000 cases | 0 |
+| Lemma E (Step 11): pull count, extra reward, (E1), (E2) | random priors and stopping rules, exact rationals, $n \le 4$; 7 planted code errors all caught | 200 cases | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
@@ -505,7 +616,7 @@ The identity matched the solver at 300 random states, with a largest error of $4
 
 ## What is open
 
-Two claims are open, and either one would prove the conjecture: Lemma S (Step 1) and K_n (Step 5). Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
+Step 11 leaves finitely many horizons open for each pair of priors, but its proof does not say how many. Two other claims are open, and either one would prove the conjecture: Lemma S (Step 1) and K_n (Step 5). Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
 
 - H2 holds at $n = 2$ for any means, so H2\* holds at $n = 2$. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
 - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. The counterexample to H2\* is one of the rare points with $L > 0$.
@@ -513,7 +624,7 @@ Two claims are open, and either one would prove the conjecture: Lemma S (Step 1)
 - $B_s^+$ and $B_s^-$ have the same concentration and differ by one pseudo-loss turned into a pseudo-win, so Zhang and Wu's Lemma 1 gives $D_{n-1}(A, B_s^+) \le D_{n-1}(A, B_s^-)$. Whenever $L > 0$, $W \ge L > 0$.
 - As $s$ grows, $B_s^+$ drifts toward lower means and $B_s^-$ toward higher means, and the drifts cancel on average: $q \, \frac{d m^+}{ds} + (1-q) \frac{d m^-}{ds} = 0$, where $m^\pm$ are their means. This is the martingale property of the posterior mean.
 
-**How much room HM has.** Write $Y$ for the machine with less data and $X$ for the one with more, with means $y$ and $x$. At a tie, $D_g(Y, X) = 0$, Theorem 4.3.6 of Berry and Fristedt (1985) gives $D_g(Y^-, X) \le 0 \le D_g(Y^+, X)$ and $D_g(Y, X^+) \le 0 \le D_g(Y, X^-)$, and the identity of Step 2 reduces to $D_{g+1}(Y, X) = y\,D_g(Y^+, X) + x\,D_g(Y, X^+)$. So HM at horizon $g + 1$ holds exactly when $R = y\,D_g(Y^+, X) / (x\,|D_g(Y, X^+)|) \ge 1$ at every tie. One-off float runs, not in any script, measured $\rho = (R - 1)/(1 - (s_Y + 1)/(s_X + 1))$, which divides by the relative gap. Over 24,019 random ties with gaps from 1 to 10 and $g \le 30$, the smallest $\rho$ was 0.002, at the smallest means sampled ($y \approx 0.003$). $\rho$ shrinks in proportion to $y$ when successes are rare: at $s_Y = 50$, a gap of 1 and $g = 10$ it was 0.0042 at $y = 0.005$ and 0.0010 at $y = 0.001$. It also falls with the horizon. At five fixed priors with gaps from 1 to 4, $\rho$ fell to between 0.009 and 0.012 at $g = 120$, and $g \rho$ stayed between 1.0 and 1.6 from $g = 48$ to 120. A proof of HM at every horizon would have to capture an effect that vanishes like $1/g$. The conjecture asks for less, but its own margin does not keep growing in general. In the case of [What failed](#what-failed), $\mu_h - \mu_1$ grows with $h$. At equal means with $p \le 0.7$ and $s_1 \ge 1$, $D_n$ divided by the gap falls once $n$ passes about 40 to 80 (one-off float runs in [`long_horizons/`](long_horizons/NOTES.md)).
+**How much room HM has.** Write $Y$ for the machine with less data and $X$ for the one with more, with means $y$ and $x$. At a tie, $D_g(Y, X) = 0$, Theorem 4.3.6 of Berry and Fristedt (1985) gives $D_g(Y^-, X) \le 0 \le D_g(Y^+, X)$ and $D_g(Y, X^+) \le 0 \le D_g(Y, X^-)$, and the identity of Step 2 reduces to $D_{g+1}(Y, X) = y\,D_g(Y^+, X) + x\,D_g(Y, X^+)$. So HM at horizon $g + 1$ holds exactly when $R = y\,D_g(Y^+, X) / (x\,|D_g(Y, X^+)|) \ge 1$ at every tie. One-off float runs, not in any script, measured $\rho = (R - 1)/(1 - (s_Y + 1)/(s_X + 1))$, which divides by the relative gap. Over 24,019 random ties with gaps from 1 to 10 and $g \le 30$, the smallest $\rho$ was 0.002, at the smallest means sampled ($y \approx 0.003$). $\rho$ shrinks in proportion to $y$ when successes are rare: at $s_Y = 50$, a gap of 1 and $g = 10$ it was 0.0042 at $y = 0.005$ and 0.0010 at $y = 0.001$. It also falls with the horizon. At five fixed priors with gaps from 1 to 4, $\rho$ fell to between 0.009 and 0.012 at $g = 120$, and $g \rho$ stayed between 1.0 and 1.6 from $g = 48$ to 120. A proof of HM at every horizon would have to capture an effect that vanishes like $1/g$. The conjecture asks for less, but its own margin vanishes too: by Step 11, $D_n$ falls like $n^{-b_1/(1 + b_2)}$ when $b_1 < b_2$. In the case of [What failed](#what-failed), $\mu_h - \mu_1$ grows with $h$. At equal means with $p \le 0.7$ and $s_1 \ge 1$, $D_n$ divided by the gap falls once $n$ passes about 40 to 80 (one-off float runs in [`long_horizons/`](long_horizons/NOTES.md)).
 
 ## References
 
@@ -521,6 +632,7 @@ Two claims are open, and either one would prove the conjecture: Lemma S (Step 1)
 - D. A. Berry and B. Fristedt (1985). *Bandit Problems: Sequential Allocation of Experiments*. Chapman and Hall, London. https://doi.org/10.1007/978-94-015-3711-7
 - R. N. Bradt, S. M. Johnson and S. Karlin (1956). On sequential designs for maximizing the sum of $n$ observations. *Annals of Mathematical Statistics* 27, 1060 to 1074.
 - V. M. Joshi (1975). A conjecture of Berry regarding a Bernoulli two-armed bandit. *Annals of Statistics* 3, 189 to 202. https://doi.org/10.1214/aos/1176343007
+- F. P. Kelly (1981). Multi-armed bandits with discount factor near one: the Bernoulli case. *Annals of Statistics* 9, 987 to 1001. https://doi.org/10.1214/aos/1176345578
 - J. Zhang and P. Wu (2023). On the conjecture of Berry regarding a Bernoulli two-armed bandit. *Mathematics* 11(3), 733. https://www.mdpi.com/2227-7390/11/3/733
 - Y. Yu (2011a). Prior ordering and monotonicity in Dirichlet bandits. https://arxiv.org/abs/1101.4903
 - Y. Yu (2011b). Structural properties of Bayesian bandits with exponential family distributions. https://arxiv.org/abs/1103.3089
