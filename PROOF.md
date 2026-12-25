@@ -755,8 +755,8 @@ From here on $p = q$, $\tau = s_2 - s_1 \in (0, \gamma]$ and $\gamma \le 1/2$. W
 **Beta facts.** Let $v \sim \mathrm{Beta}(\beta, \alpha)$ be a loss rate with mean $z = \beta/(\alpha + \beta)$.
 
 - (B1) $\mathrm{P}(v < x) \le 2(ex/z)^\beta$ for all $x > 0$, $\alpha > 0$ and $\beta > 0$. For $x \le 1/2$ the density is at most $2v^{\beta - 1}\,\Gamma(\alpha + \beta)/(\Gamma(\alpha)\Gamma(\beta))$, so the probability is at most $2x^\beta\,\Gamma(\alpha + \beta)/(\Gamma(\alpha)\Gamma(\beta + 1))$. Use $\Gamma(\alpha + \beta)/\Gamma(\alpha) \le (\alpha + \beta)^\beta$ and $\Gamma(\beta + 1) \ge (\beta/e)^\beta$. For $x > 1/2$ the bound exceeds 1.
-- (B2) If $\beta$ stays in a compact subset of $(0, \infty)$ and $\alpha$ is bounded below by a positive constant, then $\mathrm{P}(v \le x) \ge c\min(1, x/z)^\beta$.
-- (B3) If $\beta$ is bounded below by a positive constant, then $\mathrm{E}\,v^k \le C_k z^k$ for each real $k \ge 1$. For whole $k$, $\mathrm{E}\,v^k = \prod_{i < k}\frac{\beta + i}{\alpha + \beta + i} \le z^k\prod_{i < k}(1 + i/\beta)$, and Lyapunov's inequality gives the rest.
+- (B2) If $\beta$ stays in a compact subset of $(0, \infty)$ and $\alpha$ is bounded below by a positive constant, then $\mathrm{P}(v \le x) \ge c\min(1, x/z)^\beta$. For $x \le z$ and $v \le x$, $(1 - v)^{\alpha - 1} \ge \min(1, (1 - z)^{\alpha - 1}) \ge e^{-\beta}$, because $(1 - z)^\alpha = (1 + \beta/\alpha)^{-\alpha}$. So the probability is at least $e^{-\beta}\,\frac{\Gamma(\alpha + \beta)}{\Gamma(\alpha)\Gamma(\beta + 1)}\,x^\beta \ge c\,(\alpha + \beta)^\beta x^\beta = c\,(\beta x/z)^\beta$. For $x > z$ use monotonicity.
+- (B3) If $\beta$ is bounded below by a positive constant, then $\mathrm{E}\,v^k \le C_k z^k$ for each real $k \ge 1$, with $C_k$ bounded for $k$ in a compact set. For whole $k$, $\mathrm{E}\,v^k = \prod_{i < k}\frac{\beta + i}{\alpha + \beta + i} \le z^k\prod_{i < k}(1 + i/\beta)$, and Lyapunov's inequality gives the rest.
 
 ### Stay with a winner
 
@@ -772,9 +772,9 @@ Berry (1972) and Berry and Fristedt (1985) treat such stay-with-a-winner rules. 
 
 ### The mirror strategy
 
-Let $\bar\pi$ be $\pi$ with the machines' names swapped: with record $x$ on machine 1 and $y$ on machine 2, it treats machine 1 as if its belief were $B + x$ and machine 2 as if it were $A + y$. It pulls machine 1 first. Plot each strategy by its pull counts $(i, j)$ on fixed stacks of results $x$ and $y$. After each pull the paths of $\pi$ and $\bar\pi$ lie on a common line $i + j = t$. The path of $\bar\pi$ starts with the larger $i$, and the difference changes by at most 1 per pull, so the paths meet before they cross.
+Let $\bar\pi$ be $\pi$ with the machines' names swapped: with record $x$ on machine 1 and $y$ on machine 2, it treats machine 1 as if its belief were $B + x$ and machine 2 as if it were $A + y$. It pulls machine 1 first. Plot each strategy by its pull counts $(i, j)$ on fixed stacks of results $x$ and $y$. After each pull the paths of $\pi$ and $\bar\pi$ lie on a common line $i + j = t$. The path of $\bar\pi$ starts with the larger $i$, and the difference changes by at most 1 per pull, so once they have separated they meet again before they cross. Below, "the paths meet" means at a point after the first pull.
 
-Let $\rho$ follow $\bar\pi$ until the paths meet and then follow $\pi$. This is a legal strategy: whether $\pi$ passes through the current point $(i, j)$ of $\rho$ depends only on $x_{1..i}$ and $y_{1..j}$, which $\rho$ knows. Let $G \ge 0$ be the number of machine 1 pulls of $\rho$ minus that of $\pi$. $G = 0$ if the paths meet. If they do not, $G$ is the final gap $i - i'$ between the counts of $\bar\pi$ and $\pi$.
+Let $\rho$ follow $\bar\pi$ until the paths meet and then follow $\pi$. This is a legal strategy: whether $\pi$ passes through the current point $(i, j)$ of $\rho$ depends only on $x_{1..i}$ and $y_{1..j}$, which $\rho$ knows. If $\pi$ asks for result $i + 1$ of $x$ or result $j + 1$ of $y$ before it reaches $(i, j)$, it never passes through $(i, j)$. The tie rule adds the machine $\pi$ pulled last, which the same results determine. Let $G \ge 0$ be the number of machine 1 pulls of $\rho$ minus that of $\pi$. $G = 0$ if the paths meet. If they do not, $G$ is the final gap $i - i'$ between the counts of $\bar\pi$ and $\pi$.
 
 Swapping the two stacks swaps the paths and mirrors them, so $G(x, y) = G(y, x)$. $\rho$ pulls machine 1 first and $\pi$ is optimal among the strategies that pull machine 2 first, so
 
@@ -784,13 +784,13 @@ where $\mathrm{E}_{AB}$ takes $\theta_1 \sim A$ and $\theta_2 \sim B$. Let $g$ b
 
 $$D_n(A, B) \ge \tfrac{1}{2}\mathrm{E}_{AA}\left[(g(\theta_2) - g(\theta_1))(\theta_1 - \theta_2)\,G\right] = \mathrm{E}_{AA}\left[(g(\theta_1) - g(\theta_2))(\theta_2 - \theta_1)\,G;\ \theta_1 < \theta_2\right]. \tag{M}$$
 
-There is no error term, and the right side vanishes with $\tau$. Split it into a **gain**, where $g(\theta_1) > g(\theta_2)$, and a **loss**, where $g(\theta_1) < g(\theta_2)$. On the loss part $\theta_1 < p$, since $g$ falls on $(p, 1)$.
+There is no error term, and the right side vanishes with $\tau$. Split it into a **gain**, where $g(\theta_1) > g(\theta_2)$, and a **loss**, where $g(\theta_1) < g(\theta_2)$. On the loss part $\theta_1 < p$, since $g$ falls on $(p, 1)$. The constants $c$ and $C$ in the two claims below serve every $\tau \le 1/2$ and do not depend on $\gamma$, which is chosen at the end.
 
 ### The gain
 
 > **Claim.** The gain is at least $c\min(1, \tau\log n)\,n^{-r}$ for $n$ large.
 
-*Proof.* Take $\theta_1 \in [p/2, p]$ and $\zeta \le \kappa\delta$ with a small constant $\kappa > 0$, and suppose $\sigma(y) = n$. Then $\pi$ never pulls machine 1 and $\bar\pi$ does, so the paths never meet and $G \ge 1$.
+*Proof.* Take $\theta_1 \in [p/2, p]$ and $\zeta \le \kappa\delta$ with a small constant $\kappa > 0$ that depends only on $\mathcal{K}$ and is fixed before the other constants, and suppose $\sigma(y) = n$. Then $\pi$ never pulls machine 1 and $\bar\pi$ does, so the paths never meet and $G \ge 1$.
 
 *The weight.* For $\theta_1 < p$, $\ell(p) - \ell(\theta_1) \le p\log(p/\theta_1)$, because $\log\frac{1 - p}{1 - \theta_1} < 0$. So here $\ell(\theta_1) \ge \ell(p) - \log 2 \ge -2\log 2$. Also $\ell(\theta_2) \le (1 - p)\log\zeta$, so $\ell(\theta_1) - \ell(\theta_2) \ge c\log n$ for $n$ large. Since $\mathrm{E}_A[e^{\tau\ell}] \le 1$ and $\tau \le 1$, $g(\theta_1) \ge e^{\tau\ell(\theta_1)} \ge 1/4$. So $g(\theta_1) - g(\theta_2) = g(\theta_1)\big(1 - e^{-\tau(\ell(\theta_1) - \ell(\theta_2))}\big) \ge c\min(1, \tau\log n)$. And $\theta_2 - \theta_1 \ge (1 - p)/2$.
 
@@ -837,11 +837,11 @@ $$m\,\varepsilon\,\mathrm{P}(W) \le C\log n \cdot mK^{-1-b} \le C\log n, \qquad 
 
 For a large constant $C_1$ the term $m\,e^{-\varepsilon K} = m\,n^{-C_1}$ is at most a quarter of the left side of Lemma C. By (B1), with $x = \varepsilon$ and $x = C/K$, the other two terms are at most $C\log n\left(\frac{C\log n}{Kz}\right)^\beta$ together. So $cK^{-b} \le C\log n\left(\frac{C\log n}{Kz}\right)^\beta$, that is $Kz \le C\log n\,(CK^b\log n)^{1/\beta} \le (C\log n)^2K^{b/\beta}$, and $b/\beta \le b/(b + l)$. $\square$
 
-Let $\bar b$ be the largest $b$ on $\mathcal{K}$, and let $c_5 = \frac{1}{2(1 + \bar b)^2}$ and $c_3 = c_5/2$. Since $l/(b + l) \ge 1/(1 + b)$, Lemma L gives $z \le n^{-c_5}$ whenever $m \ge n/3$ and $n$ is large.
+Let $C_2$ be a constant with $\theta^{C_2\log n - 1} \le Cn^{-3}$ for every $\theta \le p$ and every $p$ on $\mathcal{K}$. Let $\bar b$ be the largest $b$ on $\mathcal{K}$, and let $c_5 = \frac{1}{2(1 + \bar b)^2}$ and $c_3 = c_5/2$. Since $l/(b + l) \ge 1/(1 + b)$, Lemma L gives $z \le n^{-c_5}$ whenever $m \ge n/3$ and $n$ is large.
 
 ### No early return
 
-> **Lemma R.** Let $C_2$ be a constant and $n$ large. Let $x$ be a record of $w \le C_2\log n$ wins followed by one loss, and $y$ a record of $j$ pulls with $l \ge 1$ losses. Let $m = n - j$ and $m' = m - w - 1 \ge 1$. Suppose that $D_m(A, B + y) \le 0$, and that $m \ge n^{c_3}$ or the mean loss rate $z$ of $B + y$ is at most $n^{-c_5/2}$. Then $D_{m'}(A + y, B + x) > 0$.
+> **Lemma R.** Let $n$ be large. Let $x$ be a record of $w \le C_2\log n$ wins followed by one loss, and $y$ a record of $j$ pulls with $l \ge 1$ losses. Let $m = n - j$ and $m' = m - w - 1 \ge 1$. Suppose that $D_m(A, B + y) \le 0$, and that $m \ge n^{c_3}$ or the mean loss rate $z$ of $B + y$ is at most $n^{-c_5/2}$. Then $D_{m'}(A + y, B + x) > 0$.
 
 In words: if machine 2 with the results $y$ is good enough to be kept against a fresh machine 1, it beats a machine 1 that has just lost after a short run of wins.
 
@@ -857,7 +857,7 @@ $$m'\,\mathrm{E}(u - v)^+ \le m'\,\mathrm{E}\left[u\,(Cu\log n)^{b'}\right] \le 
 
 $$c_4 = \frac{c_3}{2(1 + \bar b)(\bar b + L)}, \qquad K' = \lceil n^{c_4}\,m'^{1/(1 + b')}\rceil, \qquad \varepsilon = \frac{C_1\log n}{K'}.$$
 
-$K' \le m'/2$ for $n$ large, since $b'/(1 + b') \ge 1/2$ and $c_4 \le c_3/4$ if $L \ge 2$. The first parameter $b + l$ of $u$ lies in a compact set and $y$ contains a win, so (B2) gives $P \ge \frac{1}{4}\mathrm{P}(u \le 1/K') \ge c\min\left(1, \frac{1}{K'z'}\right)^{b + l}$.
+$K' \le m'/2$ for $n$ large, since $b'/(1 + b') \ge 1/2$ and $c_4 \le c_3/4$ if $L \ge 2$. The first parameter $b + l$ of $u$ lies in a compact set and the second is at least $a_1$, so (B2) gives $P \ge \frac{1}{4}\mathrm{P}(u \le 1/K') \ge c\min\left(1, \frac{1}{K'z'}\right)^{b + l}$.
 
 *$P$ is large enough.* By Lemma L, $z' \le (C\log n)^2\,m^{-\frac{l}{(1 + b)(b + l)}}$, so
 
@@ -868,7 +868,7 @@ where the first inequality uses $b' \ge b + 1$ and the last one $l \ge 1$. By th
 *Each term of Lemma C is small against $P$.* $\mathrm{P}(v \ge 2/K') \ge 1/2$ for $n$ large, so the left side is at least $0.07P$. On the right:
 
 - $m'e^{-\varepsilon K'} = m'n^{-C_1}$ is small against $P \ge n^{-1}$ for $C_1 = 3$ and $n$ large.
-- $\mathrm{P}(W) \le \mathrm{P}(u \le \varepsilon) + n^{-C_1}$, and $\mathrm{P}(u \le \varepsilon) \le (\varepsilon K')^{b + l}\,\mathrm{P}(u \le 1/K') \le (C\log n)^C P$, because the density of $u$ divided by $u^{b + l - 1}$ does not increase. So $m'\varepsilon\,\mathrm{P}(W)\,\mathrm{P}(v < \varepsilon) \le (C\log n)^C\left[m'K'^{-1-b'}P + n^{1 - C_1}\right] \le (C\log n)^C\left[n^{-c_4(1 + b')}P + n^{1 - C_1}\right]$.
+- $\mathrm{P}(W) \le \mathrm{P}(u \le \varepsilon) + n^{-C_1}$, and $\mathrm{P}(u \le \varepsilon) \le (\varepsilon K')^{b + l}\,\mathrm{P}(u \le 1/K') \le (C\log n)^C P$, because $y$ contains a win, so the second parameter of $u$ exceeds 1 and the density of $u$ divided by $u^{b + l - 1}$ does not increase. So $m'\varepsilon\,\mathrm{P}(W)\,\mathrm{P}(v < \varepsilon) \le (C\log n)^C\left[m'K'^{-1-b'}P + n^{1 - C_1}\right] \le (C\log n)^C\left[n^{-c_4(1 + b')}P + n^{1 - C_1}\right]$.
 - $\mathrm{P}\left(v < \frac{1}{K'} + \frac{4}{m'P}\right) \le (C\log n)^{b'}\left[K'^{-b'} + (m'P)^{-b'}\right]$. Here $K'^{-b'} \le m'^{-b'/(1 + b')} \le n^{-c_6}P$. And $(m'P)^{-b'} = P\left(P\,m'^{b'/(1 + b')}\right)^{-(1 + b')} \le n^{-c_6}P$.
 
 So for $n$ large the right side is below $0.07P$, a contradiction. $\square$
@@ -877,7 +877,7 @@ So for $n$ large the right side is below $0.07P$, a contradiction. $\square$
 
 > **Claim.** The loss is at most $C\tau\,n^{-r}$ for $n$ large.
 
-*Proof.* On the loss part, $g(\theta_2) - g(\theta_1) = g(\theta_2)\left(1 - \frac{g(\theta_1)}{g(\theta_2)}\right)$ and $1 - \frac{g(\theta_1)}{g(\theta_2)} \le \tau(\ell(\theta_2) - \ell(\theta_1)) \le \tau(\ell(p) - \ell(\theta_1)) \le \tau\log(p/\theta_1)$. The factor $g(\theta_2)$ turns $\mathrm{E}_{AA}$ into $\mathrm{E}_{AB}$, so
+*Proof.* On the loss part, $g(\theta_2) - g(\theta_1) = g(\theta_2)\left(1 - \frac{g(\theta_1)}{g(\theta_2)}\right)$ and $1 - \frac{g(\theta_1)}{g(\theta_2)} \le \tau(\ell(\theta_2) - \ell(\theta_1)) \le \tau(\ell(p) - \ell(\theta_1)) \le \tau\log(p/\theta_1)$. The factor $g(\theta_2)$ turns $\mathrm{E}_{AA}$ into $\mathrm{E}_{AB}$. Bound $\theta_2 - \theta_1$ by 1 and drop the condition $\theta_1 < \theta_2$, since every term is nonnegative:
 
 $$\text{loss} \le \tau\,\mathrm{E}_{AB}\left[\log(p/\theta_1)\,G;\ \theta_1 < p\right].$$
 
@@ -901,7 +901,7 @@ $$\mathrm{P}(\sigma > n - k_0) \le C\delta^{b_2} + \frac{C}{n}\sum_{i \ge 0}(2^i
 
 because $b_2 - 1 - b \le -1/2$ makes the sum geometric.
 
-**Stacks that are not typical.** Given $\theta_1 < p$, $\mathrm{P}(f > C_2\log n \mid \theta_1) \le \theta_1^{C_2\log n - 1} \le Cn^{-3}$ for a large constant $C_2$. Now let $h = \lceil n/2\rceil$ and suppose $\sigma > h$. Then $z_h \le n^{-c_5}$: by Lemma L if $y_{1..h}$ contains a loss, and because $z_h \le C/n$ if it does not. Write $x_1 = n^{-c_5/2}$. By (B3) and Markov's inequality for a high fixed moment, $\mathrm{P}(\zeta > x_1/8 \mid y_{1..h}) \le n^{-3}$. If $\zeta \le x_1/8$, the later results contain more than $nx_1/4$ losses with probability at most $e^{-cnx_1}$, by Chernoff's bound, since their mean is at most $nx_1/16$. Otherwise $z_j \le z_h + \frac{nx_1/4}{n/2} \le n^{-c_5} + x_1/2 \le x_1$ for every $j \ge h$. So the stacks fail the second condition with probability at most $Cn^{-3}$, and this event depends only on $y$.
+**Stacks that are not typical.** Given $\theta_1 < p$, $\mathrm{P}(f > C_2\log n \mid \theta_1) \le \theta_1^{C_2\log n - 1} \le Cn^{-3}$ by the choice of $C_2$. Now let $h = \lceil n/2\rceil$ and suppose $\sigma > h$. Then $z_h \le n^{-c_5}$: by Lemma L if $y_{1..h}$ contains a loss, and because $z_h \le C/n$ if it does not. Write $x_1 = n^{-c_5/2}$. By (B3) and Markov's inequality for a high fixed moment, $\mathrm{P}(\zeta > x_1/8 \mid y_{1..h}) \le n^{-3}$. If $\zeta \le x_1/8$, the later results contain more than $nx_1/4$ losses with probability at most $e^{-cnx_1}$, by Chernoff's bound, since their mean is at most $nx_1/16$. Otherwise $z_j \le z_h + \frac{nx_1/4}{n/2} \le n^{-c_5} + x_1/2 \le x_1$ for every $j \ge h$. So the stacks fail the second condition with probability at most $Cn^{-3}$, and this event depends only on $y$.
 
 **Sum.** $G \le n$ always. $(x, \theta_1)$ and $(y, \theta_2)$ are independent, so
 
@@ -919,7 +919,7 @@ If $\tau\log n \le 1$, the bracket is $\tau(c\log n - C) > 0$ for $n$ large. If 
 
 **Why the factor $\log n$ appears.** Near $B = A$ the gain and the loss both have order $n^{-r}$, and at $B = A$ they cancel. Extra data on machine 2 makes a near-perfect machine 2 less likely by a factor $1 - c\tau\log n$, because its loss rate would have to be as small as a power of $1/n$. Ordinary win rates change by a factor $1 \pm C\tau$ only. So the case that decides the sign is machine 2 being near-perfect, and that case is what more data makes rarer.
 
-**Checks.** `mirror_check` in [`invariants.py`](invariants.py) confirms Lemma W, $G \ge 0$, the symmetry of $G$ and $D_n \ge \mathrm{E}_{AB}[(\theta_1 - \theta_2)G]$ in exact rational arithmetic at 60 random equal-mean priors with $n \le 4$, over all results. In a one-off float run, Lemma C held at each of 4,429 random pairs of machines with 3 to 18 pulls left, for each whole $K \le m/2$, and Lemma W at every state below them. [`long_horizons/near_diagonal.py`](long_horizons/near_diagonal.py) estimates the gain and the loss per unit of $\tau$ as $\tau \to 0$, by Monte Carlo ([`results/near-diagonal.txt`](results/near-diagonal.txt)). For five priors $A$ the loss is 0.14 to 0.19 of the gain at $n = 10$ and 0.04 to 0.07 at $n = 60$. The paths that Lemmas L and R rule out for large $n$ do occur at $n = 10$, and their share falls to at most $2 \times 10^{-4}$ by $n = 60$. These runs agree with the proof and are not part of it.
+**Checks.** `mirror_check` in [`invariants.py`](invariants.py) confirms Lemma W, $G \ge 0$, the symmetry of $G$, that $\pi$ earns the optimal value of pulling machine 2 first, and that $\rho$ earns no more than that of machine 1. It works in exact rational arithmetic at 60 random equal-mean priors with $n \le 4$, over all results. It caught 9 of 10 planted errors. The tenth lowers the reward of $\rho$, which an upper bound cannot reveal. In a one-off float run, Lemma C held at each of 4,429 random pairs of machines with 3 to 18 pulls left, for each whole $K \le m/2$, and Lemma W at every state below them. The right side of Lemma C exceeded the left by a factor of 21 or more in a search for the tightest pair with up to 60 pulls left, so this run could only have caught a large error in the lemma. [`long_horizons/near_diagonal.py`](long_horizons/near_diagonal.py) estimates the gain and the loss per unit of $\tau$ as $\tau \to 0$, by Monte Carlo ([`results/near-diagonal.txt`](results/near-diagonal.txt)). For five priors $A$ the loss is 0.14 to 0.19 of the gain at $n = 10$ and 0.04 to 0.07 at $n = 60$. Paths that Lemmas L and R rule out for large $n$ occur in 0.8 to 7.4 percent of the runs at $n = 10$ and in 0.01 to 0.41 percent at $n = 60$. These runs agree with the proof and are not part of it.
 
 
 ## What failed
