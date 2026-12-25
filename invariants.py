@@ -747,6 +747,34 @@ def ray_check(count, seed):
     return fails, positive
 
 
+def walk_check(count, seed):
+    """Lemma G of PROOF.md Step 24 in exact rational arithmetic, for steps with two or three values and up to 7 pulls:
+    d_m(u) + d_m(-lam u) >= 0 for u >= 0, positive for lam < 1 and u > 0, d_m(0) > 0 for lam < 1 and m >= 2, and
+    d_m odd and increasing for lam = 1. Returns the number of failed checks."""
+    from fractions import Fraction as F
+    from functools import lru_cache
+
+    rng, fails = np.random.default_rng(seed), 0
+    for case in range(count):
+        size = 2 + case % 2
+        values, weights = rng.choice(19, size, replace=False), rng.integers(1, 9, size)
+        mean = F(int(values @ weights), int(weights.sum()))
+        law = [(int(v) - mean, F(int(w), int(weights.sum()))) for v, w in zip(values, weights)]
+        lam = F(int(rng.integers(0, 20)), 20) if case % 4 else F(1)
+
+        @lru_cache(None)
+        def d(m, z):
+            if m == 1:
+                return z
+            return sum(w * (max(d(m - 1, z + v), 0) - max(-d(m - 1, z - lam * v), 0)) for v, w in law)
+
+        for m in range(1, 8):
+            u, more = F(int(rng.integers(1, 60)), 7), F(int(rng.integers(1, 20)), 7)
+            total = d(m, u) + d(m, -lam * u)
+            fails += (total <= 0 or (m > 1 and d(m, F(0)) <= 0)) if lam < 1 else (total != 0 or d(m, u + more) <= d(m, u))
+    return fails
+
+
 def route_limit():
     """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
     from fractions import Fraction as F
@@ -882,6 +910,7 @@ if __name__ == "__main__":
     print(f"{'Step 21, exact check':32s} cases       200, failed checks {fails:3d}, bound > 0 in {positive}")
     fails, positive = ray_check(60, seed=21)
     print(f"{'Step 23, exact check':32s} cases       180, failed checks {fails:3d}, bound > 0 in {positive}")
+    print(f"{'Lemma G, exact check':32s} cases       200, failed checks {walk_check(200, seed=22):3d}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
