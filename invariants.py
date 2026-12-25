@@ -474,20 +474,24 @@ def exchange_check(count, seed):
 
 
 def formula_check(count, seed):
-    """The formula D_n = L0 + G - V of PROOF.md (Step 13) in exact rational arithmetic. Random equal-mean priors
-    with s1 < s2 in three groups: n <= 7, then n = 8 and n = 9 where V is often positive. Returns the
-    number of failed checks (the formula, L0 >= 0, claim P) and the number of priors with V > 0."""
+    """The formula D_n = L0 + G - V of PROOF.md (Step 13) in exact rational arithmetic. Random priors in four
+    groups: equal means with s1 < s2 at n <= 7, at n = 8 and at n = 9 (narrow ranges where V is often positive),
+    and unequal means at n <= 7, where only the formula is checked. Returns the number of failed checks (the
+    formula, L0 >= 0, claim P), the number of equal-mean priors with V > 0 and the number of priors where the
+    first sum of G0 is positive."""
     from fractions import Fraction as F
     from itertools import product
     from test_berry import exact_q
 
     rng = np.random.default_rng(seed)
-    fails = positive = 0
-    ranges = [((2, 8), (5, 96), (30, 601), (10, 201)), ((8, 9), (25, 28), (38, 61), (1, 11)), ((9, 10), (14, 19), (25, 95), (100, 150))]
+    fails = positive = first = 0
+    ranges = [((2, 8), (5, 96), (30, 601), (10, 201)), ((8, 9), (25, 28), (38, 61), (1, 11)),
+              ((9, 10), (14, 19), (25, 95), (100, 150)), ((2, 8), (5, 96), (30, 601), (10, 201))]
     for case in range(count):
-        n, p, s, gap = (int(rng.integers(*r)) for r in ranges[case % 3])
-        p = F(p, 100)
-        priors = [(p * c, (1 - p) * c) for c in (F(s, 100), F(s + gap, 100))]
+        n, p, s, gap = (int(rng.integers(*r)) for r in ranges[case % 4])
+        equal = case % 4 < 3
+        p, q = F(p, 100), F(p if equal else int(rng.integers(5, 96)), 100)
+        priors = [(m * c, (1 - m) * c) for m, c in ((p, F(s, 100)), (q, F(s + gap, 100)))]
 
         def lead(x, y):
             """D after results x of machine 1 and y of machine 2."""
@@ -514,15 +518,16 @@ def formula_check(count, seed):
             main += c1 * c2 * (m1 - m2) * max(len(x) + len(y) - n, 0)
         for x in live[1:]:
             gain += law[0, x][0] * max(-lead(x, ()), 0)
+        first += gain > 0
         for x, y in product(stopped, live):
             if len(x) + len(y) < n:
                 swapped = law[0, x][0] * law[1, y][0] * max(lead(x, y), 0)
                 term = law[0, y][0] * law[1, x][0] * max(-lead(y, x), 0) if y else 0
-                gain, loss, fails = gain + swapped, loss + term, fails + (swapped < term)
+                gain, loss, fails = gain + swapped, loss + term, fails + (equal and swapped < term)
         fails += lead((), ()) != main + gain - loss
-        fails += main < 0
-        positive += loss > 0
-    return fails, positive
+        fails += equal and main < 0
+        positive += equal and loss > 0
+    return fails, positive, first
 
 
 def route_limit():
@@ -650,8 +655,8 @@ if __name__ == "__main__":
     print(f"{'n = 7 proof, exact check':32s} cases      {count:4d}, failed checks {fails:3d}")
     print(f"{'Lemma 3, exact check':32s} cases      3000, failed checks {lemma_three_check(3000, seed=14):3d}")
     print(f"{'Lemma E, exact check':32s} cases       200, failed checks {exchange_check(200, seed=15):3d}")
-    fails, positive = formula_check(90, seed=16)
-    print(f"{'Step 13 formula, exact check':32s} cases        90, failed checks {fails:3d}, V > 0 in {positive}")
+    fails, positive, first = formula_check(120, seed=16)
+    print(f"{'Step 13 formula, exact check':32s} cases       120, failed checks {fails:3d}, V > 0 in {positive}, first sum of G0 > 0 in {first}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
