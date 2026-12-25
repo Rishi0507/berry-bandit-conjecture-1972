@@ -465,7 +465,7 @@ Four places leave no slack. Lemma 3 is used at its limit when $h = 3$, $c = 0$ a
 > **Theorem.** Let $b_1 < b_2$ and $r = b_1/(1 + b_2)$. There are constants $0 < c \le C$ and $N$, which depend only on $a_1, b_1, a_2, b_2$, such that
 > $$c\,n^{-r} \le D_n(A, B) \le C\,n^{-r} \quad \text{for every } n \ge N.$$
 
-With many pulls left, the machine with fewer pseudo-losses is the better first pull, whatever $a_1$ and $a_2$ are. Berry (1972, p. 892) conjectured this as Conjecture A, for a wider class of priors. Kelly (1981) proved the matching rule, "least failures", for discounted rewards as the discount factor tends to 1. We found no published proof for a fixed number of pulls.
+With many pulls left, the machine with fewer pseudo-losses is the better first pull, whatever $a_1$ and $a_2$ are. Berry (1972, p. 892) conjectured this as Conjecture A, for a wider class of priors. $N$ has to depend on $a_1$ and $a_2$: at a fixed $n$, a large enough $a_2$ makes machine 2 the better first pull. The case $b_1 = b_2$ needs no theorem, since Lemma D gives the sign of $a_1 - a_2$ at every $n$. Kelly (1981) proved the matching rule, "least failures", for discounted rewards as the discount factor tends to 1. We found no published proof for a fixed number of pulls.
 
 > **Corollary.** For each pair of priors with $p \ge q$ and $s_1 \le s_2$ there is an $N$ such that $D_n(A, B) \ge 0$ for every $n \ge N$.
 
@@ -483,13 +483,13 @@ flowchart LR
     L --> C["Berry's conjecture<br/>for n ≥ N(A, B)"]
 ```
 
-Write $\theta_1$ and $\theta_2$ for the two win rates, and $\eta = 1 - \theta_1$ and $\zeta = 1 - \theta_2$ for the loss rates, so $\eta \sim \mathrm{Beta}(b_1, a_1)$ and $\zeta \sim \mathrm{Beta}(b_2, a_2)$. Think of each machine's results as a stack fixed in advance, from which each pull takes the next card.
+Write $\theta_1$ and $\theta_2$ for the two win rates, and $\eta = 1 - \theta_1$ and $\zeta = 1 - \theta_2$ for the loss rates, so $\eta \sim \mathrm{Beta}(b_1, a_1)$ and $\zeta \sim \mathrm{Beta}(b_2, a_2)$. Think of each machine's results as a stack fixed in advance, from which each pull takes the next card. The proof uses one fact about Beta priors throughout: if $\eta \sim \mathrm{Beta}(\beta, \alpha)$ with $\alpha, \beta > 0$, there are constants $0 < c \le C$ with $c x^\beta \le \mathrm{P}(\eta \le x) \le C x^\beta$ for $0 < x \le 1$.
 
 ### Reordering pulls
 
 > **Lemma E.** Take any state with $m$ pulls left and any strategy $\pi$, and let $N$ be the number of times $\pi$ pulls machine 1. Let $T$, with $0 \le T \le m$, be a stopping time of machine 1's own results. Some strategy $\rho$ pulls machine 1 first $T$ times in a row and earns $\mathrm{E}\left[(T - N)^+(\theta_1 - \theta_2)\right]$ more than $\pi$.
 
-*Proof.* $\rho$ pulls machine 1 $T$ times and then follows $\pi$ from the start. Whenever $\pi$ asks for a result of machine 1 that $\rho$ already holds, $\rho$ uses it and spends no pull. $\rho$ stops after $m$ pulls. After $\pi$ has asked for $i$ results of machine 1 and $j$ of machine 2, $\rho$ has made $\max(i, T) + j$ pulls. If $N \ge T$, $\rho$ finishes together with $\pi$, with the same counts. If $N < T$, $\rho$ runs out of pulls first, with $T$ pulls of machine 1. So $\rho$ pulls machine 1 $\max(N, T)$ times in both cases. A strategy with $M_1$ and $M_2$ pulls of the machines earns $\mathrm{E}[\theta_1 M_1 + \theta_2 M_2]$ on average, because each pull wins with the machine's win rate given the past. The counts of $\rho$ and $\pi$ differ by $(T - N)^+$, moved from machine 2 to machine 1. $\square$
+*Proof.* $\rho$ pulls machine 1 $T$ times and then follows $\pi$ from the start. Whenever $\pi$ asks for a result of machine 1 that $\rho$ already holds, $\rho$ uses it and spends no pull. $\rho$ stops after $m$ pulls. After $\pi$ has asked for $i$ results of machine 1 and $j$ of machine 2, $\rho$ has made $\max(i, T) + j$ pulls. If $N \ge T$, $\rho$ ends with the same counts as $\pi$. If $N < T$, $\rho$ runs out of pulls first, with $T$ pulls of machine 1. So $\rho$ pulls machine 1 $\max(N, T)$ times in both cases. A strategy with $M_1$ and $M_2$ pulls of the machines earns $\mathrm{E}[\theta_1 M_1 + \theta_2 M_2]$ on average, because each pull wins with the machine's win rate given the past. The counts of $\rho$ and $\pi$ differ by $(T - N)^+$, moved from machine 2 to machine 1. $\square$
 
 This gives two inequalities.
 
@@ -531,7 +531,7 @@ $$\mathrm{P}(S \mid H) \le \frac{16}{nz} + \frac{38}{c\,n\,z^{1 + \beta}} \le \f
 Two cases of the sum matter. Note that $n\,\delta^{1 + \beta} = 1$.
 
 - If $\beta' \le \beta$, the exponent is at most $-1$, the sum is at most $2\,\delta^{\beta' - 1 - \beta}$, and $\mathrm{P}(S) \le C\,n^{-\beta'/(1 + \beta)}$. $\qquad$ (U1)
-- In general the sum has at most $1 + \log_2 n$ terms, each at most $1 + \delta^{\beta' - 1 - \beta}$, so for $n \ge 2$, $\mathrm{P}(S) \le C \log n \left(n^{-\beta'/(1 + \beta)} + n^{-1}\right)$. $\qquad$ (U2)
+- In general the sum has at most $1 + \log_2 n$ terms, each at most $1 + \delta^{\beta' - 1 - \beta}$, so $\mathrm{P}(S) \le C \log n \left(n^{-\beta'/(1 + \beta)} + n^{-1}\right)$. $\qquad$ (U2)
 
 ### Proof of the theorem
 
@@ -548,7 +548,7 @@ $$D_n(A, B) \ge \mathrm{E}\left[(T - N)^+(\zeta - \eta)^+\right] - \mathrm{E}\le
 *Terms with $k \ge K$.* They add up to at most $\mathrm{E}\left[(T - K)^+(\eta - \zeta)^+\right]$. Since $(\eta - \zeta)^+ \le \eta\,1\{\zeta < \eta\}$ and $\zeta$ is independent of $T$ and $\eta$, this is at most $C\,\mathrm{E}\left[(T - K)^+\eta^{1 + b_2}\right]$.
 
 - Where $\eta < 4\varepsilon$, use $T \le n$. This part is at most $C n\,(4\varepsilon)^{1 + b_2}\,\mathrm{P}(\eta < 4\varepsilon) \le C_2\,n\,\varepsilon^{1 + b_2 + b_1} = C_2\,\kappa^{1 + b_2}\,\varepsilon^{b_1}$, with $C_2$ free of $\kappa$.
-- Where $\eta \ge 4\varepsilon$, $T > K - 1$ needs $K - 1$ wins in a row, which has probability $(1 - \eta)^{K - 1} \le e^{\eta - \eta/(2\varepsilon)} \le 3e^{-\eta/(2\varepsilon)}$. After them, the count of further losses minus $2\varepsilon$ per further pull is at most $2$ when $T$ comes, so the martingale argument of Lemma U gives a mean of at most $2/(\eta - 2\varepsilon) \le 4/\eta$ further pulls. This part is at most $C\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\eta^{b_2}\right] \le C_3\,\varepsilon^{b_1 + b_2}$.
+- Where $\eta \ge 4\varepsilon$, $T > K - 1$ needs $K - 1$ wins in a row, which has probability $(1 - \eta)^{K - 1} \le e^{\eta - \eta/(2\varepsilon)} \le 3e^{-\eta/(2\varepsilon)}$. If $T$ comes $i$ pulls later, one pull earlier there were at most $2\varepsilon(K - 1) + 2\varepsilon(i - 1)$ further losses, so at $T$ there are at most $1 + 2\varepsilon(K - 1) + 2\varepsilon(i - 1) < 2 + 2\varepsilon i$. The martingale argument of Lemma U then gives a mean of at most $2/(\eta - 2\varepsilon) \le 4/\eta$ further pulls. This part is at most $C\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\eta^{b_2}\right] \le C_3\,\varepsilon^{b_1 + b_2}$: the range $\eta \le 1/2$, where the density of $\eta$ is at most $C\eta^{b_1 - 1}$, gives this order, and $\eta > 1/2$ adds at most $Ce^{-1/(4\varepsilon)}$.
 
 *Terms with $k < K$.* Here $k < T$ means that the first $k$ results of machine 1 are wins. Fix the record of $\pi$, with $N = j \le K - 1$ wins and no loss on machine 1. The later results of machine 1 are independent pulls with loss rate $\eta$, so these terms add up to at most
 
@@ -562,7 +562,7 @@ $$D_n(A, B) \ge \tfrac{3}{4}c_1\varepsilon^{b_1} - C_3\,\varepsilon^{b_1 + b_2} 
 
 $\varepsilon^{b_1} = \kappa^{b_1}n^{-r}$ with $r = b_1/(1 + b_2)$. Because $b_1 < b_2$, both $r < b_2/(1 + b_1)$ and $r < 1$ hold, so the negative terms are of smaller order, and $D_n(A, B) \ge \frac{c_1}{2}\kappa^{b_1}n^{-r}$ for every large $n$. $\square$
 
-**What the theorem adds.** Steps 9 and 10 settle each pair of priors up to $n = \max(10, \Gamma + 6)$, with $\Gamma = s_2 - s_1$. Step 11 settles all but finitely many of the horizons after that. What stays open is the stretch between, whose length the proof does not bound for priors close to each other. On a compact set of pairs with $b_1 < b_2$, one choice of $c$, $C$ and $N$ works for the whole set: the constants come from bounds on Beta densities and tails that hold uniformly there, and $b_2/(1 + b_1) - r$ and $1 - r$ stay above a positive number. A set that reaches $A = B$ is not covered. The upper bound shows that $D_n$ tends to 0, so any proof for every $n$ has to work with a margin that vanishes.
+**What the theorem adds.** Steps 9 and 10 settle each pair of priors up to $n = \max(10, \Gamma + 6)$, with $\Gamma = s_2 - s_1$. Step 11 settles all but finitely many of the horizons after that. What stays open is the stretch between, whose length the proof does not bound for priors close to each other. On a compact subset of $(0, \infty)^4$ where $b_1 < b_2$, one choice of $c$, $C$ and $N$ works for the whole set. The constants, $c_1$ and $C_2$ among them, come from bounds on Beta densities and tails that hold uniformly there, so one $\kappa$ serves the whole set, and $b_2/(1 + b_1) - r$ and $1 - r$ stay above a positive number. A set that reaches $A = B$ is not covered. The upper bound shows that $D_n$ tends to 0, so any proof for every $n$ has to work with a margin that vanishes.
 
 **Checks.** `python invariants.py` tests Lemma E in exact rationals on 200 random priors with $n \le 4$ and random stopping rules, over every sequence of results: the count $\max(N, T)$, the extra reward, (E1) and (E2). Seven deliberate errors in the check each made it fail. `python long_horizons/rate.py` measures the decay exponent $\log_2(D_n/D_{2n})$ for six pairs up to $n = 640$ ([`results/decay-rate.txt`](results/decay-rate.txt)). For $\mathrm{Beta}(1, 0.1)$ against $\mathrm{Beta}(1, 0.3)$ it climbs from 0.049 to 0.067, against $r = 0.077$. For $\mathrm{Beta}(1, 1)$ against $\mathrm{Beta}(1, 2)$ it climbs from 0.125 to 0.237, against $r = 0.333$. No pair has reached $r$ by $n = 640$, so the runs agree with the rate and do not confirm it.
 
