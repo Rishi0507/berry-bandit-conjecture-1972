@@ -138,7 +138,7 @@ flowchart LR
     N["Every machine 2,<br/>every n ≥ N(A)<br/>proven"] -->|"Steps 11, 12, 14"| C
     F["Every machine 2,<br/>n ≤ 3/(1 − p)<br/>proven"] -->|"Step 15"| C
     E["Every machine 2,<br/>every n, small b1<br/>proven"] -->|"Steps 16, 17"| C
-    R["Every machine 2,<br/>s1 small, or<br/>s1 ≤ S and p small,<br/>every n, proven"] -->|"Steps 18 to 20"| C
+    R["Every machine 2,<br/>every n, small s1<br/>or small p<br/>proven"] -->|"Steps 18 to 20"| C
     P["Claim P<br/>tested, unproven"] -->|"Step 13"| C
 ```
 
