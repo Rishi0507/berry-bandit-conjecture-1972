@@ -665,7 +665,7 @@ def swap_bound_check(count, seed):
 
 def known_rate_check(count, seed):
     """Step 21 of PROOF.md in exact rational arithmetic, at random equal-mean priors with n = 2 to 12 and a rate c
-    just above p: the variance and kurtosis of machine 1's mean after h = n // 2 pulls, the lower bound of Lemma O2
+    just above p: the variance and kurtosis of machine 1's mean after h = n // 2 pulls, the lower bound of Lemma J
     for its lead over a known rate c, and D_n(A, B) >= that bound - n E(M - c)^+ with M machine 2's mean after n
     pulls. Returns the number of failed checks and of cases with a positive last bound."""
     from fractions import Fraction as F
@@ -707,6 +707,43 @@ def known_rate_check(count, seed):
         bound = lead - n * sum(w * max(m - c, 0) for w, m in means(p * s2, (1 - p) * s2, n))
         fails += q1 - q2 < bound
         positive += bound > 0
+    return fails, positive
+
+
+def ray_check(count, seed):
+    """Lemma I of PROOF.md Step 23 in exact rational arithmetic, at random equal-mean priors with n = 2 to 9 and T the
+    best rule against a random known rate: E phi(M) <= D_n(A, B), and it does not fall as s2 grows. Returns the number
+    of failed checks and of cases with a positive bound."""
+    from fractions import Fraction as F
+    from math import comb, prod
+    from test_berry import exact_q
+
+    def phi(a, b, c, rate, n):
+        value, rest, low = [F(0)] * (n + 1), [F(0)] * (n + 1), [F(0)] * (n + 1)
+        for k in range(n - 1, -1, -1):
+            win = [(a + w) / (a + b + k) for w in range(k + 1)]
+            ahead = lambda v: [m * v[w + 1] + (1 - m) * v[w] for w, m in enumerate(win)]
+            gain = [m - c + g for m, g in zip(win, ahead(value))]
+            go = [k == 0 or g >= 0 for g in gain]
+            left, later = [m - rate + r for m, r in zip(win, ahead(rest))], ahead(low)
+            value = [max(g, F(0)) for g in gain]
+            rest = [r if g else F(0) for r, g in zip(left, go)]
+            low = [F(0) if not g else r if k == n - 1 else min(r, l) for r, l, g in zip(left, later, go)]
+        return low[0]
+
+    rng, fails, positive = np.random.default_rng(seed), 0, 0
+    for _ in range(count):
+        n, p, s = int(rng.integers(2, 10)), F(int(rng.integers(5, 96)), 100), F(int(rng.integers(5, 1001)), 100)
+        c, last = p + (1 - p) * F(int(rng.integers(0, 60)), 100), None
+        for ratio in (F(3, 2), 3, 12):
+            a, b = p * s * ratio, (1 - p) * s * ratio
+            bound = sum(comb(n, w) * prod([a + i for i in range(w)]) * prod([b + i for i in range(n - w)])
+                        / prod([a + b + i for i in range(n)]) * phi(p * s, (1 - p) * s, c, (a + w) / (a + b + n), n)
+                        for w in range(n + 1))
+            q1, q2 = exact_q(n, p * s, (1 - p) * s, a, b)
+            fails += bound > q1 - q2 or (last is not None and bound < last)
+            positive += bound > 0
+            last = bound
     return fails, positive
 
 
@@ -843,6 +880,8 @@ if __name__ == "__main__":
     print(f"{'Lemma K, exact check':32s} cases       400, failed checks {swap_bound_check(400, seed=19)[0]:3d}")
     fails, positive = known_rate_check(200, seed=20)
     print(f"{'Step 21, exact check':32s} cases       200, failed checks {fails:3d}, bound > 0 in {positive}")
+    fails, positive = ray_check(60, seed=21)
+    print(f"{'Step 23, exact check':32s} cases       180, failed checks {fails:3d}, bound > 0 in {positive}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
