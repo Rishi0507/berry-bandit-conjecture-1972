@@ -92,7 +92,7 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For machine 2 priors that stay a fixed distance from machine 1, it proves the conjecture at every large enough $n$, without saying how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For each machine 1 prior, it proves the conjecture at every large enough $n$ and for every machine 2 prior, without saying how large $n$ has to be. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
 For longer horizons, PROOF.md reduces the conjecture to any one of three claims: Lemma S, K_n and claim P. All three pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
@@ -110,6 +110,8 @@ Step 12 makes the bound uniform. Fix machine 1 and a distance $\gamma > 0$. One 
 
 Step 13 gives an exact formula for $D_n$ at equal means, the case that decides the conjecture. Compare two plans. One pulls machine 1 until a stopping rule fires and then turns to machine 2. The other does the same with the machines swapped. The formula splits $D_n$ into two terms that are proven nonnegative and a sum over pairs of histories. Claim P says that each pair adds a nonnegative amount, and it would prove the conjecture for every horizon. It held at all 30,229 pairs met in a random run up to $n = 30$ ([`results/transitive.txt`](results/transitive.txt)).
 
+Step 14 closes the case that Step 12 leaves, where the two priors are close. Compare the best strategy that starts with machine 2 against its mirror image, which starts with machine 1. Their pull counts agree unless one machine is held almost to the end. That happens mainly when a machine is near-perfect, and extra data on machine 2 makes that rarer for machine 2 by a factor that grows with $\log n$. The result: for each machine 1 prior there is an $N$ such that the conjecture holds for every $n \ge N$, whatever machine 2's prior is.
+
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
 The chart shows the exponent measured between $n$ and $2n$. It rises toward the proven rate and has not reached it at 640 pulls, so the runs agree with the theorem without confirming the rate.
@@ -123,7 +125,7 @@ flowchart LR
     M["HM and corners<br/>tested, unproven"] -->|"Step 8"| K
     B["Computer proof<br/>n = 8 to 10"] -->|"Step 9"| K
     G["Every n when<br/>s2 − s1 ≥ n − 6<br/>proven"] -->|"Step 10"| C
-    N["Every large n<br/>unless priors<br/>are close<br/>proven"] -->|"Steps 11, 12"| C
+    N["Every machine 2,<br/>every n ≥ N(A)<br/>proven"] -->|"Steps 11, 12, 14"| C
     P["Claim P<br/>tested, unproven"] -->|"Step 13"| C
 ```
 
@@ -146,6 +148,7 @@ python invariants.py             # numerical tests behind PROOF.md
 python large_n.py                # needed-triples check, PROOF.md Step 8
 python long_horizons/rate.py     # decay rates, PROOF.md Step 11 (6 min)
 python long_horizons/transitive.py  # exact formula and claim P, PROOF.md Step 13 (40 s)
+python long_horizons/near_diagonal.py  # gain and loss near equal priors, PROOF.md Step 14 (1 min)
 python boxes.py                  # proof of n = 8, PROOF.md Step 9; boxes.py 8 9 10 adds n = 9 and 10 (80 s)
 ```
 
