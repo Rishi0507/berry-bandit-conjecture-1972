@@ -54,3 +54,35 @@ Script `gauss.py`: unit noise, priors N(m_i, 1/tau_i). D_n depends only on delta
 - Conjecture G (delta >= 0, tau2 >= tau1 => D_n >= 0): 0 failures, and Lemma S (max(D, 0) nondecreasing in tau2 for delta >= 0): 0 falls. 30 random sequences, n 3 to 12, tau1 = 0.3 + Exp(2), 11 values of tau2 from tau1 e^-1 to tau1 e^1.5, every delta >= 0 on the grid.
 - HM fails. tau1 = 1, tau2 = 1.1: the tie delta_h (D_h = 0) falls from -0.0196 (h = 2) to -0.05853 (h = 17), then rises to -0.05745 at h = 18 (fine grid; coarse grid -0.05822 -> -0.05738). The conjecture's margin D_h(0) peaks at 0.0381 near h = 12 and falls to 0.0295 at h = 25.
 - HM held at tau2 = 1.4 and 2.5 (tau1 = 1, h <= 25, coarse grid): no rise. Same pattern as Bernoulli (HM fails below gap ~0.3, holds above).
+
+## 5. The leading constant (heuristic, 2026-12-25)
+
+PROOF.md, Step 11 gives the order n^(-r), r = b1/(1 + b2), for b1 < b2. A heuristic gives the constant too.
+
+- With many pulls left, machine 1's loss rate eta gets known at almost no cost. A test of machine 2 that runs to its first loss costs 1 expected win. It gains n E(eta - zeta)^+. So machine 1 is kept for good when eta < x_n, where n E(x_n - zeta)^+ = 1.
+- Write G = (eta/x_n)^(1 + b2) for the gain of a test. If machine 2 goes first, it loses with probability 1 - q and is then dropped. After a win the test goes on when G > q. Pulling it first therefore costs 1 - q - (G - q)^+.
+- Averaging over eta < x_n gives D_n ~ P(eta < x_n) (1 - q^(1 + r)) / (1 + r).
+
+D_n divided by this prediction, from `constant.py`:
+
+| Priors | n = 20 | 40 | 80 | 160 | 320 | 640 |
+|---|---|---|---|---|---|---|
+| Beta(1, 0.1) vs Beta(1, 0.3) | 0.898 | 0.916 | 0.928 | 0.938 | 0.946 | 0.953 |
+| Beta(1, 0.3) vs Beta(1, 0.6) | 0.757 | 0.799 | 0.833 | 0.861 | 0.885 | 0.904 |
+| Beta(1, 0.5) vs Beta(1, 1) | 0.660 | 0.719 | 0.769 | 0.812 | 0.850 | 0.880 |
+| Beta(1, 1) vs Beta(1, 2) | 0.483 | 0.558 | 0.629 | 0.694 | 0.752 | 0.804 |
+| Beta(1, 2) vs Beta(2, 4) | 0.248 | 0.313 | 0.383 | 0.454 | 0.539 | 0.623 |
+| Beta(1, 2) vs Beta(1.5, 3) | 0.206 | 0.295 | 0.392 | 0.465 | 0.536 | 0.608 |
+
+The ratios climb toward 1 in all six rows, with no fitted number. That is weak evidence, because the approach need not be monotone. In a one-off run with eta known, Beta(1, 1) for machine 2 and G = 0.9, the formula gives a lead of 0.100, and the computed lead was 0.118, 0.193 and 0.179 at n = 500, 8,000 and 100,000. So the ratios in the table could pass 1 before they settle.
+
+## 6. A formula for the case that is left: B close to A
+
+Step 12 leaves long horizons open only for B close to A. Let pi1 and pi2 pull machine 1 and machine 2 first and play optimally afterwards, with ties broken the same way, on the same stacks of results. Plot each strategy by its pull counts (i, j).
+
+- After t pulls both sit on the line i + j = t, pi1 with the larger i. The difference changes by at most 1 per pull, so they meet before they can cross. Once they meet they know the same results, so they stay together. Hence G = N1(pi1) - N1(pi2) >= 0 in every outcome.
+- By Lemma E's reward formula, D_n = E[(theta1 - theta2) G].
+- At equal means p, let B have t observations and let L(theta2) = p log theta2 + (1 - p) log(1 - theta2), minus its mean. The envelope theorem gives dD_n/dt = E[L(theta2) (theta1 - theta2) G] wherever the derivative exists. Lemma S at equal means says this is >= 0 where D_n > 0.
+- One-off exact run over 60 equal-mean priors with n <= 5: G >= 0 in every outcome, the formula for D_n exact, the derivative within 8e-8 of a finite difference.
+
+Plan. D_n = 0 at B = A, so a positive derivative near A would close the case. L is large and negative only where theta2 is near 0 or 1. When machine 2 is great and pi2 stays with it, that adds about log n times n^(-r) to the derivative. The other outcomes should add O(n^(-r)). What is missing is a bound of that order on E[|theta1 - theta2| G], which needs the sign of D at the states where the two strategies have not met yet.

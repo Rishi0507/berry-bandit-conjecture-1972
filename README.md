@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for each fixed pair of priors once the horizon is long enough, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons, for each fixed machine 1 and every machine 2 that stays a fixed distance from it, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -92,7 +92,7 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For each fixed pair of priors, it proves the conjecture at every large enough $n$, without saying how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For machine 2 priors that stay a fixed distance from machine 1, it proves the conjecture at every large enough $n$, without saying how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
 For longer horizons, PROOF.md reduces the conjecture to either of two claims, Lemma S and K_n. Both pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
@@ -105,6 +105,8 @@ Step 9 proves $n = 8$ to $10$ with [`boxes.py`](boxes.py). It cuts the space of 
 Step 10 proves the conjecture for every horizon $n$ once $s_2 - s_1 \ge \max(0, n - 6)$. In the K_n route, two closed-form lemmas settle one family of conditions at horizon 2 and one at horizon 3, and each other condition compares machines whose data differ by at least $\max(0, h - 4)$, where $h$ is the condition's horizon. So the theorem at lower horizons settles every condition, and the induction closes without HM. For priors whose concentrations differ by $\Gamma$, the conjecture holds for every horizon up to $\max(10, \Gamma + 6)$.
 
 Step 11 looks at long horizons. If machine 1 has fewer pseudo-losses, $b_1 < b_2$, then $D_n$ is positive for every large enough $n$ and falls at the rate $n^{-r}$ with $r = b_1/(1 + b_2)$. Berry's conditions force $b_1 < b_2$ unless the priors are equal, so any fixed pair of priors can violate his conjecture at only finitely many horizons. The result also settles his Conjecture A for each fixed pair of Beta priors with $b_1 \ne b_2$: once enough pulls are left, pull the machine with fewer pseudo-losses. The proof compares strategies by moving machine 1's pulls to the front, which changes the reward only through the number of pulls each machine gets.
+
+Step 12 makes the bound uniform. Fix machine 1 and a distance $\gamma > 0$. One $N$ then works for every machine 2 prior that meets Berry's conditions and has a mean lower by at least $\gamma$ or at least $\gamma$ more data. So at long horizons the conjecture can fail only when the two priors are close to each other.
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
@@ -119,7 +121,7 @@ flowchart LR
     M["HM and corners<br/>tested, unproven"] -->|"Step 8"| K
     B["Computer proof<br/>n = 8 to 10"] -->|"Step 9"| K
     G["Every n when<br/>s2 − s1 ≥ n − 6<br/>proven"] -->|"Step 10"| C
-    N["Each pair of priors,<br/>every large n<br/>proven"] -->|"Step 11"| C
+    N["Every large n<br/>unless priors<br/>are close<br/>proven"] -->|"Steps 11, 12"| C
 ```
 
 ## Run it
