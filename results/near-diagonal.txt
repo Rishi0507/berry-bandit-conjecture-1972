@@ -1,0 +1,21 @@
+python long_horizons/near_diagonal.py
+Beta(0.5, 0.5)  n  10  gain 0.3900 +- 0.0019  loss 0.07319 +- 0.00055  loss/gain 0.188  odd 1.8e-03
+Beta(0.5, 0.5)  n  20  gain 0.4256 +- 0.0022  loss 0.05701 +- 0.00050  loss/gain 0.134  odd 1.4e-04
+Beta(0.5, 0.5)  n  40  gain 0.4216 +- 0.0024  loss 0.03852 +- 0.00042  loss/gain 0.091  odd 0.0e+00
+Beta(0.5, 0.5)  n  60  gain 0.4176 +- 0.0025  loss 0.03069 +- 0.00038  loss/gain 0.073  odd 0.0e+00
+Beta(1, 1)  n  10  gain 0.1780 +- 0.0010  loss 0.02694 +- 0.00022  loss/gain 0.151  odd 6.8e-03
+Beta(1, 1)  n  20  gain 0.1748 +- 0.0011  loss 0.01641 +- 0.00018  loss/gain 0.094  odd 6.4e-04
+Beta(1, 1)  n  40  gain 0.1728 +- 0.0013  loss 0.01036 +- 0.00015  loss/gain 0.060  odd 1.0e-05
+Beta(1, 1)  n  60  gain 0.1710 +- 0.0014  loss 0.00779 +- 0.00013  loss/gain 0.046  odd 0.0e+00
+Beta(1, 2)  n  10  gain 0.0835 +- 0.0006  loss 0.01188 +- 0.00011  loss/gain 0.142  odd 1.0e-02
+Beta(1, 2)  n  20  gain 0.0626 +- 0.0007  loss 0.00586 +- 0.00008  loss/gain 0.094  odd 9.7e-04
+Beta(1, 2)  n  40  gain 0.0668 +- 0.0008  loss 0.00375 +- 0.00006  loss/gain 0.056  odd 2.8e-05
+Beta(1, 2)  n  60  gain 0.0633 +- 0.0009  loss 0.00273 +- 0.00006  loss/gain 0.043  odd 0.0e+00
+Beta(2, 1)  n  10  gain 0.1166 +- 0.0006  loss 0.01726 +- 0.00015  loss/gain 0.148  odd 9.4e-03
+Beta(2, 1)  n  20  gain 0.1316 +- 0.0008  loss 0.01196 +- 0.00013  loss/gain 0.091  odd 3.1e-03
+Beta(2, 1)  n  40  gain 0.1355 +- 0.0009  loss 0.00737 +- 0.00010  loss/gain 0.054  odd 1.8e-04
+Beta(2, 1)  n  60  gain 0.1320 +- 0.0009  loss 0.00534 +- 0.00009  loss/gain 0.040  odd 1.0e-05
+Beta(3, 5)  n  10  gain 0.0203 +- 0.0002  loss 0.00338 +- 0.00003  loss/gain 0.167  odd 2.8e-02
+Beta(3, 5)  n  20  gain 0.0237 +- 0.0003  loss 0.00219 +- 0.00003  loss/gain 0.093  odd 8.1e-03
+Beta(3, 5)  n  40  gain 0.0136 +- 0.0002  loss 0.00084 +- 0.00002  loss/gain 0.062  odd 8.1e-04
+Beta(3, 5)  n  60  gain 0.0150 +- 0.0003  loss 0.00063 +- 0.00001  loss/gain 0.042  odd 1.9e-04
