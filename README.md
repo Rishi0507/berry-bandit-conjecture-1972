@@ -112,7 +112,7 @@ Step 13 gives an exact formula for $D_n$ at equal means, the case that decides t
 
 Step 14 closes the case that Step 12 leaves, where the two priors are close. Compare the best strategy that starts with machine 2 against its mirror image, which starts with machine 1. Their pull counts agree unless one machine is held almost to the end. That happens mainly when a machine is near-perfect, and extra data on machine 2 makes that rarer for machine 2 by a factor that grows with $\log n$. The result: for each machine 1 prior there is an $N$ such that the conjecture holds for every $n \ge N$, whatever machine 2's prior is.
 
-Step 15 uses the formula of Step 13 at shorter horizons. If $n \le 3/(1 - p)$, a pair of histories has too few losses to count against machine 1, so $D_n$ is at least the main term, which is positive. The published range is $n \le 1/(1 - p)$. At $p = 0.9$ the proven range grows from 10 pulls to 32.
+Step 15 uses the formula of Step 13 at shorter horizons. If $n \le 3/(1 - p)$, no pair of histories has enough losses to count against machine 1, so $D_n$ is at least the main term. If machine 2 were as good a first pull, the main term would be positive, a contradiction. The published range is $n \le 1/(1 - p)$. At $p = 0.9$ the proven range grows from 10 pulls to 32.
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 

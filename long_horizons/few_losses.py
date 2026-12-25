@@ -1,7 +1,7 @@
 """The pairs of histories with v > 0 in the exact formula (PROOF.md, Step 13) against the rule proven in Step 15.
 xi is live with i results and l losses, eta is stopped with j results and l' losses, and e = s1/b1. If the
-conjecture holds below n, v > 0 needs l, l' >= 1, l != l', i > l e and n >= floor(l e) + floor(l' e) + 3. Random equal-mean priors with
-e between n/7 and n/2.2. Prints the pairs that break the rule and, for each (l, l'), the number of pairs and the
+conjecture holds strictly below n, v > 0 needs l, l' >= 1, l != l', i > l e and n >= floor(l e) + floor(l' e) + 3.
+Random equal-mean priors with e between n/7 and n/2.2. Prints the pairs that break the rule and, for each (l, l'), the number of pairs and the
 smallest n - (floor(l e) + floor(l' e) + 3), which is 0 where the rule is sharp.
 Run: python few_losses.py [seconds] [seed] [n ...]"""
 import sys
