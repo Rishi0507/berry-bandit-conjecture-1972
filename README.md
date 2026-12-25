@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons, for each fixed machine 1 and every machine 2, a proof for horizons up to $3/(1 - p)$, where $p$ is machine 1's mean, a proof for every horizon when machine 1 has few enough pseudo-losses, a proof for every horizon when machine 1 rarely wins and its amount of data lies in a fixed range, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons, for each fixed machine 1 and every machine 2, a proof for horizons up to $3/(1 - p)$, where $p$ is machine 1's mean, a proof for every horizon when machine 1 has few enough pseudo-losses, a proof for every horizon when machine 1 rarely wins or has almost no data behind it, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -92,7 +92,7 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For each machine 1 prior, it proves the conjecture at every large enough $n$ and for every machine 2 prior, without saying how large $n$ has to be. It also proves it for every $n \le 3/(1 - p)$, where $p$ is machine 1's mean. When $b_1$ is small enough, with machine 1's mean bounded below, it proves the conjecture at every $n$ and for every machine 2 prior. It does the same when machine 1's mean is small enough and $s_1$ stays in a fixed range. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For each machine 1 prior, it proves the conjecture at every large enough $n$ and for every machine 2 prior, without saying how large $n$ has to be. It also proves it for every $n \le 3/(1 - p)$, where $p$ is machine 1's mean. When $b_1$ is small enough, with machine 1's mean bounded below, it proves the conjecture at every $n$ and for every machine 2 prior. It does the same when $s_1$ is small enough, and when $s_1 \le S$ and machine 1's mean is small enough for $S$. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
 For longer horizons, PROOF.md reduces the conjecture to any one of three claims: Lemma S, K_n and claim P. All three pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
@@ -118,7 +118,9 @@ Step 16 gives the first machine 1 priors in this repository with no open horizon
 
 Step 17 covers the case where you know almost nothing about machine 1. For each $p_0 > 0$ the conjecture holds at every horizon once machine 1's mean is at least $p_0$ and $b_1$ is small enough, whatever $a_1$ is. It also follows that one $N$ serves all machine 1 priors with mean at least $p_0$ and at most $S$ pseudo-observations.
 
-Steps 18 and 19 turn to a machine 1 that rarely wins. Fix a range for $s_1$. Once machine 1's mean $p$ is small enough, the conjecture holds at every horizon and for every machine 2 prior. Step 18 covers $n \le X/p$ for any fixed $X$, and Step 19 the longer horizons. With Steps 14 and 17, one $N$ then serves every machine 1 prior with $s_1$ in that range, whatever its mean. The proofs do not say how small $p$ or how large $N$ has to be. No single $N$ is known when $s_1$ is very large with $b_1$ not small, or when $s_1$ and $p$ are near 0 together.
+Steps 18 and 19 turn to a machine 1 that rarely wins. Fix a range for $s_1$. Once machine 1's mean $p$ is small enough, the conjecture holds at every horizon and for every machine 2 prior. Step 18 covers $n \le X/p$ for any fixed $X$, and Step 19 the longer horizons. With Steps 14 and 17, one $N$ then serves every machine 1 prior with $s_1$ in that range, whatever its mean. The proofs do not say how small $p$ or how large $N$ has to be.
+
+Step 20 lets $s_1$ go to 0. If you know almost nothing about machine 1, so that $s_1 \le s_0$ for some fixed $s_0 > 0$, the conjecture holds at every horizon and for every machine 2 prior, whatever machine 1's mean is. It follows that one $N(S)$ serves every machine 1 prior with $s_1 \le S$. The proof gives no usable value of $s_0$. No single $N$ is known when $s_1$ is very large with $b_1$ not small.
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
@@ -136,7 +138,7 @@ flowchart LR
     N["Every machine 2,<br/>every n ≥ N(A)<br/>proven"] -->|"Steps 11, 12, 14"| C
     F["Every machine 2,<br/>n ≤ 3/(1 − p)<br/>proven"] -->|"Step 15"| C
     E["Every machine 2,<br/>every n, small b1<br/>proven"] -->|"Steps 16, 17"| C
-    R["Every machine 2,<br/>every n, small p,<br/>s1 in a range<br/>proven"] -->|"Steps 18, 19"| C
+    R["Every machine 2,<br/>s1 small, or<br/>s1 ≤ S and p small,<br/>every n, proven"] -->|"Steps 18 to 20"| C
     P["Claim P<br/>tested, unproven"] -->|"Step 13"| C
 ```
 
