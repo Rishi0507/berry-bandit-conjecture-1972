@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Step 11 proves it for each fixed pair of priors once $n$ is large enough, with no usable bound on how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: Lemma S (Step 1) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11 and 12 prove it at every large enough $n$ for machine 2 priors that stay a fixed distance from machine 1, with no usable bound on how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: Lemma S (Step 1) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -29,7 +29,7 @@ flowchart TD
     KN["K_n, all priors<br/>proven for n ≤ 10"]
     LG["Every n when<br/>s2 − s1 ≥ n − 6"]
     EX["Exchange lemma"]
-    LN2["Each pair of priors<br/>for n ≥ N(A, B)"]
+    LN2["Every n ≥ N, when B<br/>stays away from A"]
     C["Berry's conjecture"]
     ID -.-> H1
     ID --> SD
@@ -52,7 +52,7 @@ flowchart TD
     class C goal
 ```
 
-Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Step 11 proves it for each pair of priors at every large enough $n$. Blue is the goal.
+Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -562,9 +562,50 @@ $$D_n(A, B) \ge \tfrac{3}{4}c_1\varepsilon^{b_1} - C_3\,\varepsilon^{b_1 + b_2} 
 
 $\varepsilon^{b_1} = \kappa^{b_1}n^{-r}$ with $r = b_1/(1 + b_2)$. Because $b_1 < b_2$, both $r < b_2/(1 + b_1)$ and $r < 1$ hold, so the negative terms are of smaller order, and $D_n(A, B) \ge \frac{c_1}{2}\kappa^{b_1}n^{-r}$ for every large $n$. $\square$
 
-**What the theorem adds.** Steps 9 and 10 settle each pair of priors up to $n = \max(10, \Gamma + 6)$, with $\Gamma = s_2 - s_1$. Step 11 settles all but finitely many of the horizons after that. What stays open is the stretch between, whose length the proof does not bound for priors close to each other. On a compact subset of $(0, \infty)^4$ where $b_1 < b_2$, one choice of $c$, $C$ and $N$ works for the whole set. The constants, $c_1$ and $C_2$ among them, come from bounds on Beta densities and tails that hold uniformly there, so one $\kappa$ serves the whole set, and $b_2/(1 + b_1) - r$ and $1 - r$ stay above a positive number. A set that reaches $A = B$ is not covered. The upper bound shows that $D_n$ tends to 0, so any proof for every $n$ has to work with a margin that vanishes.
+**What the theorem adds.** Steps 9 and 10 settle each pair of priors up to $n = \max(10, \Gamma + 6)$, with $\Gamma = s_2 - s_1$. Step 11 settles all but finitely many of the horizons after that. What stays open is the stretch between, whose length the proof does not bound for priors close to each other. On a compact subset of $(0, \infty)^4$ where $b_1 < b_2$, one choice of $c$, $C$ and $N$ works for the whole set. The constants, $c_1$ and $C_2$ among them, come from bounds on Beta densities and tails that hold uniformly there, so one $\kappa$ serves the whole set, and $b_2/(1 + b_1) - r$ and $1 - r$ stay above a positive number. A set that reaches $A = B$ is not covered. Step 12 drops the compactness of $B$. The upper bound shows that $D_n$ tends to 0, so any proof for every $n$ has to work with a margin that vanishes.
 
 **Checks.** `python invariants.py` tests Lemma E in exact rationals on 200 random priors with $n \le 4$ and random stopping rules, over every sequence of results: the count $\max(N, T)$, the extra reward, (E1) and (E2). Seven deliberate errors in the check each made it fail. `python long_horizons/rate.py` measures the decay exponent $\log_2(D_n/D_{2n})$ for six pairs up to $n = 640$ ([`results/decay-rate.txt`](results/decay-rate.txt)). For $\mathrm{Beta}(1, 0.1)$ against $\mathrm{Beta}(1, 0.3)$ it climbs from 0.049 to 0.067, against $r = 0.077$. For $\mathrm{Beta}(1, 1)$ against $\mathrm{Beta}(1, 2)$ it climbs from 0.125 to 0.237, against $r = 0.333$. No pair has reached $r$ by $n = 640$, so the runs agree with the rate and do not confirm it.
+
+## Step 12. One N for every machine 2 at a distance from machine 1
+
+Step 11 gives an $N$ for each pair of priors. This step gives one $N$ for all machine 2 priors that stay a fixed distance from machine 1, however much data machine 2 has.
+
+> **Theorem.** Fix $A$ and $\gamma > 0$. There is an $N$ such that $D_n(A, B) > 0$ for every $n \ge N$ and every $B$ with $q \le p$, $s_2 \ge s_1$ and $\max(p - q,\ s_2 - s_1) \ge \gamma$. One $N$ also works for all $A$ in a compact set of priors.
+
+So at long horizons Berry's conjecture can fail only for $B$ close to $A$. The theorem does not say how small $\gamma$ can be at a given $n$.
+
+*Proof.* Let $\mathcal{K}$ be a compact set of priors $A$. Constants below depend only on $\mathcal{K}$ and $\gamma$.
+
+**Case 1: $s_2 - s_1 < \gamma$, so $p - q \ge \gamma$.** Let $\bar q = p - \gamma/2$. Then $\bar q \ge q + \gamma/2 \ge \gamma/2$, and the reduction of Step 5 moves machine 2 to $\mathrm{Beta}(\bar q s_2,\ (1 - \bar q)s_2)$ without raising $D_n$. The pairs left lie in a compact subset of $(0, \infty)^4$ on which $b_2 - b_1 \ge \gamma s_1/2 > 0$, and Step 11 gives one $N$ for such a set.
+
+**Case 2: $s_2 - s_1 \ge \gamma$.** The same reduction moves machine 2 to mean $p$. Write $v = 1 - p$, $t = s_2$, $\zeta \sim \mathrm{Beta}(vt, (1 - v)t)$ and $\hat\beta = b_1 + v\min(\gamma, 1)$. The set of these $B$ is not compact, because $t$ has no upper bound. The next fact replaces the bounds on the density of $\zeta$.
+
+> **Small losses.** $\mathrm{P}(\zeta < x) \le C x^{\hat\beta}$ for every $x > 0$ and every $t \ge s_1 + \gamma$.
+
+Let $t_0 = s_1 + \min(\gamma, 1) \le t$ and $\zeta_0 \sim \mathrm{Beta}(vt_0, (1 - v)t_0)$. If $t > t_0$, the ratio of the densities of $\zeta$ and $\zeta_0$ is a constant times $x^{v(t - t_0)}(1 - x)^{(1 - v)(t - t_0)}$, which rises from 0 and falls back to 0. So the difference of the densities has signs $-, +, -$, and the difference of the distribution functions changes sign once, from $-$ to $+$. The means agree, so that difference has integral 0 over $[0, 1]$, and its integral over $[0, x]$ is at most 0 for each $x$. That says $\mathrm{E}(x - \zeta)^+ \le \mathrm{E}(x - \zeta_0)^+$. So
+
+$$x\,\mathrm{P}(\zeta < x) \le \mathrm{E}(2x - \zeta)^+ \le \mathrm{E}(2x - \zeta_0)^+ \le 2x\,\mathrm{P}(\zeta_0 < 2x) \le C x \cdot x^{vt_0},$$
+
+and $vt_0 = b_1 + v\min(\gamma, 1) = \hat\beta$.
+
+*Lemma U.* Its proof uses the prior of the played machine $Y$ only through $\mathrm{P}(\zeta < 2x) \le Cx^{\beta'}$, and its number of pulls through the variance bound, which more prior data only improves. So Lemma U holds for $X = A$ and $Y = B$ with $\hat\beta$ in place of $\beta'$ and one constant $C$ for all these $B$, and (U2) reads $\mathrm{P}(S) \le C\log n\left(n^{-\hat\beta/(1 + b_1)} + n^{-1}\right)$.
+
+*The stopping rule.* Repeat the lower bound of Step 11 with another $\varepsilon$. Let $\kappa \in (0, 1/8]$ be a constant chosen at the end, with $\kappa \le v/2$ on $\mathcal{K}$, and let $\varepsilon$ be the largest number in $(0, \kappa]$ with
+
+$$n\,\mathrm{E}(4\varepsilon - \zeta)^+ \le \kappa.$$
+
+By the bound on small losses, $\mathrm{E}(4\varepsilon - \zeta)^+ \le 4\varepsilon\,\mathrm{P}(\zeta < 4\varepsilon) \le C\varepsilon^{1 + \hat\beta}$, so $\varepsilon \ge c_\kappa n^{-1/(1 + \hat\beta)}$ for every $n \ge 1$, where $c_\kappa > 0$ depends on $\kappa$ too. Hence $K = \lceil 1/(2\varepsilon) \rceil \le n/4$ for every large $n$. With this $\varepsilon$ and $T$ as in Step 11:
+
+- *Gain.* On $T = n$ and $\eta \le \varepsilon$, $T - N \ge 1$ and $\zeta - \eta \ge \zeta - \varepsilon$, with $\zeta$ independent of $T$ and $\eta$. So the gain is at least $\frac{1}{5}\,\mathrm{P}(\eta \le \varepsilon)\,\mathrm{E}(\zeta - \varepsilon)^+ \ge \frac{1}{5}\,\mathrm{P}(\eta \le \varepsilon)\,(v - \varepsilon) \ge c_1\varepsilon^{b_1}$.
+- *Loss, $k \ge K$ and $\eta < 4\varepsilon$.* At most $n\,\mathrm{E}\left[(\eta - \zeta)^+;\ \eta < 4\varepsilon\right] \le n\,\mathrm{E}(4\varepsilon - \zeta)^+\,\mathrm{P}(\eta < 4\varepsilon) \le C\kappa\,\varepsilon^{b_1}$.
+- *Loss, $k \ge K$ and $\eta \ge 4\varepsilon$.* As in Step 11, at most $12\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\,1\{\zeta < \eta\}\right] \le C\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\eta^{\hat\beta}\right] \le C\varepsilon^{b_1 + \hat\beta} \le C\kappa^{\hat\beta}\,\varepsilon^{b_1}$, since $\varepsilon \le \kappa$.
+- *Loss, $k < K$.* At most $\mathrm{P}(S) \le C\log n\left(n^{-\hat\beta/(1 + b_1)} + n^{-1}\right)$.
+
+Here $c_1$ and the constants $C$ are free of $\kappa$. $\hat\beta$ is bounded below on $\mathcal{K}$, so one $\kappa$ makes the second and third items at most $\frac{c_1}{4}\varepsilon^{b_1}$ each. Then $\varepsilon^{b_1} \ge c\,n^{-b_1/(1 + \hat\beta)}$. Since $\hat\beta - b_1 = v\min(\gamma, 1)$ is bounded below on $\mathcal{K}$, the exponent $b_1/(1 + \hat\beta)$ stays below both $\hat\beta/(1 + b_1)$ and 1 by a fixed margin. So the last item is at most $\frac{c_1}{4}\varepsilon^{b_1}$ for every $n \ge N$, with one $N$ for all $A \in \mathcal{K}$ and all these $B$, and $D_n(A, B) \ge \frac{c_1}{4}\varepsilon^{b_1} > 0$. $\square$
+
+**What is left at long horizons.** Take $A$ in a compact set. By this theorem, a violation at a long horizon needs $B$ near $A$. The proof's bounds on the gain and the loss there have the same order, $n^{-b_1/(1 + b_1)}$, and constants alone decide which is larger. An argument for $B$ near $A$ needs the first-order change of $D_n$ at $B = A$, where $D_n = 0$.
+
+**Check.** In a one-off float run, not in any script, $\mathrm{E}(x - \zeta)^+ \le \mathrm{E}(x - \zeta_0)^+$ and $\mathrm{P}(\zeta < x) \le 2\,\mathrm{P}(\zeta_0 < 2x)$ held at 20,000 random choices of $v$, $t_0 < t$ and $x$.
 
 ## What failed
 
@@ -616,7 +657,7 @@ The identity matched the solver at 300 random states, with a largest error of $4
 
 ## What is open
 
-Step 11 leaves finitely many horizons open for each pair of priors, but its proof does not say how many. Two other claims are open, and either one would prove the conjecture: Lemma S (Step 1) and K_n (Step 5). Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
+Steps 11 and 12 leave finitely many horizons open for priors that stay a fixed distance apart, but their proofs do not say how many. Two other claims are open, and either one would prove the conjecture: Lemma S (Step 1) and K_n (Step 5). Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
 
 - H2 holds at $n = 2$ for any means, so H2\* holds at $n = 2$. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
 - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. The counterexample to H2\* is one of the rare points with $L > 0$.
