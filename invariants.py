@@ -625,6 +625,31 @@ def first_order_check(count, seed):
     return fails
 
 
+def swap_bound_check(count, seed):
+    """Lemma K of PROOF.md Step 18 in exact rational arithmetic, for random machines with whole Beta parameters up
+    to 6 and h = 1 to 5 pulls: D_h(S, F) >= m_S - m_F - m_F (h - 1) E(F+ - S)^+. Returns the number of failures and
+    the smallest slack."""
+    from fractions import Fraction as F
+    from math import comb, factorial
+    from test_berry import exact_q
+
+    def excess(a, b, c, d):
+        """E(x - y)^+ for x ~ Beta(a, b) and y ~ Beta(c, d): the integral of P(y <= t) P(x > t)."""
+        m, n = a + b - 1, c + d - 1
+        return sum(F(comb(m, i) * comb(n, j) * factorial(i + j) * factorial(m + n - i - j), factorial(m + n + 1))
+                   for i in range(a) for j in range(c, n + 1))
+
+    rng, fails, slack = np.random.default_rng(seed), 0, None
+    for _ in range(count):
+        h, (a, b, c, d) = int(rng.integers(1, 6)), map(int, rng.integers(1, 7, 4))
+        mean_s, mean_f = F(a, a + b), F(c, c + d)
+        q1, q2 = exact_q(h, F(a), F(b), F(c), F(d))
+        gap = q1 - q2 - (mean_s - mean_f - mean_f * (h - 1) * excess(c + 1, d, a, b))
+        fails += gap < 0
+        slack = gap if slack is None else min(slack, gap)
+    return fails, slack
+
+
 def route_limit():
     """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
     from fractions import Fraction as F
@@ -755,6 +780,7 @@ if __name__ == "__main__":
     fails, share = mirror_check(60, seed=17)
     print(f"{'Step 14 mirror bound, exact':32s} cases        60, failed checks {fails:3d}, largest bound / D_n {share:.3f}")
     print(f"{'Step 17 formula, exact check':32s} cases        40, failed checks {first_order_check(40, seed=18):3d}")
+    print(f"{'Lemma K, exact check':32s} cases       400, failed checks {swap_bound_check(400, seed=19)[0]:3d}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")

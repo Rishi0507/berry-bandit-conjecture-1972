@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons, for each fixed machine 1 and every machine 2, a proof for horizons up to $3/(1 - p)$, where $p$ is machine 1's mean, a proof for every horizon when machine 1 has few enough pseudo-losses, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons, for each fixed machine 1 and every machine 2, a proof for horizons up to $3/(1 - p)$, where $p$ is machine 1's mean, a proof for every horizon when machine 1 has few enough pseudo-losses, a proof for a machine 1 that rarely wins, up to any fixed number of expected wins, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -118,6 +118,8 @@ Step 16 gives the first machine 1 priors in this repository with no open horizon
 
 Step 17 covers the case where you know almost nothing about machine 1. For each $p_0 > 0$ the conjecture holds at every horizon once machine 1's mean is at least $p_0$ and $b_1$ is small enough, whatever $a_1$ is. It also follows that one $N$ serves all machine 1 priors with mean at least $p_0$ and at most $S$ pseudo-observations.
 
+Step 18 turns to a machine 1 that rarely wins. Fix a range for $s_1$ and any number $X$. Once machine 1's mean $p$ is small enough, the conjecture holds at every $n \le X/p$, so for runs in which you expect up to $X$ wins. The proof does not say how small $p$ has to be.
+
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
 The chart shows the exponent measured between $n$ and $2n$. It rises toward the proven rate and has not reached it at 640 pulls, so the runs agree with the theorem without confirming the rate.
@@ -134,6 +136,7 @@ flowchart LR
     N["Every machine 2,<br/>every n ≥ N(A)<br/>proven"] -->|"Steps 11, 12, 14"| C
     F["Every machine 2,<br/>n ≤ 3/(1 − p)<br/>proven"] -->|"Step 15"| C
     E["Every machine 2,<br/>every n, small b1<br/>proven"] -->|"Steps 16, 17"| C
+    R["Every machine 2,<br/>n ≤ X/p, small p<br/>proven"] -->|"Step 18"| C
     P["Claim P<br/>tested, unproven"] -->|"Step 13"| C
 ```
 
@@ -159,6 +162,7 @@ python long_horizons/transitive.py  # exact formula and claim P, PROOF.md Step 1
 python long_horizons/near_diagonal.py  # gain and loss near equal priors, PROOF.md Step 14 (1 min)
 python long_horizons/few_losses.py  # pairs behind PROOF.md Step 15 (45 s)
 python long_horizons/few_failures.py  # size of D_n for small b1, PROOF.md Step 16 (20 s)
+python long_horizons/small_means.py  # size of D_n for small p, PROOF.md Step 18 (20 s)
 python boxes.py                  # proof of n = 8, PROOF.md Step 9; boxes.py 8 9 10 adds n = 9 and 10 (80 s)
 ```
 
