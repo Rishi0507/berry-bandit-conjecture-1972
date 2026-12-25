@@ -108,7 +108,7 @@ Step 11 looks at long horizons. If machine 1 has fewer pseudo-losses, $b_1 < b_2
 
 Step 12 makes the bound uniform. Fix machine 1 and a distance $\gamma > 0$. One $N$ then works for every machine 2 prior that meets Berry's conditions and has a mean lower by at least $\gamma$ or at least $\gamma$ more data. So at long horizons the conjecture can fail only when the two priors are close to each other.
 
-Step 13 gives an exact formula for $D_n$ at equal means, the case that decides the conjecture. Compare two plans. One pulls machine 1 until a stopping rule fires and then turns to machine 2. The other does the same with the machines swapped. The formula splits $D_n$ into a main term, which is proven nonnegative, and a sum over pairs of histories. Claim P says that each pair adds a nonnegative amount, and it would prove the conjecture for every horizon. It held at all 30,229 pairs met in a random run up to $n = 30$ ([`results/transitive.txt`](results/transitive.txt)).
+Step 13 gives an exact formula for $D_n$ at equal means, the case that decides the conjecture. Compare two plans. One pulls machine 1 until a stopping rule fires and then turns to machine 2. The other does the same with the machines swapped. The formula splits $D_n$ into two terms that are proven nonnegative and a sum over pairs of histories. Claim P says that each pair adds a nonnegative amount, and it would prove the conjecture for every horizon. It held at all 30,229 pairs met in a random run up to $n = 30$ ([`results/transitive.txt`](results/transitive.txt)).
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
