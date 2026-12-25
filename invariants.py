@@ -598,6 +598,33 @@ def mirror_check(count, seed):
     return fails, float(best)
 
 
+def first_order_check(count, seed):
+    """First-order formula at the end of PROOF.md Step 17, in exact rational arithmetic, at random means and
+    n = 2 to 7: with concentrations s = 10^-6 and k s, D_n / ((k - 1) s) is within 10^-3 of the formula, and the
+    formula is at least p (1 - p) (p H_{n-1} + 1 - p). Returns the number of failed checks."""
+    from fractions import Fraction as F
+    from functools import lru_cache
+    from test_berry import exact_q
+
+    rng, fails, s = np.random.default_rng(seed), 0, F(1, 10 ** 6)
+    for _ in range(count):
+        n, k, p = int(rng.integers(2, 8)), int(rng.integers(2, 6)), F(int(rng.integers(5, 96)), 100)
+
+        @lru_cache(None)
+        def value(w, l, m):
+            """Best value with m pulls left of a Beta(w, l) machine beside one that always wins (chance p) or loses."""
+            if not m:
+                return F(0)
+            x = F(w, w + l)
+            return max(x * (1 + value(w + 1, l, m - 1)) + (1 - x) * value(w, l + 1, m - 1), p * m + (1 - p) * (m - 1) * x)
+
+        formula = p * (1 - p) * (sum((n - j - value(j, 1, n - j - 1)) / j for j in range(1, n)) - (1 - p) * (n - 2))
+        q1, q2 = exact_q(n, p * s, (1 - p) * s, p * k * s, (1 - p) * k * s)
+        fails += abs((q1 - q2) / ((k - 1) * s) - formula) > F(1, 1000)
+        fails += formula < p * (1 - p) * (p * sum(F(1, j) for j in range(1, n)) + 1 - p)
+    return fails
+
+
 def route_limit():
     """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
     from fractions import Fraction as F
@@ -727,6 +754,7 @@ if __name__ == "__main__":
     print(f"{'Step 13 formula, exact check':32s} cases       120, failed checks {fails:3d}, V > 0 in {positive}, first sum of G0 > 0 in {first}")
     fails, share = mirror_check(60, seed=17)
     print(f"{'Step 14 mirror bound, exact':32s} cases        60, failed checks {fails:3d}, largest bound / D_n {share:.3f}")
+    print(f"{'Step 17 formula, exact check':32s} cases        40, failed checks {first_order_check(40, seed=18):3d}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
