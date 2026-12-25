@@ -530,6 +530,71 @@ def formula_check(count, seed):
     return fails, positive, first
 
 
+def mirror_check(count, seed):
+    """Lemma W and the mirror strategy of PROOF.md (Step 14) in exact rational arithmetic, over all results of
+    n <= 4 pulls of each machine at random equal-mean priors with s1 < s2. pi is the best strategy that starts with
+    machine 2 and switches only to a strictly better machine. bar is its mirror image, and G is the final gap in
+    machine 1 pulls if their paths never meet, else 0. rho makes G more machine 1 pulls than pi. Returns the number
+    of failed checks (Lemma W at each state, G >= 0, G symmetric, pi earns Q2, rho earns at most Q1) and the
+    largest (reward of rho - reward of pi) / D_n."""
+    from fractions import Fraction as F
+    from itertools import product
+    from test_berry import exact_q
+
+    rng = np.random.default_rng(seed)
+    fails, best = 0, F(0)
+    for _ in range(count):
+        n, p = int(rng.integers(2, 5)), F(int(rng.integers(5, 96)), 100)
+        s, gap = F(int(rng.integers(30, 601)), 100), F(int(rng.integers(1, 201)), 100)
+        a1, b1, a2, b2 = p * s, (1 - p) * s, p * (s + gap), (1 - p) * (s + gap)
+
+        def values(x, y):
+            """Q1 and Q2 after results x of the machine with prior A and y of the machine with prior B."""
+            return exact_q(n - len(x) - len(y), a1 + sum(x), b1 + len(x) - sum(x), a2 + sum(y), b2 + len(y) - sum(y))
+
+        def lead(x, y):
+            q1, q2 = values(x, y)
+            return q1 - q2
+
+        def path(x, y):
+            """Pull counts (i, j) of pi on stacks x and y."""
+            points, i, j, last = [(0, 1)], 0, 1, 2
+            while i + j < n:
+                d = lead(x[:i], y[:j])
+                last = 1 if d > 0 else 2 if d < 0 else last
+                i, j = (i + 1, j) if last == 1 else (i, j + 1)
+                points.append((i, j))
+            return points
+
+        def pulls(x, y):
+            """Machine 1 pulls of pi and of rho on stacks x and y."""
+            ours, mirror = path(x, y), [(i, j) for j, i in path(y, x)]
+            return ours[-1][0], (ours if set(ours) & set(mirror) else mirror)[-1][0]
+
+        def weigh(a, b, results):
+            """Probability of the results, and the mean win rate given them."""
+            chance = F(1)
+            for win in results:
+                chance *= (a if win else b) / (a + b)
+                a, b = a + win, b + 1 - win
+            return chance, a / (a + b)
+
+        for i, j in ((i, j) for i in range(n - 1) for j in range(n - 1 - i)):
+            for x, y in product(product((0, 1), repeat=i), product((0, 1), repeat=j)):
+                d = lead(x, y)
+                fails += (d >= 0 and lead(x + (1,), y) < 0) + (d <= 0 and lead(x, y + (1,)) > 0)
+        ours = mirrored = 0
+        for x, y in product(product((0, 1), repeat=n), repeat=2):
+            (c1, m1), (c2, m2), (i, k), (i2, k2) = weigh(a1, b1, x), weigh(a2, b2, y), pulls(x, y), pulls(y, x)
+            fails += (k < i) + (k - i != k2 - i2)
+            ours += c1 * c2 * (i * m1 + (n - i) * m2)
+            mirrored += c1 * c2 * (k * m1 + (n - k) * m2)
+        q1, q2 = values((), ())
+        fails += (ours != q2) + (mirrored > q1)
+        best = max(best, (mirrored - ours) / (q1 - q2))
+    return fails, float(best)
+
+
 def route_limit():
     """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
     from fractions import Fraction as F
@@ -657,6 +722,8 @@ if __name__ == "__main__":
     print(f"{'Lemma E, exact check':32s} cases       200, failed checks {exchange_check(200, seed=15):3d}")
     fails, positive, first = formula_check(120, seed=16)
     print(f"{'Step 13 formula, exact check':32s} cases       120, failed checks {fails:3d}, V > 0 in {positive}, first sum of G0 > 0 in {first}")
+    fails, share = mirror_check(60, seed=17)
+    print(f"{'Step 14 mirror bound, exact':32s} cases        60, failed checks {fails:3d}, largest bound / D_n {share:.3f}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
