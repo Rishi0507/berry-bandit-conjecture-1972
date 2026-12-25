@@ -75,3 +75,14 @@ D_n divided by this prediction, from `constant.py`:
 | Beta(1, 2) vs Beta(1.5, 3) | 0.206 | 0.295 | 0.392 | 0.465 | 0.536 | 0.608 |
 
 The ratios climb toward 1 in all six rows, with no fitted number. That fits the constant and does not prove it.
+
+## 6. A formula for the case that is left: B close to A
+
+Step 12 leaves long horizons open only for B close to A. Let pi1 and pi2 pull machine 1 and machine 2 first and play optimally afterwards, with ties broken the same way, on the same stacks of results. Plot each strategy by its pull counts (i, j).
+
+- After t pulls both sit on the line i + j = t, pi1 with the larger i. The difference changes by at most 1 per pull, so they meet before they can cross. Once they meet they know the same results, so they stay together. Hence G = N1(pi1) - N1(pi2) >= 0 in every outcome.
+- By Lemma E's reward formula, D_n = E[(theta1 - theta2) G].
+- At equal means p, let B have t observations and let L(theta2) = p log theta2 + (1 - p) log(1 - theta2), minus its mean. The envelope theorem gives dD_n/dt = E[L(theta2) (theta1 - theta2) G] wherever the derivative exists. Lemma S at equal means says this is >= 0 where D_n > 0.
+- One-off exact run over 60 equal-mean priors with n <= 5: G >= 0 in every outcome, the formula for D_n exact, the derivative within 8e-8 of a finite difference.
+
+Plan. D_n = 0 at B = A, so a positive derivative near A would close the case. L is large and negative only where theta2 is near 0 or 1. When machine 2 is great and pi2 stays with it, that adds about log n times n^(-r) to the derivative. The other outcomes should add O(n^(-r)). What is missing is a bound of that order on E[|theta1 - theta2| G], which needs the sign of D at the states where the two strategies have not met yet.

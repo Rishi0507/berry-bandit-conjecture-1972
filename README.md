@@ -121,7 +121,7 @@ flowchart LR
     M["HM and corners<br/>tested, unproven"] -->|"Step 8"| K
     B["Computer proof<br/>n = 8 to 10"] -->|"Step 9"| K
     G["Every n when<br/>s2 − s1 ≥ n − 6<br/>proven"] -->|"Step 10"| C
-    N["Every large n, priors<br/>a fixed distance apart<br/>proven"] -->|"Steps 11, 12"| C
+    N["Every large n<br/>unless priors<br/>are close<br/>proven"] -->|"Steps 11, 12"| C
 ```
 
 ## Run it

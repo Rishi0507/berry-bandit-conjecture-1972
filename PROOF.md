@@ -29,7 +29,7 @@ flowchart TD
     KN["K_n, all priors<br/>proven for n ≤ 10"]
     LG["Every n when<br/>s2 − s1 ≥ n − 6"]
     EX["Exchange lemma"]
-    LN2["Every n ≥ N, when B<br/>stays away from A"]
+    LN2["Every n ≥ N<br/>unless B is<br/>close to A"]
     C["Berry's conjecture"]
     ID -.-> H1
     ID --> SD
