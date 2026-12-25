@@ -2,8 +2,8 @@
 theta1, theta2 ~ A = Beta(a, b), pi is the best strategy that pulls machine 2 first and its mirror image pulls
 machine 1 first. G is the final gap in machine 1 pulls if their paths never meet, else 0. The mean of
 (l(theta1) - l(theta2)) (theta2 - theta1) G over theta1 < theta2, with l = p log theta + (1 - p) log(1 - theta),
-splits by sign into gain and loss. "odd" is the share of runs with theta1 < p and G > 0 although machine 2 is left
-early enough for the paths to meet at (f, sigma), f = machine 1's first loss. Monte Carlo, about a minute.
+splits by sign into gain and loss. "odd" is the share of runs with theta1 < p that break the pattern of the proof,
+G = 0 if sigma <= n - f and G <= f if not, f = machine 1's first loss. Monte Carlo, about a minute.
 Run: python near_diagonal.py [runs]"""
 import sys
 
@@ -57,7 +57,7 @@ def simulate(n, a, b, runs, seed):
             if not X[k]:
                 first = k + 1
                 break
-        odd += t1 < p and sigma <= n - first
+        odd += t1 < p and (sigma <= n - first or g > first)
         value = (p * np.log(t1 / t2) + (1 - p) * np.log((1 - t1) / (1 - t2))) * (t2 - t1) * g
         side = 0 if value > 0 else 1
         total[side] += abs(value)
