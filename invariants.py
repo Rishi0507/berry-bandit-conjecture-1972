@@ -534,8 +534,9 @@ def mirror_check(count, seed):
     """Lemma W and the mirror strategy of PROOF.md (Step 14) in exact rational arithmetic, over all results of
     n <= 4 pulls of each machine at random equal-mean priors with s1 < s2. pi is the best strategy that starts with
     machine 2 and switches only to a strictly better machine. bar is its mirror image, and G is the final gap in
-    machine 1 pulls if their paths never meet, else 0. Returns the number of failed checks (Lemma W at each state
-    pi meets, G >= 0, G symmetric, D_n >= E[(theta1 - theta2) G]) and the largest E[(theta1 - theta2) G] / D_n."""
+    machine 1 pulls if their paths never meet, else 0. rho makes G more machine 1 pulls than pi. Returns the number
+    of failed checks (Lemma W at each state, G >= 0, G symmetric, pi earns Q2, rho earns at most Q1) and the
+    largest (reward of rho - reward of pi) / D_n."""
     from fractions import Fraction as F
     from itertools import product
     from test_berry import exact_q
@@ -547,9 +548,12 @@ def mirror_check(count, seed):
         s, gap = F(int(rng.integers(30, 601)), 100), F(int(rng.integers(1, 201)), 100)
         a1, b1, a2, b2 = p * s, (1 - p) * s, p * (s + gap), (1 - p) * (s + gap)
 
+        def values(x, y):
+            """Q1 and Q2 after results x of the machine with prior A and y of the machine with prior B."""
+            return exact_q(n - len(x) - len(y), a1 + sum(x), b1 + len(x) - sum(x), a2 + sum(y), b2 + len(y) - sum(y))
+
         def lead(x, y):
-            """D after results x of the machine with prior A and y of the machine with prior B."""
-            q1, q2 = exact_q(n - len(x) - len(y), a1 + sum(x), b1 + len(x) - sum(x), a2 + sum(y), b2 + len(y) - sum(y))
+            q1, q2 = values(x, y)
             return q1 - q2
 
         def path(x, y):
@@ -562,10 +566,10 @@ def mirror_check(count, seed):
                 points.append((i, j))
             return points
 
-        def gap_of(x, y):
-            """G on stacks x and y."""
+        def pulls(x, y):
+            """Machine 1 pulls of pi and of rho on stacks x and y."""
             ours, mirror = path(x, y), [(i, j) for j, i in path(y, x)]
-            return 0 if set(ours) & set(mirror) else mirror[-1][0] - ours[-1][0]
+            return ours[-1][0], (ours if set(ours) & set(mirror) else mirror)[-1][0]
 
         def weigh(a, b, results):
             """Probability of the results, and the mean win rate given them."""
@@ -579,13 +583,15 @@ def mirror_check(count, seed):
             for x, y in product(product((0, 1), repeat=i), product((0, 1), repeat=j)):
                 d = lead(x, y)
                 fails += (d >= 0 and lead(x + (1,), y) < 0) + (d <= 0 and lead(x, y + (1,)) > 0)
-        value = 0
+        ours = mirrored = 0
         for x, y in product(product((0, 1), repeat=n), repeat=2):
-            (c1, m1), (c2, m2), g = weigh(a1, b1, x), weigh(a2, b2, y), gap_of(x, y)
-            fails += (g < 0) + (g != gap_of(y, x))
-            value += c1 * c2 * (m1 - m2) * g
-        fails += lead((), ()) < value
-        best = max(best, value / lead((), ()))
+            (c1, m1), (c2, m2), (i, k), (i2, k2) = weigh(a1, b1, x), weigh(a2, b2, y), pulls(x, y), pulls(y, x)
+            fails += (k < i) + (k - i != k2 - i2)
+            ours += c1 * c2 * (i * m1 + (n - i) * m2)
+            mirrored += c1 * c2 * (k * m1 + (n - k) * m2)
+        q1, q2 = values((), ())
+        fails += (ours != q2) + (mirrored > q1)
+        best = max(best, (mirrored - ours) / (q1 - q2))
     return fails, float(best)
 
 
