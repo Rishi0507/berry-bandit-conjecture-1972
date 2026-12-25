@@ -1,4 +1,4 @@
-"""The lead of machine 1 when it has far more data than there are pulls left (PROOF.md, Step 24). Prints, for equal
+"""The lead of machine 1 when it has far more data than there are pulls left (PROOF.md, Step 25). Prints, for equal
 means, D_n / (1/s1 - 1/s2) at s1 = 10^5 and s2 = s1 + 1, and the limit formula kappa_n = E[rho (T + T' - n)^+] of the
 proof in exact arithmetic. T is the first time a walk with steps 1 - p and -p is at or below 0 (below 0 at time n - 1),
 or n, and rho is the walk at min(T, n - 1). A comparison only. Run: python walks.py (1 min)"""
