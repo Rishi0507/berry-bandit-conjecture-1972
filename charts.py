@@ -189,6 +189,28 @@ def rays(p="0.5"):
     save(fig, "rays.png")
 
 
+def horizon():
+    """Horizons proven for every machine 2 at p = 1/2, against s1 (PROOF.md, Steps 9 and 24)."""
+    s1 = np.logspace(0, 4, 200)
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    lines = [(5 + 2 * np.sqrt(s1 + 2), "Step 24, mean 0.5: 5 + 2 sqrt(s1 + 2)"), (2 + 3 * (s1 / 2) ** (1 / 3), "Step 24, any mean near 0.5"),
+             (np.full(200, 10.0), "Step 9: 10")]
+    for (n, name), color in zip(lines, SERIES):
+        ax.plot(s1, n, color=color, label=name)
+        ax.annotate(f"{int(n[-1])}", (s1[-1], n[-1]), xytext=(6, 0), textcoords="offset points", va="center",
+                    fontsize=9, color=INK)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xticks([1, 10, 100, 1000, 10000], ["1", "10", "100", "1,000", "10,000"])
+    ax.set_yticks([5, 10, 20, 50, 100, 200], ["5", "10", "20", "50", "100", "200"])
+    ax.minorticks_off()
+    ax.set(xlabel="data on machine 1, s1 (log scale)", ylabel="pulls left, n (log scale)")
+    ax.set_title("Horizons proven for every machine 2: all n up to each line", pad=30)
+    ax.legend(frameon=False, fontsize=9, loc="lower left", bbox_to_anchor=(-0.01, 0.995), ncols=3)
+    fig.tight_layout()
+    save(fig, "horizon.png")
+
+
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
@@ -201,4 +223,5 @@ if __name__ == "__main__":
     run_summary()
     decay_rate()
     rays()
+    horizon()
     print("figures written to", OUT.resolve())
