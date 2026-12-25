@@ -1,0 +1,8 @@
+Lemma Z, 5000 cases: least ratio of the two sides 19.1 (needs 1)
+Lemma Y, 400000 cases: largest ratio of the two sides 0.9899 (needs at most 1)
+moderate n    2284215 cases, first condition: least margin 2.94 (needs 0), second: least s2 kl(c) / log n 2.000000 (needs 2)
+very long n    230769 cases, first condition: least margin 26.23 (needs 0), second: least s2 kl(c) / log n 109.773395 (needs 2)
+Bound on s2 / (s1 + 1) for every horizon, 1440 log((s1 + 2) / P) / (P^2 (1 - p)):
+  p = 0.5: s1 = 0.1: 9.81e+04, s1 = 1: 1.15e+05, s1 = 10: 1.78e+05, s1 = 100: 2.77e+05, s1 = 1000: 3.82e+05
+  p = 0.2: s1 = 0.1: 1.81e+05, s1 = 1: 2.06e+05, s1 = 10: 3.04e+05, s1 = 100: 4.54e+05, s1 = 1000: 6.15e+05
+  p = 0.8: s1 = 0.1: 7.24e+05, s1 = 1: 8.24e+05, s1 = 10: 1.21e+06, s1 = 100: 1.82e+06, s1 = 1000: 2.46e+06

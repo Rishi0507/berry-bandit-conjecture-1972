@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons, for each fixed machine 1 and every machine 2, a proof for horizons up to $3/(1 - p)$, where $p$ is machine 1's mean, a proof for every horizon when machine 1 has few enough pseudo-losses, a proof for every horizon when machine 1 rarely wins or has almost no data behind it, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons, for each fixed machine 1 and every machine 2, a proof for horizons up to $3/(1 - p)$, where $p$ is machine 1's mean, a proof for every horizon when machine 1 has few enough pseudo-losses, a proof for every horizon when machine 1 rarely wins or has almost no data behind it, a proof with explicit constants for every horizon when machine 2 has far more data, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 
@@ -92,7 +92,7 @@ flowchart TD
 
 ## Proof attempt
 
-[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For each machine 1 prior, it proves the conjecture at every large enough $n$ and for every machine 2 prior, without saying how large $n$ has to be. It also proves it for every $n \le 3/(1 - p)$, where $p$ is machine 1's mean. When $b_1$ is small enough, with machine 1's mean bounded below, it proves the conjecture at every $n$ and for every machine 2 prior. It does the same when $s_1$ is small enough, and when $s_1 \le S$ and machine 1's mean is small enough for $S$. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
+[PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 10$ and all priors: $n \le 7$ by hand, and $n = 8$ to $10$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For each machine 1 prior, it proves the conjecture at every large enough $n$ and for every machine 2 prior, without saying how large $n$ has to be. It also proves it for every $n \le 3/(1 - p)$, where $p$ is machine 1's mean. When $b_1$ is small enough, with machine 1's mean bounded below, it proves the conjecture at every $n$ and for every machine 2 prior. It does the same when $s_1$ is small enough, and when $s_1 \le S$ and machine 1's mean is small enough for $S$. With explicit constants, it proves the conjecture at every $n$ once machine 2 has enough data, and the amount depends on machine 1's prior only. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
 For longer horizons, PROOF.md reduces the conjecture to any one of three claims: Lemma S, K_n and claim P. All three pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
@@ -122,9 +122,15 @@ Steps 18 and 19 turn to a machine 1 that rarely wins. Fix a range for $s_1$. Onc
 
 Step 20 lets $s_1$ go to 0. If you know almost nothing about machine 1, so that $s_1 \le s_0$ for some fixed $s_0 > 0$, the conjecture holds at every horizon and for every machine 2 prior, whatever machine 1's mean is. It follows that one $N(S)$ serves every machine 1 prior with $s_1 \le S$. The proof gives no usable value of $s_0$. No single $N$ is known when $s_1$ is very large with $b_1$ not small.
 
+Steps 21 and 22 give explicit constants. Write $P = p(1 - p)$. The conjecture holds at horizon $n$ once $s_2 \ge 45(s_1 + 1)\log n/P^2$, and at every horizon once $s_2 \ge 1440(s_1 + 1)\log((s_1 + 2)/P)/(P^2(1 - p))$. If machine 2 has that much data, its win rate is almost known, and machine 1 is worth a test against a known rate a little above $p$. The constants are crude: at $p = 1/2$ and $s_1 = 1$ the second bound asks for about 229,000 observations.
+
+Step 23 computes a much better bound for one machine 1 and one horizon at a time. The bound never falls as machine 2 gets more data, so one positive value settles every larger $s_2$ and every lower mean. In floating point, a ratio $s_2/s_1$ between 1.2 and 3.6 was enough for the 12 machine 1 priors and 9 horizons tried ([`results/rays.txt`](results/rays.txt)).
+
+![Data ratio from which one computation settles the conjecture](figures/rays.png)
+
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
-The chart shows the exponent measured between $n$ and $2n$. It rises toward the proven rate and has not reached it at 640 pulls, so the runs agree with the theorem without confirming the rate.
+The second chart shows the exponent measured between $n$ and $2n$. It rises toward the proven rate and has not reached it at 640 pulls, so the runs agree with the theorem without confirming the rate.
 
 ```mermaid
 flowchart LR
@@ -139,6 +145,7 @@ flowchart LR
     F["Every machine 2,<br/>n ≤ 3/(1 − p)<br/>proven"] -->|"Step 15"| C
     E["Every machine 2,<br/>every n, small b1<br/>proven"] -->|"Steps 16, 17"| C
     R["Every machine 2,<br/>every n, small s1<br/>or small p<br/>proven"] -->|"Steps 18 to 20"| C
+    X["Every n, if s2 is<br/>large, explicit<br/>proven"] -->|"Steps 21, 22"| C
     P["Claim P<br/>tested, unproven"] -->|"Step 13"| C
 ```
 
@@ -166,6 +173,8 @@ python long_horizons/few_losses.py  # pairs behind PROOF.md Step 15 (45 s)
 python long_horizons/few_failures.py  # size of D_n for small b1, PROOF.md Step 16 (20 s)
 python long_horizons/small_means.py  # size of D_n for small p, PROOF.md Step 18 (20 s)
 python long_horizons/held_records.py  # sizes behind PROOF.md Step 19 (50 s)
+python long_horizons/data_ratio.py  # inequalities behind PROOF.md Step 22 (5 s)
+python long_horizons/rays.py     # settled data ratios, PROOF.md Step 23 (1 min)
 python boxes.py                  # proof of n = 8, PROOF.md Step 9; boxes.py 8 9 10 adds n = 9 and 10 (80 s)
 ```
 

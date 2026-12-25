@@ -163,6 +163,32 @@ def decay_rate():
     save(fig, "decay-rate.png")
 
 
+def rays(p="0.5"):
+    """The data ratio from which one computation settles the conjecture (Step 23), from results/rays.txt."""
+    head, *rows = (ROOT / "results" / "rays.txt").read_text().splitlines()[1:]
+    ns = [int(n) for n in head.split("=")[1].split()]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    ax.axhline(1, color=INK2, linewidth=1.5, linestyle=(0, (6, 4)))
+    ax.annotate("s2 = s1: below this line Berry's condition fails", (11, 1), xytext=(0, -13),
+                textcoords="offset points", fontsize=9, color=INK)
+    chosen = [r.split() for r in rows if r.split()[0] == p and r.split()[1] != "0.1"]
+    for (_, s1, *ratios), color in zip(chosen, SERIES):
+        ax.plot(ns, [float(x) for x in ratios], "o-", color=color, label=f"s1 = {float(s1):.0f}", markersize=8,
+                markeredgecolor="white", markeredgewidth=2)
+        ax.annotate(ratios[-1], (ns[-1], float(ratios[-1])), xytext=(8, 0), textcoords="offset points",
+                    va="center", fontsize=9, color=INK)
+    ax.set_xscale("log")
+    ax.set_xticks(ns, ns)
+    ax.minorticks_off()
+    ax.set_xlim(10, 800)
+    ax.set_ylim(0.7, 3.6)
+    ax.set(xlabel="pulls left, n (log scale)", ylabel="s2 / s1, data of machine 2 over machine 1")
+    ax.set_title(f"Above each line one computation settles the conjecture (mean {p})", pad=30)
+    ax.legend(frameon=False, fontsize=9, loc="lower left", bbox_to_anchor=(-0.01, 0.995), ncols=3)
+    fig.tight_layout()
+    save(fig, "rays.png")
+
+
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
@@ -174,4 +200,5 @@ if __name__ == "__main__":
     print("exploration bonus flips at n =", exploration_bonus())
     run_summary()
     decay_rate()
+    rays()
     print("figures written to", OUT.resolve())
