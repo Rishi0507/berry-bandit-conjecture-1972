@@ -1,6 +1,6 @@
 # Berry's two-armed bandit conjecture (1972)
 
-This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons when the two priors stay a fixed distance apart, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
+This repository holds a computer search for counterexamples to Berry's conjecture, a proof for horizons up to 10, a proof for every horizon when one machine has enough extra data, a proof for long horizons, for each fixed machine 1 and every machine 2 that stays a fixed distance from it, and an unfinished attempt at the full conjecture. The search checked about 2.08 billion cases, about 810 million of them outside both known proofs (the runs overlap), and found no counterexample.
 
 ## The problem
 

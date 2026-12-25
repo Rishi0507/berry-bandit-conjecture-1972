@@ -74,7 +74,7 @@ D_n divided by this prediction, from `constant.py`:
 | Beta(1, 2) vs Beta(2, 4) | 0.248 | 0.313 | 0.383 | 0.454 | 0.539 | 0.623 |
 | Beta(1, 2) vs Beta(1.5, 3) | 0.206 | 0.295 | 0.392 | 0.465 | 0.536 | 0.608 |
 
-The ratios climb toward 1 in all six rows, with no fitted number. That fits the constant and does not prove it.
+The ratios climb toward 1 in all six rows, with no fitted number. That is weak evidence, because the approach need not be monotone. In a one-off run with eta known, Beta(1, 1) for machine 2 and G = 0.9, the formula gives a lead of 0.100, and the computed lead was 0.118, 0.193 and 0.179 at n = 500, 8,000 and 100,000. So the ratios in the table could pass 1 before they settle.
 
 ## 6. A formula for the case that is left: B close to A
 
