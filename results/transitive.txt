@@ -1,0 +1,8 @@
+python long_horizons/transitive.py 9 7 9 11 14 18 24 30
+n =   7  priors 348307  formula error 6e-15  V > 0     0  pairs       0  claim P fails 0  min (ratio - 1)/gap inf  L0 < V    0  min (D_n - L0)/D_n -2e-08
+n =   9  priors 281572  formula error 9e-15  V > 0   440  pairs     444  claim P fails 0  min (ratio - 1)/gap 2.9e+00  L0 < V    0  min (D_n - L0)/D_n -8e-09
+n =  11  priors 208571  formula error 9e-15  V > 0  2557  pairs    2893  claim P fails 0  min (ratio - 1)/gap 1.7e+00  L0 < V    3  min (D_n - L0)/D_n -2e-08
+n =  14  priors 126611  formula error 1e-14  V > 0  6034  pairs   10004  claim P fails 0  min (ratio - 1)/gap 5.9e-01  L0 < V   16  min (D_n - L0)/D_n -6e-09
+n =  18  priors  14254  formula error 2e-14  V > 0  1788  pairs    4999  claim P fails 0  min (ratio - 1)/gap 5.9e-01  L0 < V    3  min (D_n - L0)/D_n -7e-09
+n =  24  priors   3769  formula error 2e-14  V > 0   953  pairs    5400  claim P fails 0  min (ratio - 1)/gap 7.1e-01  L0 < V    1  min (D_n - L0)/D_n -4e-09
+n =  30  priors   1574  formula error 3e-14  V > 0   576  pairs    6489  claim P fails 0  min (ratio - 1)/gap 3.6e-01  L0 < V    0  min (D_n - L0)/D_n -4e-09
