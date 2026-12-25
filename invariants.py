@@ -539,7 +539,8 @@ def mirror_check(count, seed):
     machine 2 and switches only to a strictly better machine. bar is its mirror image, and G is the final gap in
     machine 1 pulls if their paths never meet, else 0. rho makes G more machine 1 pulls than pi. Returns the number
     of failed checks (Lemma W at each state, G >= 0, G symmetric, pi earns Q2, rho earns at most Q1) and the
-    largest (reward of rho - reward of pi) / D_n."""
+    largest (reward of rho - reward of pi) / D_n. Step 20 is checked too: the bound (S), G after two first losses and
+    after a loss and a win, and the formula for M."""
     from fractions import Fraction as F
     from itertools import product
     from test_berry import exact_q
@@ -586,14 +587,26 @@ def mirror_check(count, seed):
             for x, y in product(product((0, 1), repeat=i), product((0, 1), repeat=j)):
                 d = lead(x, y)
                 fails += (d >= 0 and lead(x + (1,), y) < 0) + (d <= 0 and lead(x, y + (1,)) > 0)
-        ours = mirrored = 0
+        ours = mirrored = half = main = 0
+        held = np.zeros((2, 2), dtype=object)
         for x, y in product(product((0, 1), repeat=n), repeat=2):
             (c1, m1), (c2, m2), (i, k), (i2, k2) = weigh(a1, b1, x), weigh(a2, b2, y), pulls(x, y), pulls(y, x)
             fails += (k < i) + (k - i != k2 - i2)
             ours += c1 * c2 * (i * m1 + (n - i) * m2)
             mirrored += c1 * c2 * (k * m1 + (n - k) * m2)
+            (d2, r2), (d1, r1) = weigh(a2, b2, x), weigh(a1, b1, y)
+            tilt = d2 * d1 * (r1 - r2) - c1 * c2 * (m2 - m1)
+            half += tilt * (k - i) / 2
+            if not x[0]:
+                fails += k - i != (i == 0)
+                main += tilt * (i == 0)
+            if i == 0:
+                held += np.array([[c1 * d1, c1 * d1 * r1], [c1 * c2, c1 * c2 * m2]], dtype=object)
         q1, q2 = values((), ())
-        fails += (ours != q2) + (mirrored > q1)
+        fails += (ours != q2) + (mirrored > q1) + (half != mirrored - ours)
+        (f1, e1), (f2, e2) = held
+        v1, v2 = (p * (1 - p) * t / (1 + t) for t in (s, s + gap))
+        fails += main != (1 - p) * (e1 - e2) - v2 * (f1 - f2) - (v2 - v1) * f2
         best = max(best, (mirrored - ours) / (q1 - q2))
     return fails, float(best)
 
