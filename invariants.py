@@ -663,6 +663,53 @@ def swap_bound_check(count, seed):
     return fails, slack
 
 
+def known_rate_check(count, seed):
+    """Step 21 of PROOF.md in exact rational arithmetic, at random equal-mean priors with n = 2 to 12 and a rate c
+    just above p: the variance and kurtosis of machine 1's mean after h = n // 2 pulls, the lower bound of Lemma O2
+    for its lead over a known rate c, and D_n(A, B) >= that bound - n E(M - c)^+ with M machine 2's mean after n
+    pulls. Returns the number of failed checks and of cases with a positive last bound."""
+    from fractions import Fraction as F
+    from math import comb, prod
+    from test_berry import exact_q
+
+    def means(a, b, k):
+        """(probability, mean win rate) for each number of wins in k pulls of a Beta(a, b) machine."""
+        return [(comb(k, w) * prod([a + i for i in range(w)]) * prod([b + i for i in range(k - w)])
+                 / prod([a + b + i for i in range(k)]), (a + w) / (a + b + k)) for w in range(k + 1)]
+
+    def best(a, b, c, pulls):
+        """Largest E T(theta - c) over stopping times 1 <= T <= pulls."""
+        value = [F(0)] * (pulls + 1)
+        for k in range(pulls - 1, -1, -1):
+            rate = [(a + w) / (a + b + k) for w in range(k + 1)]
+            go = [r - c + r * value[w + 1] + (1 - r) * value[w] for w, r in enumerate(rate)]
+            value = [max(v, F(0)) for v in go]
+        return go[0]
+
+    rng, fails, positive = np.random.default_rng(seed), 0, 0
+    for _ in range(count):
+        n, p, s = int(rng.integers(2, 13)), F(int(rng.integers(5, 96)), 100), F(int(rng.integers(5, 1001)), 100)
+        s2, h = s * int(rng.integers(2, 400)), n // 2
+        a, b, spread, odds = p * s, (1 - p) * s, p * (1 - p), F(n - 1 - h, h)
+        c = p + spread * F(int(rng.integers(0, 40)), 100) / (1 + int(s))
+        after = means(a, b, h)
+        second, fourth = (sum(w * (m - p) ** k for w, m in after) for k in (2, 4))
+        base = h * (s + 2) * (s + 3) * (s + h)
+        alpha = (s + 1) * (s * s - s + 6 * h * s + 6 * h * h) / base
+        beta = 3 * (s + 1) * (s * s * (h - 2) + s * h * h - 6 * s * h - 6 * h * h) / base
+        fails += second != spread * h / ((s + 1) * (s + h))
+        fails += fourth / second ** 2 != alpha / spread + beta or alpha / spread + beta > F(25, 24) / spread
+        lead = (odds * sum(w * max(m - c, 0) for w, m in after) - (c - p)) / (1 + odds)
+        if lead <= 0:
+            continue
+        fails += best(a, b, c, n) - max(best(a, b, c, n - 1), 0) < lead
+        q1, q2 = exact_q(n, a, b, p * s2, (1 - p) * s2)
+        bound = lead - n * sum(w * max(m - c, 0) for w, m in means(p * s2, (1 - p) * s2, n))
+        fails += q1 - q2 < bound
+        positive += bound > 0
+    return fails, positive
+
+
 def route_limit():
     """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
     from fractions import Fraction as F
@@ -794,6 +841,8 @@ if __name__ == "__main__":
     print(f"{'Step 14 mirror bound, exact':32s} cases        60, failed checks {fails:3d}, largest bound / D_n {share:.3f}")
     print(f"{'Step 17 formula, exact check':32s} cases        40, failed checks {first_order_check(40, seed=18):3d}")
     print(f"{'Lemma K, exact check':32s} cases       400, failed checks {swap_bound_check(400, seed=19)[0]:3d}")
+    fails, positive = known_rate_check(200, seed=20)
+    print(f"{'Step 21, exact check':32s} cases       200, failed checks {fails:3d}, bound > 0 in {positive}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
