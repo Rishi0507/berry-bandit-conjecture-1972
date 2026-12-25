@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11 and 12 prove it, for each fixed machine 1 prior, at every large enough $n$ for machine 2 priors that stay a fixed distance from it, with no usable bound on how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from either of two claims that hold in every numerical test: Lemma S (Step 1) or K_n (Step 5). The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11 and 12 prove it, for each fixed machine 1 prior, at every large enough $n$ for machine 2 priors that stay a fixed distance from it, with no usable bound on how large. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -30,6 +30,8 @@ flowchart TD
     LG["Every n when<br/>s2 − s1 ≥ n − 6"]
     EX["Exchange lemma"]
     LN2["Every n ≥ N<br/>unless B is<br/>close to A"]
+    LT["Main term L0 ≥ 0"]
+    CP["Claim P<br/>pairs of histories"]
     C["Berry's conjecture"]
     ID -.-> H1
     ID --> SD
@@ -44,15 +46,18 @@ flowchart TD
     LG --> C
     EX --> LN2
     LN2 --> C
+    MON --> LT
+    LT --> C
+    CP --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class ID,SD,MON,LN,LG,EX,LN2 proven
-    class H1,LS,KN,HM,CO tested
+    class ID,SD,MON,LN,LG,EX,LN2,LT proven
+    class H1,LS,KN,HM,CO,CP tested
     class C goal
 ```
 
-Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1. Blue is the goal.
+Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -613,6 +618,103 @@ Here $c_1$ and the constants $C$ are free of $\kappa$. $\hat\beta$ is bounded be
 
 **Check.** In a one-off float run, not in any script, $\mathrm{E}(x - \zeta)^+ \le \mathrm{E}(x - \zeta_0)^+$ and $\mathrm{P}(\zeta < x) \le 2\,\mathrm{P}(\zeta_0 < 2x)$ held at 20,000 random choices of $v$, $t_0 < t$ and $x$.
 
+## Step 13. An exact formula for D_n, and one inequality that is left
+
+This step writes $D_n$ at equal means as two terms that are proven nonnegative plus a sum over pairs of histories. The conjecture, for every $n$ and all priors, follows if each pair in that sum is nonnegative. That last claim is tested and not proven.
+
+By Step 5 it is enough to treat equal means. Let $p = q$ and $s_1 < s_2$. If $s_1 = s_2$ as well, the priors agree and $D_n = 0$.
+
+**The stopping rule.** Take the best strategy among those that pull machine 2 first, and let it leave machine 2 as soon as machine 1 is at least as good. With $\eta$ a string of $v$ results of machine 2, it leaves at the first $v \ge 1$ with $D_{n-v}(A, B + \eta) \ge 0$, or at $v = n$. This rule reads nothing but the results of the machine being pulled, so it can be applied to either machine. Let $x$ and $y$ be the results of machines 1 and 2, in the order in which pulls reveal them, and let $\sigma(x)$ and $\sigma(y)$ be the times at which the rule stops on each. Call a string *live* if the rule has not stopped on it, and *stopped* if the rule stops at its last result. Write $A + \xi$ for machine 1's belief after the results $\xi$, and $\mathrm{P}_A(\xi)$, $\mathrm{P}_B(\xi)$ for the probability of $\xi$ under each prior. Let $u^+ = \max(u, 0)$ and $u^- = \max(-u, 0)$, and let $D_0 = 0$.
+
+> **Theorem (exact formula).** For $p = q$, $D_n(A, B) = L_0 + G_0 + \sum_{(\xi, \eta)} \big[g(\xi, \eta) - v(\xi, \eta)\big]$, where the sum runs over live $\xi$ and stopped $\eta$ with $|\xi|, |\eta| \ge 1$ and $m = n - |\xi| - |\eta| \ge 1$, and
+>
+> - $L_0 = \mathrm{E}\left[(\theta_1 - \theta_2)\,(\sigma(x) + \sigma(y) - n)^+\right]$,
+> - $G_0 = \mathrm{E}\left[\sum_{1 \le i < \sigma(x)} D_{n-i}(A + x_{1..i}, B)^-\right] + \mathrm{E}\left[D_{n - \sigma(x)}(A + x_{1..\sigma(x)}, B)^+\right] \ge 0$,
+> - $g(\xi, \eta) = \mathrm{P}_A(\eta)\,\mathrm{P}_B(\xi)\,D_m(A + \eta, B + \xi)^+$ and $v(\xi, \eta) = \mathrm{P}_A(\xi)\,\mathrm{P}_B(\eta)\,D_m(A + \xi, B + \eta)^-$.
+>
+> **Theorem (main term).** $L_0 \ge 0$.
+>
+> **Claim P (tested, not proven).** $g(\xi, \eta) \ge v(\xi, \eta)$ for every pair in the sum.
+
+So $D_n(A, B) \ge L_0 \ge 0$ whenever claim P holds, and **claim P for every $n$ and all equal-mean priors with $s_1 < s_2$ implies Berry's conjecture**. Only a pair with $v(\xi, \eta) > 0$ matters. In such a pair, machine 2 with results $\xi$ would beat a fresh machine 1, machine 2 with results $\eta$ would not, and yet machine 2 with $\eta$ beats machine 1 with $\xi$. No such pair would exist if one index decided every choice, did not depend on the number of pulls left, rose with the mean and fell as data grows at a fixed mean. With a fixed number of pulls such an index need not exist, and $v$ measures the effect of that. The random tests met no such pair for $n \le 7$.
+
+```mermaid
+flowchart LR
+    S["Pull machine 1<br/>until the rule stops,<br/>then machine 2"]
+    T["Pull machine 2<br/>until the rule stops,<br/>then machine 1"]
+    M{"Do both rules stop<br/>within n pulls?"}
+    Y["Same results known:<br/>the futures agree"]
+    N["Pull counts differ by<br/>σ(x) + σ(y) − n:<br/>main term L0"]
+    S --> M
+    T --> M
+    M -->|yes| Y
+    M -->|no| N
+```
+
+### Proof of the formula
+
+For $i + j \le n$ let $U(i, j)$ be the best expected total over $n$ pulls, given the first $i$ results of machine 1 and the first $j$ of machine 2, with the wins among them counted. When $i + j < n$, pulling machine 1 next gives $\mathrm{E}\,U(i+1, j)$ and pulling machine 2 next gives $\mathrm{E}\,U(i, j+1)$, given the results so far. $U(i, j)$ is the larger of the two, and their difference is $D(i, j) = D_{n-i-j}(A + x_{1..i}, B + y_{1..j})$. So
+
+$$\mathrm{E}\,U(i+1, j) = U(i, j) - D(i, j)^-, \qquad \mathrm{E}\,U(i, j+1) = U(i, j) - D(i, j)^+.$$
+
+Write $\sigma_1 = \sigma(x)$ and $\sigma_2 = \sigma(y)$.
+
+- *Route 1* pulls machine 1 $\sigma_1$ times, then machine 2 $\min(\sigma_2, n - \sigma_1)$ times. Its first pull is machine 1, so it starts from the value $Q_1 = \mathrm{E}\,U(1, 0)$. Following it to its end state $e_1$ gives
+$$Q_1 = \mathrm{E}\,U(e_1) + \mathrm{E}\sum_{1 \le i < \sigma_1} D(i, 0)^- + \mathrm{E}\sum_{0 \le j < \min(\sigma_2, n - \sigma_1)} D(\sigma_1, j)^+.$$
+- *Route 2* pulls machine 2 $\sigma_2$ times, then machine 1 $\min(\sigma_1, n - \sigma_2)$ times, and ends at $e_2$. For $1 \le j < \sigma_2$ the rule has not stopped, so $D(0, j) < 0$ and $D(0, j)^+ = 0$. At $j = \sigma_2 < n$ the rule stops, so $D(0, \sigma_2)^- = 0$. Hence
+$$Q_2 = \mathrm{E}\,U(0, 1) = \mathrm{E}\,U(e_2) + \mathrm{E}\sum_{1 \le i < \min(\sigma_1, n - \sigma_2)} D(i, \sigma_2)^-.$$
+
+*The end states.* If $\sigma_1 + \sigma_2 \le n$, both routes end at $(\sigma_1, \sigma_2)$ and $U(e_1) = U(e_2)$. Otherwise both routes use all $n$ pulls. Route 1 ends with $\sigma_1$ pulls of machine 1 and route 2 with $n - \sigma_2$, so
+
+$$U(e_1) - U(e_2) = \sum_{n - \sigma_2 < i \le \sigma_1} x_i - \sum_{n - \sigma_1 < j \le \sigma_2} y_j.$$
+
+The term $x_i$ is counted when $\sigma_1 \ge i$ and $\sigma_2 \ge n + 1 - i$. The first event depends only on $x_1, \dots, x_{i-1}$ and the second only on $y$. So given $\theta_1$ and $\theta_2$, $x_i$ is independent of both events and has mean $\theta_1$. The same holds for $y_j$ and $\theta_2$. Each sum has $(\sigma_1 + \sigma_2 - n)^+$ terms, and $\mathrm{E}\left[U(e_1) - U(e_2)\right] = L_0$.
+
+*The sums.* The first sum in $Q_1$ and the $j = 0$ term of the second give $G_0$. In the terms with $j \ge 1$, machine 1 has shown a stopped string $\eta$ and machine 2 a live string $\xi$ with $|\xi| + |\eta| < n$, and they add up to $\sum g(\xi, \eta)$. In the sum in $Q_2$, machine 1 has shown a live $\xi$ and machine 2 a stopped $\eta$, over the same pairs, which gives $\sum v(\xi, \eta)$. Subtract $Q_2$ from $Q_1$. $\square$
+
+### Proof that the main term is nonnegative
+
+> **Lemma T.** Let $p = q$ and $s_1 < s_2$, and let $\theta_1 \sim A$ and $\theta_2 \sim B$ be independent. For all $c_1, c_2 \in [0, 1)$,
+> $$I(c_1, c_2) = \mathrm{E}\left[(\theta_1 - \theta_2)\big(1\{\theta_1 > c_1, \theta_2 > c_2\} + 1\{\theta_1 > c_2, \theta_2 > c_1\}\big)\right] \ge 0.$$
+
+*Lemma T gives $L_0 \ge 0$.* Count the integers $k$ with $n + 1 - \sigma(y) \le k \le \sigma(x)$:
+
+$$(\sigma(x) + \sigma(y) - n)^+ = \sum_{k=1}^{n} 1\{\sigma(x) \ge k\}\,1\{\sigma(y) \ge n + 1 - k\}.$$
+
+Let $f_k(\theta)$ be the probability of $\sigma \ge k$ on a machine with win rate $\theta$. Then $L_0 = \sum_k \mathrm{E}\left[(\theta_1 - \theta_2)\,f_k(\theta_1)\,f_{n+1-k}(\theta_2)\right]$. The event $\sigma \ge k$ says that $D_{n-v}(A, B + y_{1..v}) < 0$ for $1 \le v < k$. Turning a loss in $y$ into a win never raises these values, by Berry's Theorem 5.1 (quoted in Step 4), so the event survives the change. Hence $f_k$ is a nondecreasing polynomial, and $f_k(\theta) = f_k(0) + \int_0^1 1\{\theta > c\}\,f_k'(c)\,dc$ is a mixture, with nonnegative weights, of indicators $1\{\theta > c\}$ with $c \in [0, 1)$. The constant $f_k(0)$ is the case $c = 0$, since $\theta > 0$ almost surely. Average the sum over $k$ with the same sum over $n + 1 - k$. This writes $2L_0$ as a mixture, with nonnegative weights, of values $I(c_1, c_2)$. $\square$
+
+*Proof of Lemma T.* Let $\alpha$ be the density of $A$ and $\rho$ the density of $B$ divided by $\alpha$. The means agree, so $\rho(\theta)$ is a constant times $\theta^{p(s_2 - s_1)}(1 - \theta)^{(1-p)(s_2 - s_1)}$: it rises from 0 on $(0, p)$ and falls to 0 on $(p, 1)$. For $c \in [0, 1)$ let
+
+$$\bar A(c) = \mathrm{P}(\theta_1 > c), \quad a(c) = \mathrm{E}\left[(\theta_1 - p)\,1\{\theta_1 > c\}\right], \quad \bar B(c) = \mathrm{P}(\theta_2 > c), \quad b(c) = \mathrm{E}\left[(\theta_2 - p)\,1\{\theta_2 > c\}\right].$$
+
+Subtracting $p$ from both rates changes nothing in $I$, so with subscripts for the argument,
+
+$$I(c_1, c_2) = a_1 \bar B_2 - \bar A_1 b_2 + a_2 \bar B_1 - \bar A_2 b_1.$$
+
+**(i) $a \ge b \ge 0$.** Since $b' = -(c - p)\rho\alpha$, $b$ rises from 0 on $(0, p)$ and falls back to 0 on $(p, 1)$, so $b \ge 0$. The ratio $\rho$ has mean 1 under $A$, so $\rho > 1$ exactly on an interval $(u_1, u_2)$ that contains $p$. The difference $h = a - b$ has $h(0) = 0$, $h(c) \to 0$ as $c \to 1$, and $h' = (\rho - 1)(c - p)\alpha$, whose signs on $(0, u_1)$, $(u_1, p)$, $(p, u_2)$, $(u_2, 1)$ are $+, -, +, -$. So $h \ge \min(0, h(p))$. Finally $h(p) = \mathrm{E}(\theta_1 - p)^+ - \mathrm{E}(\theta_2 - p)^+$. Let $\ell$ be the chord of $\phi(\theta) = (\theta - p)^+$ between $u_1$ and $u_2$. The function $\phi$ is convex, so $\phi - \ell$ and $1 - \rho$ are both at most 0 on $(u_1, u_2)$ and both at least 0 outside it. The means agree, so $\mathrm{E}\,\ell(\theta_1) = \mathrm{E}\,\ell(\theta_2)$ and $h(p) = \mathrm{E}\left[(1 - \rho(\theta_1))(\phi - \ell)(\theta_1)\right] \ge 0$.
+
+**(ii) The tail ratio $r = \bar B/\bar A$ rises from 1 and then falls.** Its derivative is $r' = \alpha(r - \rho)/\bar A$. At $c = 0$, $r = 1$ and $\rho = 0$. For $c \ge p$, $r(c)$ is the average of $\rho$ over $(c, 1)$ under $A$, which is below $\rho(c)$, so $r$ falls. So $r = \rho$ somewhere in $(0, p)$. At any such point $r' = 0 < \rho'$, so $r - \rho$ can only cross 0 downward, and it does so once, at a point $c^* \in (0, p)$. Therefore $r$ rises on $(0, c^*)$ and falls on $(c^*, 1)$.
+
+**(iii) The tail means are ordered.** Let $\mu_A(c) = p + a/\bar A$ and $\mu_B(c) = p + b/\bar B$, the means of $\theta_1$ and $\theta_2$ given that they exceed $c$. Then $\mu_B(c) \le \mu_A(c)$ for every $c$:
+
+- For $c \le c^*$, $r \ge 1$, so $b/\bar B \le b/\bar A \le a/\bar A$ by (i).
+- For $c \ge p$, $\rho$ falls on $(c, 1)$, so weighting by $\rho$ lowers the mean of $\theta_1$ given $\theta_1 > c$.
+- For $c^* < c < p$, differentiate: $\mu_A' = \lambda_A(\mu_A - c)$ and $\mu_B' = \lambda_B(\mu_B - c)$, with $\lambda_A = \alpha/\bar A$ and $\lambda_B = \rho\alpha/\bar B = \lambda_A\,\rho/r > \lambda_A$ by (ii). If $H = \mu_B - \mu_A$ were positive at some point of this interval, then as long as $H > 0$, $H' \ge \lambda_A\big[(\mu_B - c) - (\mu_A - c)\big] = \lambda_A H > 0$. So $H$ would stay positive up to $p$, where $H(p) \le 0$ by the previous item.
+
+**(iv) $I \ge 0$.** $I$ is symmetric, so let $c_1 \le c_2$.
+
+- If $r(c_1) \ge r(c_2)$, write $\frac{I}{\bar A_1 \bar A_2} = r(c_2)\big[\mu_A(c_1) - \mu_B(c_2)\big] + r(c_1)\big[\mu_A(c_2) - \mu_B(c_1)\big]$. By (iii), $\mu_A(c_2) \ge \mu_B(c_2) \ge \mu_B(c_1)$, so the second bracket is nonnegative, and replacing $r(c_1)$ by $r(c_2)$ gives at least $r(c_2)\big[(\mu_A - \mu_B)(c_1) + (\mu_A - \mu_B)(c_2)\big] \ge 0$.
+- If $r(c_1) < r(c_2)$, then $c_1 < c^*$ by (ii), so $1 \le r(c_1) < r(c_2)$. Then $\bar B_1 \ge \bar A_1$ and $\bar B_2 \ge \bar A_2$, and (i) gives $a_1 \bar B_2 \ge b_1 \bar A_2$ and $a_2 \bar B_1 \ge b_2 \bar A_1$. Add the two. $\square$
+
+### What the tests say about claim P
+
+[`long_horizons/transitive.py`](long_horizons/transitive.py) checks the formula and claim P in floating point at random equal-mean priors, with gaps $s_2 - s_1$ from $10^{-4}$ to 20 ([`results/transitive.txt`](results/transitive.txt)). Over 984,658 priors and $n = 7$ to 30, the largest error of the formula was $3 \times 10^{-14}$. In 12,348 of them some pair had $v > 0$. The script groups strings by their numbers of pulls and wins and ignores $D$ above $-10^{-10}$, which left 30,229 pairs of groups. $g \ge v$ in each one, with $g/v - 1$ at least $0.36\,(s_2 - s_1)$ for its sampling, where $s_1$ is $0.05$ plus an exponential with mean 3. The factor falls as $s_1$ grows: the review of this step found 0.005 near $s_1 = 500$, with no failure in 35,974 further pairs from 1.67 million priors at $n = 6$ to 24. A one-off search that climbed toward the smallest $g/v$ from 3,578 random starts, at $n = 9$, 12, 16 and 20, met 292,649 such pairs and none with $g < v$. `formula_check` in [`invariants.py`](invariants.py) confirms the formula, $L_0 \ge 0$ and claim P in exact rational arithmetic at 90 equal-mean priors with $n \le 9$, 60 of them drawn from narrow ranges where $v > 0$ is common, and 15 with $v > 0$ somewhere. It also confirms the formula at 30 priors with unequal means, since the proof does not use $p = q$. All 10 planted code errors were caught. At equal means the first sum in $G_0$ was 0 in every test.
+
+
+- The bound $D_n \ge L_0$ needs the terms $g$. At small gaps $\sum v$ can exceed $L_0$, as it did in 23 of the 12,348 priors: as $s_2 \to s_1$, $L_0$ goes to 0 while $\sum v$ need not. In the limit $A = B$ each pair has $g = v$ exactly, so the claim says that extra data on machine 2 moves each pair in the right direction.
+- The two factors of $g/v$ do not both favour machine 1 in every pair. In a one-off run, $D_m(A + \eta, B + \xi) \ge \left|D_m(A + \xi, B + \eta)\right|$ held in all 2,444 pairs with $v > 0$, at $n = 10$ and 16, but the weight ratio $\mathrm{P}_A(\eta)\mathrm{P}_B(\xi) / (\mathrm{P}_A(\xi)\mathrm{P}_B(\eta))$ was below 1 in 5 of them.
+- The unweighted sum in that item is $F_m(\eta, \xi)$ of Step 7, but claim P asks for it only at pairs with $\xi$ live, $\eta$ stopped and $v > 0$.
+
 ## What failed
 
 **Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. With the machines swapped, Lemma M is the equal-means case of Berry's (1972) Conjecture C. His note added in proof reports a counterexample to Conjecture C at $n = 3$, found by Charles Schoenfeldt, and suggests a repair: require that the arm with more data is not ahead afterwards. In our notation that is $D_n(A, B_{s'}) \ge 0$ at the larger concentration $s'$, which is close to Lemma S. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
@@ -647,6 +749,8 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | $n = 7$ proof (Step 7) | equal means, exact rationals | 303 cases | 0 |
 | Lemma 3 (Step 10): sign of $D_3$, bound $S$, last bracket, both polynomials | random priors, exact rationals; 3 planted code errors all caught | 3,000 cases | 0 |
 | Lemma E (Step 11): pull count, extra reward, (E1), (E2) | random priors and stopping rules, exact rationals, $n \le 4$; 7 planted code errors all caught | 200 cases | 0 |
+| Exact formula, $L_0 \ge 0$ and claim P (Step 13) | exact rationals, $n \le 9$; 10 planted code errors all caught | 90 equal-mean cases, 15 with $v > 0$; 30 with unequal means, formula only | 0 |
+| Claim P (Step 13) | equal means, $n = 7$ to 30, `long_horizons/transitive.py` | 30,229 pairs of history groups from 984,658 priors | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
@@ -659,11 +763,11 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Tie mean $\mu_h$ never falls as $h$ grows (false) | $s_2 = s_1 + 1/10$, exact rationals | 1 case | 1 |
 | $V_n$ never rises in $s$ (Yu 2011a, a theorem) | coarse grid | 760 | 0 |
 
-The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay below 30, and concentrations at or below 20 except in the K_n, offset-family and Step 8 tests, where they can be larger. A claim that holds there could still fail elsewhere, as Lemma M did.
+The identity matched the solver at 300 random states, with a largest error of $4.7 \times 10^{-15}$. Horizons stay at or below 30, and concentrations at or below 20 except in the K_n, offset-family, Step 8 and claim P tests, where they can be larger. A claim that holds there could still fail elsewhere, as Lemma M did.
 
 ## What is open
 
-Steps 11 and 12 leave finitely many horizons open for priors that stay a fixed distance apart, but their proofs do not say how many. Two other claims are open, and either one would prove the conjecture: Lemma S (Step 1) and K_n (Step 5). Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
+Steps 11 and 12 leave finitely many horizons open for priors that stay a fixed distance apart, but their proofs do not say how many. Three other claims are open, and any one of them would prove the conjecture: Lemma S (Step 1), K_n (Step 5) and claim P (Step 13). Claim P asks for one weighted inequality between two values of $D_m$ with the same number of pulls left, at each pair of histories in the sum of Step 13. Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
 
 - H2 holds at $n = 2$ for any means, so H2\* holds at $n = 2$. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
 - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. The counterexample to H2\* is one of the rare points with $L > 0$.
