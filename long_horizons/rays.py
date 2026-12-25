@@ -54,7 +54,7 @@ def bound(p, s2, n, grid, phis):
 
 
 def threshold(p, s1, n):
-    """Least s2 / s1, to 0.5 percent, at which the bound exceeds 10^-9."""
+    """An s2 / s1 at which the bound exceeds 10^-9, within 0.5 percent of the least one, rounded up."""
     rates = np.concatenate((p + (1 - p) * np.geomspace(1e-3, 0.5, 30), 1 - (1 - p) * np.geomspace(0.45, 1e-3, 20)))
     grid = np.unique(np.concatenate((p * (1 - np.geomspace(1e-4, 1, 40)), p + (1 - p) * np.geomspace(1e-4, 0.5, 60),
                                      1 - (1 - p) * np.geomspace(0.45, 1e-3, 40), (p, 1))))
@@ -63,7 +63,7 @@ def threshold(p, s1, n):
     while high / low > 1.005:
         mid = (low * high) ** 0.5
         low, high = (low, mid) if bound(p, mid * s1, n, grid, phis) > 1e-9 else (mid, high)
-    return high
+    return np.ceil(100 * high) / 100
 
 
 if __name__ == "__main__":
