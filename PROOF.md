@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. Step 16 proves it at every $n$ and for every machine 2 prior when $a_1$ is at least a fixed $a_*$ and $b_1$ is small enough, with no usable bound on how small. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. Steps 16 and 17 prove it at every $n$ and for every machine 2 prior when $p$ is at least a fixed $p_0$ and $b_1$ is small enough, with no usable bound on how small. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -34,6 +34,7 @@ flowchart TD
     LN3["Every B,<br/>every n ≥ N(A)"]
     FL["Every B,<br/>n ≤ 3/(1 − p)"]
     FP["Every B, every n,<br/>if b1 is small"]
+    FQ["Every B, every n,<br/>if s1 is small"]
     LT["Main term L0 ≥ 0"]
     CP["Claim P<br/>pairs of histories"]
     C["Berry's conjecture"]
@@ -61,17 +62,19 @@ flowchart TD
     FL --> FP
     MB --> FP
     EX --> FP
+    FQ --> FP
+    MB --> FQ
     FP --> C
     CP --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
-    class ID,SD,MON,LN,LG,EX,LN2,LT,MB,LN3,FL,FP proven
+    class ID,SD,MON,LN,LG,EX,LN2,LT,MB,LN3,FL,FP,FQ proven
     class H1,LS,KN,HM,CO,CP tested
     class C goal
 ```
 
-Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1, and Step 14 removes that condition. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Step 15 shows that no pair has $v > 0$ when $n \le 3/(1 - p)$, so claim P is settled there. Step 16 combines Step 15 with the mirror bound to cover every horizon when machine 1 has few pseudo-losses. Blue is the goal.
+Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1, and Step 14 removes that condition. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Step 15 shows that no pair has $v > 0$ when $n \le 3/(1 - p)$, so claim P is settled there. Step 16 combines Step 15 with the mirror bound to cover every horizon when machine 1 has few pseudo-losses, and Step 17 extends that to a machine 1 with almost no data. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -1133,6 +1136,165 @@ The last display is not a lower bound for $D_n$ in general, because Claims 3 and
 
 **Why small $b_1$ helps.** With few pseudo-losses, machine 1's loss rate is spread over many orders of magnitude. The gain counts all the orders between $1/n$ and 1, about $\log T$ of them, and the loss only those near machine 1's prior mean and above, where extra data on machine 2 favours it. By the time $n$ passes $3s_1/b_1$, where Step 15 stops, $\log T$ is already large.
 
+## Step 17. Few pseudo-losses and any amount of data
+
+Step 16 needs $a_1 \ge a_*$. This step removes that condition as long as machine 1's mean stays away from 0.
+
+> **Theorem.** For every $p_0 > 0$ there is a $b_* > 0$ such that, for every $A$ with mean $p \ge p_0$ and $b_1 \le b_*$, Berry's conjecture holds at every horizon $n$: $D_n(A, B) \ge 0$ for every machine 2 prior $B$ with $q \le p$ and $s_2 \ge s_1$, with strict inequality for $n \ge 2$ and $B \ne A$.
+>
+> **Proposition.** For every $p_0 > 0$ there is an $s_* > 0$ such that the same holds for every $A$ with $p \ge p_0$ and $s_1 \le s_*$.
+
+*The proposition gives the theorem.* Take $s_*$ from the proposition and use Step 16 with $a_* = p_0s_*$. If $s_1 \le s_*$, the proposition applies. If not, $a_1 = ps_1 \ge a_*$, and Step 16 applies once $b_1 \le b_*(a_*)$. $\square$
+
+In words, the conjecture is settled when you have almost no data on machine 1, and more generally when machine 1 has almost no pseudo-losses. As in Step 16, there is no usable value of $b_*$ or $s_*$.
+
+The rest of this step proves the proposition. The notation is that of Step 16, with $1$ in place of $1/s$ as the unit of loss rates: $a, b, s$ belong to machine 1, $p = q$, $s_2 = \lambda s$, $\mu = \lambda - 1 > 0$, $e = s/b = 1/(1 - p)$, and
+
+$$\kappa = b\log n, \qquad r = \frac{b}{1 + b}, \qquad \delta = n^{-1/(1 + b)}, \qquad \delta^b = n^{-r}, \qquad F = n^{0.55}.$$
+
+By Step 15 we may assume $n > 3e$. Constants $c, C > 0$ depend only on $p_0$. They are chosen in the order $c_4$, $C_3$, $\Lambda_0$, $\varepsilon_1$ (Claim 1), $\Lambda_1$ (Claim 2), $\Lambda$, $\kappa_0$ (H2), $N_0$, and $s_*$ last. First come horizons $n \ge N_0$, with a constant $N_0$ fixed at the end of that part, and then the finitely many horizons below $N_0$. For fixed $A$ we use induction on $n$, for all machine 2 priors together.
+
+### Long horizons: facts
+
+Let $n \ge N_0$ and **suppose $D_n(A, B) \le 0$**. Assume $s \le s_* \le 1$, with $s_*$ small.
+
+- (V1) The density of $\eta$ under $A$ is $pb\gamma\,\eta^{b - 1}(1 - \eta)^{a - 1}$ with $\gamma = \frac{\Gamma(1 + s)}{\Gamma(1 + a)\Gamma(1 + b)} \in [\frac{1}{2}, 2]$. So for $x \le \frac{1}{2}$, $P_A(\eta \le x) \ge cx^b$, $P_A(\eta \le x) \le Cx^b$, and $P_A(x \le \eta \le 2x)$ lies between $cbx^b$ and $Cbx^b$ for $x \le \frac{1}{4}$. Once $\lambda \le \Lambda$ and $\Lambda s \le 1/8$, the same holds for $P_B$ with $\lambda b$ in place of $b$ in the exponent. Also $c(1 - p) \le P_A(\eta > \frac{1}{2}) \le C(1 - p)$.
+- (V2) $\mathrm{E}_A\left[(1 - \eta)^K\eta^k\right] \le C\,b\,K^{-b - k}$ for $k \in [1, 3]$ and $K \ge 1$.
+- (V3) Let $L(\theta) = a\log\frac{1}{\theta} + b\log\frac{1}{1 - \theta}$. Then $g = dB/dA$ is $g_0e^{-\mu L}$, and $\mathrm{E}_AL = 1 + O(ab)$, from $\mathrm{E}_A\log\frac{1}{\theta} = \psi(s) - \psi(a)$ and its mirror image. $g_0 \ge 1$ because $L \ge 0$, and $g_0 \le e^{2\mu}$ by Jensen's inequality. Also $\mathrm{E}_A\left[a\log\frac{1}{\theta};\ \eta > \frac{1}{2}\right] \le C(1 - p)$.
+
+**Live records.** Let $y$ be a record with at least one loss after which $m \ge n/3$ pulls are left, for any $\lambda > 1$. If $D_m(A, B + y) \le 0$, the mean loss rate of $B + y$ is at most $C\,n^{-1 + 2b}$. This is the proof in Step 16 with (V1) and (V2) in place of (S2) and (S3).
+
+### Long horizons: machine 2 with much more data
+
+> **Claim 1.** There are $\Lambda_0$ and $\varepsilon_1 > 0$ such that $\lambda \ge \Lambda_0$ and $\kappa \le \varepsilon_1$ are impossible.
+
+*Proof.* Use (E1) with the stopping time $\min(f, n)$, as in Step 16. The best strategy $\pi$ that pulls machine 2 first pulls machine 1 at least $\min(f, n - \sigma)$ times.
+
+- *Where $f > n$*, the term is at least $P_A(f > n)P_B(f_2 \le n) - n\,\mathrm{E}_A[\eta(1 - \eta)^n] \ge P_A(f > n)P_B(f_2 \le n) - Cb$.
+- *Where $f \le n$*, the term is at least $-\mathrm{E}[f\eta;\ f \le n,\ \sigma > n - f]$. The part with $f > F$ is at least $-\sum_{F < k \le n}k\,\mathrm{E}_A[\eta^2(1 - \eta)^{k - 1}] \ge -C\kappa$ by (V2). The part with $f \le F$ is at least $-P_A(f \le n)P_B(\sigma > n - F)$, since $\mathrm{E}[f\eta;\ f \le F \mid \eta] \le \mathrm{P}(f \le F \mid \eta)$.
+
+$P_A(f > n) = p\prod_{1 \le k < n}\left(1 - \frac{b}{s + k}\right) \ge p(1 - C\kappa)$. Write $x' = P_B(\sigma > n - F)$. Since $\sigma \ge \min(f_2, n)$, $P_B(f_2 > n) \le x'$, and
+
+$$0 \ge D_n \ge p(1 - x') - (1 - p)x' - C\kappa = p - x' - C_3\kappa.$$
+
+If machine 2's first result is a loss, then $\sigma = 1$: $B^-$ has a lower mean and more data than $A$, so $D_{n - 1}(A, B^-) > 0$ by induction. A first win has probability $p$, so $p - x'$ is the probability of a first win and $\sigma \le n - F$. *It is at least $c_4\min(1, \Lambda_0\kappa)$.* For this, look at a first loss at $f_2 = k \ge 2$. $\sigma \le k$ if the record $y_{1..k}$ is not live. Live records have a mean loss rate of at most $Cn^{-1 + 2b} \le n^{-0.9}$, and that of $B + y_{1..k}$ is $\frac{\lambda b + 1}{\lambda s + k}$.
+
+- *$\lambda s \le n^{0.6}$.* For $k \le n^{0.55}$ the rate is at least $\frac{1}{2}n^{-0.6}$, so the record is not live. The probability of $2 \le f_2 \le n^{0.55}$ is $p\left[1 - \prod_k\left(1 - \frac{\lambda b}{\lambda s + k}\right)\right]$ over $1 \le k < \lfloor n^{0.55}\rfloor$. It rises with $\lambda$, and at $\lambda = \Lambda_0$, with $\Lambda_0s \le 1$, it is at least $p\left(1 - e^{-\Lambda_0\kappa/2}\right)$.
+- *$\lambda s > n^{0.6}$ and $e \le n^{0.5}$.* For $k \le n^{0.55}$ the rate is at least $\frac{b}{2s} = \frac{1}{2e} \ge \frac{1}{2}n^{-0.5}$, so the record is not live, and $2 \le f_2 \le n^{0.55}$ has probability at least $p\left[1 - \left(1 - \frac{1}{2e}\right)^{n^{0.55} - 2}\right] \ge c$.
+- *$\lambda s > n^{0.6}$ and $e > n^{0.5}$.* For $k \le \min(e, n^{0.55})$ the share of losses in $y_{1..k}$ is at least $1/e$, so $B + y_{1..k}$ has a mean of at most $p$ and more data than $A$, and by induction the record is not live. As before, the probability is at least $c\min(1, n^{0.5}/e)$. Since $\kappa = \frac{s}{e}\log n \le \frac{\log n}{e}$, this is at least $c\min\left(1, \frac{n^{0.5}}{\log n}\kappa\right)$.
+
+Take $\Lambda_0 = 2C_3/c_4$ and $\varepsilon_1 = 1/\Lambda_0$. Then $p - x' - C_3\kappa \ge c_4\Lambda_0\kappa - C_3\kappa = C_3\kappa > 0$, a contradiction. $\square$
+
+> **Claim 2.** There is a $\Lambda_1$ such that $\lambda \ge \Lambda_1$ and $\kappa \ge \varepsilon_1$ are impossible.
+
+*Proof.* This is the proof of Claim 2 in Step 16, with $n$ in place of $T$, $K = \lceil n^{1 - \gamma}\rceil$, and (V1), (V2) in place of (S2), (S3). It used the mean loss rate $z = b/s$ only through $(C/z)^{\Lambda_1b} \le (C/b)^{\Lambda_1b} \le 2$, which holds here because $s \le 1$. $\square$
+
+Let $\Lambda = \max(\Lambda_0, \Lambda_1)$. **From here on $\lambda \le \Lambda$**, constants may depend on $\Lambda$, and $s_*$ is small enough that $\Lambda s \le 1/8$. So also $b \le 1/200$ after making $s_*$ smaller. By (V3),
+
+$$|g(\theta_1) - g(\theta_2)| \le C\min\big(1,\ \mu(1 + L(\theta_1))(1 + L(\theta_2))\big). \tag{G}$$
+
+### Long horizons: how long machine 2 is held
+
+Let $h_0 = \lceil n/2\rceil$, $x_2 = n^{-0.95}$, and write $\epsilon_n$ for terms of the form $e^{-cn^{0.05}}$, which are smaller than any fixed power of $n$. The live-record bound and $n^{2b} \le n^{0.01}$ give a mean loss rate below $\frac{1}{2}x_2$ for live records with a loss, at least $h_0$ results and at least $n/3$ pulls left. A record of $h_0$ wins has a mean loss rate of at most $2\lambda b/n$, which is below $\frac{1}{2}x_2$ too.
+
+**(H1) A machine with loss rate above $x_2$ is not held.** $\mathrm{P}(\sigma > h_0 \mid \zeta) \le \epsilon_n$ for $\zeta \ge cx_2$, and $\mathrm{P}(\sigma > h_0 \mid \zeta) \le \min(1 - \zeta, \epsilon_n)$ for $\zeta \ge \frac{1}{2}$. If $\sigma > h_0$, then $y_{1..h_0}$ is live, so it has at most $Cn^{0.02}$ losses, and its first result is a win, because one loss alone gives a mean loss rate of at least $\frac{1}{2}$. The number of losses is binomial, and $\mathrm{P}(\mathrm{Bin}(h_0, \zeta) \le Cn^{0.02}) \le n^{Cn^{0.02}}(1 - \zeta)^{h_0/2} \le \epsilon_n$.
+
+**(H2) A near-perfect machine is held.** Let $\zeta_0 = \max(1/n,\ \kappa_0b\delta)$ with a small constant $\kappa_0$. For $\zeta \le \zeta_0$, $\mathrm{P}(\sigma = n \mid \zeta) \ge c$ and $\mathrm{P}(\sigma < n \mid \zeta) \le C\zeta/\zeta_0$. If $\zeta_0 = 1/n$, use the event that all results are wins and Lemma W. If not, let $K = \lceil 1/\zeta_0\rceil \le n$. Suppose the first $K$ results are wins and, for every $i$, the next $i$ have at most $1 + 2\zeta_0i$ losses. Then $\sigma = n$: after $j \ge K$ pulls, as in Step 16, $m\,\mathrm{E}(\zeta - \eta)^+ \le Cm\zeta_0^{1 + b} \le C\kappa_0b$, while $\mathrm{E}(\eta - \zeta)^+ \ge (1 - p) - z_j \ge \frac{b}{2s} \ge \frac{b}{2}$, and Lemma X applies. The first $K$ results contain a loss with probability at most $K\zeta \le 2\zeta/\zeta_0$. For $t = \zeta/\zeta_0 \le e^{-1}$ and $\vartheta = \log(1/t)$, the count $F_i$ of losses in the next $i$ results makes $e^{\vartheta(F_i - 2\zeta_0i)}$ a supermartingale, since $t(e^\vartheta - 1) \le 1 \le 2\vartheta$. So $F_i > 1 + 2\zeta_0i$ happens for some $i$ with probability at most $e^{-\vartheta} = t$. The lower bound $c$ is as in Step 16.
+
+Note $cn^{-r} \le \zeta_0^b \le n^{-r}$ and $\log(\delta/\zeta_0) \le \ell$, where $\ell = \min\left(\kappa, \log\frac{1}{\kappa_0b}\right)$.
+
+**(H3) Machine 2 is seldom left near the end.** Let $Y_1$ be the event $n - F < \sigma < n$. If $\zeta$ is drawn from $A$, then
+
+$$P_A(Y_1) \le C\,b(1 + \ell)\,n^{-r}, \qquad \mathrm{E}_A\left[(1 + L(\theta_2))\,1_{Y_1}\right] \le C(1 + \kappa)\,b(1 + \ell)\,n^{-r}.$$
+
+- *$\zeta \le \zeta_0$.* By (H2) and (V1) the contribution to the second bound is at most $C\int_0^{\zeta_0}bv^{b - 1}\left(1 + b\log\frac{1}{v}\right)\frac{v}{\zeta_0}dv \le C(1 + \kappa)\,b\,\zeta_0^b$, and without the logarithm it is at most $Cb\zeta_0^b$.
+- *$\zeta_0 \le \zeta \le \delta$.* The mass is at most $Cb\,\delta^b\log(\delta/\zeta_0) \le Cb\,\ell\,n^{-r}$, and $L \le C(1 + \kappa)$ for $1/n \le \zeta \le \frac{1}{2}$.
+- *$\delta \le \zeta \le x_2$.* Below we show, for $x = 2^i\delta \le x_2$, that $P_B(\sigma > n - F,\ x \le \zeta \le 2x) \le C\,b\,x^{\lambda b}2^{-i/2}$. On $[x, 2x]$ the density of $A$ is at most $Cx^{-\mu b}$ times that of $B$, so the same event has $P_A$ at most $C\,b\,x^b2^{-i/2}$, and the sum over $i$ is at most $C\,b\,\delta^b$.
+- *$\zeta \ge x_2$.* By (H1), the contribution is at most $C\epsilon_n\,b\int_{x_2}^{1/2}v^{b - 1}(1 + \kappa)\,dv + Cb\int_0^{1/2}\theta^{a - 1}\min(\theta, \epsilon_n)\left(1 + a\log\frac{1}{\theta}\right)d\theta \le C\,b\,n^{-1}$.
+
+*Proof of the bound for $[x, 2x]$.* Here $y$ comes from the prior $B$. Let $H = y_{1..h_0}$ with $\sigma > h_0$, let $l$ be its number of losses and $z$ the mean of $\zeta$ given $H$, and let $\omega = nx^{1 + b} \ge 2^i$. Use Lemma U's test $T_z$ of machine 1 from $H$. As in Step 16, (E2) bounds $\mathrm{E}[(T_z - N)^+(\zeta - \eta)^+ \mid H]$ by 38, $N < F \le n/8$ if $\sigma > n - F$, and $T_z$ runs to the end with probability at least $1 - 1/e$ if $\eta \le z/4$. With $\eta \le \min(x, z)/4$ and $\zeta \ge x$, $\zeta - \eta \ge \frac{3}{4}x$. So
+
+$$\mathrm{P}(\sigma > n - F,\ \zeta \ge x \mid H) \le \frac{C}{n\,x\,\min(x, z)^b}.$$
+
+- *$l = 0$.* Given $H$, $\zeta \sim \mathrm{Beta}(\lambda b, \lambda a + h_0)$, so $\mathrm{P}(x \le \zeta \le 2x \mid H) \le C\,b\,(nx)^{\lambda b}e^{-cnx} \le \frac{Cb}{nx}$. The probability of $l = 0$ is at most $Cn^{-\lambda b} \le Cx^{\lambda b}$. The product is at most $C\,b\,x^{\lambda b}2^{-i}$.
+- *$l \ge 1$ and $2^kx \le z < 2^{k + 1}x$, for a whole number $k$ of either sign.* The first parameter of $\zeta$ given $H$ is at least 1, so $\frac{z}{4} \le \zeta \le 8z$ has probability at least $\frac{5}{32}$ (Paley and Zygmund, and Markov). $H$ is live, so $z \le x_2$ and $2^{k + 4}x \le 16x_2$, and (V1) applies. Hence such $H$ have total probability at most $\frac{32}{5}P_B(2^{k - 2}x \le \zeta \le 2^{k + 4}x) \le C\,b\,(2^kx)^{\lambda b}$. For $k \ge 0$, the probability of $x \le \zeta \le 2x$ and $\sigma > n - F$ given $H$ is at most $C\min(\omega^{-1}, 2^{-k})$, by the bound above and (S1) with $\beta' = 1$. For $k < 0$ it is at most $C\min(2^{|k|b}\omega^{-1}, 2^{-4|k|})$, by the bound above and the fourth moment (B3). Either way it is at most $C\omega^{-1/2}2^{-|k|/2}$, and the sum over $k$ is at most $C\,b\,x^{\lambda b}\omega^{-1/2}$. $\square$
+
+**(H4) Typical records.** Call $y$ typical if $z_j \le x_2$ for each $j$ with $n/2 \le j < \sigma(y)$, where $z_j$ is the mean loss rate of $B + y_{1..j}$. If $\zeta$ is drawn from $A$, then $\mathrm{E}_A\left[(1 + L(\theta_2))\,1\{y \text{ not typical}\}\right] \le C\,b\,n^{-3}$. If $\sigma > h_0$, then $z_{h_0} \le \frac{1}{2}x_2$, so a record that is not typical has more than $M = nx_2/4$ losses among at most $n/2$ later results. That has probability at most $(2e\zeta/x_2)^M \le \frac{2e\zeta}{x_2}\epsilon_n$ for $\zeta \le x_2/(2e^2)$. For larger $\zeta$ use (H1). Integrate as in (H3).
+
+### Long horizons: comparing the two priors
+
+Let $\Delta(x) = P_A(\eta < x) - P_B(\eta < x)$.
+
+**(D1)** There is a constant $x_0 \le \frac{1}{4}$ with $\Delta(x) \ge c\,x^b\min\left(1, \mu b\log\frac{1}{x}\right)$ for $x \le x_0$, and $|\Delta(x)| \le C\mu b\left(1 + \log\frac{1}{1 - x}\right)$ for $x_0 \le x < 1$. For the prior with mean $p$ and concentration $t \le 1$, substitute $v = xw$ in the integral of the density:
+
+$$\mathrm{P}_t(\eta < x) = p\,\gamma(t)\,x^{(1 - p)t}(1 + \rho(t, x)), \qquad \rho = (1 - p)t\int_0^1w^{(1 - p)t - 1}\left[(1 - xw)^{pt - 1} - 1\right]dw.$$
+
+$\frac{d}{dt}\log\gamma(t)$ and $\frac{\partial\rho}{\partial t}$ are at most $C(1 - p)$ in absolute value for $x \le \frac{1}{2}$, because $\log\gamma(t) = \log\Gamma(1 + t) - \log\Gamma(1 + pt) - \log\Gamma(1 + (1 - p)t)$. So changing $t$ from $s$ to $\lambda s$ changes $\gamma(1 + \rho)$ by at most $C(1 - p)\mu s = C\mu b$, and $\Delta(x) \ge px^b\left[c(1 - x^{\mu b}) - C\mu b\right]$. For $x$ below a constant and $b$ small the first term wins. The second bound follows from the same formula for $x \le \frac{1}{2}$, and for $x \ge \frac{1}{2}$ from its mirror image $\mathrm{P}_t(\theta < c) = (1 - p)\gamma(t)c^{pt}(1 + \tilde\rho)$, whose logarithm changes by at most $Cp\mu s\left(1 + \log\frac{1}{c}\right)$.
+
+**(D2)** Let $h(\theta) = \mathrm{P}(\sigma = n \mid \theta_2 = \theta)$. Then $\mathrm{E}_Ah \ge c\,n^{-r}$ and $\mathrm{E}_Ah - \mathrm{E}_Bh \ge c\,n^{-r}\min(1, \mu\kappa)$. The first is (H2) with $P_A(\zeta \le \zeta_0) \ge c\zeta_0^b$. For the second, $h$ is a nondecreasing polynomial (Step 13), so $\mathrm{E}_Ah - \mathrm{E}_Bh = \int_0^1h'(c)\,\Delta(1 - c)\,dc$. On $1 - x_2 \le c \le 1 - \zeta_0$, $h$ grows by at least $c - \epsilon_n$, by (H1) and (H2), and there $\Delta(1 - c) \ge c\,\zeta_0^b\min(1, \mu\kappa)$. On the rest of $c \ge 1 - x_0$ the integrand is nonnegative. On $c \le 1 - x_0$, (H1) gives $h(c) \le \min(c, \epsilon_n)$ up to $c = \frac12$ and $h(c) \le \epsilon_n$ beyond, so integrating by parts the integral is at least $-C\mu b\,\epsilon_n$. The first range outweighs this, because $\min(1, \mu\kappa) \ge \mu\min(1, \kappa)/\Lambda \ge \mu b/\Lambda$ and $\epsilon_n$ is far below $n^{-r}$.
+
+**(D3)** Let $f$ be the index of machine 1's first loss, $F' = \lfloor F\rfloor$ and $u(\eta) = \mathrm{E}[f\eta;\ f \le F \mid \eta] = 1 - (1 - \eta)^{F'}(1 + F'\eta)$, which rises with $\eta$. In the same way $\mathrm{E}_Bu - \mathrm{E}_Au = \int_0^1u'(x)\,\Delta(x)\,dx \ge c\,F^{-b}\min(1, \mu\kappa)$, from $x$ of order $1/F$. Where $x \ge x_0$, $\Delta$ may be negative, but $u'(x) = F'(F' + 1)x(1 - x)^{F' - 1}$, so by (D1) that range adds at least $-C\mu b\,\epsilon_n$. With $\bar U = (1 - p) + \min(1, \kappa)$, $c\,\bar U \le \mathrm{E}_Au$ and $\mathrm{E}_A\left[(1 + L(\theta_1))\,u\right] \le C\,\bar U$, by (V1), (V3) and $u \le \min(1, F'^2\eta^2)$.
+
+### Long horizons: the mirror bound
+
+Use (M) of Step 14 with $\pi$, $\bar\pi$ and $G$. The path argument of Step 16 applies with $n$ in place of $T$ and the unit 1. In "No return", the mean loss rate of the record $x$ is now $z_x \ge \frac{1}{\Lambda s + F} \ge \frac{1}{2}n^{-0.55}$ and that of a typical record $y$ is at most $\Lambda x_2$. Their ratio is small for $n \ge N_0$. The bounds on $z_x$'s distribution need only a first parameter of at least 1, so $a$ may be as small as we like. Hence for $f \le F$ and $y$ typical, $\bar\pi$ leaves machine 1 after exactly $f$ pulls and does not return before $\min(\sigma, n - f)$. So $G = 0$ if $\sigma \le n - f$, $G \le f$ if $\sigma > n - f$, and $G = f$ if $\sigma = n$. On $f \le F$ compare $(\theta_2 - \theta_1)G\,1\{\theta_1 < \theta_2\}$ with $f\eta\,1\{\sigma = n\}$. The difference is at most
+
+$$f\zeta\,1\{\sigma = n\} + f\eta\,1_{Y_1} + n\eta\,1\{y \text{ not typical}\}. \tag{R}$$
+
+For typical $y$ and $\sigma = n$ it is $f\zeta$ if $\theta_1 < \theta_2$, and at most $f\eta \le f\zeta$ if not. On $f > F$ keep only the loss part of (M). Since $x$ and $y$ are independent, the product term is exact, and
+
+$$D_n \ge M_0 - R_1 - R_2 - R_3 - R_4, \qquad M_0 = \mathrm{E}_Bu\,\mathrm{E}_Ah - \mathrm{E}_Au\,\mathrm{E}_Bh = \mathrm{E}_Ah\,(\mathrm{E}_Bu - \mathrm{E}_Au) + \mathrm{E}_Au\,(\mathrm{E}_Ah - \mathrm{E}_Bh).$$
+
+- *Main term.* By (D2) and (D3), $M_0 \ge c\,n^{-r}\min(1, \mu\kappa)\left(F^{-b} + \bar U\right)$, where $F^{-b} \ge e^{-1}$ if $\kappa \le 1$ and $\bar U \ge 1$ if $\kappa \ge 1$.
+- *$R_1$, from $f\zeta\,1\{\sigma = n\}$.* By (G) it is at most $C\mu\,\mathrm{E}_A[(1 + L)f;\ f \le F]\,\mathrm{E}_A[(1 + L)\zeta\,1\{\sigma = n\}] \le C\mu \cdot F\log n \cdot b\,x_2\log n \le C\mu b\,n^{-0.1}$. The second factor uses (V1) for $\zeta \le x_2$ and (H1) beyond.
+- *$R_2$, from $f\eta\,1_{Y_1}$.* By (G), (D3) and (H3) it is at most $C\,\bar U\,b(1 + \ell)\,n^{-r}\min(1, \mu(1 + \kappa))$.
+- *$R_3$, from records that are not typical.* By (G) and (H4) it is at most $C\mu\,n \cdot b\,n^{-3}$.
+- *$R_4$, from $f > F$.* $L$ is smallest at $\theta = p$. So where $\theta_1 < \theta_2$ and $g(\theta_1) < g(\theta_2)$, $\theta_1 < p$ and $g(\theta_2) - g(\theta_1) \le C\mu(L(\theta_1) - L(p)) \le C\mu\,a\log\frac{1}{\theta_1}$. Hence $R_4 \le C\mu\,n\,\mathrm{E}_A\left[a\log\frac{1}{\theta_1}\,\eta(1 - \eta)^{F'}\right]$. Where $\eta \le \frac{1}{2}$, $\log\frac{1}{\theta_1} \le 2\eta$ and (V2) gives $C\mu\,n\,ab\,F^{-2}$. Where $\eta > \frac{1}{2}$, the density of $\theta_1$ is at most $Cb\,\theta^{a - 1}$ and $(1 - \eta)^{F'} = \theta_1^{F'}$, which gives $C\mu\,n\,ab\,2^{-F'}$. So $R_4 \le C\mu b\,n^{-0.1}$.
+
+*Conclusion for $n \ge N_0$.* Note $n^{-0.1} \le n^{-r}$, and $\min(1, \mu\kappa) \ge \mu\min(1, \kappa)/\Lambda$.
+
+- If $\kappa \le 1$, then $\bar U \le 2$, $\ell \le 1$ and $\kappa = b\log n$, so $D_n \ge \mu b\,n^{-r}\left[c\log n - C\right]$, which is positive for $n \ge N_0$ with $N_0$ large.
+- If $\kappa > 1$, then $D_n \ge \bar U\,n^{-r}\min(1, \mu\kappa)\left[c - Cb(1 + \ell) - Cb\right]$, and $b(1 + \ell) \le b\left(1 + \log\frac{1}{\kappa_0b}\right)$ is small for $s_*$ small.
+
+Both contradict $D_n \le 0$. This fixes $N_0$, which depends only on $p_0$.
+
+### Horizons below $N_0$
+
+Let $2 \le n < N_0$. Since $n > 3e$, $1 - p > 3/N_0$, so $p$ lies in the compact set $\mathcal{P} = [p_0, 1 - 3/N_0]$. There are finitely many such $n$, so it is enough to find for each one an $s_*$. Write $X_t = \mathrm{Beta}(pt, (1 - p)t)$, so $A = X_{s_1}$ and $B = X_{s_2}$. $X_0$ is a machine that always wins (probability $p$) or always loses, and $X_\infty$ wins with known probability $p$. After a record of $w$ wins and $l$ losses the predicted chance of a win is $\frac{pt + w}{t + w + l}$, which is continuous in $t \in [0, \infty]$ for each record and smooth near $t = 0$ if $w + l \ge 1$. Values are maxima of finitely many polynomials in these chances.
+
+**Machine 2 has at least $S_0$ data**, for a fixed $S_0 > 0$. *$D_n(X_0, X_{s_2}) > 0$ for $s_2 \in [S_0, \infty]$.* Pulling machine 1 first shows what it is, so $Q_1 = pn + (1 - p)(n - 1)p$. For a strategy that pulls machine 2 first, let $M_1$ and $M_2 = n - M_1 \ge 1$ be its pull counts. If machine 1 always wins, the strategy earns $n - 1 + p - \mathrm{E}[(1 - \theta_2)(M_2 - 1)]$ on average, and if it always loses, $np - \mathrm{E}[\theta_2M_1]$. Weighting by $p$ and $1 - p$, the terms without $M_1$ and $M_2$ add up to $Q_1$. So
+
+$$D_n(X_0, X_{s_2}) = p\,\mathrm{E}\left[(1 - \theta_2)(M_2 - 1)\right] + (1 - p)\,\mathrm{E}\left[\theta_2M_1\right]$$
+
+for the best such strategy. Its second pull is chosen before it knows anything about machine 1, so with positive probability $M_1 \ge 1$ in the second case or $M_2 \ge 2$ in the first. Since $0 < \theta_2 < 1$, the sum is positive. $D_n(X_{s_1}, X_{s_2})$ is continuous in $(p, s_1, s_2)$ on $\mathcal{P} \times [0, 1] \times [S_0, \infty]$, which is compact, so it is positive there for all small $s_1$.
+
+**Machine 2 has less than $S_0$ data.** *For $S_0$ small and $0 \le s_1 < s_2 \le S_0$,*
+
+$$D_n(X_{s_1}, X_{s_2}) \ge (s_2 - s_1)\left[p(1 - p)\big(pH_{n - 1} + 1 - p\big) - C_nS_0\right], \qquad H_{n - 1} = \sum_{k = 1}^{n - 1}\frac{1}{k}.$$
+
+At concentration 0 a machine that has won is perfect and one that has lost is worthless, so by continuity, for $S_0$ small, you stay on a machine that has only won, and you leave a machine whose first pull lost for a fresh one. If both machines have lost their first pull, the state is the same whichever came first. With $V_m$ for the best value with $m$ pulls left,
+
+$$D_n = p\left[V_{n - 1}(A^+, B) - V_{n - 1}(A, B^+)\right] - p(1 - p)\left[V_{n - 2}(A^+, B^-) - V_{n - 2}(A^-, B^+)\right].$$
+
+A machine $X_t$ with one win has its first loss after exactly $k$ wins in all with probability $t\rho_k(t)$, where $\rho_k$ is smooth and $\rho_k(0) = \frac{1 - p}{k}$. So $V_{n - 1}(X_t^+, X_u) = (n - 1) - t\,R(t, u)$ and $V_{n - 2}(X_t^+, X_u^-) = (n - 2) - t\,R'(t, u)$ with
+
+$$R(t, u) = \sum_{k = 1}^{n - 1}\rho_k(t)\left[n - k - V_{n - 1 - k}(X_t^{k, 1}, X_u)\right], \qquad R'(t, u) = \sum_{k = 1}^{n - 2}\rho_k(t)\left[n - 1 - k - V_{n - 2 - k}(X_t^{k, 1}, X_u^-)\right],$$
+
+where $X_t^{k, 1}$ is $X_t$ after $k$ wins and one loss. $R$ and $R'$ are bounded and Lipschitz, uniformly in $p \in \mathcal{P}$. For such a function, $s_2R(s_2, s_1) - s_1R(s_1, s_2) = (s_2 - s_1)R(s_2, s_1) + s_1[R(s_2, s_1) - R(s_1, s_2)]$ differs from $(s_2 - s_1)R(0, 0)$ by at most $C(s_2 - s_1)S_0$. So
+
+$$D_n \ge (s_2 - s_1)\left[p\,R(0, 0) - p(1 - p)\,R'(0, 0) - C_nS_0\right].$$
+
+At concentration 0, $X_0^{k, 1} = \mathrm{Beta}(k, 1)$ has mean $\frac{k}{k + 1}$.
+
+- *$R'(0, 0) = (1 - p)(n - 2)$.* The other machine is worthless, so $V_{n - 2 - k} = \frac{(n - 2 - k)k}{k + 1}$, the bracket is $\frac{n - 1}{k + 1}$, and $\sum_{k = 1}^{n - 2}\frac{n - 1}{k(k + 1)} = n - 2$.
+- *$R(0, 0) \ge (1 - p)\left[pH_{n - 1} + (1 - p)(n - 1)\right]$.* The other machine is fresh. Knowing what it is cannot hurt, so with $m = n - 1 - k$, $V_m \le pm + (1 - p)\frac{mk}{k + 1}$, the bracket is at least $p + (1 - p)\frac{n}{k + 1}$, and $\sum_{k = 1}^{n - 1}\frac{n}{k(k + 1)} = n - 1$.
+
+The difference $p\,R(0, 0) - p(1 - p)R'(0, 0)$ is at least $p(1 - p)\left[pH_{n - 1} + 1 - p\right]$, which has a positive minimum on $\mathcal{P}$. Choose $S_0$ with $C_nS_0$ below half of it. Then $D_n > 0$ for $s_1 < s_2 \le S_0$, and the first part, with this $S_0$, gives $s_*$. $\square$
+
+**One horizon for a whole range of priors.** The theorem and Step 14 combine. Fix $p_0 > 0$ and $S$. Priors with $p \ge p_0$, $s_1 \le S$ and $b_1 \le b_*(p_0)$ satisfy the conjecture at every horizon. The others have $b_1 \ge b_*$, so $s_1 \ge b_*$ and $1 - p \ge b_*/S$, and they form a compact set. By Step 14 there is one $N(p_0, S)$ such that the conjecture holds for every $n \ge N(p_0, S)$, every $A$ with $p \ge p_0$ and $s_1 \le S$, and every $B$.
+
+**The first-order formula.** The last part shows more. As $s_1, s_2 \to 0$ at a fixed $n$, $D_n = (s_2 - s_1)\left[p\,R(0, 0) - p(1 - p)R'(0, 0) + o(1)\right]$. So the first pull of a nearly unknown machine is worth more in proportion to how much less you know about it, and the factor grows at least like $p^2(1 - p)\log n$.
+
 ## What failed
 
 **Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. With the machines swapped, Lemma M is the equal-means case of Berry's (1972) Conjecture C. His note added in proof reports a counterexample to Conjecture C at $n = 3$, found by Charles Schoenfeldt, and suggests a repair: require that the arm with more data is not ahead afterwards. In our notation that is $D_n(A, B_{s'}) \ge 0$ at the larger concentration $s'$, which is close to Lemma S. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
@@ -1171,6 +1333,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma W and the mirror bound (Step 14) | equal means, exact rationals, $n \le 4$ | 60 cases | 0 |
 | Rule for pairs with $v > 0$ (Step 15) | equal means, $n = 8$ to 22, `long_horizons/few_losses.py` | 920 pairs from 424,981 priors | 0 |
 | Size of $D_n$ for small $b_1$ (Step 16), a comparison only | equal means, $n = 11$ to 60, `long_horizons/few_failures.py` | 5 values of $b_1$ | $D_n > 0$ in each case |
+| First-order formula at small $s_2$ (Step 17) | exact rationals, `first_order_check` in `invariants.py`, $n = 2$ to 7 | 40 cases | 0 |
 | Claim P (Step 13) | equal means, $n = 7$ to 30, `long_horizons/transitive.py` | 30,229 pairs of history groups from 984,658 priors | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
@@ -1188,7 +1351,7 @@ The identity matched the solver at 300 random states, with a largest error of $4
 
 ## What is open
 
-Step 16 settles machine 1 priors with $a_1 \ge a_*$ and $b_1 \le b_*(a_*)$. For each other machine 1 prior, Steps 9, 14 and 15 leave the horizons from $\max(11, \lfloor e \rfloor + \lfloor 2e \rfloor + 3)$, with $e = 1/(1 - p)$, up to some $N(A)$. One $N$ serves each compact set of priors, but the proof does not say how large it is. An explicit $N$ is the natural next goal, together with a treatment of machine 1 priors that leave every compact set: $s_1$ near 0 or very large, and $p$ near 0 or 1. Three other claims are open, and any one of them would prove the conjecture: Lemma S (Step 1), K_n (Step 5) and claim P (Step 13). Claim P asks for one weighted inequality between two values of $D_m$ with the same number of pulls left, at each pair of histories in the sum of Step 13. Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
+Steps 16 and 17 settle machine 1 priors with $p \ge p_0$ and $b_1 \le b_*(p_0)$, and with Step 14 they give one $N(p_0, S)$ for all priors with $p \ge p_0$ and $s_1 \le S$. For each other machine 1 prior, Steps 9, 14 and 15 leave the horizons from $\max(11, \lfloor e \rfloor + \lfloor 2e \rfloor + 3)$, with $e = 1/(1 - p)$, up to some $N(A)$. One $N$ serves each compact set of priors, but the proof does not say how large it is. An explicit $N$ is the natural next goal, together with a treatment of machine 1 priors that leave every compact set: $s_1$ very large, and $p$ near 0. Three other claims are open, and any one of them would prove the conjecture: Lemma S (Step 1), K_n (Step 5) and claim P (Step 13). Claim P asks for one weighted inequality between two values of $D_m$ with the same number of pulls left, at each pair of histories in the sum of Step 13. Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
 
 - H2 holds at $n = 2$ for any means, so H2\* holds at $n = 2$. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
 - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. The counterexample to H2\* is one of the rare points with $L > 0$.
