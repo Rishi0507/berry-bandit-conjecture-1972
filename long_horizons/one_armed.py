@@ -2,7 +2,9 @@
 horizon n, D_n(s) the advantage of pulling machine 1 first. The spreading claim implies (OA): D_n(s) W(s) never rises in s,
 with W(s) = B(ps, (1-p)s) / (p^(ps) (1-p)^((1-p)s)). Equivalently R = 1 - (d log D / ds) / (l(p) - lbar(s)) >= 0 (one-sided
 differences, l(p) = p log p + (1-p) log(1-p), lbar(s) the prior mean of l). Checks the one-armed D against the two-armed D at
-s2 = 1e5, tests (OA) on grids of s, and evaluates R at points that one-off local searches found. About 5 s."""
+s2 = 1e5, tests (OA) on grids of s, and evaluates R at points that one-off local searches found. Last, the one-armed level
+inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and g is the lag in machine 1 pulls between the
+optimal strategies that start on machines 1 and 2. About 10 s."""
 import numpy as np
 from numba import njit
 from scipy.special import betaln, digamma
@@ -23,6 +25,44 @@ def root_values(n, a, b, lam):
                 Vn[w, l] = max(m * (1 + V[w + 1, l]) + (1 - m) * V[w, l + 1], lam * h)
         V = Vn
     return V[1, 0], V[0, 1], V[0, 0]
+
+
+@njit(cache=True)
+def stay(n, a, b, lam):
+    """S[h, w, l] = 1 where machine 1 is the better pull with h pulls left at record (w, l), ties to machine 1."""
+    S = np.zeros((n + 1, n + 1, n + 1), np.int8); V = np.zeros((n + 2, n + 2))
+    for h in range(1, n + 1):
+        Vn = np.zeros((n + 2, n + 2))
+        for t in range(n - h + 1):
+            for w in range(t + 1):
+                l = t - w; m = (a + w) / (a + b + t); q1 = m * (1 + V[w + 1, l]) + (1 - m) * V[w, l + 1]
+                Vn[w, l] = max(q1, lam * h); S[h, w, l] = 1 if q1 >= lam * h - 1e-12 else 0
+        V = Vn
+    return S
+
+
+@njit(cache=True)
+def pulls(S, h0, th):
+    """Expected machine 1 pulls of the optimal rule that takes its first pull on machine 1 with h0 pulls left."""
+    alive = np.zeros((h0 + 2, h0 + 2)); alive[0, 0] = 1.0; total = 0.0
+    for t in range(h0):
+        for w in range(t + 1):
+            q = alive[w, t - w]
+            if q > 0 and (t == 0 or S[h0 - t, w, t - w] == 1):
+                total += q; alive[w + 1, t - w] += q * th; alive[w, t - w + 1] += q * (1 - th)
+    return total
+
+
+def levels(p, k):
+    """The chances th- < p < th+ with KL(p || th) = k, by bisection."""
+    kl = lambda t: p * np.log(p / t) + (1 - p) * np.log((1 - p) / (1 - t)); out = []
+    for lo, hi, below in ((1e-300, p, True), (p, 1 - 1e-16, False)):
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if (kl(mid) < k) == below: hi = mid
+            else: lo = mid
+        out.append((lo + hi) / 2)
+    return out
 
 
 def advantage(n, p, s):
@@ -53,3 +93,12 @@ if __name__ == "__main__":
                     (128, 0.07302439621, 0.01871403667), (256, 0.07126169016, 0.009189005733), (48, 0.1, 1.0205)):
         R = margin(n, p, s)
         print(f"n = {n}, p = {p:.4g}, s = {s:.4g} (s n = {s * n:.2f}): R = {R:.4f}, n R = {n * R:.2f}")
+    rng = np.random.default_rng(139); fails = 0
+    for _ in range(40):
+        n = int(rng.integers(3, 61)); p = float(rng.uniform(0.02, 0.98)); s = float(10 ** rng.uniform(-2, 2.5))
+        S = stay(n, p * s, (1 - p) * s, p); kmax = min(p * np.log(p / 1e-12), (1 - p) * np.log((1 - p) / 1e-12))
+        for k in np.geomspace(1e-6, kmax, 120):
+            lo, hi = levels(p, k)
+            if pulls(S, n, hi) - pulls(S, n - 1, hi) < pulls(S, n, lo) - pulls(S, n - 1, lo) - 1e-10:
+                fails += 1; break
+    print(f"one-armed level inequality at 40 random (n, p, s) with 3 <= n <= 60, 120 levels each: fails at {fails}")

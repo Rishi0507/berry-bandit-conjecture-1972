@@ -6,3 +6,4 @@ n = 64, p = 0.07345, s = 0.03845 (s n = 2.46): R = 0.0464, n R = 2.97
 n = 128, p = 0.07302, s = 0.01871 (s n = 2.40): R = 0.0229, n R = 2.93
 n = 256, p = 0.07126, s = 0.009189 (s n = 2.35): R = 0.0113, n R = 2.90
 n = 48, p = 0.1, s = 1.02 (s n = 48.98): R = 0.2980, n R = 14.30
+one-armed level inequality at 40 random (n, p, s) with 3 <= n <= 60, 120 levels each: fails at 0
