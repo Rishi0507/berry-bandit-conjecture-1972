@@ -4,7 +4,8 @@ Phi = sum over final records r of N1(r) (P1(r) - P2(r)) H(r) and
 H = (m1 - m2)(L2 - L1) + (m1 - p)/S1 + (m2 - p)/S2 at the posterior after r (m mean, S concentration, L mean of
 l = p log th + (1-p) log(1-th)). The spreading claim is Phi >= 0. This script checks the identity against a finite
 difference, tests the claim at random priors and by a local search, counts the priors where D itself falls, and at
-p = 1/2 tests the flip inequality g(th) >= g(1 - th) on th1 + th2 > 1, by region, on eight-point orbits, and in the two parts of the quadrant flip. About 60 s."""
+p = 1/2 tests the flip inequality g(th) >= g(1 - th) on th1 + th2 > 1, by region and on eight-point orbits. It also tests the two parts of the quadrant flip: g never falls in th2 (any
+mean), and the level-pair inequality (p = 1/2). About 60 s."""
 import numpy as np
 from numba import njit
 from scipy.special import betaln, digamma

@@ -2587,7 +2587,7 @@ and the last factor is nonnegative for $\theta_1 \ge 1/2$. So the quadrant flip 
 - monotonicity of $g$ in $\theta_2$;
 - the **level-pair inequality** $b_a \ge b_{n-a}$ for $a > n/2$. With machine 2 fair, strings with more wins than losses on machine 1 give a longer mean lag than strings with those counts swapped.
 
-These tests ran once, outside the scripts. `spread.py` repeats the first two in floating point at 1,000 random priors with $n \le 22$, 491 of them at $p = 1/2$, with 0 failures.
+One-off runs, not in any script, tested these two statements and related ones. `spread.py` also tests both statements in floating point at 1,000 random priors with $3 \le n \le 22$: monotonicity in $\theta_2$ on an $81 \times 81$ grid, and the level-pair inequality at the 491 priors with $p = 1/2$. Both had 0 failures.
 - In floating point, $g$ never fell in $\theta_2$ at 19,854 random priors, at any mean. In $\theta_1$ it fell at 43% of them.
 - In exact rational arithmetic, the level-pair inequality held at 3,287 random priors with $n \le 9$ under the tie rule of the script, and at 1,430 with $n \le 10$ under the rule that pulls machine 1 only when $D > 0$.
 - Every Bernstein coefficient of $g(\theta) - g(1 - \theta)$ on the quadrant was nonnegative at 7,129 rational priors with $n \le 9$, under both tie rules. That proves the quadrant flip exactly at each of them.
