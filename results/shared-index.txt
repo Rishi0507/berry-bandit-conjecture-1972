@@ -1,0 +1,3 @@
+shared-index rules with SWW at every state, n 4-9: with C2 1189 rules, per-x breaks at 0; without C2 311 rules, per-x breaks at 17
+shared-index rules with SWW at reachable states only, n 4-9: with C2 1480 rules, per-x breaks at 18; without C2 20 rules, per-x breaks at 7
+optimal identical-prior rules, 5000, n 4-10, both tie rules: SWW fails at 0; C2 fails at some state at 248, at a reachable pair at 0
