@@ -5,7 +5,10 @@ main term's Bernstein coefficients and of the excess's, and the excess's share o
 case at n = 7: the stack pair with the fewest wins and a positive excess at one random rule, and both paths. Last, the
 cycle lemma: at every stack pair with a positive excess, the comparisons the two paths make between different records
 contain a cycle. Then the fresh-arm lemma: class rules without a break of fresh-arm transitivity have no excess, and a
-map of the breaks for the optimal rule just past identical priors. About 35 s."""
+map of the breaks for the optimal rule just past identical priors. Last, exact Bernstein coefficients of the lag and of
+its main term by dynamic programs over states, checked against the enumeration at n = 8, and the size of the excess for
+the optimal rule up to n = 28. About 50 s."""
+from math import comb
 import numpy as np
 from numba import njit
 from every_rule import every_rule, random_rule
@@ -168,3 +171,77 @@ for n in (16, 20, 24, 28):
 Y, R = min(fresh_breaks(near(18, 0.6, 0.894), 18), key=lambda yr: sum(yr[0]) + sum(yr[1]))
 mean = lambda r: (0.6 * 0.894 + r[0]) / (0.894 + sum(r))
 print(f"n = 18, p = 0.6, c = 0.894: shortest break Y = {Y}, R = {R} (wins, losses), means {mean(Y):.4f} and {mean(R):.4f}")
+
+
+def hyper(m):
+    """H[i, w, a]: chance that the first i of m results hold w wins, given a wins in all."""
+    H = np.zeros((m + 1, m + 1, m + 1))
+    for i in range(m + 1):
+        for w in range(i + 1):
+            for a in range(w, m - i + w + 1):
+                H[i, w, a] = comb(i, w) * comb(m - i, a - w) / comb(m, a)
+    return H
+
+
+def beta_dp(F, n, H):
+    """The exact formula for beta: 1 + sum over states of H_a H_b (rho_P1 - rho_P2) [F = 1], with the reach counts
+    of each path's prefix pairs found state by state."""
+    m = n - 1; C = np.zeros((m + 1, m + 1, m + 1, m + 1))
+    for start, sign in ((1, 1), (2, -1)):
+        N = {((r, 1 - r, 0, 0) if start == 1 else (0, 0, r, 1 - r)): 1.0 for r in (0, 1)}
+        for t in range(1, n):
+            for (w1, l1, w2, l2), k in [kv for kv in N.items() if sum(kv[0]) == t]:
+                c = F[w1, l1, w2, l2]
+                if c == 1:
+                    C[w1 + l1, w1, w2 + l2, w2] += sign * k / (comb(w1 + l1, w1) * comb(w2 + l2, w2))
+                if t <= n - 2:
+                    for d in (0, 1):
+                        s = (w1 + d, l1 + 1 - d, w2, l2) if c == 1 else (w1, l1, w2 + d, l2 + 1 - d)
+                        N[s] = N.get(s, 0.0) + k
+    return 1 + np.einsum("iwjv,iwa,jvb->ab", C, H, H)
+
+
+def runs_dp(F, n, machine):
+    """d[a, r]: chance that the opening run on the machine is r, given a wins in its stack."""
+    m = n - 1; d = np.zeros((m + 1, n + 1)); cnt = {0: 1, 1: 1}
+    for i in range(1, n):
+        nxt = {}
+        for w, k in cnt.items():
+            stay = F[w, i - w, 0, 0] == 1 if machine == 1 else F[0, 0, w, i - w] == 2
+            if not stay:
+                for a in range(w, m - i + w + 1):
+                    d[a, i] += k * comb(m - i, a - w) / comb(m, a)
+            elif i == n - 1:
+                d[w, n] += k / comb(m, w)
+            else:
+                for b in (0, 1):
+                    nxt[w + b] = nxt.get(w + b, 0) + k
+        cnt = nxt
+    return d
+
+
+def main_dp(F, n):
+    r = np.arange(n + 1)
+    return runs_dp(F, n, 1) @ np.maximum(0, r[:, None] + r[None, :] - n) @ runs_dp(F, n, 2).T
+
+
+H = hyper(7); err = 0.0
+for p, c in ((0.2994, 0.6726), (0.5, 1.3), (0.25, 0.3)):
+    F = near(8, p, c); B, M, _, _ = parts(F, 8)
+    err = max(err, abs(beta_dp(F, 8, H) - B).max(), abs(main_dp(F, 8) - M).max())
+print(f"dynamic programs against the enumeration at n = 8, three priors: largest difference {err:.0e}")
+for n in (12, 20, 28):
+    H = hyper(n - 1)
+    for p in (0.12, 0.2, 0.5, 0.7):
+        ratio = share = 0.0; least = np.inf
+        for c in np.geomspace(0.05, 20, 5) if p != 0.12 or n < 28 else (0.112, ):
+            F = near(n, p, float(c)); B = beta_dp(F, n, H); M = main_dp(F, n); E = B - M
+            for ax in (0, 1):
+                dB, dM, dE = np.diff(B, axis=ax), np.diff(M, axis=ax), np.diff(E, axis=ax)
+                least = min(least, dB.min(), dM.min()); fall = dE < -1e-12
+                if fall.any():
+                    ratio = max(ratio, (-dE[fall] / np.maximum(dM[fall], 1e-300)).max())
+            share = max(share, E.sum() / B.sum())
+        cs = "c = 0.112" if p == 0.12 and n == 28 else "five c from 0.05 to 20"
+        print(f"optimal rule (ties to machine 1), n = {n}, p = {p}, {cs}: least step of beta and of the main term {least:.0e}; "
+              f"largest fall of the excess over the main term's rise at that step {ratio:.3f}; largest excess share {share:.3f}")
