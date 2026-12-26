@@ -5,7 +5,9 @@ For every stack pair and every loss y_k made a win, the script checks Lemma A (N
 form, the sum over flips that both paths read (the remaining case), and, for n <= 8,
 the path count of Lemma P. Equal means, s1 <= s2, exhaustive stacks.
 It also shows the both-read sum going negative at two priors outside the conjecture's region, and runs the same
-checks at identical priors with the decisions just past v = 0 (those of v = 1e-7 c). About 45 s."""
+checks at identical priors with the decisions just past v = 0 (those of v = 1e-7 c), and, in exact arithmetic, a pathwise
+fall of G at identical priors (n = 8). About 50 s."""
+from fractions import Fraction
 import numpy as np
 from numba import njit
 from transitive import advantages
@@ -127,6 +129,28 @@ def identical(rng, count):
     return rules
 
 
+def exact_fall():
+    """n = 8, identical priors p = 2994/10000, c = 6726/10000, decisions of v = c / 10^7 in exact arithmetic. Returns the
+    number of tied states, the smallest |D|, and G before and after y = 1100100 -> 1110100 with x = 1000000."""
+    n = 8; p = Fraction(2994, 10000); c = Fraction(6726, 10000); v = c / 10 ** 7
+    a1, b1, a2, b2 = p * (c - v), (1 - p) * (c - v), p * (c + v), (1 - p) * (c + v)
+    V = {}; F = np.ones((n + 1,) * 4, np.int8); ties = 0; least = None
+    for t in range(n, -1, -1):
+        for i in range(t + 1):
+            for j in range(t - i + 1):
+                for k in range(t - i - j + 1):
+                    l = t - i - j - k
+                    if t == n:
+                        V[i, j, k, l] = Fraction(0); continue
+                    m1 = (a1 + i) / (a1 + b1 + i + j); m2 = (a2 + k) / (a2 + b2 + k + l)
+                    q1 = m1 * (1 + V[i + 1, j, k, l]) + (1 - m1) * V[i, j + 1, k, l]
+                    q2 = m2 * (1 + V[i, j, k + 1, l]) + (1 - m2) * V[i, j, k, l + 1]
+                    V[i, j, k, l] = max(q1, q2); F[i, j, k, l] = 1 if q1 > q2 else 2
+                    ties += q1 == q2; least = abs(q1 - q2) if least is None else min(least, abs(q1 - q2))
+    G = lambda X, Y: walk(F, n, X, Y, 1)[0] - walk(F, n, X, Y, 2)[0]
+    return ties, float(least), G(0b0000001, 0b0010011), G(0b0000001, 0b0010111)
+
+
 if __name__ == "__main__":
     names = "Lemma A breaks", "pathwise falls of G", "per-x breaks", "negative both-read sums", "G < 0 or J1 > J2", "G differs from the path count (n <= 8)"
     r = np.array(check(rule(8, 0.308, 0.777, 0.777 + 0.00971, False), 8))
@@ -139,6 +163,9 @@ if __name__ == "__main__":
     rules = identical(np.random.default_rng(3), 100)
     print("identical priors, decisions of v = 1e-7 c: 200 rules (both tie rules), n 3-10; rules with")
     print("  " + "; ".join(f"{a} {b}" for a, b in zip(names, rules)))
+    ties, least, g0, g1 = exact_fall()
+    print(f"identical priors, exact: n = 8, p = 2994/10000, c = 6726/10000, decisions of v = c/10^7: {ties} tied states, "
+          f"smallest |D| {least:.1e}; x = 1000000, y = 1100100 -> 1110100 moves G from {g0} to {g1}")
     for n, p, q, s1, s2 in ((4, 0.1351, 0.1351, 36.75, 6.85), (3, 0.4486, 0.4599, 67.6, 87.9)):
         r = check(rule(n, p, s1, s2, False, q), n)
         print(f"outside the conjecture's region, n = {n}, p = {p}, q = {q}, s1 = {s1}, s2 = {s2}: negative both-read sums {r[3]}")
