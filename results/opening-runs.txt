@@ -8,3 +8,6 @@ n = 9: 120 rules; G below the main term at 0; positive excess at 25; Bernstein f
 n = 7: x = 100000, y = 110000, G = 1, main term = 0
    P1: 1W 1L 1L 2W 2W 2L 2L
    P2: 2W 2W 2L 2L 1W 1L 2L
+cycle lemma, 80 random class rules at n = 7: stack pairs with a positive excess 848, with a cycle of comparisons 848
+cycle lemma, 25 random class rules at n = 8: stack pairs with a positive excess 1472, with a cycle of comparisons 1472
+cycle lemma, the rule just past identical priors at n = 8, p = 0.2994, c = 0.6726: stack pairs with a positive excess 384, with a cycle of comparisons 384
