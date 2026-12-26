@@ -321,15 +321,15 @@ This argument also covers $n \le 4$ again, without the closed forms of Step 6. `
 
 So beyond $n = 6$ you need three inequalities. Take $X = A + d$ with mean $x$, and keep $Y = B^-$, with $y = \frac{pb}{b + 1} < p$ and $y^+ = \frac{pb + 1}{b + 2} \le \frac{pa + 1}{a + 2}$ for $p \le 1/2$, as in the case $n = 6$.
 
-**$D_2(A + (2, 2), B^-) \ge 0$.** Here $x = \frac{pa + 2}{a + 4} \ge \frac{pa + 1}{a + 2} \ge y^+$, because the first inequality reduces to $a(1 - 2p) \ge 0$. So $D_2(X, Y) \ge x(x^+ - y) > 0$.
+**$``D_2(A + (2, 2), B^-) \ge 0``$.** Here $x = \frac{pa + 2}{a + 4} \ge \frac{pa + 1}{a + 2} \ge y^+$, because the first inequality reduces to $a(1 - 2p) \ge 0$. So $D_2(X, Y) \ge x(x^+ - y) > 0$.
 
-**$D_2(A + (1, 3), B^-) \ge 0$.** Now $x = \frac{pa + 1}{a + 4}$, and $y^+$ can pass it, so you need $x x^+ \ge y y^+$ and a sharper bound on $y$. $y$ rises with $b$, so $b - a < 8/3$ gives $y < \frac{p(3a + 8)}{3a + 11}$. Together with the bound on $y^+$, $x x^+ \ge y y^+$ follows from $x x^+ \ge \frac{p(3a + 8)}{3a + 11} \cdot \frac{pa + 1}{a + 2}$. The left side minus the right side is $`\frac{(pa + 1)\,\Phi(p)}{(a + 2)(a + 4)(a + 5)(3a + 11)}`$, where
+**$``D_2(A + (1, 3), B^-) \ge 0``$.** Now $x = \frac{pa + 1}{a + 4}$, and $y^+$ can pass it, so you need $x x^+ \ge y y^+$ and a sharper bound on $y$. $y$ rises with $b$, so $b - a < 8/3$ gives $y < \frac{p(3a + 8)}{3a + 11}$. Together with the bound on $y^+$, $x x^+ \ge y y^+$ follows from $x x^+ \ge \frac{p(3a + 8)}{3a + 11} \cdot \frac{pa + 1}{a + 2}$. The left side minus the right side is $`\frac{(pa + 1)\,\Phi(p)}{(a + 2)(a + 4)(a + 5)(3a + 11)}`$, where
 
 $$\Phi(p) = (pa + 2)(3a + 11)(a + 2) - p(3a + 8)(a + 4)(a + 5).$$
 
 $\Phi$ is linear in $p$ with slope $-(18a^2 + 110a + 160) < 0$, so $\Phi(p) \ge \Phi(1/4) = (6a^2 + 26a + 16)/4 > 0$.
 
-**$D_3(A + (1, 2), B^-) \ge 0$ for $p \le 1/3$.** Write $X = A + (1, 2)$, with mean $x = \frac{pa + 1}{a + 3}$, and $x_2 = \frac{pa + 2}{a + 4}$ for the mean of $X^+ = A + (2, 2)$. With $M$ and $N$ as in Step 6, the identity at $n = 3$ gives
+**$``D_3(A + (1, 2), B^-) \ge 0``$ for $`p \le 1/3`$.** Write $X = A + (1, 2)$, with mean $x = \frac{pa + 1}{a + 3}$, and $x_2 = \frac{pa + 2}{a + 4}$ for the mean of $X^+ = A + (2, 2)$. With $M$ and $N$ as in Step 6, the identity at $n = 3$ gives
 
 $$D_3(X, Y) \ge x M(X^+, Y) - y N(X, Y^+) - (1 - y) N(X, Y^-).$$
 
@@ -424,7 +424,7 @@ The script rounds the four parameters on the right to doubles, each in the direc
 
 Each shape starts as one box. A box passes when $g \ge 0$ at its corners for every $s + f \le h - 1$, or when its corner value is at least 0. Otherwise it splits into 8 halves, down to a depth of 12. A box that still fails there stays open. No box stays open for $n \le 10$. $\square$
 
-> **Lemma 2** (named for its horizon). If $Z$ has mean $z \ge p$, then $D_2(Z, B^-) \ge 2p/((b + 1)(b + 2)) > 0$, whatever $Z$'s concentration.
+> **Lemma 2** (named for its horizon). If $Z$ has mean $z \ge p$, then $D_2(Z, B^-) \ge 2p/((b + 1)(b + 2)) > 0$, whatever $`Z`$'s concentration.
 
 *Proof.* With $z'$ and $w'$ the posterior means after one pull, $D_2(Z, W) = E(z' - w)^+ - E(w' - z)^+$. Take $W = B^-$, with mean $w = pb/(b + 1)$. A loss gives $w^- < w < p \le z$, and a win gives $w^+ = (pb + 1)/(b + 2)$, so $E(w' - z)^+ = w(w^+ - z)^+$. Also $E(z' - w)^+ \ge z - w$. The bound $z - w - w(w^+ - z)^+$ rises with $z$, and at $z = p$ it equals
 
@@ -541,7 +541,7 @@ This gives two inequalities.
 
 - **At the root.** Let $\pi$ be optimal among strategies that pull machine 2 first, let $N$ be its count of machine 1 pulls, and let $T \ge 1$. Then $\rho$ pulls machine 1 first, so
 $$D_n(A, B) \ge \mathrm{E}\left[(T - N)^+(\theta_1 - \theta_2)\right]. \tag{E1}$$
-- **At a state where $\pi$ is optimal.** $\rho$ cannot beat $\pi$, so $\mathrm{E}\left[(T - N)^+(\theta_1 - \theta_2)\right] \le 0$, with the expectation taken at that state. $\qquad$ (E2)
+- **At a state where $`\pi`$ is optimal.** $\rho$ cannot beat $\pi$, so $\mathrm{E}\left[(T - N)^+(\theta_1 - \theta_2)\right] \le 0$, with the expectation taken at that state. $\qquad$ (E2)
 
 ### An optimal strategy seldom neglects a machine
 
@@ -555,7 +555,7 @@ $$D_n(A, B) \ge \mathrm{E}\left[(T - N)^+(\theta_1 - \theta_2)\right]. \tag{E1}$
 
 *Setup.* Stop $\pi$ after $\lceil n/2 \rceil$ pulls, with $m = \lfloor n/2 \rfloor$ left, and let $H$ be the history. $S$ can still happen only if $H$ has fewer than $K$ pulls of $X$, all wins. Call such $H$ quiet. $Y$ then has at least $n/4$ pulls. Given $H$, $\zeta$ has a Beta distribution. Let $z$ be its mean. The variance is at most $4z/n$.
 
-*A test of $X$.* From $H$, let $F_k$ count the losses in the next $k$ pulls of $X$, and let $T$ be the first $k \ge 1$ with $F_k > 1 + zk/2$, or $m$ if there is none. $\pi$ is optimal at $H$, so (E2) gives
+*A test of $`X`$.* From $H$, let $F_k$ count the losses in the next $k$ pulls of $X$, and let $T$ be the first $k \ge 1$ with $F_k > 1 + zk/2$, or $m$ if there is none. $\pi$ is optimal at $H$, so (E2) gives
 
 $$\mathrm{E}\left[(T - N)^+(\zeta - \eta)^+ \mid H\right] \le \mathrm{E}\left[(T - N)^+(\eta - \zeta)^+ \mid H\right] \le \mathrm{E}\left[T(\eta - \zeta)^+ \mid H\right],$$
 
@@ -566,7 +566,7 @@ where $N$ counts the pulls of $X$ after $H$.
 - If $\eta \ge 3z/4$, then $\eta - z/2 \ge \eta/3$, so $\mathrm{E}[T \mid \eta] \le 6/\eta$ and this part adds at most 6.
 - If $\eta < 3z/4$, then $(\eta - \zeta)^+ \le z$, and it is 0 unless $\zeta < 3z/4$. By Chebyshev, that has probability at most $\frac{4z/n}{(z/4)^2} = \frac{64}{nz}$. With $T \le n/2$ this part adds at most $\frac{n}{2} \cdot z \cdot \frac{64}{nz} = 32$.
 
-*The left side is large if $S$ is likely.* On $S$, $N \le K - 1$, so $(T - N)^+ \ge n/4$ when $T = m$. Fix the full record $G$ of the $n$ pulls of $\pi$, with $S$ true. Given $G$, $\eta$ and $\zeta$ are independent, and the results of $X$ beyond the record are independent pulls with loss rate $\eta$. The results of $X$ inside the record are wins, and turning losses into wins cannot make $T$ smaller, so $\mathrm{P}(T = m \mid G, \eta) \ge \mathrm{P}(T = m \mid \eta)$. For $\eta \le z/4$, $\mathrm{E}[e^{F_1}] = 1 + (e - 1)\eta \le e^{z/2}$, so $e^{F_k - zk/2}$ is a supermartingale that starts at 1, and it reaches $e$ with probability at most $1/e$. So $\mathrm{P}(T = m \mid \eta) \ge 1 - 1/e$. Given $G$, the distribution of $\eta$ is the prior updated by wins alone, which is stochastically smaller than the prior, so $\mathrm{P}(\eta \le z/4 \mid G) \ge \mathrm{P}(\eta \le z/4) \ge c z^\beta$. Where $\zeta \ge z/2$ and $\eta \le z/4$, $\zeta - \eta \ge z/4$. Together,
+*The left side is large if $`S`$ is likely.* On $S$, $N \le K - 1$, so $(T - N)^+ \ge n/4$ when $T = m$. Fix the full record $G$ of the $n$ pulls of $\pi$, with $S$ true. Given $G$, $\eta$ and $\zeta$ are independent, and the results of $X$ beyond the record are independent pulls with loss rate $\eta$. The results of $X$ inside the record are wins, and turning losses into wins cannot make $T$ smaller, so $\mathrm{P}(T = m \mid G, \eta) \ge \mathrm{P}(T = m \mid \eta)$. For $\eta \le z/4$, $\mathrm{E}[e^{F_1}] = 1 + (e - 1)\eta \le e^{z/2}$, so $e^{F_k - zk/2}$ is a supermartingale that starts at 1, and it reaches $e$ with probability at most $1/e$. So $\mathrm{P}(T = m \mid \eta) \ge 1 - 1/e$. Given $G$, the distribution of $\eta$ is the prior updated by wins alone, which is stochastically smaller than the prior, so $\mathrm{P}(\eta \le z/4 \mid G) \ge \mathrm{P}(\eta \le z/4) \ge c z^\beta$. Where $\zeta \ge z/2$ and $\eta \le z/4$, $\zeta - \eta \ge z/4$. Together,
 
 ```math
 \mathrm{E}\left[(T - N)^+(\zeta - \eta)^+ \mid H\right] \ge c\,n\,z^{1 + \beta}\,\mathrm{P}(S,\ \zeta \ge z/2 \mid H).
@@ -593,16 +593,16 @@ Two cases of the sum matter. Note that $`n\,\delta^{1 + \beta} = 1`$.
 
 $$D_n(A, B) \ge \mathrm{E}\left[(T - N)^+(\zeta - \eta)^+\right] - \mathrm{E}\left[(T - N)^+(\eta - \zeta)^+\right].$$
 
-*The gain is at least $c_1\varepsilon^{b_1}$*, with $c_1$ free of $\kappa$. $\pi$ pulls machine 2 at least once, so $N \le n - 1$, and $T - N \ge 1$ when $T = n$. Take $\eta \le \varepsilon$. The first $K$ results are all wins with probability at least $1 - K\varepsilon \ge 1/2 - \varepsilon \ge 3/8$. After that, $T < n$ requires $F' > 1 + 2\varepsilon i$ for the count $F'$ of losses in the next $i$ results, for some $i$. As in Lemma U, $e^{F' - 2\varepsilon i}$ is a supermartingale, since $(e - 1)\eta \le 2\varepsilon$, so this has probability at most $1/e$. So $\mathrm{P}(T = n \mid \eta) \ge \frac{3}{8}(1 - 1/e) \ge 1/5$. $T$ and $\eta$ are independent of $\zeta$, and the gain is at least $`\frac{1}{5}\,\mathrm{P}(\eta \le \varepsilon)\,\mathrm{P}(\zeta \ge 1/2)\left(\frac{1}{2} - \varepsilon\right) \ge c_1\varepsilon^{b_1}`$.
+*The gain is at least $``c_1\varepsilon^{b_1}``$*, with $c_1$ free of $\kappa$. $\pi$ pulls machine 2 at least once, so $N \le n - 1$, and $T - N \ge 1$ when $T = n$. Take $\eta \le \varepsilon$. The first $K$ results are all wins with probability at least $1 - K\varepsilon \ge 1/2 - \varepsilon \ge 3/8$. After that, $T < n$ requires $F' > 1 + 2\varepsilon i$ for the count $F'$ of losses in the next $i$ results, for some $i$. As in Lemma U, $e^{F' - 2\varepsilon i}$ is a supermartingale, since $(e - 1)\eta \le 2\varepsilon$, so this has probability at most $1/e$. So $\mathrm{P}(T = n \mid \eta) \ge \frac{3}{8}(1 - 1/e) \ge 1/5$. $T$ and $\eta$ are independent of $\zeta$, and the gain is at least $`\frac{1}{5}\,\mathrm{P}(\eta \le \varepsilon)\,\mathrm{P}(\zeta \ge 1/2)\left(\frac{1}{2} - \varepsilon\right) \ge c_1\varepsilon^{b_1}`$.
 
 *The loss.* Write $`(T - N)^+ = \sum_{k \ge 0} 1\{N \le k < T\}`$ and split the sum at $K$.
 
-*Terms with $k \ge K$.* They add up to at most $\mathrm{E}\left[(T - K)^+(\eta - \zeta)^+\right]$. Since $`(\eta - \zeta)^+ \le \eta\,1\{\zeta < \eta\}`$ and $\zeta$ is independent of $T$ and $\eta$, this is at most $`C\,\mathrm{E}\left[(T - K)^+\eta^{1 + b_2}\right]`$.
+*Terms with $`k \ge K`$.* They add up to at most $\mathrm{E}\left[(T - K)^+(\eta - \zeta)^+\right]$. Since $`(\eta - \zeta)^+ \le \eta\,1\{\zeta < \eta\}`$ and $\zeta$ is independent of $T$ and $\eta$, this is at most $`C\,\mathrm{E}\left[(T - K)^+\eta^{1 + b_2}\right]`$.
 
 - Where $\eta < 4\varepsilon$, use $T \le n$. This part is at most $`C n\,(4\varepsilon)^{1 + b_2}\,\mathrm{P}(\eta < 4\varepsilon) \le C_2\,n\,\varepsilon^{1 + b_2 + b_1} = C_2\,\kappa^{1 + b_2}\,\varepsilon^{b_1}`$, with $C_2$ free of $\kappa$.
 - Where $\eta \ge 4\varepsilon$, $T > K - 1$ needs $K - 1$ wins in a row, which has probability $(1 - \eta)^{K - 1} \le e^{\eta - \eta/(2\varepsilon)} \le 3e^{-\eta/(2\varepsilon)}$. If $T$ comes $i$ pulls later, one pull earlier there were at most $2\varepsilon(K - 1) + 2\varepsilon(i - 1)$ further losses, so at $T$ there are at most $1 + 2\varepsilon(K - 1) + 2\varepsilon(i - 1) < 2 + 2\varepsilon i$. The martingale argument of Lemma U then gives a mean of at most $2/(\eta - 2\varepsilon) \le 4/\eta$ further pulls. This part is at most $`C\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\eta^{b_2}\right] \le C_3\,\varepsilon^{b_1 + b_2}`$: the range $\eta \le 1/2$, where the density of $\eta$ is at most $C\eta^{b_1 - 1}$, gives this order, and $\eta > 1/2$ adds at most $Ce^{-1/(4\varepsilon)}$.
 
-*Terms with $k < K$.* Here $k < T$ means that the first $k$ results of machine 1 are wins. Fix the record of $\pi$, with $N = j \le K - 1$ wins and no loss on machine 1. The later results of machine 1 are independent pulls with loss rate $\eta$, so these terms add up to at most
+*Terms with $`k < K`$.* Here $k < T$ means that the first $k$ results of machine 1 are wins. Fix the record of $\pi$, with $N = j \le K - 1$ wins and no loss on machine 1. The later results of machine 1 are independent pulls with loss rate $\eta$, so these terms add up to at most
 
 ```math
 \mathrm{E}\left[1_S\,(\eta - \zeta)^+\sum_{i \ge 0}(1 - \eta)^i\right] = \mathrm{E}\left[1_S\,\frac{(\eta - \zeta)^+}{\eta}\right] \le \mathrm{P}(S),
@@ -638,9 +638,9 @@ So at long horizons Berry's conjecture can fail only for $B$ close to $A$. The t
 
 *Proof.* Let $\mathcal{K}$ be a compact set of priors $A$. Constants below depend only on $\mathcal{K}$ and $\gamma$.
 
-**Case 1: $s_2 - s_1 < \gamma$, so $p - q \ge \gamma$.** Let $\bar q = p - \gamma/2$. Then $\bar q \ge q + \gamma/2 \ge \gamma/2$, and the reduction of Step 5 moves machine 2 to $\mathrm{Beta}(\bar q s_2,\ (1 - \bar q)s_2)$ without raising $D_n$. The pairs left lie in a compact subset of $(0, \infty)^4$ on which $(1 - \bar q)s_2 - b_1 \ge \gamma s_1/2 > 0$, and the corollary on compact sets in Step 11 gives one $N$ for them.
+**Case 1: $`s_2 - s_1 < \gamma`$, so $`p - q \ge \gamma`$.** Let $\bar q = p - \gamma/2$. Then $\bar q \ge q + \gamma/2 \ge \gamma/2$, and the reduction of Step 5 moves machine 2 to $\mathrm{Beta}(\bar q s_2,\ (1 - \bar q)s_2)$ without raising $D_n$. The pairs left lie in a compact subset of $(0, \infty)^4$ on which $(1 - \bar q)s_2 - b_1 \ge \gamma s_1/2 > 0$, and the corollary on compact sets in Step 11 gives one $N$ for them.
 
-**Case 2: $s_2 - s_1 \ge \gamma$.** The same reduction moves machine 2 to mean $p$. Write $v = 1 - p$, $t = s_2$, $\zeta \sim \mathrm{Beta}(vt, (1 - v)t)$ and $\hat\beta = b_1 + v\min(\gamma, 1)$. The set of these $B$ is not compact, because $t$ has no upper bound. The next fact replaces the bounds on the density of $\zeta$.
+**Case 2: $`s_2 - s_1 \ge \gamma`$.** The same reduction moves machine 2 to mean $p$. Write $v = 1 - p$, $t = s_2$, $\zeta \sim \mathrm{Beta}(vt, (1 - v)t)$ and $\hat\beta = b_1 + v\min(\gamma, 1)$. The set of these $B$ is not compact, because $t$ has no upper bound. The next fact replaces the bounds on the density of $\zeta$.
 
 > **Small losses.** $\mathrm{P}(\zeta < x) \le C x^{\hat\beta}$ for every $x > 0$ and every $t \ge s_1 + \gamma$.
 
@@ -663,9 +663,9 @@ n\,\mathrm{E}(4\varepsilon - \zeta)^+ \le \kappa.
 By the bound on small losses, $`\mathrm{E}(4\varepsilon - \zeta)^+ \le 4\varepsilon\,\mathrm{P}(\zeta < 4\varepsilon) \le C\varepsilon^{1 + \hat\beta}`$, so $\varepsilon \ge c_\kappa n^{-1/(1 + \hat\beta)}$ for every $n \ge 1$, where $c_\kappa > 0$ depends on $\kappa$ too. Hence $K = \lceil 1/(2\varepsilon) \rceil \le n/4$ for every large $n$. With this $\varepsilon$ and $T$ as in Step 11:
 
 - *Gain.* On $T = n$ and $\eta \le \varepsilon$, $T - N \ge 1$ and $\zeta - \eta \ge \zeta - \varepsilon$, with $\zeta$ independent of $T$ and $\eta$. So the gain is at least $`\frac{1}{5}\,\mathrm{P}(\eta \le \varepsilon)\,\mathrm{E}(\zeta - \varepsilon)^+ \ge \frac{1}{5}\,\mathrm{P}(\eta \le \varepsilon)\,(v - \varepsilon) \ge c_1\varepsilon^{b_1}`$.
-- *Loss, $k \ge K$ and $\eta < 4\varepsilon$.* At most $`n\,\mathrm{E}\left[(\eta - \zeta)^+;\ \eta < 4\varepsilon\right] \le n\,\mathrm{E}(4\varepsilon - \zeta)^+\,\mathrm{P}(\eta < 4\varepsilon) \le C\kappa\,\varepsilon^{b_1}`$.
-- *Loss, $k \ge K$ and $\eta \ge 4\varepsilon$.* As in Step 11, at most $`12\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\,1\{\zeta < \eta\}\right] \le C\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\eta^{\hat\beta}\right] \le C\varepsilon^{b_1 + \hat\beta} \le C\kappa^{\hat\beta}\,\varepsilon^{b_1}`$, since $\varepsilon \le \kappa$.
-- *Loss, $k < K$.* At most $\mathrm{P}(S) \le C\log n\left(n^{-\hat\beta/(1 + b_1)} + n^{-1}\right)$.
+- *Loss, $`k \ge K`$ and $`\eta < 4\varepsilon`$.* At most $`n\,\mathrm{E}\left[(\eta - \zeta)^+;\ \eta < 4\varepsilon\right] \le n\,\mathrm{E}(4\varepsilon - \zeta)^+\,\mathrm{P}(\eta < 4\varepsilon) \le C\kappa\,\varepsilon^{b_1}`$.
+- *Loss, $`k \ge K`$ and $`\eta \ge 4\varepsilon`$.* As in Step 11, at most $`12\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\,1\{\zeta < \eta\}\right] \le C\,\mathrm{E}\left[e^{-\eta/(2\varepsilon)}\eta^{\hat\beta}\right] \le C\varepsilon^{b_1 + \hat\beta} \le C\kappa^{\hat\beta}\,\varepsilon^{b_1}`$, since $\varepsilon \le \kappa$.
+- *Loss, $`k < K`$.* At most $\mathrm{P}(S) \le C\log n\left(n^{-\hat\beta/(1 + b_1)} + n^{-1}\right)$.
 
 Here $c_1$ and the constants $C$ are free of $\kappa$. $\hat\beta$ is bounded below on $\mathcal{K}$, so one $\kappa$ makes the second and third items at most $\frac{c_1}{4}\varepsilon^{b_1}$ each. Then $`\varepsilon^{b_1} \ge c\,n^{-b_1/(1 + \hat\beta)}`$. Since $\hat\beta - b_1 = v\min(\gamma, 1)$ is bounded below on $\mathcal{K}$, the exponent $b_1/(1 + \hat\beta)$ stays below both $\hat\beta/(1 + b_1)$ and 1 by a fixed margin. So the last item is at most $\frac{c_1}{4}\varepsilon^{b_1}$ for every $n \ge N$, with one $N$ for all $A \in \mathcal{K}$ and all these $B$, and $D_n(A, B) \ge \frac{c_1}{4}\varepsilon^{b_1} > 0$. $\square$
 
@@ -691,7 +691,7 @@ By Step 5 it is enough to treat equal means. Let $p = q$ and $s_1 < s_2$. If $s_
 >
 > **Claim P (tested, not proven).** $g(\xi, \eta) \ge v(\xi, \eta)$ for every pair in the sum.
 
-So $D_n(A, B) \ge L_0 \ge 0$ whenever claim P holds, and **claim P for every $n$ and all equal-mean priors with $s_1 < s_2$ implies Berry's conjecture**. Only a pair with $v(\xi, \eta) > 0$ matters. In such a pair, machine 2 with results $\xi$ would beat a fresh machine 1, machine 2 with results $\eta$ would not, and yet machine 2 with $\eta$ beats machine 1 with $\xi$. No such pair would exist if one index decided every choice, did not depend on the number of pulls left, rose with the mean and fell as data grows at a fixed mean. With a fixed number of pulls such an index need not exist, and $v$ measures the effect of that. The random tests met no such pair for $n \le 7$.
+So $D_n(A, B) \ge L_0 \ge 0$ whenever claim P holds, and **claim P for every $`n`$ and all equal-mean priors with $`s_1 < s_2`$ implies Berry's conjecture**. Only a pair with $v(\xi, \eta) > 0$ matters. In such a pair, machine 2 with results $\xi$ would beat a fresh machine 1, machine 2 with results $\eta$ would not, and yet machine 2 with $\eta$ beats machine 1 with $\xi$. No such pair would exist if one index decided every choice, did not depend on the number of pulls left, rose with the mean and fell as data grows at a fixed mean. With a fixed number of pulls such an index need not exist, and $v$ measures the effect of that. The random tests met no such pair for $n \le 7$.
 
 ```mermaid
 flowchart LR
@@ -740,7 +740,7 @@ The term $x_i$ is counted when $\sigma_1 \ge i$ and $\sigma_2 \ge n + 1 - i$. Th
 > I(c_1, c_2) = \mathrm{E}\left[(\theta_1 - \theta_2)\big(1\{\theta_1 > c_1, \theta_2 > c_2\} + 1\{\theta_1 > c_2, \theta_2 > c_1\}\big)\right] \ge 0.
 > ```
 
-*Lemma T gives $L_0 \ge 0$.* Count the integers $k$ with $n + 1 - \sigma(y) \le k \le \sigma(x)$:
+*Lemma T gives $`L_0 \ge 0`$.* Count the integers $k$ with $n + 1 - \sigma(y) \le k \le \sigma(x)$:
 
 ```math
 (\sigma(x) + \sigma(y) - n)^+ = \sum_{k=1}^{n} 1\{\sigma(x) \ge k\}\,1\{\sigma(y) \ge n + 1 - k\}.
@@ -758,9 +758,9 @@ Subtracting $p$ from both rates changes nothing in $I$, so with subscripts for t
 
 $$I(c_1, c_2) = a_1 \bar B_2 - \bar A_1 b_2 + a_2 \bar B_1 - \bar A_2 b_1.$$
 
-**(i) $a \ge b \ge 0$.** Since $b' = -(c - p)\rho\alpha$, $b$ rises from 0 on $(0, p)$ and falls back to 0 on $(p, 1)$, so $b \ge 0$. The ratio $\rho$ has mean 1 under $A$, so $\rho > 1$ exactly on an interval $(u_1, u_2)$ that contains $p$. The difference $h = a - b$ has $h(0) = 0$, $h(c) \to 0$ as $c \to 1$, and $h' = (\rho - 1)(c - p)\alpha$, whose signs on $(0, u_1)$, $(u_1, p)$, $(p, u_2)$, $(u_2, 1)$ are $+, -, +, -$. So $h \ge \min(0, h(p))$. Finally $h(p) = \mathrm{E}(\theta_1 - p)^+ - \mathrm{E}(\theta_2 - p)^+$. Let $\ell$ be the chord of $\phi(\theta) = (\theta - p)^+$ between $u_1$ and $u_2$. The function $\phi$ is convex, so $\phi - \ell$ and $1 - \rho$ are both at most 0 on $(u_1, u_2)$ and both at least 0 outside it. The means agree, so $`\mathrm{E}\,\ell(\theta_1) = \mathrm{E}\,\ell(\theta_2)`$ and $h(p) = \mathrm{E}\left[(1 - \rho(\theta_1))(\phi - \ell)(\theta_1)\right] \ge 0$.
+**(i) $`a \ge b \ge 0`$.** Since $b' = -(c - p)\rho\alpha$, $b$ rises from 0 on $(0, p)$ and falls back to 0 on $(p, 1)$, so $b \ge 0$. The ratio $\rho$ has mean 1 under $A$, so $\rho > 1$ exactly on an interval $(u_1, u_2)$ that contains $p$. The difference $h = a - b$ has $h(0) = 0$, $h(c) \to 0$ as $c \to 1$, and $h' = (\rho - 1)(c - p)\alpha$, whose signs on $(0, u_1)$, $(u_1, p)$, $(p, u_2)$, $(u_2, 1)$ are $+, -, +, -$. So $h \ge \min(0, h(p))$. Finally $h(p) = \mathrm{E}(\theta_1 - p)^+ - \mathrm{E}(\theta_2 - p)^+$. Let $\ell$ be the chord of $\phi(\theta) = (\theta - p)^+$ between $u_1$ and $u_2$. The function $\phi$ is convex, so $\phi - \ell$ and $1 - \rho$ are both at most 0 on $(u_1, u_2)$ and both at least 0 outside it. The means agree, so $`\mathrm{E}\,\ell(\theta_1) = \mathrm{E}\,\ell(\theta_2)`$ and $h(p) = \mathrm{E}\left[(1 - \rho(\theta_1))(\phi - \ell)(\theta_1)\right] \ge 0$.
 
-**(ii) The tail ratio $r = \bar B/\bar A$ rises from 1 and then falls.** Its derivative is $r' = \alpha(r - \rho)/\bar A$. At $c = 0$, $r = 1$ and $\rho = 0$. For $c \ge p$, $r(c)$ is the average of $\rho$ over $(c, 1)$ under $A$, which is below $\rho(c)$, so $r$ falls. So $r = \rho$ somewhere in $(0, p)$. At any such point $r' = 0 < \rho'$, so $r - \rho$ can only cross 0 downward, and it does so once, at a point $`c^* \in (0, p)`$. Therefore $r$ rises on $`(0, c^*)`$ and falls on $`(c^*, 1)`$.
+**(ii) The tail ratio $`r = \bar B/\bar A`$ rises from 1 and then falls.** Its derivative is $r' = \alpha(r - \rho)/\bar A$. At $c = 0$, $r = 1$ and $\rho = 0$. For $c \ge p$, $r(c)$ is the average of $\rho$ over $(c, 1)$ under $A$, which is below $\rho(c)$, so $r$ falls. So $r = \rho$ somewhere in $(0, p)$. At any such point $r' = 0 < \rho'$, so $r - \rho$ can only cross 0 downward, and it does so once, at a point $`c^* \in (0, p)`$. Therefore $r$ rises on $`(0, c^*)`$ and falls on $`(c^*, 1)`$.
 
 **(iii) The tail means are ordered.** Let $\mu_A(c) = p + a/\bar A$ and $\mu_B(c) = p + b/\bar B$, the means of $\theta_1$ and $\theta_2$ given that they exceed $c$. Then $\mu_B(c) \le \mu_A(c)$ for every $c$:
 
@@ -768,7 +768,7 @@ $$I(c_1, c_2) = a_1 \bar B_2 - \bar A_1 b_2 + a_2 \bar B_1 - \bar A_2 b_1.$$
 - For $c \ge p$, $\rho$ falls on $(c, 1)$, so weighting by $\rho$ lowers the mean of $\theta_1$ given $\theta_1 > c$.
 - For $`c^* < c < p`$, differentiate: $\mu_A' = \lambda_A(\mu_A - c)$ and $\mu_B' = \lambda_B(\mu_B - c)$, with $\lambda_A = \alpha/\bar A$ and $`\lambda_B = \rho\alpha/\bar B = \lambda_A\,\rho/r > \lambda_A`$ by (ii). If $H = \mu_B - \mu_A$ were positive at some point of this interval, then as long as $H > 0$, $H' \ge \lambda_A\big[(\mu_B - c) - (\mu_A - c)\big] = \lambda_A H > 0$. So $H$ would stay positive up to $p$, where $H(p) \le 0$ by the previous item.
 
-**(iv) $I \ge 0$.** $I$ is symmetric, so let $c_1 \le c_2$.
+**(iv) $`I \ge 0`$.** $I$ is symmetric, so let $c_1 \le c_2$.
 
 - If $r(c_1) \ge r(c_2)$, write $\frac{I}{\bar A_1 \bar A_2} = r(c_2)\big[\mu_A(c_1) - \mu_B(c_2)\big] + r(c_1)\big[\mu_A(c_2) - \mu_B(c_1)\big]$. By (iii), $\mu_A(c_2) \ge \mu_B(c_2) \ge \mu_B(c_1)$, so the second bracket is nonnegative, and replacing $r(c_1)$ by $r(c_2)$ gives at least $r(c_2)\big[(\mu_A - \mu_B)(c_1) + (\mu_A - \mu_B)(c_2)\big] \ge 0$.
 - If $r(c_1) < r(c_2)$, then $`c_1 < c^*`$ by (ii), so $1 \le r(c_1) < r(c_2)$. Then $\bar B_1 \ge \bar A_1$ and $\bar B_2 \ge \bar A_2$, and (i) gives $a_1 \bar B_2 \ge b_1 \bar A_2$ and $a_2 \bar B_1 \ge b_2 \bar A_1$. Add the two. $\square$
@@ -809,9 +809,9 @@ flowchart TD
 
 **Reduction.** It is enough to find $\gamma > 0$ and $N$ such that $D_n(A, B) > 0$ when $p = q$, $0 < s_2 - s_1 \le \gamma$, $A \in \mathcal{K}$ and $n \ge N$. If $\max(p - q, s_2 - s_1) \ge \gamma$, Step 12 applies. If not and $s_2 > s_1$, the reduction of Step 5 moves machine 2 to mean $p$ without raising $D_n$ or changing $s_2$. If $s_2 = s_1$, then $p > q$ and strict dominance (Step 4) gives $D_n > 0$.
 
-From here on $p = q$, $\tau = s_2 - s_1 \in (0, \gamma]$ and $\gamma \le 1/2$. Write $b = b_1$, so $b_2 = b + (1 - p)\tau \in (b, b + 1/2]$. Let $r = b/(1 + b)$ and $\delta = n^{-1/(1 + b)}$. Constants $c, C > 0$ depend only on $\mathcal{K}$ and may change from line to line, and "$n$ large" means $n \ge N$ with $N$ depending only on $\mathcal{K}$. $\eta = 1 - \theta_1$ and $\zeta = 1 - \theta_2$ are the loss rates. A record is a string of results of one machine, and $A + x$ and $B + y$ are the beliefs after the records $x$ and $y$.
+From here on $p = q$, $\tau = s_2 - s_1 \in (0, \gamma]$ and $\gamma \le 1/2$. Write $b = b_1$, so $b_2 = b + (1 - p)\tau \in (b, b + 1/2]$. Let $r = b/(1 + b)$ and $\delta = n^{-1/(1 + b)}$. Constants $c, C > 0$ depend only on $\mathcal{K}$ and may change from line to line, and "$`n`$ large" means $n \ge N$ with $N$ depending only on $\mathcal{K}$. $\eta = 1 - \theta_1$ and $\zeta = 1 - \theta_2$ are the loss rates. A record is a string of results of one machine, and $A + x$ and $B + y$ are the beliefs after the records $x$ and $y$.
 
-**We assume $D_n(A, B) \le 0$ and derive a contradiction.**
+**We assume $`D_n(A, B) \le 0`$ and derive a contradiction.**
 
 **Beta facts.** Let $v \sim \mathrm{Beta}(\beta, \alpha)$ be a loss rate with mean $z = \beta/(\alpha + \beta)$.
 
@@ -829,7 +829,7 @@ Berry (1972) and Berry and Fristedt (1985) treat such stay-with-a-winner rules. 
 
 **Tie rule.** All optimal strategies below switch machines only when the other machine is strictly better. By Lemma W, a strategy that is on a machine because it is at least as good a pull stays there through that machine's next loss, or to the end. In particular, one that switches to a machine stays through its first loss there.
 
-**The strategy $\pi$.** Let $\pi$ be optimal among strategies that pull machine 2 first, with this tie rule. Since $D_n(A, B) \le 0$, $\pi$ stays on machine 2 through its first loss. Let $\sigma(y)$ be the number of pulls of machine 2 before the first pull of machine 1, or $n$ if there is none. So $\sigma(y)$ is the first $j \ge 1$ with $D_{n-j}(A, B + y_{1..j}) > 0$, and $\sigma$ is a stopping rule on machine 2's results.
+**The strategy $`\pi`$.** Let $\pi$ be optimal among strategies that pull machine 2 first, with this tie rule. Since $D_n(A, B) \le 0$, $\pi$ stays on machine 2 through its first loss. Let $\sigma(y)$ be the number of pulls of machine 2 before the first pull of machine 1, or $n$ if there is none. So $\sigma(y)$ is the first $j \ge 1$ with $D_{n-j}(A, B + y_{1..j}) > 0$, and $\sigma$ is a stopping rule on machine 2's results.
 
 ### The mirror strategy
 
@@ -877,16 +877,16 @@ There is no error term, and the right side vanishes with $\tau$. Split it into a
 
 In words: if $V$ is still the better pull, then $U$ is unlikely to be excellent, or $V$ may be excellent itself.
 
-*Proof.* Let $\pi_V$ be optimal among the strategies that pull $V$ first, with the tie rule. Let $\sigma$ be its number of $V$ pulls before its first $U$ pull ($m$ if there is none) and $N$ its number of $U$ pulls. Let $f$ be the index of $U$'s first loss and $f_V$ that of $V$'s. Three facts:
+*Proof.* Let $\pi_V$ be optimal among the strategies that pull $V$ first, with the tie rule. Let $\sigma$ be its number of $V$ pulls before its first $U$ pull ($m$ if there is none) and $N$ its number of $U$ pulls. Let $f$ be the index of $`U`$'s first loss and $f_V$ that of $`V`$'s. Three facts:
 
-- $\sigma$ depends only on $V$'s results, so $(\sigma, v)$ is independent of $U$'s results and $u$.
+- $\sigma$ depends only on $`V`$'s results, so $(\sigma, v)$ is independent of $`U`$'s results and $u$.
 - $V$ is at least as good now, so by Lemma W $\sigma \ge \min(f_V, m)$.
-- When $\pi_V$ switches to $U$, it stays through $U$'s first loss or to the end. So $N \ge \min(f, m - \sigma)$.
+- When $\pi_V$ switches to $U$, it stays through $`U`$'s first loss or to the end. So $N \ge \min(f, m - \sigma)$.
 
-Let $T = f$ if $f \le K$, and $T = m$ on $W$. This is a stopping time of $U$'s results with $T \ge 1$. Let $D$ be the advantage of pulling $U$ first. By (E1) of Step 11, $0 \ge D \ge \mathrm{E}\left[(T - N)^+(v - u)\right]$. Let $Q$ be the event $\sigma > m - K$.
+Let $T = f$ if $f \le K$, and $T = m$ on $W$. This is a stopping time of $`U`$'s results with $T \ge 1$. Let $D$ be the advantage of pulling $U$ first. By (E1) of Step 11, $0 \ge D \ge \mathrm{E}\left[(T - N)^+(v - u)\right]$. Let $Q$ be the event $\sigma > m - K$.
 
-- *Where $f \le K$*, $(T - N)^+ = (f - N)^+$ is 0 unless $m - \sigma < f$, which implies $Q$, and it is at most $f$. Given $u$, $`\mathrm{E}[f\,1\{f \le K\}] \le 1/u`$. So this part is at least $`-\mathrm{E}[f u\,1\{f \le K\}\,1_Q] \ge -\mathrm{P}(Q)`$.
-- *On $W$*, $(T - N)^+ = m - N$ is the number of $V$ pulls, which lies between $\sigma$ and $m$. So this part is at least $`\mathrm{E}\left[1_W\,\sigma\,(v - u)^+\right] - m\,\mathrm{E}\left[1_W(u - v)^+\right]`$, and the first term is at least $`P\,\mathrm{E}\left[\sigma(v - 1/K)^+\right]`$ by independence.
+- *Where $``f \le K``$*, $(T - N)^+ = (f - N)^+$ is 0 unless $m - \sigma < f$, which implies $Q$, and it is at most $f$. Given $u$, $`\mathrm{E}[f\,1\{f \le K\}] \le 1/u`$. So this part is at least $`-\mathrm{E}[f u\,1\{f \le K\}\,1_Q] \ge -\mathrm{P}(Q)`$.
+- *On $``W``$*, $(T - N)^+ = m - N$ is the number of $V$ pulls, which lies between $\sigma$ and $m$. So this part is at least $`\mathrm{E}\left[1_W\,\sigma\,(v - u)^+\right] - m\,\mathrm{E}\left[1_W(u - v)^+\right]`$, and the first term is at least $`P\,\mathrm{E}\left[\sigma(v - 1/K)^+\right]`$ by independence.
 
 Use half of $`P\,\mathrm{E}[\sigma(v - 1/K)^+]`$ with $\sigma \ge \min(f_V, m)$, and the other half on $Q$, where $\sigma \ge m/2$:
 
@@ -922,11 +922,11 @@ In words: if machine 2 with the results $y$ is good enough to be kept against a 
 m'\,\mathrm{E}(u - v)^+ \le m'\,\mathrm{E}\left[u\,(Cu\log n)^{b'}\right] \le (C\log n)^{C}\,m'\,z'^{\,1 + b'}. \tag{R}
 ```
 
-*Case 1: $m < n^{c_3}$, so $z \le n^{-c_5/2}$.* The right side of (R) is at most $(C\log n)^C n^{c_3 - (c_5/2)(1 + b')} \le (C\log n)^C n^{-(c_5/2)b'}$, since $c_3 = c_5/2$. Lemma X, with $B + x$ as $U$ and $A + y$ as $V$, gives the claim.
+*Case 1: $`m < n^{c_3}`$, so $`z \le n^{-c_5/2}`$.* The right side of (R) is at most $(C\log n)^C n^{c_3 - (c_5/2)(1 + b')} \le (C\log n)^C n^{-(c_5/2)b'}$, since $c_3 = c_5/2$. Lemma X, with $B + x$ as $U$ and $A + y$ as $V$, gives the claim.
 
-*Case 2: $m \ge n^{c_3}$ and $l > L$*, with a constant $L$ chosen now. By Lemma L, $`z' \le (C\log n)^2\,n^{b/(b + L)}K^{-1}`$ with $K \ge m^{1/(1 + b)}$. Since $1 + b' \ge 2 + b$, the right side of (R) is at most $`(C\log n)^C\,n^{(1 + b')b/(b + L)}\,m^{-1/(1 + b)}`$. Here $m^{-1/(1+b)} \le n^{-c_3/(1 + \bar b)}$, so a large $L$, depending only on $\mathcal{K}$, makes this a negative power of $n$. Lemma X gives the claim again.
+*Case 2: $`m \ge n^{c_3}`$ and $``l > L``$*, with a constant $L$ chosen now. By Lemma L, $`z' \le (C\log n)^2\,n^{b/(b + L)}K^{-1}`$ with $K \ge m^{1/(1 + b)}$. Since $1 + b' \ge 2 + b$, the right side of (R) is at most $`(C\log n)^C\,n^{(1 + b')b/(b + L)}\,m^{-1/(1 + b)}`$. Here $m^{-1/(1+b)} \le n^{-c_3/(1 + \bar b)}$, so a large $L$, depending only on $\mathcal{K}$, makes this a negative power of $n$. Lemma X gives the claim again.
 
-*Case 3: $m \ge n^{c_3}$ and $1 \le l \le L$.* Now $m' \ge m/2$. Suppose $D_{m'}(A + y, B + x) \le 0$, and apply Lemma C with $m'$ pulls left, $U$ with belief $A + y$ and $V$ with belief $B + x$. Let
+*Case 3: $`m \ge n^{c_3}`$ and $`1 \le l \le L`$.* Now $m' \ge m/2$. Suppose $D_{m'}(A + y, B + x) \le 0$, and apply Lemma C with $m'$ pulls left, $U$ with belief $A + y$ and $V$ with belief $B + x$. Let
 
 ```math
 c_4 = \frac{c_3}{2(1 + \bar b)(\bar b + L)}, \qquad K' = \lceil n^{c_4}\,m'^{1/(1 + b')}\rceil, \qquad \varepsilon = \frac{C_1\log n}{K'}.
@@ -934,7 +934,7 @@ c_4 = \frac{c_3}{2(1 + \bar b)(\bar b + L)}, \qquad K' = \lceil n^{c_4}\,m'^{1/(
 
 $K' \le m'/2$ for $n$ large, since $b'/(1 + b') \ge 1/2$ and $c_4 \le c_3/4$ if $L \ge 2$. The first parameter $b + l$ of $u$ lies in a compact set and the second is at least $a_1$, so (B2) gives $P \ge \frac{1}{4}\mathrm{P}(u \le 1/K') \ge c\min\left(1, \frac{1}{K'z'}\right)^{b + l}$.
 
-*$P$ is large enough.* By Lemma L, $`z' \le (C\log n)^2\,m^{-\frac{l}{(1 + b)(b + l)}}`$, so
+*$``P``$ is large enough.* By Lemma L, $`z' \le (C\log n)^2\,m^{-\frac{l}{(1 + b)(b + l)}}`$, so
 
 ```math
 (K'z')^{b + l}\,m'^{-\frac{b'}{1 + b'}} \le (C\log n)^C\,n^{c_4(b + L)}\,m^{e}, \qquad e = \frac{b + l - b'}{1 + b'} - \frac{l}{1 + b} \le \frac{l - 1}{2 + b} - \frac{l}{1 + b} = -\frac{l + 1 + b}{(1 + b)(2 + b)} \le -\frac{1}{1 + b},
@@ -942,7 +942,7 @@ $K' \le m'/2$ for $n$ large, since $b'/(1 + b') \ge 1/2$ and $c_4 \le c_3/4$ if 
 
 where the first inequality uses $b' \ge b + 1$ and the last one $l \ge 1$. By the choice of $c_4$, the product is at most $(C\log n)^C n^{-c_3/(2(1 + \bar b))}$. Hence, with $c_6 = c_3/(4(1 + \bar b))$ and $n$ large, $`P\,m'^{b'/(1 + b')} \ge n^{c_6}`$. The case $K'z' < 1$ gives the same, since then $P \ge c$ and $m'^{1/2} \ge n^{c_3/3}$.
 
-*Each term of Lemma C is small against $P$.* $\mathrm{P}(v \ge 2/K') \ge 1/2$ for $n$ large, so the left side is at least $0.07P$. On the right:
+*Each term of Lemma C is small against $`P`$.* $\mathrm{P}(v \ge 2/K') \ge 1/2$ for $n$ large, so the left side is at least $0.07P$. On the right:
 
 - $m'e^{-\varepsilon K'} = m'n^{-C_1}$ is small against $P \ge n^{-1}$ for $C_1 = 3$ and $n$ large.
 - $\mathrm{P}(W) \le \mathrm{P}(u \le \varepsilon) + n^{-C_1}$, and $`\mathrm{P}(u \le \varepsilon) \le (\varepsilon K')^{b + l}\,\mathrm{P}(u \le 1/K') \le (C\log n)^C P`$, because $y$ contains a win, so the second parameter of $u$ exceeds 1 and the density of $u$ divided by $u^{b + l - 1}$ does not increase. So $`m'\varepsilon\,\mathrm{P}(W)\,\mathrm{P}(v < \varepsilon) \le (C\log n)^C\left[m'K'^{-1-b'}P + n^{1 - C_1}\right] \le (C\log n)^C\left[n^{-c_4(1 + b')}P + n^{1 - C_1}\right]`$.
@@ -962,11 +962,11 @@ So for $n$ large the right side is below $0.07P$, a contradiction. $\square$
 
 Let $f$ be the index of the first loss in machine 1's stack $x$, and $\sigma = \sigma(y)$. Call the stacks *typical* if $f \le C_2\log n$ and, for each $j$ with $n/2 \le j < \sigma$, the mean loss rate $z_j$ of $B + y_{1..j}$ is at most $n^{-c_5/2}$.
 
-**On typical stacks, $G = 0$ if $\sigma \le n - f$, and $G \le f$ otherwise.**
+**On typical stacks, $`G = 0`$ if $`\sigma \le n - f`$, and $`G \le f`$ otherwise.**
 
-- *Path of $\bar\pi$, machine 1.* $\bar\pi$ starts on machine 1, which it treats as a machine with belief $B$ against $A$. Since $D_n(A, B) \le 0$, it stays through the first loss, by Lemma W. At that point the record $x_{1..f}$ has one loss and mean loss rate at least $c/\log n$. By Lemma L with $m = n - f$, $D_{n-f}(A, B + x_{1..f}) > 0$. So $\bar\pi$ leaves machine 1 after exactly $f$ pulls.
-- *Path of $\bar\pi$, machine 2.* It then stays on machine 2 through machine 2's first loss, by Lemma W. Take $j < \min(\sigma, n - f)$ at or after that loss. Then $j < \sigma$ gives $D_{n-j}(A, B + y_{1..j}) \le 0$. Lemma R applies to $x_{1..f}$ and $y_{1..j}$, because either $n - j \ge n^{c_3}$ or $j \ge n/2$ and the stacks are typical. It gives $D_{n-j-f}(A + y_{1..j}, B + x_{1..f}) > 0$, so $\bar\pi$ pulls machine 2 again. Hence the path of $\bar\pi$ runs from $(f, 0)$ straight to $(f, \min(\sigma, n - f))$.
-- *Path of $\pi$.* $\pi$ pulls machine 2 $\sigma$ times. If $\sigma < n$, it switches to machine 1 and stays through the loss at $f$, or to the end.
+- *Path of $`\bar\pi`$, machine 1.* $\bar\pi$ starts on machine 1, which it treats as a machine with belief $B$ against $A$. Since $D_n(A, B) \le 0$, it stays through the first loss, by Lemma W. At that point the record $x_{1..f}$ has one loss and mean loss rate at least $c/\log n$. By Lemma L with $m = n - f$, $D_{n-f}(A, B + x_{1..f}) > 0$. So $\bar\pi$ leaves machine 1 after exactly $f$ pulls.
+- *Path of $`\bar\pi`$, machine 2.* It then stays on machine 2 through machine 2's first loss, by Lemma W. Take $j < \min(\sigma, n - f)$ at or after that loss. Then $j < \sigma$ gives $D_{n-j}(A, B + y_{1..j}) \le 0$. Lemma R applies to $x_{1..f}$ and $y_{1..j}$, because either $n - j \ge n^{c_3}$ or $j \ge n/2$ and the stacks are typical. It gives $D_{n-j-f}(A + y_{1..j}, B + x_{1..f}) > 0$, so $\bar\pi$ pulls machine 2 again. Hence the path of $\bar\pi$ runs from $(f, 0)$ straight to $(f, \min(\sigma, n - f))$.
+- *Path of $`\pi`$.* $\pi$ pulls machine 2 $\sigma$ times. If $\sigma < n$, it switches to machine 1 and stays through the loss at $f$, or to the end.
 
 If $\sigma \le n - f$, both paths pass through $(f, \sigma)$, so they meet and $G = 0$. If $\sigma > n - f$, $\bar\pi$ ends with $f$ pulls of machine 1, so $G \le f$.
 
@@ -1002,7 +1002,7 @@ $$D_n(A, B) \ge \left[c\min(1, \tau\log n) - C\tau\right]n^{-r}.$$
 
 If $\tau\log n \le 1$, the bracket is $\tau(c\log n - C) > 0$ for $n$ large. If $\tau\log n > 1$, it is at least $c - C\gamma$, which is positive for $\gamma = \min(\frac{1}{2}, \frac{c}{2C})$. Either way $D_n(A, B) > 0$, which contradicts the assumption $D_n(A, B) \le 0$. $\square$
 
-**Why the factor $\log n$ appears.** Near $B = A$ the gain and the loss both have order $n^{-r}$, and at $B = A$ they cancel. Extra data on machine 2 makes a near-perfect machine 2 less likely by a factor $1 - c\tau\log n$, because its loss rate would have to be as small as a power of $1/n$. Ordinary win rates change by a factor $1 \pm C\tau$ only. So the case that decides the sign is machine 2 being near-perfect, and that case is what more data makes rarer.
+**Why the factor $`\log n`$ appears.** Near $B = A$ the gain and the loss both have order $n^{-r}$, and at $B = A$ they cancel. Extra data on machine 2 makes a near-perfect machine 2 less likely by a factor $1 - c\tau\log n$, because its loss rate would have to be as small as a power of $1/n$. Ordinary win rates change by a factor $1 \pm C\tau$ only. So the case that decides the sign is machine 2 being near-perfect, and that case is what more data makes rarer.
 
 **Checks.** `mirror_check` in [`invariants.py`](invariants.py) confirms Lemma W, $G \ge 0$, the symmetry of $G$, that $\pi$ earns the optimal value of pulling machine 2 first, and that $\rho$ earns no more than that of machine 1. It works in exact rational arithmetic at 60 random equal-mean priors with $n \le 4$, over all results. It caught 9 of 10 planted errors. The tenth lowers the reward of $\rho$, which an upper bound cannot reveal. In a one-off float run, Lemma C held at each of 4,429 random pairs of machines with 3 to 18 pulls left, for each whole $K \le m/2$, and Lemma W at every state below them. The right side of Lemma C exceeded the left by a factor of 21 or more in a search for the tightest pair with up to 60 pulls left, so this run could only have caught a large error in the lemma. [`long_horizons/near_diagonal.py`](long_horizons/near_diagonal.py) estimates the gain and the loss per unit of $\tau$ as $\tau \to 0$, by Monte Carlo ([`results/near-diagonal.txt`](results/near-diagonal.txt)). For five priors $A$ the loss is 0.14 to 0.19 of the gain at $n = 10$ and 0.04 to 0.07 at $n = 60$. Paths that Lemmas L and R rule out for large $n$ occur in 0.8 to 7.4 percent of the runs at $n = 10$ and in 0.01 to 0.41 percent at $n = 60$. These runs agree with the proof and are not part of it.
 
@@ -1030,7 +1030,7 @@ The first row gives $n \le 5$ for all priors without the calculations of Steps 5
 
 > (\*) If $m < n$, the mean of $X$ is at least $p$ and at least the mean of $Y$, and $Y$ has at least as much data as $X$, then $D_m(X, Y) \ge 0$. If also $m \ge 2$ and $X \ne Y$, then $D_m(X, Y) > 0$.
 
-**Reduction.** If $s_2 = s_1$, then $p > q$ and strict dominance (Step 4) applies. If $s_2 > s_1$ and $q < p$, the reduction of Step 5 moves machine 2 to mean $p$ without raising $D_n$ or changing $s_2$. So let $p = q$ and $s_2 = \lambda s_1$ with $\lambda > 1$, which makes $b_2 = \lambda b_1$. **Suppose $D_n(A, B) \le 0$.**
+**Reduction.** If $s_2 = s_1$, then $p > q$ and strict dominance (Step 4) applies. If $s_2 > s_1$ and $q < p$, the reduction of Step 5 moves machine 2 to mean $p$ without raising $D_n$ or changing $s_2$. So let $p = q$ and $s_2 = \lambda s_1$ with $\lambda > 1$, which makes $b_2 = \lambda b_1$. **Suppose $`D_n(A, B) \le 0`$.**
 
 **The formula with ties.** Let the stopping rule of Step 13 leave a machine only when the other one is strictly better: with results $\eta$ of length $v$, it stops at the first $v \ge 1$ with $D_{n-v}(A, B + \eta) > 0$, or at $v = n$. The proof of the formula goes through, because $D(0, j) \le 0$ for $1 \le j < \sigma_2$ and $D(0, \sigma_2) > 0$ when $\sigma_2 < n$. So does the proof of $L_0 \ge 0$. By Lemma W (Step 14) and $D_n(A, B) \le 0$, every string of fewer than $n$ wins is live.
 
@@ -1042,17 +1042,17 @@ The first row gives $n \le 5$ for all priors without the calculations of Steps 5
 
 with $h = a - b$ from part (i) of the proof of Lemma T. There $h(p) > 0$, because the integrand $(1 - \rho)(\phi - \ell)$ is positive outside $[u_1, u_2]$, and the signs of $h'$ then give $h > 0$ on $(0, 1)$. The polynomial $f_n$ does not decrease and is not constant: $f_n(1) = 1$ because strings of wins are live, and $f_n(0) = 0$ because after $n - 1$ losses $D_1 > 0$. So $L_0 > 0$.
 
-**It remains to show $v(\xi, \eta) = 0$ for each pair**, since then $D_n(A, B) \ge L_0 > 0$, a contradiction. Let $\xi$ be live with $i$ results and $l$ losses, let $\eta$ be stopped with $j$ results and $l'$ losses, and let $m = n - i - j \ge 1$. We show $D_m(A + \xi, B + \eta) \ge 0$. The belief $A + \xi$, or $B + \xi$, has a mean above $p$ exactly when the share of losses in $\xi$ is below $1/e$, that is when $i > le$.
+**It remains to show $`v(\xi, \eta) = 0`$ for each pair**, since then $D_n(A, B) \ge L_0 > 0$, a contradiction. Let $\xi$ be live with $i$ results and $l$ losses, let $\eta$ be stopped with $j$ results and $l'$ losses, and let $m = n - i - j \ge 1$. We show $D_m(A + \xi, B + \eta) \ge 0$. The belief $A + \xi$, or $B + \xi$, has a mean above $p$ exactly when the share of losses in $\xi$ is below $1/e$, that is when $i > le$.
 
-- **$i > le$.** Since $\xi$ is live, $D_{n-i}(A, B + \xi) \le 0$, and $n - i \ge 2$. If $i \le le$, the mean of $B + \xi$ is at most $p$, and (\*) gives $D_{n-i}(A, B + \xi) > 0$.
-- **$l = 0$.** Since $\eta$ is stopped, $D_{n-j}(A, B + \eta) > 0$. Lemma W, applied to $i$ wins of machine 1, gives $D_m(A + \xi, B + \eta) \ge 0$.
-- **$l' = 0$** does not occur, because strings of wins are live.
-- **$1 \le l \le l'$.** Suppose $D_m(A + \xi, B + \eta) < 0$. The second parameters satisfy $b_1 + l \le b_2 + l'$. If the first parameter of $B + \eta$ is at most that of $A + \xi$, Lemma D (Step 4) gives a contradiction. Otherwise $B + \eta$ has more data, so by (\*) its mean exceeds that of $A + \xi$, which exceeds $p$. Hence $j > l'e$.
-  - *If $l' = l$*, comparing the two loss rates, $\frac{\lambda b_1 + l}{\lambda s_1 + j} < \frac{b_1 + l}{s_1 + i}$, which rearranges to
+- **$``i > le``$.** Since $\xi$ is live, $D_{n-i}(A, B + \xi) \le 0$, and $n - i \ge 2$. If $i \le le$, the mean of $B + \xi$ is at most $p$, and (\*) gives $D_{n-i}(A, B + \xi) > 0$.
+- **$``l = 0``$.** Since $\eta$ is stopped, $D_{n-j}(A, B + \eta) > 0$. Lemma W, applied to $i$ wins of machine 1, gives $D_m(A + \xi, B + \eta) \ge 0$.
+- **$``l' = 0``$** does not occur, because strings of wins are live.
+- **$``1 \le l \le l'``$.** Suppose $D_m(A + \xi, B + \eta) < 0$. The second parameters satisfy $b_1 + l \le b_2 + l'$. If the first parameter of $B + \eta$ is at most that of $A + \xi$, Lemma D (Step 4) gives a contradiction. Otherwise $B + \eta$ has more data, so by (\*) its mean exceeds that of $A + \xi$, which exceeds $p$. Hence $j > l'e$.
+  - *If $``l' = l``$*, comparing the two loss rates, $\frac{\lambda b_1 + l}{\lambda s_1 + j} < \frac{b_1 + l}{s_1 + i}$, which rearranges to
     $$(\lambda - 1)(b_1 i - l s_1) + (b_1 + l)(i - j) < 0.$$
     Here $b_1 i > l s_1$ because $i > le$, so $j > i$. Then $B + \eta$ is $B + \xi$ after $j - i$ further wins, and Lemma W turns $D_{n-i}(A, B + \xi) \le 0$ into $D_{n-j}(A, B + \eta) \le 0$. But $\eta$ is stopped.
-  - *If $l' > l$*, then $i \ge \lfloor le \rfloor + 1$ and $j \ge \lfloor l'e \rfloor + 1$, so $n \ge i + j + 1 \ge \lfloor e \rfloor + \lfloor 2e \rfloor + 3$, which is too large.
-- **$l > l' \ge 1$.** Here $l \ge 2$, so $i \ge \lfloor 2e \rfloor + 1$ and $j + m = n - i \le \lfloor e \rfloor + 1$. We show by induction on $h$ that $D_h(A + \xi, B + \eta') \ge 0$ for every record $\eta'$ with at least one loss and $k$ results, whenever $h \ge 1$ and $k + h \le \lfloor e \rfloor + 1$. Since $k \le \lfloor e \rfloor$, the mean of $B + \eta'$ is at most $p$, which settles $h = 1$. For $h \ge 2$, both beliefs that can follow $B + \eta'$ satisfy the claim at horizon $h - 1$, so $T_2 = 0$ in the identity of Step 2 and $D_h = T_1 \ge 0$. Take $\eta' = \eta$ and $h = m$. $\square$
+  - *If $``l' > l``$*, then $i \ge \lfloor le \rfloor + 1$ and $j \ge \lfloor l'e \rfloor + 1$, so $n \ge i + j + 1 \ge \lfloor e \rfloor + \lfloor 2e \rfloor + 3$, which is too large.
+- **$``l > l' \ge 1``$.** Here $l \ge 2$, so $i \ge \lfloor 2e \rfloor + 1$ and $j + m = n - i \le \lfloor e \rfloor + 1$. We show by induction on $h$ that $D_h(A + \xi, B + \eta') \ge 0$ for every record $\eta'$ with at least one loss and $k$ results, whenever $h \ge 1$ and $k + h \le \lfloor e \rfloor + 1$. Since $k \le \lfloor e \rfloor$, the mean of $B + \eta'$ is at most $p$, which settles $h = 1$. For $h \ge 2$, both beliefs that can follow $B + \eta'$ satisfy the claim at horizon $h - 1$, so $T_2 = 0$ in the identity of Step 2 and $D_h = T_1 \ge 0$. Take $\eta' = \eta$ and $h = m$. $\square$
 
 **Where the argument stops.** The limit on $n$ enters only through (\*) and the loss counts. So if the conjecture holds at every horizon below $n$, with $D > 0$ for $B \ne A$ from horizon 2 on, the same steps give a rule for each pair with $v > 0$: $l$ and $l'$ are at least 1 and differ, $i > le$, and $n \ge \lfloor le \rfloor + \lfloor l'e \rfloor + 3$. This does not need $D_n(A, B) \le 0$. If $D_{n-1}(A, B^+) > 0$, the rule stops on every first result by Theorem 5.1, and there are no pairs. If not, Lemma W keeps strings of wins live. For $l > l'$ the induction runs over records with at least $l'$ losses and $k + h \le \lfloor l'e \rfloor + 1$. Pairs with $v > 0$ do appear past the limit, so $D_n \ge L_0$ is no longer guaranteed there, and claim P is what is left to prove.
 
@@ -1083,7 +1083,7 @@ Write $a, b, s$ for $a_1, b_1, s_1$. As in Step 15, it is enough to treat $p = q
 
 $$T = n/s > 3/b, \qquad \kappa = b\log T \ge b\log(3/b), \qquad r = \frac{b}{1 + b}, \qquad \delta = \frac{1}{s}T^{-1/(1 + b)}.$$
 
-Then $(s\delta)^b = T^{-r}$. Assume $`a_* \le 1`$ and $`b_* \le a_*`$, so $a \le s \le 2a$. Constants $c, C > 0$ depend only on $`a_*`$, and "for $b$ small" means $`b \le b_*`$ with $`b_*`$ depending only on $`a_*`$. The constants are chosen in this order: $\varepsilon_1$ and $\Lambda_0$ (Claim 1), $\Lambda_1$ (Claim 2), $\Lambda = \max(\Lambda_0, \Lambda_1)$, $\kappa_0$ (Claim 4), and $`b_*`$ last. In Claims 1 and 2, $c$ and $C$ do not depend on $\Lambda_0$ or $\Lambda_1$. After Claim 2 they may depend on $\Lambda$. Since $T > 3/b$, $T$ is as large as we need for $b$ small, and $T^{Cb}$ need not be close to 1. **We assume $D_n(A, B) \le 0$ and derive a contradiction.** $\eta$ and $\zeta$ are the loss rates of machines 1 and 2, $f$ and $f_2$ the indices of their first losses, and $P_A$, $P_B$ the probabilities when a machine has prior $A$ or $B$.
+Then $(s\delta)^b = T^{-r}$. Assume $`a_* \le 1`$ and $`b_* \le a_*`$, so $a \le s \le 2a$. Constants $c, C > 0$ depend only on $`a_*`$, and "for $b$ small" means $`b \le b_*`$ with $`b_*`$ depending only on $`a_*`$. The constants are chosen in this order: $\varepsilon_1$ and $\Lambda_0$ (Claim 1), $\Lambda_1$ (Claim 2), $\Lambda = \max(\Lambda_0, \Lambda_1)$, $\kappa_0$ (Claim 4), and $`b_*`$ last. In Claims 1 and 2, $c$ and $C$ do not depend on $\Lambda_0$ or $\Lambda_1$. After Claim 2 they may depend on $\Lambda$. Since $T > 3/b$, $T$ is as large as we need for $b$ small, and $T^{Cb}$ need not be close to 1. **We assume $`D_n(A, B) \le 0`$ and derive a contradiction.** $\eta$ and $\zeta$ are the loss rates of machines 1 and 2, $f$ and $f_2$ the indices of their first losses, and $P_A$, $P_B$ the probabilities when a machine has prior $A$ or $B$.
 
 - (S1) If $v$ has a Beta distribution with first parameter $\beta$ and mean $z$, and $0 < \beta' \le \beta$, then $\mathrm{P}(v < x) \le 2(ex/z)^{\beta'}$. For $ex \le z$ this follows from (B1) in Step 14, and for $ex > z$ the bound exceeds 1.
 - (S2) $P_A(\eta < x) \le C(sx)^b$, by (S1) with $z = b/s$, since $b^{-b} \le e$. $P_A(\eta \le x) \ge c\min(1, sx)^b$: for $x \le 1/s$ and $v \le x$, $(1 - v)^{a - 1} \ge e^{-1}$, and the constant of the density is $\frac{\Gamma(a + b)}{\Gamma(a)\Gamma(b)} \ge \frac{b}{2}s^b$, because $`\Gamma(a + b) \ge \frac{a}{s}s^b\,\Gamma(a)`$ and $\Gamma(1 + b) \le 1$. For $\lambda b \le 1$ and $\lambda \le \Lambda$, apply both bounds to $(\lambda a, \lambda b, \lambda s)$. Since $sx \le \lambda sx \le \Lambda sx$, they hold for $P_B(\zeta < x)$ with exponent $\lambda b$ and the same $sx$.
@@ -1096,7 +1096,7 @@ Two lemmas of Step 14 are needed in a sharper form.
 
 The first inequality is the proof of Lemma C without its last sentence. For the second, $\mathrm{P}(W \mid u) = (1 - u)^K$, $`(u - v)^+ \le u\,1\{v < u\}`$, and (S1) applies.
 
-> **Lemma X′.** With $m$ pulls left, let $U$ and $V$ have independent Beta loss rates $u$ and $v$, and let $f_U$ be the index of $U$'s first loss. If $`m\,\mathrm{E}(v - u)^+ < \mathrm{E}\left[\min(f_U, m)(u - v)^+\right]`$, then $V$ is strictly the better first pull.
+> **Lemma X′.** With $m$ pulls left, let $U$ and $V$ have independent Beta loss rates $u$ and $v$, and let $f_U$ be the index of $`U`$'s first loss. If $`m\,\mathrm{E}(v - u)^+ < \mathrm{E}\left[\min(f_U, m)(u - v)^+\right]`$, then $V$ is strictly the better first pull.
 
 *Proof.* If $U$ is at least as good, the best strategy that pulls $U$ first, with the tie rule, stays on it through its first loss (Lemma W). So it makes $M \ge \min(f_U, m)$ pulls of $U$, and it earns $`\mathrm{E}[M(v - u)] \le m\,\mathrm{E}(v - u)^+ - \mathrm{E}[\min(f_U, m)(u - v)^+] < 0`$ more than pulling $V$ throughout. Pulling $U$ first is then worse. $\square$
 
@@ -1106,8 +1106,8 @@ The first inequality is the proof of Lemma C without its last sentence. For the 
 
 *Proof.* Let $\pi$ be optimal among the strategies that pull machine 2 first, with the tie rule, and use (E1) with the stopping time $\min(f, n)$. $\pi$ makes at least $\min(f_2, n)$ pulls of machine 2.
 
-- *Where $f \le n$*, the term is at least $-\mathrm{E}[f\eta;\ f \le n] \ge -P_A(f \le n)$, because $\mathrm{E}[f \mid f \le n, \eta] \le 1/\eta$.
-- *Where $f > n$*, $n - N$ is the number of machine 2 pulls. The term is at least $`P_A(f > n)\,\mathrm{E}_B[\min(f_2, n)\,\zeta] - n\,\mathrm{E}_A[\eta(1 - \eta)^n]`$. The first expectation is $P_B(f_2 \le n)$, and $`n\,\mathrm{E}_A[\eta(1 - \eta)^n] = n\,P_A(f = n + 1) \le \frac{nb}{s + n} \le b`$.
+- *Where $``f \le n``$*, the term is at least $-\mathrm{E}[f\eta;\ f \le n] \ge -P_A(f \le n)$, because $\mathrm{E}[f \mid f \le n, \eta] \le 1/\eta$.
+- *Where $``f > n``$*, $n - N$ is the number of machine 2 pulls. The term is at least $`P_A(f > n)\,\mathrm{E}_B[\min(f_2, n)\,\zeta] - n\,\mathrm{E}_A[\eta(1 - \eta)^n]`$. The first expectation is $P_B(f_2 \le n)$, and $`n\,\mathrm{E}_A[\eta(1 - \eta)^n] = n\,P_A(f = n + 1) \le \frac{nb}{s + n} \le b`$.
 
 So $`0 \ge D_n \ge P_A(f > n)\,P_B(f_2 \le n) - P_A(f \le n) - b`$. Here $P_A(f \le n) \le \sum_{k < n}\frac{b}{s + k} \le \frac{b}{s} + b\log(1 + T)$, so $P_A(f \le n) + b \le C_3\kappa$. And
 
@@ -1119,14 +1119,14 @@ $\lambda\log(1 + T/\lambda)$ rises with $\lambda$, and at $\lambda = \Lambda_0$ 
 
 *Proof.* Apply Lemma C′ at the start, with $m = n$, $U$ machine 1 and $V$ machine 2, so $z = b/s$. Use $\beta' = \Lambda_1 b \le \lambda b$, $\gamma = \Lambda_1 b/4$ and $K = \lceil sT^{1 - \gamma}\rceil$. For $b$ small, $\beta' \le 1$, $\gamma \le 1/4$ and $K \ge 2$, and $T^{-\gamma} = e^{-\Lambda_1\kappa/4} \le e^{-1}$ gives $K \le n/2$. Note $T^\gamma = e^{\Lambda_1\kappa/4}$, and $(C/b)^{\beta'} \le 2$ for $b$ small.
 
-- *$P$.* By (S2), $`P \ge \frac{1}{4}P_A(\eta \le 1/K) \ge c\,T^{-b(1 - \gamma)} \ge c\,e^{-\kappa}`$.
+- *$``P``$.* By (S2), $`P \ge \frac{1}{4}P_A(\eta \le 1/K) \ge c\,T^{-b(1 - \gamma)} \ge c\,e^{-\kappa}`$.
 - *Left side.* By (S1), $\mathrm{P}(v < 2/K) \le 2\left(\frac{2e}{bT^{1 - \gamma}}\right)^{\beta'} \le 4e^{-\frac{3}{4}\Lambda_1\kappa} \le \frac{1}{2}$, so the left side is at least $0.07P$.
 - *First term on the right.* By (S3) with $k = 1 + \beta'$, it is at most $`C\,b\,\frac{n}{K}\left(\frac{s}{K}\right)^b\left(\frac{es}{bK}\right)^{\beta'} \le C\,b\,T^{\gamma}\,T^{-b(1 - \gamma)}\,e^{-\frac{3}{4}\Lambda_1\kappa} \le C\,b\,P`$.
 - *Second term.* $\frac{1}{K} + \frac{4}{nP} \le \frac{C}{sT}\left(e^{\Lambda_1\kappa/4} + e^{\kappa}\right) \le \frac{C}{sT}e^{\Lambda_1\kappa/4}$, so by (S1) the term is at most $2\left(\frac{C}{bT}\right)^{\beta'}e^{\beta'\Lambda_1\kappa/4} \le 4e^{-\frac{3}{4}\Lambda_1\kappa}$. Since $P \ge ce^{-\kappa}$, this is at most $`C\,e^{-(\frac{3}{4}\Lambda_1 - 1)\kappa}P \le C\,e^{-\Lambda_1\varepsilon_1/2}P`$.
 
 For $\Lambda_1$ large and then $b$ small, the right side is below $0.07P$, a contradiction. $\square$
 
-Let $\Lambda = \max(\Lambda_0, \Lambda_1)$. **From here on $1 < \lambda \le \Lambda$**, and $b$ is small enough that $\Lambda b \le 1/8$ and $b \le 1/200$. We use the bound (M) of Step 14, with its strategies $\pi$ and $\bar\pi$, the stopping rule $\sigma$ and the gap $G$.
+Let $\Lambda = \max(\Lambda_0, \Lambda_1)$. **From here on $``1 < \lambda \le \Lambda``$**, and $b$ is small enough that $\Lambda b \le 1/8$ and $b \le 1/200$. We use the bound (M) of Step 14, with its strategies $\pi$ and $\bar\pi$, the stopping rule $\sigma$ and the gap $G$.
 
 ### The loss
 
@@ -1149,9 +1149,9 @@ Since $T^{2b} \le T^{0.01}$ and $m \ge sT/3$, such a record has $z \le T^{-0.95}
 
 If $m'z_x \le 1$, the first is smaller because $(z'/z_x)^2 \le CT^{-0.8}$. If $m'z_x > 1$, it is smaller because $m' \le sT$ gives $`\frac{m'z'^2}{z_x} \le C\,T^{1 - 1.9 + 0.55} = C\,T^{-0.35}`$.
 
-**Typical records.** Call $y$ typical if, for each $j$ with $n/2 \le j < \sigma(y)$, the mean loss rate $z_j$ of $B + y_{1..j}$ is at most $x_1 = T^{-0.95}/s$. *A record from the prior $B$ fails this with probability at most $CT^{-3}$.* Let $h = \lceil n/2\rceil$ and $\sigma > h$. Then $z_h \le \frac{C}{n}T^{2b}$, by the bound for live records if there is a loss, and because $z_h \le 2\lambda b/n$ if there is none. For a fixed whole $k$, $\mathrm{E}[\zeta^k \mid y_{1..h}] \le \prod_{i < k}\left(z_h + \frac{2i}{n}\right) \le \left(\frac{C_kT^{0.01}}{n}\right)^k$, so by Markov's inequality with a large $k$, $\mathrm{P}(\zeta > x_1/8 \mid y_{1..h}) \le T^{-3}$. If $\zeta \le x_1/8$, the later results have at most $nx_1/16$ losses on average, and more than $nx_1/4$ with probability at most $e^{-cnx_1} = e^{-cT^{0.05}}$ (Chernoff). Otherwise $z_j \le z_h + \frac{nx_1/4}{n/2} \le x_1$ for each $j \ge h$.
+**Typical records.** Call $y$ typical if, for each $j$ with $n/2 \le j < \sigma(y)$, the mean loss rate $z_j$ of $B + y_{1..j}$ is at most $x_1 = T^{-0.95}/s$. *A record from the prior $`B`$ fails this with probability at most $`CT^{-3}`$.* Let $h = \lceil n/2\rceil$ and $\sigma > h$. Then $z_h \le \frac{C}{n}T^{2b}$, by the bound for live records if there is a loss, and because $z_h \le 2\lambda b/n$ if there is none. For a fixed whole $k$, $\mathrm{E}[\zeta^k \mid y_{1..h}] \le \prod_{i < k}\left(z_h + \frac{2i}{n}\right) \le \left(\frac{C_kT^{0.01}}{n}\right)^k$, so by Markov's inequality with a large $k$, $\mathrm{P}(\zeta > x_1/8 \mid y_{1..h}) \le T^{-3}$. If $\zeta \le x_1/8$, the later results have at most $nx_1/16$ losses on average, and more than $nx_1/4$ with probability at most $e^{-cnx_1} = e^{-cT^{0.05}}$ (Chernoff). Otherwise $z_j \le z_h + \frac{nx_1/4}{n/2} \le x_1$ for each $j \ge h$.
 
-**The paths.** Let $f \le F$ and let $y$ be typical. *Then $G = 0$ if $\sigma \le n - f$, and $G \le f$ otherwise.*
+**The paths.** Let $f \le F$ and let $y$ be typical. *Then $`G = 0`$ if $`\sigma \le n - f`$, and $`G \le f`$ otherwise.*
 
 - $\bar\pi$ starts on machine 1, which it treats as belief $B$ against $A$, and stays through the first loss (Lemma W, since $D_n(A, B) \le 0$). Then the mean loss rate of $B + x_{1..f}$ is $z_x > T^{-0.95}/s$, so by the bound for live records $D_{n - f}(A, B + x_{1..f}) > 0$ and $\bar\pi$ leaves after exactly $f$ pulls.
 - It stays on machine 2 through that machine's first loss (Lemma W). At each later $j < \min(\sigma, n - f)$, $D_{n - j}(A, B + y_{1..j}) \le 0$, so $z_j \le T^{-0.95}/s$, by the bound for live records if $j \le n/2$ and because $y$ is typical if not. As there is no return, $\bar\pi$ pulls machine 2 again. So its path runs from $(f, 0)$ straight to $(f, \min(\sigma, n - f))$.
@@ -1173,9 +1173,9 @@ because $\lambda b \le 1/8$.
 
 *Proof of Claim 3.* As in Step 14, the loss is at most $`\tau\,\mathrm{E}_{AB}\left[-\log\theta_1\,(\theta_2 - \theta_1)^+\,G\right]`$, and $(\theta_2 - \theta_1)^+ \le \eta$. Recall $\tau = \mu s$, $n = sT$, and that $(x, \theta_1)$ and $(y, \theta_2)$ are independent.
 
-- *$f \le F$ and $y$ typical.* $`G \le f\,1\{\sigma > n - F\}`$ and $\mathrm{E}[f\eta \mid \eta] = 1$, so by (S4) this part is at most $`\mu s \cdot \frac{Cb}{s} \cdot C\,T^{-r}`$.
-- *$f > F$.* $G \le n$, so by (S4) this part is at most $`\mu s \cdot sT \cdot \frac{Cb}{(s + F - 1)^2} \le C\,\mu\,b\,T^{-0.1}`$.
-- *$y$ not typical.* $G \le n$, so this part is at most $`\mu s \cdot sT \cdot CT^{-3}\,\mathrm{E}_A[-\log\theta_1\,\eta] \le C\,\mu\,b\,T^{-2}`$, using $`\mathrm{E}_A[-\log\theta_1\,\eta] \le Cb/s^2`$.
+- *$``f \le F``$ and $`y`$ typical.* $`G \le f\,1\{\sigma > n - F\}`$ and $\mathrm{E}[f\eta \mid \eta] = 1$, so by (S4) this part is at most $`\mu s \cdot \frac{Cb}{s} \cdot C\,T^{-r}`$.
+- *$``f > F``$.* $G \le n$, so by (S4) this part is at most $`\mu s \cdot sT \cdot \frac{Cb}{(s + F - 1)^2} \le C\,\mu\,b\,T^{-0.1}`$.
+- *$``y``$ not typical.* $G \le n$, so this part is at most $`\mu s \cdot sT \cdot CT^{-3}\,\mathrm{E}_A[-\log\theta_1\,\eta] \le C\,\mu\,b\,T^{-2}`$, using $`\mathrm{E}_A[-\log\theta_1\,\eta] \le Cb/s^2`$.
 
 Since $r \le b \le 0.1$, the sum is at most $`C\,\mu\,b\,T^{-r}`$. $\square$
 
@@ -1185,10 +1185,10 @@ Since $r \le b \le 0.1$, the sum is at most $`C\,\mu\,b\,T^{-r}`$. $\square$
 
 *Proof.* Let $\zeta_0 = 1/n$ if $b\kappa \le 1$ and $`\zeta_0 = \kappa_0 b\,\delta`$ if $b\kappa > 1$, with a small constant $\kappa_0 \le 1$. Either way $s\zeta_0 \le T^{-1/(1 + b)}$.
 
-*If $\zeta \le \zeta_0$, then $\mathrm{P}(\sigma = n \mid \zeta) \ge c$.*
+*If $`\zeta \le \zeta_0`$, then $`\mathrm{P}(\sigma = n \mid \zeta) \ge c`$.*
 
-- *$b\kappa \le 1$.* All $n$ results of machine 2 are wins with probability at least $(1 - 1/n)^n \ge 1/4$, and then $\pi$ never leaves (Lemma W).
-- *$b\kappa > 1$.* Let $K = \lceil 1/\zeta_0\rceil$, which is below $n$ for $b$ small because $T^{b/(1 + b)} \ge e^{1/(2b)}$. With probability at least $c$, the first $K$ results are wins and, for every $i$, the next $i$ results have at most $1 + 2\zeta_0 i$ losses (Lemma U's supermartingale). During the first $K$ wins $\pi$ stays by Lemma W. After $j \ge K$ pulls let $\zeta$ have mean $z_j$ and first parameter $\beta$, and let $m = n - j$. Then $\frac{\beta + 1}{\lambda s + j} \le C\zeta_0$, so $`\mathrm{E}\,\zeta^{1 + b} \le C\zeta_0^{1 + b}`$, by Hölder's inequality between the first two moments. Use Lemma X′ with $U$ machine 1 and $V$ machine 2. By (S2), $`m\,\mathrm{E}(\zeta - \eta)^+ \le m\,\mathrm{E}\left[\zeta P_A(\eta < \zeta)\right] \le C\,m\,s^b\zeta_0^{1 + b} = \frac{Cm}{sT}(\kappa_0b)^{1 + b} \le C\kappa_0b\,\frac{m}{sT}`$. With $m_1 = \min(m, \lceil s\rceil)$, $`\mathrm{E}\left[\min(f, m)(\eta - \zeta)^+\right] \ge \sum_{k < m_1}P_A(f > k)\left(\frac{b}{s + k} - z_j\right) \ge c\,b\min\left(\frac{m}{s}, 1\right)`$, since $\frac{b}{s + k} \ge \frac{b}{2s} \ge 2z_j$. For $\kappa_0$ small the first is smaller, and machine 2 is strictly better.
+- *$``b\kappa \le 1``$.* All $n$ results of machine 2 are wins with probability at least $(1 - 1/n)^n \ge 1/4$, and then $\pi$ never leaves (Lemma W).
+- *$``b\kappa > 1``$.* Let $K = \lceil 1/\zeta_0\rceil$, which is below $n$ for $b$ small because $T^{b/(1 + b)} \ge e^{1/(2b)}$. With probability at least $c$, the first $K$ results are wins and, for every $i$, the next $i$ results have at most $1 + 2\zeta_0 i$ losses (Lemma U's supermartingale). During the first $K$ wins $\pi$ stays by Lemma W. After $j \ge K$ pulls let $\zeta$ have mean $z_j$ and first parameter $\beta$, and let $m = n - j$. Then $\frac{\beta + 1}{\lambda s + j} \le C\zeta_0$, so $`\mathrm{E}\,\zeta^{1 + b} \le C\zeta_0^{1 + b}`$, by Hölder's inequality between the first two moments. Use Lemma X′ with $U$ machine 1 and $V$ machine 2. By (S2), $`m\,\mathrm{E}(\zeta - \eta)^+ \le m\,\mathrm{E}\left[\zeta P_A(\eta < \zeta)\right] \le C\,m\,s^b\zeta_0^{1 + b} = \frac{Cm}{sT}(\kappa_0b)^{1 + b} \le C\kappa_0b\,\frac{m}{sT}`$. With $m_1 = \min(m, \lceil s\rceil)$, $`\mathrm{E}\left[\min(f, m)(\eta - \zeta)^+\right] \ge \sum_{k < m_1}P_A(f > k)\left(\frac{b}{s + k} - z_j\right) \ge c\,b\min\left(\frac{m}{s}, 1\right)`$, since $\frac{b}{s + k} \ge \frac{b}{2s} \ge 2z_j$. For $\kappa_0$ small the first is smaller, and machine 2 is strictly better.
 
 *The region.* Let $`c_2 = \min(a_*, 1)/4`$, let $\theta_1$ be such that $\eta \in J = \left[\frac{T^{-1/2}}{s}, \frac{c_2}{s}\right]$, let $\zeta \le \zeta_0e^{-1/b}$, and let $\sigma(y) = n$. Then $\pi$ never pulls machine 1 and $\bar\pi$ stays on it through its first loss, so $G \ge \min(f, n)$. Also $\theta_2 - \theta_1 = \eta - \zeta \ge \eta/2$, and $`\mathrm{E}[\min(f, n)\,\eta \mid \eta] = 1 - (1 - \eta)^n \ge 1 - e^{-\sqrt T} \ge 1/2`$.
 
@@ -1220,7 +1220,7 @@ Since $\kappa \ge b\log(3/b)$, $\min(1, \kappa)/b \ge \min(1/b, \log(3/b))$ tend
 
 The last display is not a lower bound for $D_n$ in general, because Claims 3 and 4 use the assumption. `long_horizons/few_failures.py` shows how $D_n$ compares with it.
 
-**Why small $b_1$ helps.** With few pseudo-losses, machine 1's loss rate is spread over many orders of magnitude. The gain counts all the orders between $1/n$ and 1, about $\log T$ of them, and the loss only those near machine 1's prior mean and above, where extra data on machine 2 favours it. By the time $n$ passes $3s_1/b_1$, where Step 15 stops, $\log T$ is already large.
+**Why small $`b_1`$ helps.** With few pseudo-losses, machine 1's loss rate is spread over many orders of magnitude. The gain counts all the orders between $1/n$ and 1, about $\log T$ of them, and the loss only those near machine 1's prior mean and above, where extra data on machine 2 favours it. By the time $n$ passes $3s_1/b_1$, where Step 15 stops, $\log T$ is already large.
 
 ## Step 17. Few pseudo-losses and any amount of data
 
@@ -1242,7 +1242,7 @@ By Step 15 we may assume $n > 3e$. Constants $c, C > 0$ depend only on $p_0$. Th
 
 ### Long horizons: facts
 
-Let $n \ge N_0$ and **suppose $D_n(A, B) \le 0$**. Assume $`s \le s_* \le 1`$, with $`s_*`$ small.
+Let $n \ge N_0$ and **suppose $``D_n(A, B) \le 0``$**. Assume $`s \le s_* \le 1`$, with $`s_*`$ small.
 
 - (V1) The density of $\eta$ under $A$ is $`pb\gamma\,\eta^{b - 1}(1 - \eta)^{a - 1}`$ with $\gamma = \frac{\Gamma(1 + s)}{\Gamma(1 + a)\Gamma(1 + b)} \in [\frac{1}{2}, 2]$. So for $x \le \frac{1}{2}$, $P_A(\eta \le x) \ge cx^b$, $P_A(\eta \le x) \le Cx^b$, and $P_A(x \le \eta \le 2x)$ lies between $cbx^b$ and $Cbx^b$ for $x \le \frac{1}{4}$. Once $\lambda \le \Lambda$ and $\Lambda s \le 1/8$, the same holds for $P_B$ with $\lambda b$ in place of $b$ in the exponent. Also $c(1 - p) \le P_A(\eta > \frac{1}{2}) \le C(1 - p)$.
 - (V2) $`\mathrm{E}_A\left[(1 - \eta)^K\eta^k\right] \le C\,b\,K^{-b - k}`$ for $k \in [1, 3]$ and $K \ge 1$.
@@ -1256,18 +1256,18 @@ Let $n \ge N_0$ and **suppose $D_n(A, B) \le 0$**. Assume $`s \le s_* \le 1`$, w
 
 *Proof.* Use (E1) with the stopping time $\min(f, n)$, as in Step 16. The best strategy $\pi$ that pulls machine 2 first pulls machine 1 at least $\min(f, n - \sigma)$ times.
 
-- *Where $f > n$*, the term is at least $`P_A(f > n)P_B(f_2 \le n) - n\,\mathrm{E}_A[\eta(1 - \eta)^n] \ge P_A(f > n)P_B(f_2 \le n) - Cb`$.
-- *Where $f \le n$*, the term is at least $-\mathrm{E}[f\eta;\ f \le n,\ \sigma > n - f]$. The part with $f > F$ is at least $`-\sum_{F < k \le n}k\,\mathrm{E}_A[\eta^2(1 - \eta)^{k - 1}] \ge -C\kappa`$ by (V2). The part with $f \le F$ is at least $-P_A(f \le n)P_B(\sigma > n - F)$, since $\mathrm{E}[f\eta;\ f \le F \mid \eta] \le \mathrm{P}(f \le F \mid \eta)$.
+- *Where $``f > n``$*, the term is at least $`P_A(f > n)P_B(f_2 \le n) - n\,\mathrm{E}_A[\eta(1 - \eta)^n] \ge P_A(f > n)P_B(f_2 \le n) - Cb`$.
+- *Where $``f \le n``$*, the term is at least $-\mathrm{E}[f\eta;\ f \le n,\ \sigma > n - f]$. The part with $f > F$ is at least $`-\sum_{F < k \le n}k\,\mathrm{E}_A[\eta^2(1 - \eta)^{k - 1}] \ge -C\kappa`$ by (V2). The part with $f \le F$ is at least $-P_A(f \le n)P_B(\sigma > n - F)$, since $\mathrm{E}[f\eta;\ f \le F \mid \eta] \le \mathrm{P}(f \le F \mid \eta)$.
 
 $P_A(f > n) = p\prod_{1 \le k < n}\left(1 - \frac{b}{s + k}\right) \ge p(1 - C\kappa)$. Write $x' = P_B(\sigma > n - F)$. Since $\sigma \ge \min(f_2, n)$, $P_B(f_2 > n) \le x'$, and
 
 $$0 \ge D_n \ge p(1 - x') - (1 - p)x' - C\kappa = p - x' - C_3\kappa.$$
 
-If machine 2's first result is a loss, then $\sigma = 1$: $B^-$ has a lower mean and more data than $A$, so $D_{n - 1}(A, B^-) > 0$ by induction. A first win has probability $p$, so $p - x'$ is the probability of a first win and $\sigma \le n - F$. *It is at least $c_4\min(1, \Lambda_0\kappa)$.* For this, look at a first loss at $f_2 = k \ge 2$. $\sigma \le k$ if the record $y_{1..k}$ is not live. Live records have a mean loss rate of at most $Cn^{-1 + 2b} \le n^{-0.9}$, and that of $B + y_{1..k}$ is $\frac{\lambda b + 1}{\lambda s + k}$.
+If machine 2's first result is a loss, then $\sigma = 1$: $B^-$ has a lower mean and more data than $A$, so $D_{n - 1}(A, B^-) > 0$ by induction. A first win has probability $p$, so $p - x'$ is the probability of a first win and $\sigma \le n - F$. *It is at least $`c_4\min(1, \Lambda_0\kappa)`$.* For this, look at a first loss at $f_2 = k \ge 2$. $\sigma \le k$ if the record $y_{1..k}$ is not live. Live records have a mean loss rate of at most $Cn^{-1 + 2b} \le n^{-0.9}$, and that of $B + y_{1..k}$ is $\frac{\lambda b + 1}{\lambda s + k}$.
 
-- *$\lambda s \le n^{0.6}$.* For $k \le n^{0.55}$ the rate is at least $\frac{1}{2}n^{-0.6}$, so the record is not live. The probability of $2 \le f_2 \le n^{0.55}$ is $p\left[1 - \prod_k\left(1 - \frac{\lambda b}{\lambda s + k}\right)\right]$ over $1 \le k < \lfloor n^{0.55}\rfloor$. It rises with $\lambda$, and at $\lambda = \Lambda_0$, with $\Lambda_0s \le 1$, it is at least $p\left(1 - e^{-\Lambda_0\kappa/2}\right)$.
-- *$\lambda s > n^{0.6}$ and $e \le n^{0.5}$.* For $k \le n^{0.55}$ the rate is at least $\frac{b}{2s} = \frac{1}{2e} \ge \frac{1}{2}n^{-0.5}$, so the record is not live, and $2 \le f_2 \le n^{0.55}$ has probability at least $p\left[1 - \left(1 - \frac{1}{2e}\right)^{n^{0.55} - 2}\right] \ge c$.
-- *$\lambda s > n^{0.6}$ and $e > n^{0.5}$.* For $k \le \min(e, n^{0.55})$ the share of losses in $y_{1..k}$ is at least $1/e$, so $B + y_{1..k}$ has a mean of at most $p$ and more data than $A$, and by induction the record is not live. As before, the probability is at least $c\min(1, n^{0.5}/e)$. Since $\kappa = \frac{s}{e}\log n \le \frac{\log n}{e}$, this is at least $c\min\left(1, \frac{n^{0.5}}{\log n}\kappa\right)$.
+- *$``\lambda s \le n^{0.6}``$.* For $k \le n^{0.55}$ the rate is at least $\frac{1}{2}n^{-0.6}$, so the record is not live. The probability of $2 \le f_2 \le n^{0.55}$ is $p\left[1 - \prod_k\left(1 - \frac{\lambda b}{\lambda s + k}\right)\right]$ over $1 \le k < \lfloor n^{0.55}\rfloor$. It rises with $\lambda$, and at $\lambda = \Lambda_0$, with $\Lambda_0s \le 1$, it is at least $p\left(1 - e^{-\Lambda_0\kappa/2}\right)$.
+- *$``\lambda s > n^{0.6}``$ and $`e \le n^{0.5}`$.* For $k \le n^{0.55}$ the rate is at least $\frac{b}{2s} = \frac{1}{2e} \ge \frac{1}{2}n^{-0.5}$, so the record is not live, and $2 \le f_2 \le n^{0.55}$ has probability at least $p\left[1 - \left(1 - \frac{1}{2e}\right)^{n^{0.55} - 2}\right] \ge c$.
+- *$``\lambda s > n^{0.6}``$ and $`e > n^{0.5}`$.* For $k \le \min(e, n^{0.55})$ the share of losses in $y_{1..k}$ is at least $1/e$, so $B + y_{1..k}$ has a mean of at most $p$ and more data than $A$, and by induction the record is not live. As before, the probability is at least $c\min(1, n^{0.5}/e)$. Since $\kappa = \frac{s}{e}\log n \le \frac{\log n}{e}$, this is at least $c\min\left(1, \frac{n^{0.5}}{\log n}\kappa\right)$.
 
 Take $\Lambda_0 = 2C_3/c_4$ and $\varepsilon_1 = 1/\Lambda_0$. Then $p - x' - C_3\kappa \ge c_4\Lambda_0\kappa - C_3\kappa = C_3\kappa > 0$, a contradiction. $\square$
 
@@ -1275,7 +1275,7 @@ Take $\Lambda_0 = 2C_3/c_4$ and $\varepsilon_1 = 1/\Lambda_0$. Then $p - x' - C_
 
 *Proof.* This is the proof of Claim 2 in Step 16, with $n$ in place of $T$, $K = \lceil n^{1 - \gamma}\rceil$, and (V1), (V2) in place of (S2), (S3). It used the mean loss rate $z = b/s$ only through $(C/z)^{\Lambda_1b} \le (C/b)^{\Lambda_1b} \le 2$, which holds here because $s \le 1$. $\square$
 
-Let $\Lambda = \max(\Lambda_0, \Lambda_1)$. **From here on $\lambda \le \Lambda$**, constants may depend on $\Lambda$, and $`s_*`$ is small enough that $\Lambda s \le 1/8$. So also $b \le 1/200$ after making $`s_*`$ smaller. By (V3),
+Let $\Lambda = \max(\Lambda_0, \Lambda_1)$. **From here on $``\lambda \le \Lambda``$**, constants may depend on $\Lambda$, and $`s_*`$ is small enough that $\Lambda s \le 1/8$. So also $b \le 1/200$ after making $`s_*`$ smaller. By (V3),
 
 $$|g(\theta_1) - g(\theta_2)| \le C\min\big(1,\ \mu(1 + L(\theta_1))(1 + L(\theta_2))\big). \tag{G}$$
 
@@ -1283,7 +1283,7 @@ $$|g(\theta_1) - g(\theta_2)| \le C\min\big(1,\ \mu(1 + L(\theta_1))(1 + L(\thet
 
 Let $h_0 = \lceil n/2\rceil$, $x_2 = n^{-0.95}$, and write $\epsilon_n$ for terms of the form $e^{-cn^{0.05}}$, which are smaller than any fixed power of $n$. The live-record bound and $n^{2b} \le n^{0.01}$ give a mean loss rate below $\frac{1}{2}x_2$ for live records with a loss, at least $h_0$ results and at least $n/3$ pulls left. A record of $h_0$ wins has a mean loss rate of at most $2\lambda b/n$, which is below $\frac{1}{2}x_2$ too.
 
-**(H1) A machine with loss rate above $x_2$ is not held.** $\mathrm{P}(\sigma > h_0 \mid \zeta) \le \epsilon_n$ for $\zeta \ge cx_2$, and $\mathrm{P}(\sigma > h_0 \mid \zeta) \le \min(1 - \zeta, \epsilon_n)$ for $\zeta \ge \frac{1}{2}$. If $\sigma > h_0$, then $y_{1..h_0}$ is live, so it has at most $Cn^{0.02}$ losses, and its first result is a win, because one loss alone gives a mean loss rate of at least $\frac{1}{2}$. The number of losses is binomial, and $\mathrm{P}(\mathrm{Bin}(h_0, \zeta) \le Cn^{0.02}) \le n^{Cn^{0.02}}(1 - \zeta)^{h_0/2} \le \epsilon_n$.
+**(H1) A machine with loss rate above $`x_2`$ is not held.** $\mathrm{P}(\sigma > h_0 \mid \zeta) \le \epsilon_n$ for $\zeta \ge cx_2$, and $\mathrm{P}(\sigma > h_0 \mid \zeta) \le \min(1 - \zeta, \epsilon_n)$ for $\zeta \ge \frac{1}{2}$. If $\sigma > h_0$, then $y_{1..h_0}$ is live, so it has at most $Cn^{0.02}$ losses, and its first result is a win, because one loss alone gives a mean loss rate of at least $\frac{1}{2}$. The number of losses is binomial, and $\mathrm{P}(\mathrm{Bin}(h_0, \zeta) \le Cn^{0.02}) \le n^{Cn^{0.02}}(1 - \zeta)^{h_0/2} \le \epsilon_n$.
 
 **(H2) A near-perfect machine is held.** Let $\zeta_0 = \max(1/n,\ \kappa_0b\delta)$ with a small constant $\kappa_0$. For $\zeta \le \zeta_0$, $\mathrm{P}(\sigma = n \mid \zeta) \ge c$ and $\mathrm{P}(\sigma < n \mid \zeta) \le C\zeta/\zeta_0$. If $\zeta_0 = 1/n$, use the event that all results are wins and Lemma W. If not, let $K = \lceil 1/\zeta_0\rceil \le n$. Suppose the first $K$ results are wins and, for every $i$, the next $i$ have at most $1 + 2\zeta_0i$ losses. Then $\sigma = n$: after $j \ge K$ pulls, as in Step 16, $`m\,\mathrm{E}(\zeta - \eta)^+ \le Cm\zeta_0^{1 + b} \le C\kappa_0b`$, while $\mathrm{E}(\eta - \zeta)^+ \ge (1 - p) - z_j \ge \frac{b}{2s} \ge \frac{b}{2}$, and Lemma X applies. The first $K$ results contain a loss with probability at most $K\zeta \le 2\zeta/\zeta_0$. For $t = \zeta/\zeta_0 \le e^{-1}$ and $\vartheta = \log(1/t)$, the count $F_i$ of losses in the next $i$ results makes $e^{\vartheta(F_i - 2\zeta_0i)}$ a supermartingale, since $t(e^\vartheta - 1) \le 1 \le 2\vartheta$. So $F_i > 1 + 2\zeta_0i$ happens for some $i$ with probability at most $e^{-\vartheta} = t$. The lower bound $c$ is as in Step 16.
 
@@ -1295,19 +1295,19 @@ Note $cn^{-r} \le \zeta_0^b \le n^{-r}$ and $\log(\delta/\zeta_0) \le \ell$, whe
 P_A(Y_1) \le C\,b(1 + \ell)\,n^{-r}, \qquad \mathrm{E}_A\left[(1 + L(\theta_2))\,1_{Y_1}\right] \le C(1 + \kappa)\,b(1 + \ell)\,n^{-r}.
 ```
 
-- *$\zeta \le \zeta_0$.* By (H2) and (V1) the contribution to the second bound is at most $`C\int_0^{\zeta_0}bv^{b - 1}\left(1 + b\log\frac{1}{v}\right)\frac{v}{\zeta_0}dv \le C(1 + \kappa)\,b\,\zeta_0^b`$, and without the logarithm it is at most $Cb\zeta_0^b$.
-- *$\zeta_0 \le \zeta \le \delta$.* The mass is at most $`Cb\,\delta^b\log(\delta/\zeta_0) \le Cb\,\ell\,n^{-r}`$, and $L \le C(1 + \kappa)$ for $1/n \le \zeta \le \frac{1}{2}$.
-- *$\delta \le \zeta \le x_2$.* Below we show, for $x = 2^i\delta \le x_2$, that $`P_B(\sigma > n - F,\ x \le \zeta \le 2x) \le C\,b\,x^{\lambda b}2^{-i/2}`$. On $[x, 2x]$ the density of $A$ is at most $Cx^{-\mu b}$ times that of $B$, so the same event has $P_A$ at most $`C\,b\,x^b2^{-i/2}`$, and the sum over $i$ is at most $`C\,b\,\delta^b`$.
-- *$\zeta \ge x_2$.* By (H1), the contribution is at most $`C\epsilon_n\,b\int_{x_2}^{1/2}v^{b - 1}(1 + \kappa)\,dv + Cb\int_0^{1/2}\theta^{a - 1}\min(\theta, \epsilon_n)\left(1 + a\log\frac{1}{\theta}\right)d\theta \le C\,b\,n^{-1}`$.
+- *$``\zeta \le \zeta_0``$.* By (H2) and (V1) the contribution to the second bound is at most $`C\int_0^{\zeta_0}bv^{b - 1}\left(1 + b\log\frac{1}{v}\right)\frac{v}{\zeta_0}dv \le C(1 + \kappa)\,b\,\zeta_0^b`$, and without the logarithm it is at most $Cb\zeta_0^b$.
+- *$``\zeta_0 \le \zeta \le \delta``$.* The mass is at most $`Cb\,\delta^b\log(\delta/\zeta_0) \le Cb\,\ell\,n^{-r}`$, and $L \le C(1 + \kappa)$ for $1/n \le \zeta \le \frac{1}{2}$.
+- *$``\delta \le \zeta \le x_2``$.* Below we show, for $x = 2^i\delta \le x_2$, that $`P_B(\sigma > n - F,\ x \le \zeta \le 2x) \le C\,b\,x^{\lambda b}2^{-i/2}`$. On $[x, 2x]$ the density of $A$ is at most $Cx^{-\mu b}$ times that of $B$, so the same event has $P_A$ at most $`C\,b\,x^b2^{-i/2}`$, and the sum over $i$ is at most $`C\,b\,\delta^b`$.
+- *$``\zeta \ge x_2``$.* By (H1), the contribution is at most $`C\epsilon_n\,b\int_{x_2}^{1/2}v^{b - 1}(1 + \kappa)\,dv + Cb\int_0^{1/2}\theta^{a - 1}\min(\theta, \epsilon_n)\left(1 + a\log\frac{1}{\theta}\right)d\theta \le C\,b\,n^{-1}`$.
 
-*Proof of the bound for $[x, 2x]$.* Here $y$ comes from the prior $B$. Let $H = y_{1..h_0}$ with $\sigma > h_0$, let $l$ be its number of losses and $z$ the mean of $\zeta$ given $H$, and let $\omega = nx^{1 + b} \ge 2^i$. Use Lemma U's test $T_z$ of machine 1 from $H$. As in Step 16, (E2) bounds $\mathrm{E}[(T_z - N)^+(\zeta - \eta)^+ \mid H]$ by 38, $N < F \le n/8$ if $\sigma > n - F$, and $T_z$ runs to the end with probability at least $1 - 1/e$ if $\eta \le z/4$. With $\eta \le \min(x, z)/4$ and $\zeta \ge x$, $\zeta - \eta \ge \frac{3}{4}x$. So
+*Proof of the bound for $`[x, 2x]`$.* Here $y$ comes from the prior $B$. Let $H = y_{1..h_0}$ with $\sigma > h_0$, let $l$ be its number of losses and $z$ the mean of $\zeta$ given $H$, and let $\omega = nx^{1 + b} \ge 2^i$. Use Lemma U's test $T_z$ of machine 1 from $H$. As in Step 16, (E2) bounds $\mathrm{E}[(T_z - N)^+(\zeta - \eta)^+ \mid H]$ by 38, $N < F \le n/8$ if $\sigma > n - F$, and $T_z$ runs to the end with probability at least $1 - 1/e$ if $\eta \le z/4$. With $\eta \le \min(x, z)/4$ and $\zeta \ge x$, $\zeta - \eta \ge \frac{3}{4}x$. So
 
 ```math
 \mathrm{P}(\sigma > n - F,\ \zeta \ge x \mid H) \le \frac{C}{n\,x\,\min(x, z)^b}.
 ```
 
-- *$l = 0$.* Given $H$, $\zeta \sim \mathrm{Beta}(\lambda b, \lambda a + h_0)$, so $`\mathrm{P}(x \le \zeta \le 2x \mid H) \le C\,b\,(nx)^{\lambda b}e^{-cnx} \le \frac{Cb}{nx}`$. The probability of $l = 0$ is at most $Cn^{-\lambda b} \le Cx^{\lambda b}$. The product is at most $`C\,b\,x^{\lambda b}2^{-i}`$.
-- *$l \ge 1$ and $2^kx \le z < 2^{k + 1}x$, for a whole number $k$ of either sign.* The first parameter of $\zeta$ given $H$ is at least 1, so $\frac{z}{4} \le \zeta \le 8z$ has probability at least $\frac{5}{32}$ (Paley and Zygmund, and Markov). $H$ is live, so $z \le x_2$ and $2^{k + 4}x \le 16x_2$, and (V1) applies. Hence such $H$ have total probability at most $`\frac{32}{5}P_B(2^{k - 2}x \le \zeta \le 2^{k + 4}x) \le C\,b\,(2^kx)^{\lambda b}`$. For $k \ge 0$, the probability of $x \le \zeta \le 2x$ and $\sigma > n - F$ given $H$ is at most $C\min(\omega^{-1}, 2^{-k})$, by the bound above and (S1) with $\beta' = 1$. For $k < 0$ it is at most $C\min(2^{|k|b}\omega^{-1}, 2^{-4|k|})$, by the bound above and the fourth moment (B3). Either way it is at most $C\omega^{-1/2}2^{-|k|/2}$, and the sum over $k$ is at most $`C\,b\,x^{\lambda b}\omega^{-1/2}`$. $\square$
+- *$``l = 0``$.* Given $H$, $\zeta \sim \mathrm{Beta}(\lambda b, \lambda a + h_0)$, so $`\mathrm{P}(x \le \zeta \le 2x \mid H) \le C\,b\,(nx)^{\lambda b}e^{-cnx} \le \frac{Cb}{nx}`$. The probability of $l = 0$ is at most $Cn^{-\lambda b} \le Cx^{\lambda b}$. The product is at most $`C\,b\,x^{\lambda b}2^{-i}`$.
+- *$``l \ge 1``$ and $`2^kx \le z < 2^{k + 1}x`$, for a whole number $`k`$ of either sign.* The first parameter of $\zeta$ given $H$ is at least 1, so $\frac{z}{4} \le \zeta \le 8z$ has probability at least $\frac{5}{32}$ (Paley and Zygmund, and Markov). $H$ is live, so $z \le x_2$ and $2^{k + 4}x \le 16x_2$, and (V1) applies. Hence such $H$ have total probability at most $`\frac{32}{5}P_B(2^{k - 2}x \le \zeta \le 2^{k + 4}x) \le C\,b\,(2^kx)^{\lambda b}`$. For $k \ge 0$, the probability of $x \le \zeta \le 2x$ and $\sigma > n - F$ given $H$ is at most $C\min(\omega^{-1}, 2^{-k})$, by the bound above and (S1) with $\beta' = 1$. For $k < 0$ it is at most $C\min(2^{|k|b}\omega^{-1}, 2^{-4|k|})$, by the bound above and the fourth moment (B3). Either way it is at most $C\omega^{-1/2}2^{-|k|/2}$, and the sum over $k$ is at most $`C\,b\,x^{\lambda b}\omega^{-1/2}`$. $\square$
 
 **(H4) Typical records.** Call $y$ typical if $z_j \le x_2$ for each $j$ with $n/2 \le j < \sigma(y)$, where $z_j$ is the mean loss rate of $B + y_{1..j}$. If $\zeta$ is drawn from $A$, then $`\mathrm{E}_A\left[(1 + L(\theta_2))\,1\{y \text{ not typical}\}\right] \le C\,b\,n^{-3}`$. If $\sigma > h_0$, then $z_{h_0} \le \frac{1}{2}x_2$, so a record that is not typical has more than $M = nx_2/4$ losses among at most $n/2$ later results. That has probability at most $(2e\zeta/x_2)^M \le \frac{2e\zeta}{x_2}\epsilon_n$ for $\zeta \le x_2/(2e^2)$. For larger $\zeta$ use (H1). Integrate as in (H3).
 
@@ -1329,7 +1329,7 @@ $\frac{d}{dt}\log\gamma(t)$ and $\frac{\partial\rho}{\partial t}$ are at most $C
 
 ### Long horizons: the mirror bound
 
-Use (M) of Step 14 with $\pi$, $\bar\pi$ and $G$. The path argument of Step 16 applies with $n$ in place of $T$ and the unit 1. In "No return", the mean loss rate of the record $x$ is now $z_x \ge \frac{1}{\Lambda s + F} \ge \frac{1}{2}n^{-0.55}$ and that of a typical record $y$ is at most $\Lambda x_2$. Their ratio is small for $n \ge N_0$. The bounds on $z_x$'s distribution need only a first parameter of at least 1, so $a$ may be as small as we like. Hence for $f \le F$ and $y$ typical, $\bar\pi$ leaves machine 1 after exactly $f$ pulls and does not return before $\min(\sigma, n - f)$. So $G = 0$ if $\sigma \le n - f$, $G \le f$ if $\sigma > n - f$, and $G = f$ if $\sigma = n$. On $f \le F$ compare $`(\theta_2 - \theta_1)G\,1\{\theta_1 < \theta_2\}`$ with $`f\eta\,1\{\sigma = n\}`$. The difference is at most
+Use (M) of Step 14 with $\pi$, $\bar\pi$ and $G$. The path argument of Step 16 applies with $n$ in place of $T$ and the unit 1. In "No return", the mean loss rate of the record $x$ is now $z_x \ge \frac{1}{\Lambda s + F} \ge \frac{1}{2}n^{-0.55}$ and that of a typical record $y$ is at most $\Lambda x_2$. Their ratio is small for $n \ge N_0$. The bounds on $`z_x`$'s distribution need only a first parameter of at least 1, so $a$ may be as small as we like. Hence for $f \le F$ and $y$ typical, $\bar\pi$ leaves machine 1 after exactly $f$ pulls and does not return before $\min(\sigma, n - f)$. So $G = 0$ if $\sigma \le n - f$, $G \le f$ if $\sigma > n - f$, and $G = f$ if $\sigma = n$. On $f \le F$ compare $`(\theta_2 - \theta_1)G\,1\{\theta_1 < \theta_2\}`$ with $`f\eta\,1\{\sigma = n\}`$. The difference is at most
 
 ```math
 f\zeta\,1\{\sigma = n\} + f\eta\,1_{Y_1} + n\eta\,1\{y \text{ not typical}\}. \tag{R}
@@ -1342,12 +1342,12 @@ D_n \ge M_0 - R_1 - R_2 - R_3 - R_4, \qquad M_0 = \mathrm{E}_Bu\,\mathrm{E}_Ah -
 ```
 
 - *Main term.* By (D2) and (D3), $`M_0 \ge c\,n^{-r}\min(1, \mu\kappa)\left(F^{-b} + \bar U\right)`$, where $F^{-b} \ge e^{-1}$ if $\kappa \le 1$ and $\bar U \ge 1$ if $\kappa \ge 1$.
-- *$R_1$, from $`f\zeta\,1\{\sigma = n\}`$.* By (G) it is at most $`C\mu\,\mathrm{E}_A[(1 + L)f;\ f \le F]\,\mathrm{E}_A[(1 + L)\zeta\,1\{\sigma = n\}] \le C\mu \cdot F\log n \cdot b\,x_2\log n \le C\mu b\,n^{-0.1}`$. The second factor uses (V1) for $\zeta \le x_2$ and (H1) beyond.
-- *$R_2$, from $`f\eta\,1_{Y_1}`$.* By (G), (D3) and (H3) it is at most $`C\,\bar U\,b(1 + \ell)\,n^{-r}\min(1, \mu(1 + \kappa))`$.
-- *$R_3$, from records that are not typical.* By (G) and (H4) it is at most $`C\mu\,n \cdot b\,n^{-3}`$.
-- *$R_4$, from $f > F$.* $L$ is smallest at $\theta = p$. So where $\theta_1 < \theta_2$ and $g(\theta_1) < g(\theta_2)$, $\theta_1 < p$ and $`g(\theta_2) - g(\theta_1) \le C\mu(L(\theta_1) - L(p)) \le C\mu\,a\log\frac{1}{\theta_1}`$. Hence $`R_4 \le C\mu\,n\,\mathrm{E}_A\left[a\log\frac{1}{\theta_1}\,\eta(1 - \eta)^{F'}\right]`$. Where $\eta \le \frac{1}{2}$, $\log\frac{1}{\theta_1} \le 2\eta$ and (V2) gives $`C\mu\,n\,ab\,F^{-2}`$. Where $\eta > \frac{1}{2}$, the density of $\theta_1$ is at most $`Cb\,\theta^{a - 1}`$ and $(1 - \eta)^{F'} = \theta_1^{F'}$, which gives $`C\mu\,n\,ab\,2^{-F'}`$. So $`R_4 \le C\mu b\,n^{-0.1}`$.
+- *$``R_1``$, from $`f\zeta\,1\{\sigma = n\}`$.* By (G) it is at most $`C\mu\,\mathrm{E}_A[(1 + L)f;\ f \le F]\,\mathrm{E}_A[(1 + L)\zeta\,1\{\sigma = n\}] \le C\mu \cdot F\log n \cdot b\,x_2\log n \le C\mu b\,n^{-0.1}`$. The second factor uses (V1) for $\zeta \le x_2$ and (H1) beyond.
+- *$``R_2``$, from $`f\eta\,1_{Y_1}`$.* By (G), (D3) and (H3) it is at most $`C\,\bar U\,b(1 + \ell)\,n^{-r}\min(1, \mu(1 + \kappa))`$.
+- *$``R_3``$, from records that are not typical.* By (G) and (H4) it is at most $`C\mu\,n \cdot b\,n^{-3}`$.
+- *$``R_4``$, from $`f > F`$.* $L$ is smallest at $\theta = p$. So where $\theta_1 < \theta_2$ and $g(\theta_1) < g(\theta_2)$, $\theta_1 < p$ and $`g(\theta_2) - g(\theta_1) \le C\mu(L(\theta_1) - L(p)) \le C\mu\,a\log\frac{1}{\theta_1}`$. Hence $`R_4 \le C\mu\,n\,\mathrm{E}_A\left[a\log\frac{1}{\theta_1}\,\eta(1 - \eta)^{F'}\right]`$. Where $\eta \le \frac{1}{2}$, $\log\frac{1}{\theta_1} \le 2\eta$ and (V2) gives $`C\mu\,n\,ab\,F^{-2}`$. Where $\eta > \frac{1}{2}$, the density of $\theta_1$ is at most $`Cb\,\theta^{a - 1}`$ and $(1 - \eta)^{F'} = \theta_1^{F'}$, which gives $`C\mu\,n\,ab\,2^{-F'}`$. So $`R_4 \le C\mu b\,n^{-0.1}`$.
 
-*Conclusion for $n \ge N_0$.* Note $n^{-0.1} \le n^{-r}$, and $\min(1, \mu\kappa) \ge \mu\min(1, \kappa)/\Lambda$.
+*Conclusion for $`n \ge N_0`$.* Note $n^{-0.1} \le n^{-r}$, and $\min(1, \mu\kappa) \ge \mu\min(1, \kappa)/\Lambda$.
 
 - If $\kappa \le 1$, then $\bar U \le 2$, $\ell \le 1$ and $\kappa = b\log n$, so $`D_n \ge \mu b\,n^{-r}\left[c\log n - C\right]`$, which is positive for $n \ge N_0$ with $N_0$ large.
 - If $\kappa > 1$, then $`D_n \ge \bar U\,n^{-r}\min(1, \mu\kappa)\left[c - Cb(1 + \ell) - Cb\right]`$, and $b(1 + \ell) \le b\left(1 + \log\frac{1}{\kappa_0b}\right)$ is small for $`s_*`$ small.
@@ -1358,7 +1358,7 @@ Both contradict $D_n \le 0$. This fixes $N_0$, which depends only on $p_0$.
 
 Let $2 \le n < N_0$. Since $n > 3e$, $1 - p > 3/N_0$, so $p$ lies in the compact set $\mathcal{P} = [p_0, 1 - 3/N_0]$. There are finitely many such $n$, so it is enough to find for each one an $`s_*`$. Write $X_t = \mathrm{Beta}(pt, (1 - p)t)$, so $A = X_{s_1}$ and $B = X_{s_2}$. $X_0$ is a machine that always wins (probability $p$) or always loses, and $X_\infty$ wins with known probability $p$. After a record of $w$ wins and $l$ losses the predicted chance of a win is $\frac{pt + w}{t + w + l}$, which is continuous in $t \in [0, \infty]$ for each record and smooth near $t = 0$ if $w + l \ge 1$. Values are maxima of finitely many polynomials in these chances.
 
-**Machine 2 has at least $S_0$ data**, for a fixed $S_0 > 0$. *$D_n(X_0, X_{s_2}) > 0$ for $s_2 \in [S_0, \infty]$.* Pulling machine 1 first shows what it is, so $Q_1 = pn + (1 - p)(n - 1)p$. For a strategy that pulls machine 2 first, let $M_1$ and $M_2 = n - M_1 \ge 1$ be its pull counts. If machine 1 always wins, the strategy earns $n - 1 + p - \mathrm{E}[(1 - \theta_2)(M_2 - 1)]$ on average, and if it always loses, $np - \mathrm{E}[\theta_2M_1]$. Weighting by $p$ and $1 - p$, the terms without $M_1$ and $M_2$ add up to $Q_1$. So
+**Machine 2 has at least $`S_0`$ data**, for a fixed $S_0 > 0$. *$``D_n(X_0, X_{s_2}) > 0``$ for $`s_2 \in [S_0, \infty]`$.* Pulling machine 1 first shows what it is, so $Q_1 = pn + (1 - p)(n - 1)p$. For a strategy that pulls machine 2 first, let $M_1$ and $M_2 = n - M_1 \ge 1$ be its pull counts. If machine 1 always wins, the strategy earns $n - 1 + p - \mathrm{E}[(1 - \theta_2)(M_2 - 1)]$ on average, and if it always loses, $np - \mathrm{E}[\theta_2M_1]$. Weighting by $p$ and $1 - p$, the terms without $M_1$ and $M_2$ add up to $Q_1$. So
 
 ```math
 D_n(X_0, X_{s_2}) = p\,\mathrm{E}\left[(1 - \theta_2)(M_2 - 1)\right] + (1 - p)\,\mathrm{E}\left[\theta_2M_1\right]
@@ -1366,7 +1366,7 @@ D_n(X_0, X_{s_2}) = p\,\mathrm{E}\left[(1 - \theta_2)(M_2 - 1)\right] + (1 - p)\
 
 for the best such strategy. Its second pull is chosen before it knows anything about machine 1, so with positive probability $M_1 \ge 1$ in the second case or $M_2 \ge 2$ in the first. Since $0 < \theta_2 < 1$, the sum is positive. $D_n(X_{s_1}, X_{s_2})$ is continuous in $(p, s_1, s_2)$ on $\mathcal{P} \times [0, 1] \times [S_0, \infty]$, which is compact, so it is positive there for all small $s_1$.
 
-**Machine 2 has less than $S_0$ data.** *For $S_0$ small and $0 \le s_1 < s_2 \le S_0$,*
+**Machine 2 has less than $`S_0`$ data.** *For $`S_0`$ small and $`0 \le s_1 < s_2 \le S_0`$,*
 
 $$D_n(X_{s_1}, X_{s_2}) \ge (s_2 - s_1)\left[p(1 - p)\big(pH_{n - 1} + 1 - p\big) - C_nS_0\right], \qquad H_{n - 1} = \sum_{k = 1}^{n - 1}\frac{1}{k}.$$
 
@@ -1386,8 +1386,8 @@ D_n \ge (s_2 - s_1)\left[p\,R(0, 0) - p(1 - p)\,R'(0, 0) - C_nS_0\right].
 
 At concentration 0, $X_0^{k, 1} = \mathrm{Beta}(k, 1)$ has mean $\frac{k}{k + 1}$.
 
-- *$R'(0, 0) = (1 - p)(n - 2)$.* The other machine is worthless, so $V_{n - 2 - k} = \frac{(n - 2 - k)k}{k + 1}$, the bracket is $\frac{n - 1}{k + 1}$, and $\sum_{k = 1}^{n - 2}\frac{n - 1}{k(k + 1)} = n - 2$.
-- *$R(0, 0) \ge (1 - p)\left[pH_{n - 1} + (1 - p)(n - 1)\right]$.* The other machine is fresh. Knowing what it is cannot hurt, so with $m = n - 1 - k$, $V_m \le pm + (1 - p)\frac{mk}{k + 1}$, the bracket is at least $p + (1 - p)\frac{n}{k + 1}$, and $\sum_{k = 1}^{n - 1}\frac{n}{k(k + 1)} = n - 1$.
+- *$``R'(0, 0) = (1 - p)(n - 2)``$.* The other machine is worthless, so $V_{n - 2 - k} = \frac{(n - 2 - k)k}{k + 1}$, the bracket is $\frac{n - 1}{k + 1}$, and $\sum_{k = 1}^{n - 2}\frac{n - 1}{k(k + 1)} = n - 2$.
+- *$``R(0, 0) \ge (1 - p)\left[pH_{n - 1} + (1 - p)(n - 1)\right]``$.* The other machine is fresh. Knowing what it is cannot hurt, so with $m = n - 1 - k$, $V_m \le pm + (1 - p)\frac{mk}{k + 1}$, the bracket is at least $p + (1 - p)\frac{n}{k + 1}$, and $\sum_{k = 1}^{n - 1}\frac{n}{k(k + 1)} = n - 1$.
 
 The difference $`p\,R(0, 0) - p(1 - p)R'(0, 0)`$ is at least $p(1 - p)\left[pH_{n - 1} + 1 - p\right]$, which has a positive minimum on $\mathcal{P}$. Choose $S_0$ with $C_nS_0$ below half of it. Then $D_n > 0$ for $s_1 < s_2 \le S_0$, and the first part, with this $S_0$, gives $`s_*`$. $\square$
 
@@ -1414,7 +1414,7 @@ flowchart TD
     G --> D
 ```
 
-**Notation.** Write $a, b, s$ for $a_1, b_1, s_1$, so $a = ps$ and $p \le 1/2$ gives $b \in [s_-/2, s_+]$. As in Step 15 it is enough to treat $p = q$ and $s_2 = \lambda s$ with $\lambda > 1$. Let $\mu = \lambda - 1$. Constants $c, C > 0$ depend only on $s_-$, $s_+$ and $X$, and after the first part also on a constant $\Lambda$ chosen there. "For $a$ small" means $`a \le a_*`$ with $`a_*`$ depending on the same quantities. Note $pn \le X$ and $an \le s_+X$. We use induction on $n$ for fixed $A$ and all $B$ together, so the theorem holds at smaller horizons. **We assume $D_n(A, B) \le 0$ with $n \ge 2$ and derive a contradiction.** A machine written as a prior $F$ has mean $m_F$, and $F^+$, $F^-$ are its beliefs after a win and a loss.
+**Notation.** Write $a, b, s$ for $a_1, b_1, s_1$, so $a = ps$ and $p \le 1/2$ gives $b \in [s_-/2, s_+]$. As in Step 15 it is enough to treat $p = q$ and $s_2 = \lambda s$ with $\lambda > 1$. Let $\mu = \lambda - 1$. Constants $c, C > 0$ depend only on $s_-$, $s_+$ and $X$, and after the first part also on a constant $\Lambda$ chosen there. "For $a$ small" means $`a \le a_*`$ with $`a_*`$ depending on the same quantities. Note $pn \le X$ and $an \le s_+X$. We use induction on $n$ for fixed $A$ and all $B$ together, so the theorem holds at smaller horizons. **We assume $`D_n(A, B) \le 0`$ with $`n \ge 2`$ and derive a contradiction.** A machine written as a prior $F$ has mean $m_F$, and $F^+$, $F^-$ are its beliefs after a win and a loss.
 
 ### Two tools
 
@@ -1431,28 +1431,28 @@ flowchart TD
 
 Subtract. $\square$
 
-> **Lemma O.** Let $h \ge 1$, $0 \le t \le 1$ and $`c_h(F, t) = t - m_F - m_F(h - 1)\,\mathrm{E}(\theta_{F^+} - t)^+`$. If $c_h(F, t) \ge 0$, then $\mathrm{E}[N(t - \theta_F)] \ge c_h(F, t)$ for every stopping time $N$ of $F$'s results with $1 \le N \le h$.
+> **Lemma O.** Let $h \ge 1$, $0 \le t \le 1$ and $`c_h(F, t) = t - m_F - m_F(h - 1)\,\mathrm{E}(\theta_{F^+} - t)^+`$. If $c_h(F, t) \ge 0$, then $\mathrm{E}[N(t - \theta_F)] \ge c_h(F, t)$ for every stopping time $N$ of $`F`$'s results with $1 \le N \le h$.
 
 *Proof.* Induction on $h$. For $h = 1$, $N = 1$ and both sides equal $t - m_F$. For $h \ge 2$ split off the first pull: $`\mathrm{E}[N(t - \theta_F)] = (t - m_F) + m_F\,\mathrm{E}_{F^+}[N'(t - \theta)] + (1 - m_F)\,\mathrm{E}_{F^-}[N'(t - \theta)]`$ with $N' = N - 1 \le h - 1$. The second term is at least $`-m_F(h - 1)\,\mathrm{E}(\theta_{F^+} - t)^+`$. In the third, the first result decides whether $N' = 0$, and then the term is 0, or $N' \ge 1$. In that case it is at least $`(1 - m_F)\,c_{h-1}(F^-, t)`$ by induction, since $c_{h-1}(F^-, t) \ge c_h(F, t) \ge 0$: $F^-$ has a smaller mean, and $F^{-+}$ is stochastically smaller than $F^+$. $\square$
 
-In both uses of Lemma O, $F$ is one of two machines, the results of the other machine are fixed, and $N$ is the number of pulls of $F$ by some strategy. Whether that strategy makes a $k$-th pull of $F$ depends on the first $k - 1$ results of $F$ and the fixed results, so $N$ is a stopping time.
+In both uses of Lemma O, $F$ is one of two machines, the results of the other machine are fixed, and $N$ is the number of pulls of $F$ by some strategy. Whether that strategy makes a $`k`$-th pull of $F$ depends on the first $k - 1$ results of $F$ and the fixed results, so $N$ is a stopping time.
 
-We also use (E1) of Step 11. For machines $U$ and $V$ with $h$ pulls left, let $N$ count the $U$ pulls of the best strategy that pulls $V$ first. Then $D_h(U, V) \ge \mathrm{E}[(T - N)^+(\theta_U - \theta_V)]$ for each stopping time $T$ of $U$'s results with $1 \le T \le h$. Here $N \le h - 1$. With $T = 1$, $D_h(U, V) \ge -m_V$.
+We also use (E1) of Step 11. For machines $U$ and $V$ with $h$ pulls left, let $N$ count the $U$ pulls of the best strategy that pulls $V$ first. Then $D_h(U, V) \ge \mathrm{E}[(T - N)^+(\theta_U - \theta_V)]$ for each stopping time $T$ of $`U`$'s results with $1 \le T \le h$. Here $N \le h - 1$. With $T = 1$, $D_h(U, V) \ge -m_V$.
 
 ### Machine 2 with much more data
 
 > **Claim 1.** There is a $\Lambda$ such that $\lambda \ge \Lambda$ is impossible for $a$ small.
 
-*Proof.* *$D_{n-1}(A^+, B) \ge c$ for every $\lambda > 1$.* Let $h = n - 1$ and $t_0 = 1 - \frac{1}{4(X + 1)}$. For $t \ge t_0$ and $a$ small, $c_h(B, t) \ge t - p - X(1 - t) \ge \frac{1}{2}$. Use (E1) with $U = A^+$, $V = B$, and $T$ the index of $U$'s first loss if it is at most $\min(K, h)$, and $T = h$ if not, with a constant $K$.
+*Proof.* *$``D_{n-1}(A^+, B) \ge c``$ for every $`\lambda > 1`$.* Let $h = n - 1$ and $t_0 = 1 - \frac{1}{4(X + 1)}$. For $t \ge t_0$ and $a$ small, $c_h(B, t) \ge t - p - X(1 - t) \ge \frac{1}{2}$. Use (E1) with $U = A^+$, $V = B$, and $T$ the index of $`U`$'s first loss if it is at most $\min(K, h)$, and $T = h$ if not, with a constant $K$.
 
-- *First loss at $T \le \min(K, h)$.* The term is at least $-K\theta_2$, and these sum to at least $-Kp$.
-- *The first $\min(K, h)$ results are wins.* $T = h$, and $T - N = N_B \ge 1$ is the number of $B$ pulls. Given $\theta_1 = t$ and $U$'s results, $\mathrm{E}[N_B(t - \theta_2)]$ is at least $\frac{1}{2}$ for $t \ge t_0$ by Lemma O, and at least $-hp$ for every $t$.
+- *First loss at $`T \le \min(K, h)`$.* The term is at least $-K\theta_2$, and these sum to at least $-Kp$.
+- *The first $`\min(K, h)`$ results are wins.* $T = h$, and $T - N = N_B \ge 1$ is the number of $B$ pulls. Given $\theta_1 = t$ and $`U`$'s results, $\mathrm{E}[N_B(t - \theta_2)]$ is at least $\frac{1}{2}$ for $t \ge t_0$ by Lemma O, and at least $-hp$ for every $t$.
 
 If $h \le K$, the total is at least $`\frac{1}{2}\mathrm{E}_{A^+}[\theta^K;\ \theta \ge t_0] - 2Kp`$. If $h > K$, it is at least $`\frac{1}{2}\mathrm{E}_{A^+}[\theta^K;\ \theta \ge t_0] - X\,t_0^K - Kp`$. The expectation is at least $cK^{-s_+}$ for $K \ge 1/(1 - t_0)$, since $A^+ = \mathrm{Beta}(a + 1, b)$ with $b \le s_+$. So take $K$ large and then $a$ small.
 
 *Conclusion.* $D_{n-1}(A, B^-) \ge 0$ by induction. So the identity of Step 2 gives $`D_n(A, B) \ge p\,D_{n-1}(A^+, B) - p\,D_{n-1}(A, B^+)^-`$, and $D_{n-1}(A, B^+)^- \le m_{B^+} = \frac{\lambda a + 1}{\lambda s + 1} \le p + \frac{1}{\lambda s_-}$ by (E1) with $T = 1$. For $\lambda \ge \Lambda$ with $\Lambda$ large and $a$ small, $D_n(A, B) \ge p\left(c - p - \frac{1}{\lambda s_-}\right) > 0$. $\square$
 
-**From here on $1 < \lambda \le \Lambda$.**
+**From here on $`1 < \lambda \le \Lambda`$.**
 
 ### The mirror bound at a small mean
 
@@ -1474,9 +1474,9 @@ Use $\pi$, $\bar\pi$, $\sigma$, $G$ and the bound (M) of Step 14. On $\theta_1 <
 D_n(A, B) \ge \mathrm{E}_{AA}\left[(g(\theta_1) - g(\theta_2))(\theta_2 - \theta_1)\,G;\ \theta_1 < p,\ \theta_1 < \theta_2\right]. \tag{M′}
 ```
 
-**If $x_1$ is a win.** $G \le n$. By (G), (A1) and (A2) this part is at least $`-C\mu\,n \cdot ap \cdot p = -C\mu p\,(an)\,p \ge -C\mu p^2`$.
+**If $`x_1`$ is a win.** $G \le n$. By (G), (A1) and (A2) this part is at least $`-C\mu\,n \cdot ap \cdot p = -C\mu p\,(an)\,p \ge -C\mu p^2`$.
 
-**If $x_1$ is a loss.** $D_{n-1}(A, B^-) > 0$ by induction, since $B^-$ has a mean below $p$ and more data than $A$. For $n = 2$ it is the difference of the two means. So $\bar\pi$, which treats machine 1 as belief $B$ against $A$, leaves machine 1 after this one pull. If $y_1$ is a loss too, $\pi$ leaves machine 2 after one pull, both paths pass $(1, 1)$, and $G = 0$. If $y_1$ is a win, call it an *early return* when there is a $j$ with $1 \le j < \sigma(y)$, $j \le n - 2$ and $D_{n-1-j}(A + y_{1..j}, B^-) < 0$. This event depends only on $y$. Without an early return, $\bar\pi$ stays on machine 2 from $(1, 0)$ to $(1, \min(\sigma, n - 1))$. If $\sigma < n$, $\pi$ passes $(1, \sigma)$ too and $G = 0$. If $\sigma = n$, $G = 1$. So on $x_1 = \text{loss}$,
+**If $`x_1`$ is a loss.** $D_{n-1}(A, B^-) > 0$ by induction, since $B^-$ has a mean below $p$ and more data than $A$. For $n = 2$ it is the difference of the two means. So $\bar\pi$, which treats machine 1 as belief $B$ against $A$, leaves machine 1 after this one pull. If $y_1$ is a loss too, $\pi$ leaves machine 2 after one pull, both paths pass $(1, 1)$, and $G = 0$. If $y_1$ is a win, call it an *early return* when there is a $j$ with $1 \le j < \sigma(y)$, $j \le n - 2$ and $D_{n-1-j}(A + y_{1..j}, B^-) < 0$. This event depends only on $y$. Without an early return, $\bar\pi$ stays on machine 2 from $(1, 0)$ to $(1, \min(\sigma, n - 1))$. If $\sigma < n$, $\pi$ passes $(1, \sigma)$ too and $G = 0$. If $\sigma = n$, $G = 1$. So on $x_1 = \text{loss}$,
 
 ```math
 G = 1\{\sigma(y) = n\} \quad\text{unless there is an early return.}
@@ -1496,9 +1496,9 @@ For $M_1$, write $`f_n(\theta) = \int_0^\theta f_n'(c)\,dc`$. This is allowed be
 H(c) = \mathrm{E}_A[\theta;\ \theta > c] - \mathrm{E}_B[\theta;\ \theta > c] = p\left[P_1(c) - P_\lambda(c)\right] = -p\int_1^\lambda\partial_tP_t(c)\,dt, \qquad P_t(c) = \mathrm{P}\big(\mathrm{Beta}(ta + 1, tb) > c\big).
 ```
 
-At $a = 0$, $P_t(c) = (1 - c)^{tb}$ and $`-\partial_tP_t(c) = b\log\frac{1}{1 - c}\,(1 - c)^{tb} \ge 0`$. For fixed $b$, $\partial_tP_t(c)$ is Lipschitz in $a \in [0, 1]$, uniformly in $c \in [0, 1]$, $t \in [1, \Lambda]$ and $b \in [s_-/2, s_+]$, because its $a$-derivative is bounded by moments of $\log\theta$ and $\log(1 - \theta)$. So $H(c) \ge -C\mu pa$ for every $c$, and for each $\epsilon_0 > 0$ there is a $c_1(\epsilon_0) > 0$ with $`H \ge c_1(\epsilon_0)\,\mu p`$ on $\left[\frac{1}{4}, 1 - \epsilon_0\right]$ for $a$ small.
+At $a = 0$, $P_t(c) = (1 - c)^{tb}$ and $`-\partial_tP_t(c) = b\log\frac{1}{1 - c}\,(1 - c)^{tb} \ge 0`$. For fixed $b$, $\partial_tP_t(c)$ is Lipschitz in $a \in [0, 1]$, uniformly in $c \in [0, 1]$, $t \in [1, \Lambda]$ and $b \in [s_-/2, s_+]$, because its $`a`$-derivative is bounded by moments of $\log\theta$ and $\log(1 - \theta)$. So $H(c) \ge -C\mu pa$ for every $c$, and for each $\epsilon_0 > 0$ there is a $c_1(\epsilon_0) > 0$ with $`H \ge c_1(\epsilon_0)\,\mu p`$ on $\left[\frac{1}{4}, 1 - \epsilon_0\right]$ for $a$ small.
 
-*$f_n(1 - \epsilon_0) \ge \frac{1}{2}$ for some constant $\epsilon_0 > 0$.* Let $\epsilon = \frac{1}{4(X + 1)}$. If $B + y_{1..j}$ has a mean of at least $1 - \epsilon$, Lemma K with $\mathrm{E}(\theta_{A^+} - \theta_2)^+ \le 1 - m_{B + y_{1..j}} \le \epsilon$ gives $D_{n-j}(A, B + y_{1..j}) \le -(1 - \epsilon) + p + X\epsilon < 0$. Let $K = \lceil 2\Lambda s_+/\epsilon\rceil$ and let machine 2 have loss rate $\epsilon_0 = \min\left(\frac{1}{8K}, \frac{\epsilon}{16}\right)$. With probability at least $\frac{7}{8}$ the first $K$ results are wins. The share of losses in the first $j$ results is a reversed martingale in $j$, so by Doob's inequality it stays below $\epsilon/2$ for every $j \ge 1$ with probability at least $\frac{7}{8}$. On both events $\pi$ stays on machine 2 through the first $K$ wins by Lemma W, and after $j \ge K$ results the mean loss rate of $B + y_{1..j}$ is at most $\frac{\Lambda s_+}{j} + \frac{\epsilon}{2} \le \epsilon$. So $\sigma = n$ with probability at least $\frac{3}{4}$.
+*$``f_n(1 - \epsilon_0) \ge \frac{1}{2}``$ for some constant $`\epsilon_0 > 0`$.* Let $\epsilon = \frac{1}{4(X + 1)}$. If $B + y_{1..j}$ has a mean of at least $1 - \epsilon$, Lemma K with $\mathrm{E}(\theta_{A^+} - \theta_2)^+ \le 1 - m_{B + y_{1..j}} \le \epsilon$ gives $D_{n-j}(A, B + y_{1..j}) \le -(1 - \epsilon) + p + X\epsilon < 0$. Let $K = \lceil 2\Lambda s_+/\epsilon\rceil$ and let machine 2 have loss rate $\epsilon_0 = \min\left(\frac{1}{8K}, \frac{\epsilon}{16}\right)$. With probability at least $\frac{7}{8}$ the first $K$ results are wins. The share of losses in the first $j$ results is a reversed martingale in $j$, so by Doob's inequality it stays below $\epsilon/2$ for every $j \ge 1$ with probability at least $\frac{7}{8}$. On both events $\pi$ stays on machine 2 through the first $K$ wins by Lemma W, and after $j \ge K$ results the mean loss rate of $B + y_{1..j}$ is at most $\frac{\Lambda s_+}{j} + \frac{\epsilon}{2} \le \epsilon$. So $\sigma = n$ with probability at least $\frac{3}{4}$.
 
 Since $f_n(\frac{1}{4}) \le \frac{1}{4}$, $f_n$ grows by at least $\frac{1}{4}$ on $\left[\frac{1}{4}, 1 - \epsilon_0\right]$. Hence $`M_1 \ge \frac{1}{4}c_1(\epsilon_0)\,\mu p - C\mu pa`$, and the claim follows for $a$ small. $\square$
 
@@ -1506,7 +1506,7 @@ Since $f_n(\frac{1}{4}) \le \frac{1}{4}$, $f_n$ grows by at least $\frac{1}{4}$ 
 
 > **Lemma N′.** Let $\varepsilon_1 > 0$. For $a$ small (depending also on $\varepsilon_1$) the following holds. Let $y$ be a record of $j$ results that starts with a win, and let $h = n - 1 - j \ge \varepsilon_1/a$. If $D_{h+1}(A, B + y) \le 0$, then $D_h(A + y, B^-) \ge 0$.
 
-In words: if machine 2 with the results $y$ is worth keeping against a fresh machine 1, then a machine 1 with the same results beats a machine 2 that has just lost. In this proof constants may depend on $\varepsilon_1$. *If $y$ has no loss*, use $D_{n-1}(A, B^-) > 0$ and Lemma W. So let $y$ have $w \ge 1$ wins and $l \ge 1$ losses. Write $S = B + y$, $S' = A + y$, $F = B^-$, and suppose that $D_{h+1}(A, S) \le 0$ and $D_h(S', F) < 0$.
+In words: if machine 2 with the results $y$ is worth keeping against a fresh machine 1, then a machine 1 with the same results beats a machine 2 that has just lost. In this proof constants may depend on $\varepsilon_1$. *If $`y`$ has no loss*, use $D_{n-1}(A, B^-) > 0$ and Lemma W. So let $y$ have $w \ge 1$ wins and $l \ge 1$ losses. Write $S = B + y$, $S' = A + y$, $F = B^-$, and suppose that $D_{h+1}(A, S) \le 0$ and $D_h(S', F) < 0$.
 
 **Thresholds.** Let $u = ah \in [\varepsilon_1, s_+X]$, and
 
@@ -1518,27 +1518,27 @@ As $a \to 0$, $c_{h+1}(A, t) \to \vartheta(t)$ and $c_h(F, t) \to \vartheta_-(t)
 
 Use (E1) with $U = A$, $V = S$ and $h + 1$ pulls left. Let $T = 1$ if $x_1$ is a loss. If $x_1$ is a win, let $T$ be the optimal stopping time for collecting $\theta_1 - t^\sharp$ per pull, up to $h + 1$ pulls in all, that continues whenever this is at least as good as stopping. So for $1 \le k < T$, $\mathrm{E}[(T - k)(\theta_1 - t^\sharp) \mid x_{1..k}] \ge 0$. Fix the results of $S$ and $\theta_S = t \le t^\sharp$. Whether $N = k$ depends then only on $x_{1..k}$.
 
-- *If $N \ge 1$* (whether this holds depends on the results of $S$ alone), then by the property of $T$, $`\mathrm{E}[(T - N)^+(\theta_1 - t)] \ge (t^\sharp - t)\,\mathrm{E}(T - N)^+ \ge (t^\sharp - t)\,\mathrm{P}(T = h + 1)`$, since $N \le h$.
-- *If $N = 0$*, $`\mathrm{E}[T(\theta_1 - t)] \ge p - t^\sharp + p\,w_*`$, where $`w_*`$ is the value of the optimal stopping problem after a first win. One way to play it is to make $K_0$ more pulls and to go on to the end if and only if the posterior mean is then at least $t^\sharp$. A wrong decision there costs at most $h$ times the distance between $\theta_1$ and the posterior mean, so $`w_* \ge h\left[\mathrm{E}(\theta_{A^+} - t^\sharp)^+ - CK_0^{-1/2}\right] - 2K_0`$. Hence $`p - t^\sharp + pw_* \ge -c_{h+1}(A, t^\sharp) - CK_0^{-1/2} - 2pK_0`$. Here $-c_{h+1}(A, t^\sharp) \ge -\vartheta(t^\sharp) - o(1) \ge \varepsilon - o(1)$, so for $K_0$ large and then $a$ small the total is at least $\varepsilon/2$.
+- *If $``N \ge 1``$* (whether this holds depends on the results of $S$ alone), then by the property of $T$, $`\mathrm{E}[(T - N)^+(\theta_1 - t)] \ge (t^\sharp - t)\,\mathrm{E}(T - N)^+ \ge (t^\sharp - t)\,\mathrm{P}(T = h + 1)`$, since $N \le h$.
+- *If $``N = 0``$*, $`\mathrm{E}[T(\theta_1 - t)] \ge p - t^\sharp + p\,w_*`$, where $`w_*`$ is the value of the optimal stopping problem after a first win. One way to play it is to make $K_0$ more pulls and to go on to the end if and only if the posterior mean is then at least $t^\sharp$. A wrong decision there costs at most $h$ times the distance between $\theta_1$ and the posterior mean, so $`w_* \ge h\left[\mathrm{E}(\theta_{A^+} - t^\sharp)^+ - CK_0^{-1/2}\right] - 2K_0`$. Hence $`p - t^\sharp + pw_* \ge -c_{h+1}(A, t^\sharp) - CK_0^{-1/2} - 2pK_0`$. Here $-c_{h+1}(A, t^\sharp) \ge -\vartheta(t^\sharp) - o(1) \ge \varepsilon - o(1)$, so for $K_0$ large and then $a$ small the total is at least $\varepsilon/2$.
 
-*$\mathrm{P}(T = h + 1) \ge cp$.* After a first win, continuing is at least as good as stopping when the posterior mean of machine 1 is at least $t^\sharp$. It is also at least as good after any $k \le K_1$ results, for a constant $K_1$ and $a$ small: the play above, started from there with a $K_0$ that depends on $K_1$, has a value of at least $c(K_1)h - C(K_1) > 0$. With probability at least $c$ under $A^+$, $\theta_1 \ge t^\sharp + \varepsilon/2$ and the posterior mean stays above $t^\sharp$ from $K_1$ results on, for $K_1$ large.
+*$``\mathrm{P}(T = h + 1) \ge cp``$.* After a first win, continuing is at least as good as stopping when the posterior mean of machine 1 is at least $t^\sharp$. It is also at least as good after any $k \le K_1$ results, for a constant $K_1$ and $a$ small: the play above, started from there with a $K_0$ that depends on $K_1$, has a value of at least $c(K_1)h - C(K_1) > 0$. With probability at least $c$ under $A^+$, $\theta_1 \ge t^\sharp + \varepsilon/2$ and the posterior mean stays above $t^\sharp$ from $K_1$ results on, for $K_1$ large.
 
 So for $t \le t_2$ the conditional expectation is at least $`c\,p`$. For $t > t_2$ it is at least $`-\mathrm{E}\,T \ge -(1 + ph) \ge -(1 + X)`$. Therefore $`0 \ge D_{h+1}(A, S) \ge c\,p\,\mathrm{P}(\theta_S \le t_2) - C\,\mathrm{P}(\theta_S > t_2)`$, which gives (i), since $p \ge a/s_+$.
 
-**(ii) A machine 1 that loses to $B^-$ has little chance of a high rate:** $`\mathrm{P}(\theta_{S'} \ge t_1) \le C\,a\log\frac{1}{a}`$.
+**(ii) A machine 1 that loses to $`B^-`$ has little chance of a high rate:** $`\mathrm{P}(\theta_{S'} \ge t_1) \le C\,a\log\frac{1}{a}`$.
 
 Use (E1) with $U = S'$, $V = F$ and $h$ pulls left. Let $K = \lceil C_1\log\frac{1}{a}\rceil$, which is below $h$. Let $T = h$ if the share of wins in the next $K$ results of $S'$ is at least $t_- + \frac{3}{2}\varepsilon$, and $T = K$ if not.
 
-- *$T = K$.* The term is at least $-K\theta_F$, and these sum to at least $-Km_F \ge -CKa$.
-- *$T = h$.* $T - N = N_F \ge 1$ is the number of $F$ pulls. Given $\theta_{S'} = t$ and the results of $S'$, Lemma O gives $\mathrm{E}[N_F(t - \theta_F)] \ge c_h(F, t) \ge \frac{\varepsilon}{2}$ for $t \ge t_- + \varepsilon$ and $a$ small. For $t < t_- + \varepsilon$ it is at least $-h$, and there $T = h$ has probability at most $e^{-K\varepsilon^2/2} \le a^2$ (Hoeffding) for $C_1$ large. For $t \ge t_1$, $T = h$ has probability at least $\frac{1}{2}$.
+- *$``T = K``$.* The term is at least $-K\theta_F$, and these sum to at least $-Km_F \ge -CKa$.
+- *$``T = h``$.* $T - N = N_F \ge 1$ is the number of $F$ pulls. Given $\theta_{S'} = t$ and the results of $S'$, Lemma O gives $\mathrm{E}[N_F(t - \theta_F)] \ge c_h(F, t) \ge \frac{\varepsilon}{2}$ for $t \ge t_- + \varepsilon$ and $a$ small. For $t < t_- + \varepsilon$ it is at least $-h$, and there $T = h$ has probability at most $e^{-K\varepsilon^2/2} \le a^2$ (Hoeffding) for $C_1$ large. For $t \ge t_1$, $T = h$ has probability at least $\frac{1}{2}$.
 
 So $0 > D_h(S', F) \ge \frac{\varepsilon}{4}\mathrm{P}(\theta_{S'} \ge t_1) - CKa - ha^2$, which gives (ii).
 
 **(iii) The two are incompatible.** Let $\alpha' = a + w \ge 1$ and $\beta' = b + l \ge 1$ be the parameters of $S'$, and $J = \alpha' + \beta' = s + j$.
 
-- *From $S$ to $S'$.* The density of $S$ is that of $S'$ times $`\varphi/\mathrm{E}_{S'}\varphi`$ with $\varphi(\theta) = \theta^{\mu a}(1 - \theta)^{\mu b}$. By Jensen's inequality $`\mathrm{E}_{S'}\theta^{\mu a} \ge 1 - \mu a\,\mathrm{E}_{S'}\log\frac{1}{\theta} \ge 1 - Ca\log\frac{1}{a}`$, because $\alpha' \ge 1$ and $J \le C/a$. With (ii), $`\mathrm{E}_{S'}[\theta^{\mu a};\ \theta \le t_2] \ge \frac{1}{2}`$ for $a$ small. So $`\mathrm{E}_{S'}\varphi \ge \frac{1}{2}(1 - t_2)^{\mu b}`$, and $`\mathrm{P}(\theta_S > t_2) \le 2\,\mathrm{P}(\theta_{S'} > t_2)`$.
+- *From $`S`$ to $`S'`$.* The density of $S$ is that of $S'$ times $`\varphi/\mathrm{E}_{S'}\varphi`$ with $\varphi(\theta) = \theta^{\mu a}(1 - \theta)^{\mu b}$. By Jensen's inequality $`\mathrm{E}_{S'}\theta^{\mu a} \ge 1 - \mu a\,\mathrm{E}_{S'}\log\frac{1}{\theta} \ge 1 - Ca\log\frac{1}{a}`$, because $\alpha' \ge 1$ and $J \le C/a$. With (ii), $`\mathrm{E}_{S'}[\theta^{\mu a};\ \theta \le t_2] \ge \frac{1}{2}`$ for $a$ small. So $`\mathrm{E}_{S'}\varphi \ge \frac{1}{2}(1 - t_2)^{\mu b}`$, and $`\mathrm{P}(\theta_S > t_2) \le 2\,\mathrm{P}(\theta_{S'} > t_2)`$.
 - *Decay.* The density $e^{\chi}$ of $S'$ is log-concave. If its mean were at least $t_1$, then $\mathrm{P}(\theta_{S'} \ge t_1) \ge 1/e$, by Grünbaum's inequality (1960) for log-concave densities, against (ii). So $\alpha' < t_1J$. For $\theta \ge t_1 + \varepsilon$, $\chi'(\theta) = \frac{\alpha' - 1}{\theta} - \frac{\beta' - 1}{1 - \theta} \le \frac{\alpha' - J\theta}{\theta(1 - \theta)} + \frac{1}{1 - \theta} \le -\frac{J\varepsilon - 1}{1 - \theta}$, which is at most $-(J\varepsilon - 1)$ if $J\varepsilon \ge 1$. If $J\varepsilon < 1$, $J$ is bounded and the next point is not needed. If not, shift by $2\varepsilon$: $`\mathrm{P}(\theta_{S'} > t_2) \le e^{-2\varepsilon(J\varepsilon - 1)}\,\mathrm{P}(\theta_{S'} > t_1)`$.
-- *So $J$ is small.* By (i) and (ii), $`c\,a \le 2e^{-2\varepsilon(J\varepsilon - 1)}\,C\,a\log\frac{1}{a}`$, and hence $J \le C\log\log\frac{1}{a}$.
+- *So $`J`$ is small.* By (i) and (ii), $`c\,a \le 2e^{-2\varepsilon(J\varepsilon - 1)}\,C\,a\log\frac{1}{a}`$, and hence $J \le C\log\log\frac{1}{a}$.
 - *But then (ii) fails.* $\mathrm{B}(\alpha', \beta') \le 1$, so $`\mathrm{P}(\theta_{S'} \ge t_1) \ge \int_{t_1}^{(1 + t_1)/2}\theta^{\alpha' - 1}(1 - \theta)^{\beta' - 1}d\theta \ge c\,e^{-CJ} \ge \left(\log\frac{1}{a}\right)^{-C}`$, which exceeds $`C\,a\log\frac{1}{a}`$ for $a$ small. $\square$
 
 ### The cost of early returns
@@ -1611,7 +1611,7 @@ flowchart TD
 
 $$T = na, \qquad \delta = T^{-1/(1 + b)}, \qquad r = \frac{b}{1 + b}, \qquad \delta^b = T^{-r}.$$
 
-$\eta, \zeta$ are the loss rates of machines 1 and 2. Constants $c, C > 0$ depend only on $s_-$ and $s_+$. "For $T$ large" means $T \ge X_2$ with a constant $X_2$, and "for $a$ small" means $`a \le a_*`$, where $`a_*`$ may depend on $X_2$. The theorem follows from Step 18 with $X = X_2/s_-$ once $D_n(A, B) > 0$ is shown for $T \ge X_2$ and $a$ small. We use induction on $n$ for fixed $A$ and all $B$ together, **assume $D_n(A, B) \le 0$ with $T \ge X_2$, and derive a contradiction.** By induction $D_{n - 1}(A, B^-) > 0$, because $B^-$ has a lower mean than $A$ and more data.
+$\eta, \zeta$ are the loss rates of machines 1 and 2. Constants $c, C > 0$ depend only on $s_-$ and $s_+$. "For $T$ large" means $T \ge X_2$ with a constant $X_2$, and "for $a$ small" means $`a \le a_*`$, where $`a_*`$ may depend on $X_2$. The theorem follows from Step 18 with $X = X_2/s_-$ once $D_n(A, B) > 0$ is shown for $T \ge X_2$ and $a$ small. We use induction on $n$ for fixed $A$ and all $B$ together, **assume $`D_n(A, B) \le 0`$ with $`T \ge X_2`$, and derive a contradiction.** By induction $D_{n - 1}(A, B^-) > 0$, because $B^-$ has a lower mean than $A$ and more data.
 
 For $a$ small and all $0 < x < 1$,
 
@@ -1628,7 +1628,7 @@ For $a$ small and all $0 < x < 1$,
 > ```
 > If $D_h(U, V) \le 0$ and $2v_0 \ge 1/h$, the first term is at least $`0.07\,P\,\mathrm{P}(u \ge 2v_0)`$.
 
-*Proof.* This is the proof of Lemma C with another split. Let $f$ be the index of $U$'s first loss, $T_0 = f$ if $f \le K$ and $T_0 = h$ on $W_K$, and let $N$ count the $U$ pulls of that best strategy. By (E1), $D_h(U, V) \ge \mathrm{E}[(T_0 - N)^+(u - v)]$. After a switch to $U$ the strategy stays through $U$'s first loss, so $N \ge \min(f, h - \sigma)$. Let $Q$ be the event $\sigma > h - K$. It depends on $V$'s results only. Where $f \le K$, the term is at least $`-fv\,1_Q`$, which has mean at least $-\mathrm{P}(Q)$. On $W_K$, $T_0 - N$ is the number of $V$ pulls, between $\sigma$ and $h$, so the term is at least $\sigma(u - v)^+ - h(v - u)^+$. By Markov's inequality $\mathrm{P}(v \le v_0 \mid W_K) \ge \frac{1}{2}$, so the first part has mean at least $`\frac{1}{2}P\,\mathrm{E}[\sigma(u - v_0)^+]`$. Keep one half of it. On $Q$, $\sigma \ge h/2$, so the other half and $-\mathrm{P}(Q)$ add up to at least $-\mathrm{E}\left[1_Q\left(1 - \frac{hP}{8}(u - v_0)^+\right)\right] \ge -\mathrm{P}\left(u < v_0 + \frac{8}{hP}\right)$. If $D_h(U, V) \le 0$, then $\sigma \ge \min(f_V, h)$ by Lemma W, and $\mathrm{E}[\min(f_V, h) \mid u] \ge (1 - e^{-1})/u$ for $u \ge 1/h$. $\square$
+*Proof.* This is the proof of Lemma C with another split. Let $f$ be the index of $`U`$'s first loss, $T_0 = f$ if $f \le K$ and $T_0 = h$ on $W_K$, and let $N$ count the $U$ pulls of that best strategy. By (E1), $D_h(U, V) \ge \mathrm{E}[(T_0 - N)^+(u - v)]$. After a switch to $U$ the strategy stays through $`U`$'s first loss, so $N \ge \min(f, h - \sigma)$. Let $Q$ be the event $\sigma > h - K$. It depends on $`V`$'s results only. Where $f \le K$, the term is at least $`-fv\,1_Q`$, which has mean at least $-\mathrm{P}(Q)$. On $W_K$, $T_0 - N$ is the number of $V$ pulls, between $\sigma$ and $h$, so the term is at least $\sigma(u - v)^+ - h(v - u)^+$. By Markov's inequality $\mathrm{P}(v \le v_0 \mid W_K) \ge \frac{1}{2}$, so the first part has mean at least $`\frac{1}{2}P\,\mathrm{E}[\sigma(u - v_0)^+]`$. Keep one half of it. On $Q$, $\sigma \ge h/2$, so the other half and $-\mathrm{P}(Q)$ add up to at least $-\mathrm{E}\left[1_Q\left(1 - \frac{hP}{8}(u - v_0)^+\right)\right] \ge -\mathrm{P}\left(u < v_0 + \frac{8}{hP}\right)$. If $D_h(U, V) \le 0$, then $\sigma \ge \min(f_V, h)$ by Lemma W, and $\mathrm{E}[\min(f_V, h) \mid u] \ge (1 - e^{-1})/u$ for $u \ge 1/h$. $\square$
 
 ### A held machine
 
@@ -1642,11 +1642,11 @@ For $a$ small and all $0 < x < 1$,
 
 *The chance of going to the end.* $`P_* = P_{A^+}(T' = h - 1) \ge c\,z_0^b`$. If going on is right and the next result is a win, going on is still right. By induction on the pulls left, the value of going on rises when the belief about $\eta$ improves in the likelihood-ratio order, and a win gives a better belief than a loss. Suppose going on is wrong after the win. Then it is wrong after a loss too, so going on is worth $z_0$ minus the current mean loss rate. That is at most the same quantity after a win, which is negative. So $T'$ runs through a string of wins. It also goes on whenever the mean loss rate is at most $z_0$. Take $\eta \le z_0/16$, which has probability at least $`c\,z_0^b`$. With probability at least $c$ the first $K' = \lceil 4b/z_0\rceil$ results are wins, and by Doob's inequality for the reversed martingale of averages the share of losses in the later results stays below $z_0/2$ with probability at least $\frac{7}{8}$. On both events the mean loss rate stays below $z_0$ after the first $K'$ results.
 
-*Fix $v$ and the results of $S$.* They determine whether $N = 0$, and then whether $N = k$ depends on $x_{1..k}$.
+*Fix $`v`$ and the results of $`S`$.* They determine whether $N = 0$, and then whether $N = k$ depends on $x_{1..k}$.
 
-- *$v \ge 2z_0$, $N = 0$.* The term has mean at least $`-1 + p\left[w_* + (v - z_0)\mathrm{E}_{A^+}T'\right] \ge p\,\frac{v}{2}(h - 1)P_*`$.
-- *$v \ge 2z_0$, $N \ge 1$.* Only $x_1 = $ win counts. For $k < T'$, $\mathrm{E}[(T' - k)(z_0 - \eta) \mid x_{2..k + 1}] \ge 0$, so the mean is at least $`p\,(v - z_0)\mathrm{E}_{A^+}(T' - N + 1)^+`$. If $T' = h - 1$, $T' - N + 1$ is the number of pulls of $S$, at least $\min(f_S, h)$ by Lemma W, where $f_S$ is the index of the first loss of $S$. So the mean is at least $`p\,\frac{v}{2}\min(f_S, h)P_*`$.
-- *$v < 2z_0$.* The same steps give at least $`-1 - p\,z_0\,\mathrm{E}_{A^+}T' \ge -C`$.
+- *$``v \ge 2z_0``$, $`N = 0`$.* The term has mean at least $`-1 + p\left[w_* + (v - z_0)\mathrm{E}_{A^+}T'\right] \ge p\,\frac{v}{2}(h - 1)P_*`$.
+- *$``v \ge 2z_0``$, $`N \ge 1`$.* Only $x_1 = $ win counts. For $k < T'$, $\mathrm{E}[(T' - k)(z_0 - \eta) \mid x_{2..k + 1}] \ge 0$, so the mean is at least $`p\,(v - z_0)\mathrm{E}_{A^+}(T' - N + 1)^+`$. If $T' = h - 1$, $T' - N + 1$ is the number of pulls of $S$, at least $\min(f_S, h)$ by Lemma W, where $f_S$ is the index of the first loss of $S$. So the mean is at least $`p\,\frac{v}{2}\min(f_S, h)P_*`$.
+- *$``v < 2z_0``$.* The same steps give at least $`-1 - p\,z_0\,\mathrm{E}_{A^+}T' \ge -C`$.
 
 Average over the results of $S$. Since $\mathrm{E}[\min(f_S, h) \mid v] \ge (1 - e^{-1})/v$, the first two cases give at least $`c\,p\,P_*`$. So $`0 \ge D_h(A, S) \ge c\,p\,z_0^b\,\mathrm{P}(v \ge 2z_0) - C\,\mathrm{P}(v < 2z_0)`$, which is the claim. $\square$
 
@@ -1664,7 +1664,7 @@ Let $\lambda \ge 4$. As in Claim 1 of Step 18, $D_n(A, B) \ge p\left[D_{n - 1}(A
 
 *The first term.* Use Lemma C′ with $U = A^+$, $V = B$, $h = n - 1$ and $K = \lceil 1/\delta\rceil$. Then $`P \ge c\,\delta^b`$, $v_0 \le C\delta$, and $\sigma \ge 1$ gives a first term of at least $\frac{1}{16}P$. For $x \le \frac{1}{2}$, $`P_B(\zeta < x) \le 2\mathrm{E}_B[\theta_2;\ \zeta < x] = 2p\,P_{B^+}(\zeta < x) \le C\,p\,x^{4b}`$. Here (B1) gives $2(C_0'x)^{\lambda b} \le 2(C_0'x)^{4b}$ if $C_0'x \le 1$, and if not, a probability is at most $1 \le (C_0'x)^{4b}$, with $C_0'$ free of $\lambda$. And for $x > \frac{1}{2}$ it is at most $\frac{p}{1 - x}$. So by (F2) the second term is at most $`h\,P \cdot Cp\,\delta^{1 + 4b} \le C\,P\,\delta^{3b}`$. Since $hP \ge c/(a\delta)$, the third is at most $`C\,p\,\delta^{4b}`$. Hence $`D_{n - 1}(A^+, B) \ge c\,\delta^b`$ for $T$ large.
 
-Together $`D_n(A, B) \ge p\left[c\,\delta^b - C\,\delta^{4b}\right] > 0`$ for $T$ large, a contradiction. **From here on $1 < \lambda \le 4$.**
+Together $`D_n(A, B) \ge p\left[c\,\delta^b - C\,\delta^{4b}\right] > 0`$ for $T$ large, a contradiction. **From here on $`1 < \lambda \le 4`$.**
 
 ### No early return against one loss
 
@@ -1676,10 +1676,10 @@ Together $`D_n(A, B) \ge p\left[c\,\delta^b - C\,\delta^{4b}\right] > 0`$ for $T
 
 *Case $`z' > c_2y_*`$.* Let $`K = \lceil C_6\beta/y_*\rceil`$ with a large constant $C_6$, and $P = P_{S'}(W_K)$.
 
-- *$K \le h/2$.* By Lemma H and (B1), $`c\,a\,\delta^b \le P_S(v < 2C_1\delta) \le 2(C\delta/y_*)^{\beta_S} \le 2e^{-\beta_S}`$, so $\beta \le C\log\frac{T}{a}$ and $`K \le C\,T^{1/2}\log\frac{T}{a} \le \frac{T}{2a}`$.
-- *Upper bound for $P$.* Lemma C′ with $U = S'$ has $`v_0 \le 2\beta/K \le 2y_*/C_6`$. Its last sentence applies, because $`\frac{1}{2v_0} = \frac{s + j + K}{4\beta} \le \frac{1}{4z'} + \frac{K}{4\beta} \le \frac{C}{y_*} \le C\,T^{1/2} \le h`$. By (F1) and (F2), $`h\,\mathrm{E}[1_{W_K}(v - u)^+] \le C\,T\,P\,(\beta/K)^{2 + \lambda b} \le C\,C_6^{-2}P \le 0.01P`$. Also $\mathrm{P}(u \ge 2v_0) \ge \frac{1}{2}$. So $`0.02\,P \le \mathrm{P}\left(u < v_0 + \frac{8}{hP}\right)`$. If $\frac{8}{hP} \ge \frac{1}{4}$, then $P \le \frac{32a}{T}$. If not, (F1) gives $`P \le C\,a\left(v_0 + \frac{8}{hP}\right)^{1 + \lambda b}`$, so $`P \le C\,a\,y_*^{1 + \lambda b}`$ or $`P^{2 + \lambda b} \le C\,a\,h^{-1 - \lambda b} = C\,a^{2 + \lambda b}\,T^{-1 - \lambda b}`$. In every case $`P \le C\,a\,T^{-\frac{1 + \lambda b}{2 + \lambda b}}`$.
-- *From $S'$ to $S$.* $`\frac{P_{S'}(W_K)}{P_S(W_K)} = \prod_{i < K}\frac{a + w + i}{\lambda a + w + i}\cdot\frac{\lambda s + j + i}{s + j + i} \ge \prod_{i < K}\left(1 - \frac{\mu a}{w + i}\right) \ge c\,K^{-6a} \ge c\,T^{-6a}`$, because $K \le T/a$ and $a^a$ is bounded below.
-- *Lower bound for $P_S(W_K)$.* Lemma H applies to $y$ with $h + 1$ pulls left, and $\delta_{h + 1} \le \delta_h \le 2\delta_{h + 1}$, so we use it with $x_0 = 2C_1\delta$. Let $K_0 = \lceil\beta_S/(2x_0)\rceil$, which exceeds $K$ for $T$ large. Since $`\mathrm{P}(v \le x_0) \le (1 - x_0)^{-K_0}\,\mathrm{E}(1 - v)^{K_0}`$ and the parameters of $S$ add up to $\beta_S/z$,
+- *$``K \le h/2``$.* By Lemma H and (B1), $`c\,a\,\delta^b \le P_S(v < 2C_1\delta) \le 2(C\delta/y_*)^{\beta_S} \le 2e^{-\beta_S}`$, so $\beta \le C\log\frac{T}{a}$ and $`K \le C\,T^{1/2}\log\frac{T}{a} \le \frac{T}{2a}`$.
+- *Upper bound for $`P`$.* Lemma C′ with $U = S'$ has $`v_0 \le 2\beta/K \le 2y_*/C_6`$. Its last sentence applies, because $`\frac{1}{2v_0} = \frac{s + j + K}{4\beta} \le \frac{1}{4z'} + \frac{K}{4\beta} \le \frac{C}{y_*} \le C\,T^{1/2} \le h`$. By (F1) and (F2), $`h\,\mathrm{E}[1_{W_K}(v - u)^+] \le C\,T\,P\,(\beta/K)^{2 + \lambda b} \le C\,C_6^{-2}P \le 0.01P`$. Also $\mathrm{P}(u \ge 2v_0) \ge \frac{1}{2}$. So $`0.02\,P \le \mathrm{P}\left(u < v_0 + \frac{8}{hP}\right)`$. If $\frac{8}{hP} \ge \frac{1}{4}$, then $P \le \frac{32a}{T}$. If not, (F1) gives $`P \le C\,a\left(v_0 + \frac{8}{hP}\right)^{1 + \lambda b}`$, so $`P \le C\,a\,y_*^{1 + \lambda b}`$ or $`P^{2 + \lambda b} \le C\,a\,h^{-1 - \lambda b} = C\,a^{2 + \lambda b}\,T^{-1 - \lambda b}`$. In every case $`P \le C\,a\,T^{-\frac{1 + \lambda b}{2 + \lambda b}}`$.
+- *From $`S'`$ to $`S`$.* $`\frac{P_{S'}(W_K)}{P_S(W_K)} = \prod_{i < K}\frac{a + w + i}{\lambda a + w + i}\cdot\frac{\lambda s + j + i}{s + j + i} \ge \prod_{i < K}\left(1 - \frac{\mu a}{w + i}\right) \ge c\,K^{-6a} \ge c\,T^{-6a}`$, because $K \le T/a$ and $a^a$ is bounded below.
+- *Lower bound for $`P_S(W_K)`$.* Lemma H applies to $y$ with $h + 1$ pulls left, and $\delta_{h + 1} \le \delta_h \le 2\delta_{h + 1}$, so we use it with $x_0 = 2C_1\delta$. Let $K_0 = \lceil\beta_S/(2x_0)\rceil$, which exceeds $K$ for $T$ large. Since $`\mathrm{P}(v \le x_0) \le (1 - x_0)^{-K_0}\,\mathrm{E}(1 - v)^{K_0}`$ and the parameters of $S$ add up to $\beta_S/z$,
 ```math
 \frac{P_S(v \le x_0)}{P_S(W_K)} \le (1 - x_0)^{-K_0}\prod_{i = K}^{K_0 - 1}\left(1 - \frac{\beta_S}{\beta_S/z + i}\right) \le \exp\left(1.1\,\beta_S - \beta_S\log\frac{\beta_S/z + K_0}{\beta_S/z + K}\right).
 ```
@@ -1699,41 +1699,41 @@ because $L(\theta_1) - L(\theta_2) \le L(\theta_1) - L(p) \le a\log\frac{p}{\the
 
 **The gain** is at least $`c\,a\,\delta^b\min(1, \mu\log T)`$. Take $\zeta \le \kappa\delta$ with a small constant $\kappa$, which has $P_A$ at least $`c\,a\,\delta^b`$, and $\theta_1 \le \frac{1}{4}$ with $L(\theta_1) \le C$, which has $P_A$ at least $\frac{1}{2}$ because $`\mathrm{E}_AL \le C`$. Then $g(\theta_1) \ge c$ and $L(\theta_2) - L(\theta_1) \ge b\log\frac{1}{\kappa\delta} - C \ge \frac{r}{2}\log T$, so $g(\theta_1) - g(\theta_2) \ge c\min(1, \mu\log T)$. If $\sigma = n$, then $G \ge 1$, and $\mathrm{P}(\sigma = n \mid \zeta) \ge c$ as in the gain claim of Step 14: after $K = \lceil 1/(\kappa\delta)\rceil$ wins and later losses at a rate of at most $2\kappa\delta$, the mean loss rate of machine 2 is at most $C\kappa\delta$, so $`n\,\mathrm{E}(\zeta - \eta)^+ \le C\,T(\kappa\delta)^{1 + b} = C\kappa^{1 + b}`$ by (F1) and the second part of (F2), whose $\alpha$ is at least $K$ here, and Lemma X applies.
 
-**The loss when $x_1$ is a loss** is at most $`C\,\mu\,a\,\delta^{\lambda b} + \mu\,a\,T^{-2}`$. $\bar\pi$ leaves machine 1 after this pull, since $D_{n - 1}(A, B^-) > 0$. If $y_1$ is a loss too, both paths pass $(1, 1)$ and $G = 0$. If $y_1$ is a win, then as in Step 18 $`G = 1\{\sigma = n\}`$, unless there is a $j < \sigma$ with $h = n - 1 - j \ge 1$ and $D_h(A + y_{1..j}, B^-) < 0$. By Lemma Q this needs $ha < X_1$, so $j \ge h_0$ for $T \ge 3X_1$. Let $\kappa_1 = c/X_1$. If the mean loss rate of $A + y_{1..j}$ is at most $\kappa_1$, Lemma K gives $D_h \ge 1 - \kappa_1 - Ca - CX_1\kappa_1 > 0$. So the mean loss rate has to rise above $\kappa_1$ after $h_0$ live results, where it was at most $C\delta$. By Chernoff bounds for $\zeta$ given $y_{1..h_0}$ and for the later results, this has probability at most $e^{-cn}$ with $c$ depending on $X_1$, and then $G \le n$. With (L1) and (H1) the loss is at most $`C\mu\left[P_B(\sigma = n) + n\,e^{-cn}\right]`$, as claimed.
+**The loss when $`x_1`$ is a loss** is at most $`C\,\mu\,a\,\delta^{\lambda b} + \mu\,a\,T^{-2}`$. $\bar\pi$ leaves machine 1 after this pull, since $D_{n - 1}(A, B^-) > 0$. If $y_1$ is a loss too, both paths pass $(1, 1)$ and $G = 0$. If $y_1$ is a win, then as in Step 18 $`G = 1\{\sigma = n\}`$, unless there is a $j < \sigma$ with $h = n - 1 - j \ge 1$ and $D_h(A + y_{1..j}, B^-) < 0$. By Lemma Q this needs $ha < X_1$, so $j \ge h_0$ for $T \ge 3X_1$. Let $\kappa_1 = c/X_1$. If the mean loss rate of $A + y_{1..j}$ is at most $\kappa_1$, Lemma K gives $D_h \ge 1 - \kappa_1 - Ca - CX_1\kappa_1 > 0$. So the mean loss rate has to rise above $\kappa_1$ after $h_0$ live results, where it was at most $C\delta$. By Chernoff bounds for $\zeta$ given $y_{1..h_0}$ and for the later results, this has probability at most $e^{-cn}$ with $c$ depending on $X_1$, and then $G \le n$. With (L1) and (H1) the loss is at most $`C\mu\left[P_B(\sigma = n) + n\,e^{-cn}\right]`$, as claimed.
 
-**The loss when $x_1$ is a win.** Call this part $\Lambda_W$. We show, for each $\epsilon > 0$, $T$ large and $a$ small,
+**The loss when $`x_1`$ is a win.** Call this part $\Lambda_W$. We show, for each $\epsilon > 0$, $T$ large and $a$ small,
 
 ```math
 \Lambda_W \le \epsilon\,\mu\,a\,\delta^b + \tfrac{1}{2}\,\text{gain}. \tag{W}
 ```
 
-*Short horizons, $T \le a^{-1/3}$.* $G \le n = T/a$, so $`\Lambda_W \le 2\mu\,a^2p \cdot T/a \le C\mu\,a^2\,T`$. Since $\delta^b \ge T^{-1}$ and $`a\,T^2 \le a^{1/3}`$, (W) holds. Below $T \ge a^{-1/3}$, so $\log n \le 4\log T$ and $`a\,\delta^b \ge T^{-4}`$.
+*Short horizons, $`T \le a^{-1/3}`$.* $G \le n = T/a$, so $`\Lambda_W \le 2\mu\,a^2p \cdot T/a \le C\mu\,a^2\,T`$. Since $\delta^b \ge T^{-1}$ and $`a\,T^2 \le a^{1/3}`$, (W) holds. Below $T \ge a^{-1/3}$, so $\log n \le 4\log T$ and $`a\,\delta^b \ge T^{-4}`$.
 
-*Long horizons, $T \ge a^{-C_0}$.* Fix a constant $\varepsilon > 0$ with $\varepsilon < e_0$ and $`(3 + 4b)\,\varepsilon < \frac{1}{1 + b}`$ for each $b$ in range, and then $C_0 \ge 1/\varepsilon$. Then $a^{-1} \le T^{1/C_0}$. Let $f \ge 2$ be the index of machine 1's first loss and $\ell = 10\log n$. $f > \ell$ has probability at most $p^{\ell - 1} \le n^{-9}$ for $\theta_1 < p$, so assume $f \le \ell$. Let $x^\circ = x_{1..f}$.
+*Long horizons, $`T \ge a^{-C_0}`$.* Fix a constant $\varepsilon > 0$ with $\varepsilon < e_0$ and $`(3 + 4b)\,\varepsilon < \frac{1}{1 + b}`$ for each $b$ in range, and then $C_0 \ge 1/\varepsilon$. Then $a^{-1} \le T^{1/C_0}$. Let $f \ge 2$ be the index of machine 1's first loss and $\ell = 10\log n$. $f > \ell$ has probability at most $p^{\ell - 1} \le n^{-9}$ for $\theta_1 < p$, so assume $f \le \ell$. Let $x^\circ = x_{1..f}$.
 
-- *$x^\circ$ is stopped.* If not, Lemma H and (B1) give $`c\,a\,\delta^b \le (C\ell\delta)^{\lambda b + 1}`$, against $a \ge T^{-1/C_0}$. So $\bar\pi$ leaves machine 1 after exactly $f$ pulls.
-- *$\bar\pi$ does not return before $\min(\sigma, n - f)$.* Let $y$ consist of machine 2's first $j$ results, $1 \le j < \sigma$, and let $V = B + x^\circ$ and $h = n - f - j \ge 1$. $y$ is live, and it starts with a win, because a first loss is stopped. If $y$ has no loss, use Lemma W. $V$'s loss rate $u$ satisfies $\mathrm{P}(u < x) \le (C\ell x)^{1 + \lambda b}$ and has mean at least $c/\ell$. *For $j \ge h_0$*, the mean loss rate of $y$ stays below $\delta T^\varepsilon$ except with probability at most $e^{-T^c}$, as above. Then $`h\,\mathrm{E}(v - u)^+ \le \frac{T}{a}(C\ell)^C(\delta T^\varepsilon)^{2 + \lambda b}`$ is at most a negative power of $T$ by the choice of $\varepsilon$, and Lemma X says that $A + y$ is strictly better than $V$. *For $j < h_0$*, repeat the proof of Lemma Q with $`y_* = T^{-\frac{1}{2 + \lambda b} - \varepsilon}`$. In the first case $`h\,\mathrm{E}(v - u)^+ \le T^{1 + 1/C_0}(C\ell)^C\,y_*^{2 + \lambda b} \le (C\ell)^C\,T^{-\varepsilon}`$, below $\mathrm{E}(u - v)^+ \ge c/\ell$. In the second case the same bound makes the term $`h\,\mathrm{E}[1_{W_K}(v - u)^+]`$ at most $0.01P$, and Lemma C′ gives $`P \le (C\ell)^C\,T^{-\frac{1 + \lambda b}{2 + \lambda b}}`$. The lower bound is $`P \ge c\,T^{-6a}\,a\,\delta^b \ge c\,T^{-6a - \frac{1}{C_0} - \frac{b}{1 + b}}`$. These contradict each other for $C_0$ large and $T$ large.
-- *$\pi$.* When $\pi$ leaves machine 2 it moves to machine 1 and stays through its first loss, by Lemma W.
+- *$``x^\circ``$ is stopped.* If not, Lemma H and (B1) give $`c\,a\,\delta^b \le (C\ell\delta)^{\lambda b + 1}`$, against $a \ge T^{-1/C_0}$. So $\bar\pi$ leaves machine 1 after exactly $f$ pulls.
+- *$``\bar\pi``$ does not return before $`\min(\sigma, n - f)`$.* Let $y$ consist of machine 2's first $j$ results, $1 \le j < \sigma$, and let $V = B + x^\circ$ and $h = n - f - j \ge 1$. $y$ is live, and it starts with a win, because a first loss is stopped. If $y$ has no loss, use Lemma W. $`V`$'s loss rate $u$ satisfies $\mathrm{P}(u < x) \le (C\ell x)^{1 + \lambda b}$ and has mean at least $c/\ell$. *For $``j \ge h_0``$*, the mean loss rate of $y$ stays below $\delta T^\varepsilon$ except with probability at most $e^{-T^c}$, as above. Then $`h\,\mathrm{E}(v - u)^+ \le \frac{T}{a}(C\ell)^C(\delta T^\varepsilon)^{2 + \lambda b}`$ is at most a negative power of $T$ by the choice of $\varepsilon$, and Lemma X says that $A + y$ is strictly better than $V$. *For $``j < h_0``$*, repeat the proof of Lemma Q with $`y_* = T^{-\frac{1}{2 + \lambda b} - \varepsilon}`$. In the first case $`h\,\mathrm{E}(v - u)^+ \le T^{1 + 1/C_0}(C\ell)^C\,y_*^{2 + \lambda b} \le (C\ell)^C\,T^{-\varepsilon}`$, below $\mathrm{E}(u - v)^+ \ge c/\ell$. In the second case the same bound makes the term $`h\,\mathrm{E}[1_{W_K}(v - u)^+]`$ at most $0.01P$, and Lemma C′ gives $`P \le (C\ell)^C\,T^{-\frac{1 + \lambda b}{2 + \lambda b}}`$. The lower bound is $`P \ge c\,T^{-6a}\,a\,\delta^b \ge c\,T^{-6a - \frac{1}{C_0} - \frac{b}{1 + b}}`$. These contradict each other for $C_0$ large and $T$ large.
+- *$``\pi``$.* When $\pi$ leaves machine 2 it moves to machine 1 and stays through its first loss, by Lemma W.
 
 So $G = 0$ if $\sigma \le n - f$, and $G \le f$ if not. $\mathrm{E}[f \mid \theta_1, x_1 = \text{win}] \le 3$, so by (H1) $`\Lambda_W \le C\mu\,a^2p \cdot a\,\delta^{\lambda b} + \mu\,n^{-7}`$, and (W) holds.
 
-*Middle horizons, $a^{-1/3} \le T \le a^{-C_0}$.* Here $a$, $\delta$ and $1/n$ are powers of each other. The constants below are chosen in the order $`l_*`$, $C_8$, $C_7$, $C_9$, $\varepsilon_3$, $`l_{**}`$, $\varepsilon_9$, $`w_*`$, where $`l_*`$ serves every $\varepsilon_3 \le \frac{1}{8(1 + b)}$.
+*Middle horizons, $`a^{-1/3} \le T \le a^{-C_0}`$.* Here $a$, $\delta$ and $1/n$ are powers of each other. The constants below are chosen in the order $`l_*`$, $C_8$, $C_7$, $C_9$, $\varepsilon_3$, $`l_{**}`$, $\varepsilon_9$, $`w_*`$, where $`l_*`$ serves every $\varepsilon_3 \le \frac{1}{8(1 + b)}$.
 
-**(i) $y_1$ is a loss.** Then $G = 0$ except with probability $e^{-cn}$. $\bar\pi$ goes from $(\sigma(x), 0)$ to $(\sigma(x), 1)$. $\pi$ leaves machine 2 at $(0, 1)$ and stays on machine 1 while $D_{n - 1 - i}(A + x_{1..i}, B^-) \ge 0$. By Lemma Q, with $x$ in the role of $y$, this holds for each $i < \sigma(x)$. Here $\sigma(x) \le h_0$ except with probability $e^{-cn}$, because a live $x_{1..h_0}$ is almost all wins by (H1) and $\theta_1 < p$.
+**(i) $`y_1`$ is a loss.** Then $G = 0$ except with probability $e^{-cn}$. $\bar\pi$ goes from $(\sigma(x), 0)$ to $(\sigma(x), 1)$. $\pi$ leaves machine 2 at $(0, 1)$ and stays on machine 1 while $D_{n - 1 - i}(A + x_{1..i}, B^-) \ge 0$. By Lemma Q, with $x$ in the role of $y$, this holds for each $i < \sigma(x)$. Here $\sigma(x) \le h_0$ except with probability $e^{-cn}$, because a live $x_{1..h_0}$ is almost all wins by (H1) and $\theta_1 < p$.
 
-**(ii) $y_1$ is a win and $\zeta \ge T^{-\varepsilon_3}$.** Again $G = 0$, except with probability at most $n^{-9}$. Both loss rates are at least $T^{-\varepsilon_3}$, so except with that probability no run of wins is longer than $T^{2\varepsilon_3}$. Then a record with $l$ losses has at most $(l + 1)(T^{2\varepsilon_3} + 1)$ results.
+**(ii) $`y_1`$ is a win and $`\zeta \ge T^{-\varepsilon_3}`$.** Again $G = 0$, except with probability at most $n^{-9}$. Both loss rates are at least $T^{-\varepsilon_3}$, so except with that probability no run of wins is longer than $T^{2\varepsilon_3}$. Then a record with $l$ losses has at most $(l + 1)(T^{2\varepsilon_3} + 1)$ results.
 
 - *Records stop early.* If a record with $l$ losses is live, Lemma H and (B1) give $`T^{-4} \le C\,(C\,T^{2\varepsilon_3}\delta)^{\lambda b + l}`$, so $`l \le l_*`$ for a constant $`l_*`$. Hence $\sigma(x)$ and $\sigma(y)$ are at most $T^{3\varepsilon_3}$.
 - *Live against stopped.* Let $a = \delta^\omega$, so $\omega$ lies between two positive constants. Let $\xi$ be a live record with $w$ wins and $l$ losses, and $\xi'$ a stopped one with $w' \ge 1$ wins and $l'$ losses, both of at most $T^{3\varepsilon_3}$ results. Then $l \le l'$. For $\xi$, Lemma H and (B1) give $`c\,\delta^{\omega + b} \le (C\,T^{3\varepsilon_3}\delta)^{\lambda b + l}`$, so $l + \mu b \le \omega + C\varepsilon_3$. For $\xi'$ we show $l' + \mu b \ge \omega - C_7\varepsilon_3$. If not, use Lemma C′ with $U = B + \xi'$, $V = A$ and $K = \lceil T^{C_8\varepsilon_3}/\delta\rceil$, supposing $D(U, V) \le 0$. Here $`P \ge c\,K^{-\lambda b - l'}`$, and $2v_0 \ge \frac{c}{K + T^{3\varepsilon_3}} \ge \frac{1}{h}$, so the last sentence of Lemma C′ applies. The second term of Lemma C′ is at most $`C\,T\,K^{-1 - b}P \le C\,T^{-C_8\varepsilon_3}P`$. The third is at most $`C\,a\left(K^{-b} + (hP)^{-b}\right)`$, and both parts are below a negative power of $T$ times $P$ if $C_7$ is large against $C_8$: in powers of $1/\delta$, $P/(aK^{-b})$ has exponent at least $\omega - \mu b - l' - C\varepsilon_3$, and $P^{1 + b}h^b/a$ has exponent at least $(1 + b)(\omega - \mu b - l' - C\varepsilon_3)$. So $D(U, V) > 0$ and $\xi'$ is live, a contradiction. Together $l \le l' + C\varepsilon_3$, and for $\varepsilon_3$ small $l \le l'$.
 - *The live record wins:* $D_m(A + \xi, B + \xi') \ge 0$ with $m = n - |\xi| - |\xi'|$. Suppose first that $l = l'$. If $w \le w'$, Lemma W, used $w' - w$ times, turns $D_{n - |\xi|}(A, B + \xi) \le 0$ into $D_{n - |\xi'|}(A, B + \xi') \le 0$, against $\xi'$ being stopped. So $w \ge w' + 1$. Then $a + w \ge \lambda a + w'$ and $b + l \le \lambda b + l'$, and Berry's dominance theorem (Step 4) applies. Now let $l \le l' - 1$. Use Lemma C′ with $U = A + \xi$, $V = B + \xi'$, $\beta = b + l$, $\beta_V = \lambda b + l' \ge \beta + 1$ and $`K = \lceil m^{1/(1 + \beta_V)}\,T^{C_9\varepsilon_3}\rceil`$. By (B1) $`\mathrm{P}(u < x) \le (C\,T^{3\varepsilon_3}x)^{\beta_V}`$, and $`P \ge c\,K^{-\beta}`$. Again $2v_0 \ge \frac{1}{m}$. By (B3) the second term is at most $`m\,P\,T^{C\varepsilon_3}K^{-1 - \beta_V}`$, which is small against $P$ for $C_9$ large. The third is at most $T^{C\varepsilon_3}\left(K^{-\beta_V} + (mP)^{-\beta_V}\right)$. Here $`K^{-\beta_V} \le C\,K^{-1}P`$, and $`P^{1 + \beta_V}m^{\beta_V} \ge c\,m^{\beta_V - \beta}\,T^{-C\varepsilon_3} \ge c\,m\,T^{-C\varepsilon_3}`$. So both are small against $P$ for $\varepsilon_3$ small, and $D_m(U, V) > 0$.
 - *The paths meet.* $\bar\pi$ moves from $(\sigma(x), 0)$ to $(\sigma(x), \sigma(y))$ without a return, by the last point with $\xi = y_{1..j}$ and $\xi' = x_{1..\sigma(x)}$. $\pi$ moves from $(0, \sigma(y))$ to the same point, with $\xi = x_{1..i}$ and $\xi' = y_{1..\sigma(y)}$. If $i = 0$ or $j = 0$, the other record is stopped, which is the claim itself. So $G = 0$.
 
-**(iii) $y_1$ is a win and $\zeta < T^{-\varepsilon_3}$.** Here $G$ may be positive, and gains with the same results outweigh the loss. Let $M_0 = \lceil T^{\varepsilon_9}\rceil$ and $\theta^\circ = T^{-2\varepsilon_9}$, with $\varepsilon_9$ so small that $p/\theta^\circ \le a^{1/2}$.
+**(iii) $`y_1`$ is a win and $`\zeta < T^{-\varepsilon_3}`$.** Here $G$ may be positive, and gains with the same results outweigh the loss. Let $M_0 = \lceil T^{\varepsilon_9}\rceil$ and $\theta^\circ = T^{-2\varepsilon_9}$, with $\varepsilon_9$ so small that $p/\theta^\circ \le a^{1/2}$.
 
-*For $\theta_1 \le \theta^\circ$ both paths pull machine 1 at most $M_0$ times, except with probability at most $n^{-6}$.* Except with that probability, $x_{1..M_0}$ has at most $`w_*`$ wins, a constant, since the expected number is $T^{-\varepsilon_9}$. In the same sense $y$ has at most $`l_{**}`$ losses in its first $(\log n)^2$ results, since $n \le T^4$ and $`\left((\log n)^2T^{-\varepsilon_3}\right)^{l_{**} + 1} \le n^{-7}`$ for a constant $`l_{**}`$ that depends on $\varepsilon_3$, and a share of losses of at most $\frac{1}{8}$ in its first $j$ results for each $j \ge (\log n)^2$. Let $F$ be machine 1 after $x_{1..M_0}$, from either prior. Then $m_F \le C/M_0$ and $\mathrm{P}(\theta_F \ge \frac{1}{4}) \le e^{-cM_0}$. In particular $x_{1..M_0}$ is not live: Lemma H would need a chance of at least $`c\,T^{-4}`$ for a loss rate near 0, and it is at most $e^{-cM_0}$. So machine 2 has been pulled by then. Let $S$ be machine 2 after $j \ge 1$ results, from either prior, with $h$ pulls left.
+*For $`\theta_1 \le \theta^\circ`$ both paths pull machine 1 at most $`M_0`$ times, except with probability at most $`n^{-6}`$.* Except with that probability, $x_{1..M_0}$ has at most $`w_*`$ wins, a constant, since the expected number is $T^{-\varepsilon_9}$. In the same sense $y$ has at most $`l_{**}`$ losses in its first $(\log n)^2$ results, since $n \le T^4$ and $`\left((\log n)^2T^{-\varepsilon_3}\right)^{l_{**} + 1} \le n^{-7}`$ for a constant $`l_{**}`$ that depends on $\varepsilon_3$, and a share of losses of at most $\frac{1}{8}$ in its first $j$ results for each $j \ge (\log n)^2$. Let $F$ be machine 1 after $x_{1..M_0}$, from either prior. Then $m_F \le C/M_0$ and $\mathrm{P}(\theta_F \ge \frac{1}{4}) \le e^{-cM_0}$. In particular $x_{1..M_0}$ is not live: Lemma H would need a chance of at least $`c\,T^{-4}`$ for a loss rate near 0, and it is at most $e^{-cM_0}$. So machine 2 has been pulled by then. Let $S$ be machine 2 after $j \ge 1$ results, from either prior, with $h$ pulls left.
 
-- *$j \ge (\log n)^2$.* $\mathrm{P}(\theta_S < \frac{1}{2}) \le e^{-c(\log n)^2}$, so $`h\,\mathrm{E}(\theta_F - \theta_S)^+ < \frac{1}{4} \le \mathrm{E}(\theta_S - \theta_F)^+`$ and Lemma X says that $S$ is strictly better.
-- *$j < (\log n)^2$.* $S$ has a win and at most $`l_{**}`$ losses, so $m_S \ge c$ and $\mathrm{P}(\theta_S \ge \frac{3}{4}) \ge c$. Let $K_1 = \lceil C\log n\rceil$. If $h \le K_1$, Lemma K gives $D_h(S, F) \ge m_S - m_F(1 + h) > 0$. If $h > K_1$, use (E1) with $U = S$, $V = F$ and the stopping time $h$ if at least $\frac{5}{8}$ of the next $K_1$ results of $S$ are wins, and $K_1$ if not. In the second case the term is at least $-K_1\theta_F$, with mean at least $-CK_1/M_0$. In the first, $T_0 - N \ge 1$ is the number of $F$ pulls. The term is at least $\frac{1}{4}$ if $\theta_S \ge \frac{1}{2}$ and $\theta_F \le \frac{1}{4}$, and the other cases cost at most $h(n^{-5} + e^{-cM_0})$. So $D_h(S, F) \ge c - o(1) > 0$.
+- *$``j \ge (\log n)^2``$.* $\mathrm{P}(\theta_S < \frac{1}{2}) \le e^{-c(\log n)^2}$, so $`h\,\mathrm{E}(\theta_F - \theta_S)^+ < \frac{1}{4} \le \mathrm{E}(\theta_S - \theta_F)^+`$ and Lemma X says that $S$ is strictly better.
+- *$``j < (\log n)^2``$.* $S$ has a win and at most $`l_{**}`$ losses, so $m_S \ge c$ and $\mathrm{P}(\theta_S \ge \frac{3}{4}) \ge c$. Let $K_1 = \lceil C\log n\rceil$. If $h \le K_1$, Lemma K gives $D_h(S, F) \ge m_S - m_F(1 + h) > 0$. If $h > K_1$, use (E1) with $U = S$, $V = F$ and the stopping time $h$ if at least $\frac{5}{8}$ of the next $K_1$ results of $S$ are wins, and $K_1$ if not. In the second case the term is at least $-K_1\theta_F$, with mean at least $-CK_1/M_0$. In the first, $T_0 - N \ge 1$ is the number of $F$ pulls. The term is at least $\frac{1}{4}$ if $\theta_S \ge \frac{1}{2}$ and $\theta_F \le \frac{1}{4}$, and the other cases cost at most $h(n^{-5} + e^{-cM_0})$. So $D_h(S, F) \ge c - o(1) > 0$.
 
 *Comparison.* The gain below may overlap the main gain. (W) spends half of the whole gain, once. Let $\mathcal{E}$ be the event that both paths pull machine 1 at most $M_0$ times. $\mathcal{E}$, and $G$ on $\mathcal{E}$, depend only on $x_{1..M_0}$ and $y$. Fix $y$, $\theta_2$ and a string $x_{1..M_0}$ with $w \ge 1$ wins. By (L1) its loss weight is at most $`\mu\,g(\theta_2) \cdot 2a^2p^w`$. For $\theta_1 \in [\theta^\circ/2, \theta^\circ]$ it brings a gain: $`L(\theta_2) - L(\theta_1) \ge b\,\varepsilon_3\log T - C \ge 1`$, so $(g(\theta_1) - g(\theta_2))(\theta_2 - \theta_1) \ge \frac{\mu}{2}g(\theta_2)$, and since $M_0\theta^\circ \le 1$ its weight is at least $`\mu\,g(\theta_2) \cdot c\,a\,(\theta^\circ/2)^w`$. The ratio is at most $`C\,a\,(2p/\theta^\circ)^w`$, which is small. So this part of $\Lambda_W$ is at most $`\frac{1}{2}\,\text{gain} + \mu\,n^{-5}`$.
 
@@ -1783,7 +1783,7 @@ The rest of this step proves the proposition. The plan is that of Steps 18 and 1
 
 $$T = np, \qquad \delta = T^{-1/(1 + b)}, \qquad r = \frac{b}{1 + b} \le \frac{1}{9}, \qquad \kappa = b\log T.$$
 
-$X_t$ is the prior with mean $p$ and concentration $t$, so $A = X_s$ and $B = X_{\lambda s}$. Constants $c, C > 0$ are absolute, except that they may depend on an upper bound $\Lambda$ for $s_2$ once one is fixed. We use induction on $n$ for fixed $A$ and all $B$, **assume $D_n(A, B) \le 0$ with $n \ge 2$ and derive a contradiction.** By induction $D_{n - 1}(A, B^-) > 0$. "For $p$ small" means $`p \le p_*`$ with $`p_*`$ chosen last.
+$X_t$ is the prior with mean $p$ and concentration $t$, so $A = X_s$ and $B = X_{\lambda s}$. Constants $c, C > 0$ are absolute, except that they may depend on an upper bound $\Lambda$ for $s_2$ once one is fixed. We use induction on $n$ for fixed $A$ and all $B$, **assume $`D_n(A, B) \le 0`$ with $`n \ge 2`$ and derive a contradiction.** By induction $D_{n - 1}(A, B^-) > 0$. "For $p$ small" means $`p \le p_*`$ with $`p_*`$ chosen last.
 
 ### Facts that hold down to $s = 0$
 
@@ -1800,8 +1800,8 @@ Let $t \le \Lambda$ and $0 < x < 1$. The density of the loss rate under $X_t$ is
 
 **Lemmas H, Q and N′.** They hold for $`s \le s_*`$ and $\lambda s \le \Lambda$ in the following form, with the same proofs.
 
-- *Lemma H, for every machine $S$:* there are absolute $C_1, X_1$ such that $hp \ge X_1$ and $D_h(A, S) \le 0$ imply $`\mathrm{P}(v < C_1\delta_h) \ge c\,p\,\delta_h^b`$, where $\delta_h = (hp)^{-1/(1 + b)}$. The proof uses machine 1 only through $p$ and $`c\,x^b \le P_{A^+}(\eta < x) \le C\,x^b`$, which is (E2′), and the mean $\frac{b}{s + 1 + K}$ of $\eta$ given $W_K$. It needs $`h\,\delta_h^{1 + b} = 1/p`$, which is the definition of $\delta_h$.
-- *(H1), for every $\lambda > 1$, $T$ large and $p$ small:* a live record $y_{1..h_0}$ with $h_0 = \lceil n/2\rceil$ has mean loss rate $z \le 4C_1'\delta$. The last lines of the old proof need more care, because $b$ may be small against $\frac{1}{\log T}$. If $z > 4C_1'\delta$, (B1) and Lemma H give $`c\,p\,T^{-r} \le 2(e/4)^{zn/2}`$, so $zn \le C\left(1 + \log\frac{1}{p} + r\log T\right)$. Since $\delta = T^{r - 1}$ and $n = T/p$, $`\frac{z}{\delta} \le C\,p\left(1 + \log\frac{1}{p} + r\log T\right)T^{-r} \le C\,p\left(1 + \log\frac{1}{p}\right)`$, a contradiction for $p$ small. As $z \le 1 - p$, the record has at most $zh_0$ losses, so a Chernoff bound gives $\mathrm{P}(\sigma > h_0 \mid \zeta) \le e^{-cn\zeta}$ for $\zeta \ge C_3\delta$ with $C_3 \ge 8C_1'$, free of $\lambda$, and $`P_B(\sigma > h_0) \le C\,p\,\delta^{\lambda b}`$ if $\lambda s \le \Lambda$.
+- *Lemma H, for every machine $`S`$:* there are absolute $C_1, X_1$ such that $hp \ge X_1$ and $D_h(A, S) \le 0$ imply $`\mathrm{P}(v < C_1\delta_h) \ge c\,p\,\delta_h^b`$, where $\delta_h = (hp)^{-1/(1 + b)}$. The proof uses machine 1 only through $p$ and $`c\,x^b \le P_{A^+}(\eta < x) \le C\,x^b`$, which is (E2′), and the mean $\frac{b}{s + 1 + K}$ of $\eta$ given $W_K$. It needs $`h\,\delta_h^{1 + b} = 1/p`$, which is the definition of $\delta_h$.
+- *(H1), for every $`\lambda > 1`$, $`T`$ large and $`p`$ small:* a live record $y_{1..h_0}$ with $h_0 = \lceil n/2\rceil$ has mean loss rate $z \le 4C_1'\delta$. The last lines of the old proof need more care, because $b$ may be small against $\frac{1}{\log T}$. If $z > 4C_1'\delta$, (B1) and Lemma H give $`c\,p\,T^{-r} \le 2(e/4)^{zn/2}`$, so $zn \le C\left(1 + \log\frac{1}{p} + r\log T\right)$. Since $\delta = T^{r - 1}$ and $n = T/p$, $`\frac{z}{\delta} \le C\,p\left(1 + \log\frac{1}{p} + r\log T\right)T^{-r} \le C\,p\left(1 + \log\frac{1}{p}\right)`$, a contradiction for $p$ small. As $z \le 1 - p$, the record has at most $zh_0$ losses, so a Chernoff bound gives $\mathrm{P}(\sigma > h_0 \mid \zeta) \le e^{-cn\zeta}$ for $\zeta \ge C_3\delta$ with $C_3 \ge 8C_1'$, free of $\lambda$, and $`P_B(\sigma > h_0) \le C\,p\,\delta^{\lambda b}`$ if $\lambda s \le \Lambda$.
 - *Lemma Q:* there is an $X_Q \ge X_1$, which depends on $\Lambda$, such that a live record $y$ of $j$ results that starts with a win has $D_h(A + y, B^-) \ge 0$ with $h = n - 1 - j$ if $hp \ge X_Q$. In the proof write $T = hp$. Since $l \ge 1$, the mean loss rates $z$ and $z'$ differ by a factor of at most $1 + \Lambda$, and (F2) is used with $k \le 2 + \Lambda$ and first parameters of at least 1. By (E2′) the chance of a small loss rate for $V = B^-$ is at most $`C\,p\,x^{1 + \lambda b}/(1 - x)`$, so $`P \le C\,p\,T^{-\frac{1 + \lambda b}{2 + \lambda b}}`$. The ratio of $P_{S'}(W_K)$ to $P_S(W_K)$ is at least $`c\,K^{-C\mu a} \ge c\,T^{-C\Lambda p}`$, since $\mu a \le \Lambda p$ and $K \le T/p$. Lemma H gives $`P_S(W_K) \ge c\,p\,T^{-r}`$. As $\frac{1 + \lambda b}{2 + \lambda b} \ge \frac{1}{2}$ and $r \le \frac{1}{9}$, these contradict each other for $T \ge X_Q$ and $p$ small.
 - *Lemma N′:* for $X \ge \varepsilon_1 > 0$ and $p$ small, depending on $X$, $\varepsilon_1$ and $\Lambda$, the same conclusion holds if $\varepsilon_1 \le hp$ and $np \le X$. With $u = hp$ the limits of the two thresholds are the zeros of
 $$\vartheta(t) = t - \frac{u}{1 + b}(1 - t)^{1 + b}, \qquad \vartheta_-(t) = t - \frac{\lambda s}{1 + \lambda s}\cdot\frac{u}{2 + \lambda b}(1 - t)^{2 + \lambda b},$$
@@ -1841,8 +1841,8 @@ where $`\Delta_1 = \mathrm{E}_A[\theta f] - \mathrm{E}_B[\theta f]`$, $`\Delta_0
 
 $$\Delta_1 = p\int_0^1f'(c)\left[Q_s(1 - c) - Q_{\lambda s}(1 - c)\right]dc.$$
 
-- *$T \le X_2$.* $f(\frac{1}{4}) \le \frac{1}{4}$ and $f(1 - \epsilon_0) \ge \frac{1}{2}$, as in Claim 2 of Step 18. On $\left[\frac{1}{4}, 1 - \epsilon_0\right]$ the bracket is at least $`c\,\mu b`$ by Lemma V, since $\mu b \le \Lambda$, and elsewhere it is at least $`-Cp\,\mu b`$. So $`\Delta_1 \ge c\,p\,\mu b`$.
-- *$T \ge X_2$.* $f(1 - \kappa_0\delta) \ge c_5$ for a small constant $\kappa_0$, as in the gain of Step 19. There the bound on $`n\,\mathrm{E}(\zeta - \eta)^+`$ used (F2) for $\zeta$, whose first parameter may now be close to 0. By Hölder's inequality $`\mathrm{E}\,\zeta^{1 + b} \le (\mathrm{E}\,\zeta)^{1 - b}\left(\mathrm{E}\,\zeta^2\right)^b \le (C\kappa_0\delta)^{1 + b}`$ instead, because the parameters of $\zeta$ add up to at least $\frac{1}{\kappa_0\delta}$. A factor $\frac{1}{1 - \zeta}$ only lowers the second parameter by 1 and costs a constant of at most 2. Also $f(1 - C_3\delta) \le \frac{1}{2}c_5$ by (H1). For $x \in [\kappa_0\delta, C_3\delta]$ the bracket is at least $`c\,\delta^b\min(1, \mu\kappa)`$. It is negative only for $`c \le C\,p`$, and there $f \le e^{-cn}$ by (H1). So $`\Delta_1 \ge c\,p\,\delta^b\min(1, \mu\kappa) - C\,p^2\mu b\,e^{-cn}`$, and the last term is negligible.
+- *$``T \le X_2``$.* $f(\frac{1}{4}) \le \frac{1}{4}$ and $f(1 - \epsilon_0) \ge \frac{1}{2}$, as in Claim 2 of Step 18. On $\left[\frac{1}{4}, 1 - \epsilon_0\right]$ the bracket is at least $`c\,\mu b`$ by Lemma V, since $\mu b \le \Lambda$, and elsewhere it is at least $`-Cp\,\mu b`$. So $`\Delta_1 \ge c\,p\,\mu b`$.
+- *$``T \ge X_2``$.* $f(1 - \kappa_0\delta) \ge c_5$ for a small constant $\kappa_0$, as in the gain of Step 19. There the bound on $`n\,\mathrm{E}(\zeta - \eta)^+`$ used (F2) for $\zeta$, whose first parameter may now be close to 0. By Hölder's inequality $`\mathrm{E}\,\zeta^{1 + b} \le (\mathrm{E}\,\zeta)^{1 - b}\left(\mathrm{E}\,\zeta^2\right)^b \le (C\kappa_0\delta)^{1 + b}`$ instead, because the parameters of $\zeta$ add up to at least $\frac{1}{\kappa_0\delta}$. A factor $\frac{1}{1 - \zeta}$ only lowers the second parameter by 1 and costs a constant of at most 2. Also $f(1 - C_3\delta) \le \frac{1}{2}c_5$ by (H1). For $x \in [\kappa_0\delta, C_3\delta]$ the bracket is at least $`c\,\delta^b\min(1, \mu\kappa)`$. It is negative only for $`c \le C\,p`$, and there $f \le e^{-cn}$ by (H1). So $`\Delta_1 \ge c\,p\,\delta^b\min(1, \mu\kappa) - C\,p^2\mu b\,e^{-cn}`$, and the last term is negligible.
 
 *The other two terms.* Write $v_B\Delta_0 = v_B\Delta_1 + v_B(\Delta_0 - \Delta_1)$. The first part only turns the factor of $\Delta_1$ into $1 - p - v_B \ge \frac{3}{4}$. Here $`\Delta_0 - \Delta_1 = \mathrm{E}_A[\eta f] - \mathrm{E}_B[\eta f]`$, with $\eta = 1 - \theta$. By (E4′), $f \le \theta$ and (H1) it is at most $`C\,p\,\mu b`$ in absolute value, and at most $`C\,p\,\mu b\,(1 + \kappa)\,\delta`$ if $T \ge X_2$. For $\lambda \ge 4$ use $\lambda b \le 2\mu b$ here. Since $v_B \le p$, $v_B|\Delta_0 - \Delta_1|$ is at most $Cp$ times the bound claimed for $M$. The same holds for $`(v_B - v_A)\mathrm{E}_Bf \le p\,\mu s \cdot C\,p\,\delta^{\lambda b}`$, because $`\mu b\,\delta^{\mu b} \le C\min(1, \mu\kappa)`$ for $T \ge X_2$, and $\delta^{\lambda b}$ is replaced by 1 for $T \le X_2$. $\square$
 
@@ -1852,13 +1852,13 @@ $$\Delta_1 = p\int_0^1f'(c)\left[Q_s(1 - c) - Q_{\lambda s}(1 - c)\right]dc.$$
 
 *Proof.* On an early return, $`\Phi G - \Phi 1\{\sigma = n\} \ge -\Phi^-G - |\Phi|`$. Where $\theta_1 < \theta_2$ and $\Phi < 0$, $\theta_1 < p$, $`\Phi^- \le \mu\,g(\theta_2)\,a\log\frac{p}{\theta_1}`$ as in (L1), and also $\Phi^- \le g(\theta_2)$. The same holds with the machines swapped.
 
-*$T \ge X_2$.* By Lemma Q an early return needs $hp < X_Q$, so $j \ge h_0$, and then, as in Step 19, the mean loss rate of the record rises above a constant after $h_0$ live results. Together with a first win this has probability at most $`C\zeta\,e^{-cn}`$ for $\zeta \le \frac{1}{2}$, because it needs a loss, and at most $\min(\theta_2, e^{-cn})$ for $\zeta > \frac{1}{2}$. With $G \le n$, the last two parts of (E4′) and the density near $\theta_2 = 0$, the total is at most $`C\,n^2\,p\,\mu b\,e^{-cn}`$, which is small against $`p\,\delta^b\min(1, \mu\kappa)`$, since $n = T/p$ and $\delta^b \ge T^{-1/9}$.
+*$``T \ge X_2``$.* By Lemma Q an early return needs $hp < X_Q$, so $j \ge h_0$, and then, as in Step 19, the mean loss rate of the record rises above a constant after $h_0$ live results. Together with a first win this has probability at most $`C\zeta\,e^{-cn}`$ for $\zeta \le \frac{1}{2}$, because it needs a loss, and at most $\min(\theta_2, e^{-cn})$ for $\zeta > \frac{1}{2}$. With $G \le n$, the last two parts of (E4′) and the density near $\theta_2 = 0$, the total is at most $`C\,n^2\,p\,\mu b\,e^{-cn}`$, which is small against $`p\,\delta^b\min(1, \mu\kappa)`$, since $n = T/p$ and $\delta^b \ge T^{-1/9}$.
 
-*$T \le X_2$.* By Lemma N′ an early return needs $hp < \varepsilon_1$. By Lemma K, $D_h(A + y_{1..j}, B^-) < 0$ needs a mean of $A + y_{1..j}$ of at most $\lambda a(1 + h) \le \lambda s(p + \varepsilon_1)$. By (E3′) and the argument for (L) in Step 18, a record that starts with a win and whose mean falls to $\bar m \le \frac{1}{4}$ or below has weight $`\mathrm{E}_{X_t}[1 + L(\theta_2);\ \cdot\ ] \le C\,pt\,\bar m`$, for $t = s$ and $t = \lambda s$. A record $y$ with a win has a mean under $B + y$ of at most $1 + \lambda a$ times its mean under $A + y$. So with $\varepsilon_2 = p + \varepsilon_1$ early returns have weight at most $`C\,ps\,\varepsilon_2`$ under $A$ and $`C\,p\lambda s\,\varepsilon_2`$ under $B$. By (E4′) the part with $|\Phi|$ is at most $`C\,p\,\mu b\,\varepsilon_2`$, for $\lambda \le 4$ and for $\lambda \ge 4$. For the part with $\Phi^-G$:
+*$``T \le X_2``$.* By Lemma N′ an early return needs $hp < \varepsilon_1$. By Lemma K, $D_h(A + y_{1..j}, B^-) < 0$ needs a mean of $A + y_{1..j}$ of at most $\lambda a(1 + h) \le \lambda s(p + \varepsilon_1)$. By (E3′) and the argument for (L) in Step 18, a record that starts with a win and whose mean falls to $\bar m \le \frac{1}{4}$ or below has weight $`\mathrm{E}_{X_t}[1 + L(\theta_2);\ \cdot\ ] \le C\,pt\,\bar m`$, for $t = s$ and $t = \lambda s$. A record $y$ with a win has a mean under $B + y$ of at most $1 + \lambda a$ times its mean under $A + y$. So with $\varepsilon_2 = p + \varepsilon_1$ early returns have weight at most $`C\,ps\,\varepsilon_2`$ under $A$ and $`C\,p\lambda s\,\varepsilon_2`$ under $B$. By (E4′) the part with $|\Phi|$ is at most $`C\,p\,\mu b\,\varepsilon_2`$, for $\lambda \le 4$ and for $\lambda \ge 4$. For the part with $\Phi^-G$:
 
-- *$\theta_2 < p$, $\theta_2 < \theta_1$.* $G \le n$, and $`\mathrm{E}_A\left[a\log\frac{p}{\theta_2}\,\theta_2;\ \theta_2 < p\right] \le C\,a^2p`$. This gives at most $`C\mu\,a^2p\,n \le C\,X_2\,\mu\,p^2s^2`$.
-- *$\theta_1 < p$, $\theta_1 < \theta_2$, and machine 1 wins again.* This has probability at most $n\theta_1$ given $\theta_1$, and $G \le n$. The part is at most $`C\mu\,n^2 \cdot a^2p \cdot C\,p\lambda s\,\varepsilon_2 \le C\,\mu\,p\,s^2\varepsilon_2`$.
-- *$\theta_1 < p$, $\theta_1 < \theta_2$, and machine 1 only loses.* As in Step 18, $G \ge q + 1$ needs a record of machine 2 with mean at most $\bar m_q = C\left(\frac{\lambda a}{q} + \frac{\lambda s}{q^2}\right)$. Since $`\mathrm{E}_A\left[a\log\frac{p}{\theta_1};\ \theta_1 < p\right] \le C`$, and $\Phi^- \le g(\theta_2)$, the part is at most $`C\min(1, \mu)\,p\lambda s\left[(Q + 1)\varepsilon_2 + p\log n + \frac{1}{Q}\right]`$ for each $Q$ large enough that $\bar m_q \le \frac{1}{4}$ for $q > Q$.
+- *$``\theta_2 < p``$, $`\theta_2 < \theta_1`$.* $G \le n$, and $`\mathrm{E}_A\left[a\log\frac{p}{\theta_2}\,\theta_2;\ \theta_2 < p\right] \le C\,a^2p`$. This gives at most $`C\mu\,a^2p\,n \le C\,X_2\,\mu\,p^2s^2`$.
+- *$``\theta_1 < p``$, $`\theta_1 < \theta_2`$, and machine 1 wins again.* This has probability at most $n\theta_1$ given $\theta_1$, and $G \le n$. The part is at most $`C\mu\,n^2 \cdot a^2p \cdot C\,p\lambda s\,\varepsilon_2 \le C\,\mu\,p\,s^2\varepsilon_2`$.
+- *$``\theta_1 < p``$, $`\theta_1 < \theta_2`$, and machine 1 only loses.* As in Step 18, $G \ge q + 1$ needs a record of machine 2 with mean at most $\bar m_q = C\left(\frac{\lambda a}{q} + \frac{\lambda s}{q^2}\right)$. Since $`\mathrm{E}_A\left[a\log\frac{p}{\theta_1};\ \theta_1 < p\right] \le C`$, and $\Phi^- \le g(\theta_2)$, the part is at most $`C\min(1, \mu)\,p\lambda s\left[(Q + 1)\varepsilon_2 + p\log n + \frac{1}{Q}\right]`$ for each $Q$ large enough that $\bar m_q \le \frac{1}{4}$ for $q > Q$.
 
 Here $\min(1, \mu)\lambda s \le C\mu b$. Choose $Q$ large, then $\varepsilon_1$ small, then $p$ small. $\square$
 
@@ -1868,9 +1868,9 @@ Here $\min(1, \mu)\lambda s \le C\mu b$. Choose $Q$ large, then $\varepsilon_1$ 
 
 *Proof.* By symmetry its negative part is at most $`\Lambda_W = \mu\,\mathrm{E}_{AB}\left[a\log\frac{p}{\theta_1}\,G;\ \theta_1 < p,\ \theta_1 < \theta_2,\ x_1, y_1 \text{ wins}\right]`$. The weight of machine 1 is $`\mathrm{E}_A\left[a\log\frac{p}{\theta_1}\,\theta_1^w;\ \theta_1 < p\right] \le C\,a^2p^w`$ for $w \ge 1$.
 
-*$T \le p^{-1/2}$.* $G \le n$ gives $`\Lambda_W \le C\mu\,a^2p\,n = C\mu\,p^2s^2\,T`$. The bound of Claim 2 is at least $`c\,p\,\mu b\max(1, T)^{-1/9}`$, so the ratio is at most $`C\,p\max(1, T)^{10/9} \le C\,p^{4/9}`$.
+*$``T \le p^{-1/2}``$.* $G \le n$ gives $`\Lambda_W \le C\mu\,a^2p\,n = C\mu\,p^2s^2\,T`$. The bound of Claim 2 is at least $`c\,p\,\mu b\max(1, T)^{-1/9}`$, so the ratio is at most $`C\,p\max(1, T)^{10/9} \le C\,p^{4/9}`$.
 
-*$T \ge p^{-1/2}$.* This is the proof of (W) in Step 19 for long and middle horizons, with the following changes. The long horizons are $T \ge p^{-C_0}$, and in the middle range $p = \delta^\omega$. Lemma H gives a chance of at least $`c\,p\,\delta^b`$, and $`p\,\delta^b \ge T^{-4}`$ and $n \le T^4$ hold as before. (E1′) replaces (F1) for $A$, with the factor $p$ in place of $a$. Step 19 had $\lambda \le 4$, and here only $\lambda b \le 4$. So the condition $`(3 + 4b)\,\varepsilon < \frac{1}{1 + b}`$ becomes $7\varepsilon < \frac{8}{9}$, $T^{-6a}$ becomes $T^{-Cp}$, the mean loss rates of $S$ and $S'$ differ by a factor of at most 5, and (F2) is used with $k \le 6$ and first parameters of at least 1. $\varepsilon_9$ is chosen so that $p/\theta^\circ \le p^{1/2}$, and the case $l = l'$ uses $\mu a \le 1$. Part (i) of the middle range is not needed, since $y_1$ is a win. A live record without a loss beats a stopped one by Lemma W, so in part (ii) $l \ge 1$ and the first parameters are at least 1. The exceptional events cost at most $`C\mu\,a^2p\,n^{-5}`$, because the weight of machine 1 stays in front. The case $\sigma > n - f$ of the long horizons costs at most $`C\mu\,a^2p \cdot p\,\delta^{\lambda b}`$. Both are small against $`p\,\delta^b\min(1, \mu\kappa)`$.
+*$``T \ge p^{-1/2}``$.* This is the proof of (W) in Step 19 for long and middle horizons, with the following changes. The long horizons are $T \ge p^{-C_0}$, and in the middle range $p = \delta^\omega$. Lemma H gives a chance of at least $`c\,p\,\delta^b`$, and $`p\,\delta^b \ge T^{-4}`$ and $n \le T^4$ hold as before. (E1′) replaces (F1) for $A$, with the factor $p$ in place of $a$. Step 19 had $\lambda \le 4$, and here only $\lambda b \le 4$. So the condition $`(3 + 4b)\,\varepsilon < \frac{1}{1 + b}`$ becomes $7\varepsilon < \frac{8}{9}$, $T^{-6a}$ becomes $T^{-Cp}$, the mean loss rates of $S$ and $S'$ differ by a factor of at most 5, and (F2) is used with $k \le 6$ and first parameters of at least 1. $\varepsilon_9$ is chosen so that $p/\theta^\circ \le p^{1/2}$, and the case $l = l'$ uses $\mu a \le 1$. Part (i) of the middle range is not needed, since $y_1$ is a win. A live record without a loss beats a stopped one by Lemma W, so in part (ii) $l \ge 1$ and the first parameters are at least 1. The exceptional events cost at most $`C\mu\,a^2p\,n^{-5}`$, because the weight of machine 1 stays in front. The case $\sigma > n - f$ of the long horizons costs at most $`C\mu\,a^2p \cdot p\,\delta^{\lambda b}`$. Both are small against $`p\,\delta^b\min(1, \mu\kappa)`$.
 
 In part (iii) compare again string by string. The loss of a string with $w \ge 1$ wins is at most $`\mu\,g(\theta_2) \cdot C\,a^2p^w`$. For $\theta_1 \in [\theta^\circ/2, \theta^\circ]$,
 ```math
@@ -1882,7 +1882,7 @@ because $a \le 2pb$. So the gain of the string is at least $`\mu\,g(\theta_2) \c
 
 By (S) and Claims 2, 3 and 4 with $\epsilon = \frac{1}{4}$, $D_n(A, B)$ is at least half of the bound of Claim 2, which is positive for $\mu > 0$. This contradicts $D_n(A, B) \le 0$ and proves the proposition with $`s_* = \frac{1}{8}`$. The constants are fixed in this order: $\epsilon$, then with $\Lambda = 4$ the constants $C_3$, $\kappa_0$, $c_5$, $X_Q$ and $X_2$, then $\Lambda(X_2)$, $\epsilon_0$ and the other constants for short horizons, $Q$, $\varepsilon_1$, and $`p_*`$ last. $\square$
 
-**Why no factor of $s_1$ is lost.** With $s_1$ and $s_2$ near 0 the first pull of either machine nearly settles what it is: win once, and that machine is near-perfect. At short horizons $D_n$ is then only of order $`p\,(s_2 - s_1)`$, while a crude bound on the errors is of order $p$. The exact form of $M$ supplies the factor: $\Delta_1$ compares one probability under two priors, and at short horizons those differ by a relative amount of order $s_2 - s_1$.
+**Why no factor of $`s_1`$ is lost.** With $s_1$ and $s_2$ near 0 the first pull of either machine nearly settles what it is: win once, and that machine is near-perfect. At short horizons $D_n$ is then only of order $`p\,(s_2 - s_1)`$, while a crude bound on the errors is of order $p$. The exact form of $M$ supplies the factor: $\Delta_1$ compares one probability under two priors, and at short horizons those differ by a relative amount of order $s_2 - s_1$.
 
 **What is left.** One $N(S)$ now serves every machine 1 prior with $s_1 \le S$. The only edge where no single $N$ is known is $s_1$ very large with $b_1$ not small. For $s_1 \ge s_0$ and means between the small ones of Step 19 and those near 1 of Step 16, the horizons from 11 up to $N$ stay open, apart from the cases of Steps 10 and 15.
 
@@ -1965,7 +1965,7 @@ Multiplying out,
 ```
 For the second bound, $(h - 1)(s + h + 1) \le h(s + h)$, and $s(1 - s) \le \frac{1}{4}$. Since $\frac{1}{P} \ge 4$, $K = \alpha\left(\frac{1}{P} - 4\right) + 4\alpha + \beta \le \frac{25}{24}\left(\frac{1}{P} - 4\right) + 3 \le \frac{25}{24P}$. Hence $`\frac{\rho}{2\sqrt{K}} \ge 0.489\sqrt{P}\,\rho \ge 4.4\,x`$ and $`\mathrm{E}\,Y \ge 3.4\,x`$. So $`\vartheta\,\mathrm{E}\,Y > x`$ and $`g_0 \ge \frac{3.4\,\vartheta - 1}{1 + \vartheta}\,x \ge x`$, because $`3.4\,\vartheta - 1 \ge 1 + \vartheta`$ for $\vartheta \ge \frac{5}{6}$.
 
-*How far machine 2's mean moves.* $M - p$ is a sum of $n$ martingale differences, and given the past the $j$-th one lies in an interval of length $\frac{1}{s_2 + j}$. By the Hoeffding and Azuma inequality $\mathrm{P}(M - p \ge u) \le e^{-2u^2/V}$ with $V = \sum_{j = 1}^n\frac{1}{(s_2 + j)^2} \le \frac{1}{s_2} - \frac{1}{s_2 + n} = \frac{n}{s_2(s_2 + n)}$. So
+*How far machine 2's mean moves.* $M - p$ is a sum of $n$ martingale differences, and given the past the $`j`$-th one lies in an interval of length $\frac{1}{s_2 + j}$. By the Hoeffding and Azuma inequality $\mathrm{P}(M - p \ge u) \le e^{-2u^2/V}$ with $V = \sum_{j = 1}^n\frac{1}{(s_2 + j)^2} \le \frac{1}{s_2} - \frac{1}{s_2 + n} = \frac{n}{s_2(s_2 + n)}$. So
 
 ```math
 n\,\mathrm{E}(M - c)^+ \le n\int_x^\infty e^{-2u^2/V}du \le \frac{nV}{4x}\,e^{-2x^2/V} = x \cdot \frac{n\,e^{-y}}{2y}, \qquad y = \frac{2x^2}{V}. \tag{3}
@@ -2005,7 +2005,7 @@ $\mathrm{kl}(r)$ is the relative entropy between win rates $p$ and $r$. It is 0 
 
 > **Lemma Z.** With $c$, $v$ and $S$ as in the proposition and $h = \lceil 2S/v\rceil$, $`\mathrm{E}(m_h - c)^+ \ge P\,v^2\,e^{-S\,\mathrm{kl}(c + 2v)}`$.
 
-*Proof.* *It is enough to treat $s \ge 1$.* Let $w$ be the number of wins in $h$ pulls. Then $(m_h - c)^+ = \left(\frac{w - ph}{s + h} - (c - p)\right)^+$. For a convex function $\phi$ of $w$, $\mathrm{E}[\phi(w) \mid \theta_1]$ is a convex function of $\theta_1$. Beta distributions with a common mean are less spread out in the convex order as their data grow: by part (ii) of the proof of Lemma T (Step 13) the ratio of their tails crosses 1 once, and the tails have equal integrals. So raising $s$ to $S$ lowers the expectation of a convex function of $w$, and since $c \ge p$ the smaller factor $\frac{1}{S + h}$ lowers it further. Now let $s = S \ge 1$.
+*Proof.* *It is enough to treat $`s \ge 1`$.* Let $w$ be the number of wins in $h$ pulls. Then $(m_h - c)^+ = \left(\frac{w - ph}{s + h} - (c - p)\right)^+$. For a convex function $\phi$ of $w$, $\mathrm{E}[\phi(w) \mid \theta_1]$ is a convex function of $\theta_1$. Beta distributions with a common mean are less spread out in the convex order as their data grow: by part (ii) of the proof of Lemma T (Step 13) the ratio of their tails crosses 1 once, and the tails have equal integrals. So raising $s$ to $S$ lowers the expectation of a convex function of $w$, and since $c \ge p$ the smaller factor $\frac{1}{S + h}$ lowers it further. Now let $s = S \ge 1$.
 
 *The density.* The density of $\theta_1$ is $`\frac{1}{Z(S)} \cdot \frac{e^{-S\,\mathrm{kl}(\theta)}}{\theta(1 - \theta)}`$ with $`Z(S) = \int_0^1\frac{e^{-S\,\mathrm{kl}(\theta)}}{\theta(1 - \theta)}d\theta`$. $Z$ falls as $S$ grows, and $`Z(1) = \frac{\Gamma(p)\,\Gamma(1 - p)}{p^p(1 - p)^{1 - p}} \le \frac{2}{P}`$, because $`\Gamma(1 + p)\,\Gamma(2 - p) \le 1`$ and the entropy of a win rate is at most $\log 2$. As $\theta(1 - \theta) \le \frac{1}{4}$ and $\mathrm{kl}$ rises, $`\mathrm{P}(c + v \le \theta_1 \le c + 2v) \ge 2P\,v\,e^{-S\,\mathrm{kl}(c + 2v)}`$.
 
@@ -2017,16 +2017,16 @@ $\mathrm{kl}(r)$ is the relative entropy between win rates $p$ and $r$. It is 0 
 
 As in Step 21 let $n \ge 11$ and $q = p$. Let $S = \max(s_1, 1)$.
 
-**Horizons below $\max(S^4, P^{-32})$.** There $\log n \le \max\left(4\log S,\ 32\log\frac{1}{P}\right) \le 32\log\frac{s_1 + 2}{P}$, so Step 21 needs at most $s_2 \ge \frac{1440(s_1 + 1)}{P^2}\log\frac{s_1 + 2}{P}$.
+**Horizons below $`\max(S^4, P^{-32})`$.** There $\log n \le \max\left(4\log S,\ 32\log\frac{1}{P}\right) \le 32\log\frac{s_1 + 2}{P}$, so Step 21 needs at most $s_2 \ge \frac{1440(s_1 + 1)}{P^2}\log\frac{s_1 + 2}{P}$.
 
-**Horizons $n \ge \max(S^4, P^{-32})$.** We show that $`s_2 \ge \frac{400\,S}{P(1 - p)^2}`$ is enough. The condition of the theorem implies it, since $S \le s_1 + 1$, $P(1 - p)^2 \ge P^2(1 - p)$ and the logarithm is above 2. There are two ranges for $c$.
+**Horizons $`n \ge \max(S^4, P^{-32})`$.** We show that $`s_2 \ge \frac{400\,S}{P(1 - p)^2}`$ is enough. The condition of the theorem implies it, since $S \le s_1 + 1$, $P(1 - p)^2 \ge P^2(1 - p)$ and the logarithm is above 2. There are two ranges for $c$.
 
-*Moderate horizons, $\log n \le \frac{25S}{1 - p}$.* Let $c = p + u$ and $v = \frac{u}{2}$ with $`u^2 = \frac{P(1 - p)^2\log n}{400\,S}`$. Then $16u^2 \le P(1 - p) \le (1 - p)^2$, so $4u \le 1 - p$.
+*Moderate horizons, $`\log n \le \frac{25S}{1 - p}`$.* Let $c = p + u$ and $v = \frac{u}{2}$ with $`u^2 = \frac{P(1 - p)^2\log n}{400\,S}`$. Then $16u^2 \le P(1 - p) \le (1 - p)^2$, so $4u \le 1 - p$.
 
 - Second condition: $\mathrm{kl}(p + u) \ge 2u^2$ by Pinsker's inequality, so $`s_2\mathrm{kl}(c) \ge \frac{800\,S\,u^2}{P(1 - p)^2} = 2\log n`$.
 - First condition: $\mathrm{kl}(r) \le \frac{(r - p)^2}{r(1 - r)}$, by Jensen's inequality for the logarithm. At $r = p + 2u$, $r(1 - r) \ge \frac{P}{2}$, so $`S\,\mathrm{kl}(c + 2v) \le \frac{8Su^2}{P} \le \frac{\log n}{50}`$. With $`v^3 = \frac{u^3}{8} = \frac{P^{3/2}(1 - p)^3(\log n)^{3/2}}{64000\,S^{3/2}}`$, $1 - p \ge P$ and $S^{5/2} \le n^{5/8}$, the condition follows from $`n^{0.355}(\log n)^{3/2} \ge 768000\,P^{-11/2}`$. Since $\log n \ge 32\log 4 > 44$, $(\log n)^{3/2} > 290$, and $`n^{0.355} \ge P^{-11.36} \ge P^{-11/2} \cdot 4^{5.86} > 3300\,P^{-11/2}`$. The product exceeds $`768000\,P^{-11/2}`$.
 
-*Very long horizons, $\log n > \frac{25S}{1 - p}$.* Let $c = 1 - \delta$ and $v = \frac{\delta}{4}$ with $\log\frac{1}{\delta} = \Delta = \frac{\log n}{12S} - \log 2$. Then $(1 - p)\Delta \ge \frac{25}{12} - \log 2 > 2\log 2$. Since $e^{-\Delta} < \frac{1}{\Delta}$, $\delta < 1 - p$, so $c > p$.
+*Very long horizons, $`\log n > \frac{25S}{1 - p}`$.* Let $c = 1 - \delta$ and $v = \frac{\delta}{4}$ with $\log\frac{1}{\delta} = \Delta = \frac{\log n}{12S} - \log 2$. Then $(1 - p)\Delta \ge \frac{25}{12} - \log 2 > 2\log 2$. Since $e^{-\Delta} < \frac{1}{\Delta}$, $\delta < 1 - p$, so $c > p$.
 
 - Second condition: $\mathrm{kl}(1 - \delta) \ge (1 - p)\Delta - \log 2 \ge \frac{1}{2}(1 - p)\Delta$, by the entropy bound again. Also $\Delta \ge \frac{2}{3} \cdot \frac{\log n}{12S}$, because $\log 2 \le \frac{1}{3} \cdot \frac{25}{12}$. So $`s_2\mathrm{kl}(c) \ge s_2\,\frac{(1 - p)\log n}{36S} \ge 2\log n`$, because $s_2 \ge \frac{400S}{P(1 - p)^2} \ge \frac{72S}{1 - p}$.
 - First condition: $\mathrm{kl}\left(1 - \frac{\delta}{2}\right) \le (1 - p)\log\frac{2}{\delta} = (1 - p)\frac{\log n}{12S}$, since $p < 1 - \frac{\delta}{2}$. So $`e^{S\,\mathrm{kl}(c + 2v)} \le n^{1/12}`$. With $v^3 = \frac{\delta^3}{64} = \frac{1}{8}n^{-1/(4S)} \ge \frac{1}{8}n^{-1/4}$ and $S \le n^{1/4}$, the condition follows from $n^{5/12} \ge \frac{96}{P}$, which holds for $n \ge P^{-32}$.
@@ -2094,8 +2094,8 @@ Lemma F reduces the conjecture to bad-branch conditions (Step 7). Step 9 settles
 Since $s_2 \ge s_1$, this gives ranges that serve every machine 2 with $q \le p$ and $s_2 \ge s_1$:
 
 - **Every mean, from (U).** The conjecture holds for $n \le 2 + 3\left(\frac{s_1}{4(1 - p)}\right)^{1/3}$. So at each horizon $n$ it holds for every machine 1 with $s_1 \ge \frac{4}{27}(n - 2)^3$.
-- **$p = \frac{1}{2}$, from (C).** It holds for $n \le 5 + 2\sqrt{s_1 + 2}$.
-- **$p = \frac{u}{v}$ in lowest terms, from (C).** It holds for $n \le 3 + 2\sqrt{\frac{s_1}{(1 - p)v}}$.
+- **$``p = \frac{1}{2}``$, from (C).** It holds for $n \le 5 + 2\sqrt{s_1 + 2}$.
+- **$``p = \frac{u}{v}``$ in lowest terms, from (C).** It holds for $n \le 3 + 2\sqrt{\frac{s_1}{(1 - p)v}}$.
 
 ```mermaid
 flowchart LR
@@ -2130,14 +2130,14 @@ $$D_h(A + d, B + c^-) \ge 0 \quad \text{for good } c, d \text{ with } c^- \text{
 
 Write $\tau = s_2 - s_1$, $d = (k_d, j_d)$, $c = (k_c, j_c)$ and $m = |c| + 1 = |c^-|$, and let $S(k, j) = k - p(k + j)$. Then $S(d) \ge 0 > S(c^-)$.
 
-*Case 1: $j_d \le j_c + 1 + (1 - p)\tau$.* Let $A'$ and $B'$ have mean $p$ and the pseudo-losses of $A + d$ and $B + c^-$. Their concentrations are $s_1' = s_1 + \frac{j_d}{1 - p}$ and $s_2' = s_2 + \frac{j_c + 1}{1 - p}$, so $s_1' \le s_2'$. As $S(d) \ge 0$, $A'$ has at most the pseudo-wins of $A + d$, and as $S(c^-) < 0$, $B'$ has at least those of $B + c^-$. By Berry's Theorem 5.1, $D_h(A + d, B + c^-) \ge D_h(A', B')$. The induction hypothesis covers $(A', B')$ at horizon $h$. First, $s_2' \ge s_2$. Second, $j_d \le (1 - p)|d|$ and $j_c + 1 > (1 - p)m$, so $h - (s_2' - s_1') < h - \tau - m + |d| \le N - 2m < N$.
+*Case 1: $`j_d \le j_c + 1 + (1 - p)\tau`$.* Let $A'$ and $B'$ have mean $p$ and the pseudo-losses of $A + d$ and $B + c^-$. Their concentrations are $s_1' = s_1 + \frac{j_d}{1 - p}$ and $s_2' = s_2 + \frac{j_c + 1}{1 - p}$, so $s_1' \le s_2'$. As $S(d) \ge 0$, $A'$ has at most the pseudo-wins of $A + d$, and as $S(c^-) < 0$, $B'$ has at least those of $B + c^-$. By Berry's Theorem 5.1, $D_h(A + d, B + c^-) \ge D_h(A', B')$. The induction hypothesis covers $(A', B')$ at horizon $h$. First, $s_2' \ge s_2$. Second, $j_d \le (1 - p)|d|$ and $j_c + 1 > (1 - p)m$, so $h - (s_2' - s_1') < h - \tau - m + |d| \le N - 2m < N$.
 
-*Case 2: $j_d > j_c + 1 + (1 - p)\tau$.* Let $X = A + d$ and $Y = B + c^-$, with concentrations $s_X = s_1 + |d|$ and $s_Y = s_2 + m$, and let $g = s_X - s_Y$. The two bounds just used give $(1 - p)g \ge j_d - (j_c + 1) - (1 - p)\tau > 0$. The size condition gives $g + h \le N - 2m$. As $c$ is good and $c^-$ is bad, $p(m - 1) \le k_c < pm$, so $`|S(c^-)| = pm - k_c = \{pm\}^* \le p`$.
+*Case 2: $`j_d > j_c + 1 + (1 - p)\tau`$.* Let $X = A + d$ and $Y = B + c^-$, with concentrations $s_X = s_1 + |d|$ and $s_Y = s_2 + m$, and let $g = s_X - s_Y$. The two bounds just used give $(1 - p)g \ge j_d - (j_c + 1) - (1 - p)\tau > 0$. The size condition gives $g + h \le N - 2m$. As $c$ is good and $c^-$ is bad, $p(m - 1) \le k_c < pm$, so $`|S(c^-)| = pm - k_c = \{pm\}^* \le p`$.
 
 We check Berry's criterion. Let $z$ have $i \le h - 1$ results. The means of $X + z$ and $Y + z$ are $p + \frac{S(d) + S(z)}{s_X + i}$ and $p + \frac{S(c^-) + S(z)}{s_Y + i}$. If $S(z) \le 0$, the first is larger, because $s_X > s_Y$ and $S(d) \ge 0 > S(c^-)$. If $S(z) > 0$, then $i \ge 1$ and $S(z) \le (1 - p)i$. Over the common denominator $(s_X + i)(s_Y + i)$, the first mean minus the second has a numerator of at least
 
 ```math
-S(d)\,(s_Y + i) + \{pm\}^*\,(s_X + i) - (1 - p)\,i\,g. \tag{$*$}
+S(d)\,(s_Y + i) + \{pm\}^*\,(s_X + i) - (1 - p)\,i\,g. \tag{*}
 ```
 
 *Under (C).* Put $\sigma = i + g$, so $0 < \sigma \le N - 2m - 1$ and $m < \frac{N - 1}{2}$. Then $s_X + i = s_2 + m + \sigma$ and $`i\,g \le \sigma^2/4`$, so ($`*`$) is at least 0 by (C).
@@ -2195,9 +2195,9 @@ $$d_{m+1}(u) + d_{m+1}(-\lambda u) = \mathrm{E}\left[d_m(u + \xi)^+ - d_m(-\lamb
 
 *Second bracket.* It can be negative only if $u - \lambda\xi < 0$. Then $\lambda > 0$, and $v = \xi - u/\lambda$ is positive with $-\lambda v = u - \lambda\xi$. So $d_m(u - \lambda\xi)^- \le d_m(v)$. As $\lambda \le 1/\lambda$, $\xi - \lambda u \ge v$, and $d_m(\xi - \lambda u) \ge d_m(v) \ge 0$.
 
-*Strictness for $\lambda < 1$.* The sum is positive for $m = 1$ and $u > 0$. Suppose that holds for $m$. Then $d_m > 0$ on $(0, \infty)$. For $u \ge 0$ and $\xi > 0$, $w > 0$, and the first bracket is at least $\min(d_m(w),\ d_m(w) + d_m(-\lambda w)) > 0$. So the sum for $m + 1$ is positive for every $u \ge 0$, and at $u = 0$ it is $2d_{m+1}(0)$.
+*Strictness for $`\lambda < 1`$.* The sum is positive for $m = 1$ and $u > 0$. Suppose that holds for $m$. Then $d_m > 0$ on $(0, \infty)$. For $u \ge 0$ and $\xi > 0$, $w > 0$, and the first bracket is at least $\min(d_m(w),\ d_m(w) + d_m(-\lambda w)) > 0$. So the sum for $m + 1$ is positive for every $u \ge 0$, and at $u = 0$ it is $2d_{m+1}(0)$.
 
-*The case $\lambda = 1$.* If $d_m$ is odd, $`d_{m+1}(-z) = \mathrm{E}\,d_m(\xi - z)^+ - \mathrm{E}\,d_m(-z - \xi)^- = \mathrm{E}\,d_m(z - \xi)^- - \mathrm{E}\,d_m(z + \xi)^+ = -d_{m+1}(z)`$. Suppose $d_m$ is also strictly increasing, and let $z < z'$. If $z' > 0$, then $d_m(z' + \xi)^+ > d_m(z + \xi)^+$ where $\xi > 0$. If $z' \le 0$, then $z < 0$ and $d_m(z - \xi)^- > d_m(z' - \xi)^-$ where $\xi > 0$. Either way $d_{m+1}(z') > d_{m+1}(z)$. $\square$
+*The case $`\lambda = 1`$.* If $d_m$ is odd, $`d_{m+1}(-z) = \mathrm{E}\,d_m(\xi - z)^+ - \mathrm{E}\,d_m(-z - \xi)^- = \mathrm{E}\,d_m(z - \xi)^- - \mathrm{E}\,d_m(z + \xi)^+ = -d_{m+1}(z)`$. Suppose $d_m$ is also strictly increasing, and let $z < z'$. If $z' > 0$, then $d_m(z' + \xi)^+ > d_m(z + \xi)^+$ where $\xi > 0$. If $z' \le 0$, then $z < 0$ and $d_m(z - \xi)^- > d_m(z' - \xi)^-$ where $\xi > 0$. Either way $d_{m+1}(z') > d_{m+1}(z)$. $\square$
 
 From here on $\xi = 1 - p$ with probability $p$ and $\xi = -p$ otherwise. For a record $x$ write $|x|$ for its length and $S(x)$ for its wins minus $p|x|$. Take $q = p$ and let $\lambda = s_1/s_2 \in (0, 1]$.
 
@@ -2209,9 +2209,9 @@ From here on $\xi = 1 - p$ with probability $p$ and $\xi = -p$ otherwise. For a 
 
 If $q < p$ and $s_2 = s_1$, Step 4 gives $D_n > 0$. If $q < p$ and $s_2 > s_1$, the reduction of Step 5 leads to mean $p$ with the same $s_2$. So let $q = p$ and $s_2 > s_1$. We use induction on $n$: the theorem holds at the horizons $2 \le m < n$, and $`s^*(n, p) \ge s^*(m, p)`$.
 
-**$\lambda \le 1 - \delta$, for a fixed $\delta > 0$.** By Lemma G, $d_n(0)$ is positive for each such $\lambda$. It is continuous in $\lambda$, so it is at least some $c > 0$. Hence $s_1D_n(A, B) \ge c - C_n/s_1 > 0$ for $s_1$ large.
+**$``\lambda \le 1 - \delta``$, for a fixed $`\delta > 0`$.** By Lemma G, $d_n(0)$ is positive for each such $\lambda$. It is continuous in $\lambda$, so it is at least some $c > 0$. Hence $s_1D_n(A, B) \ge c - C_n/s_1 > 0$ for $s_1$ large.
 
-**$\lambda \ge 1 - \delta$, for a small $\delta$ that depends on $n$ and $p$.** Let $\pi$, its mirror image $\bar\pi$, the lag $G$ and the tie rule be as in Step 14. We need two facts, for $\delta$ small and $s_1$ large:
+**$``\lambda \ge 1 - \delta``$, for a small $`\delta`$ that depends on $`n`$ and $`p`$.** Let $\pi$, its mirror image $\bar\pi$, the lag $G$ and the tie rule be as in Step 14. We need two facts, for $\delta$ small and $s_1$ large:
 
 - (a) $D_m(A + x, B + y)$ has the sign of $S(x) - S(y)$ whenever $S(x) \ne S(y)$. For $\lambda = 1$, $d_m$ is odd and strictly increasing, and $S(x) - S(y)$ takes finitely many values for a fixed $p$. The rest is continuity in $\lambda$ and the limit above.
 - (b) If $S(y) = 0$, $|y| \ge 1$ and $m = n - |y| \ge 2$, then $D_m(A, B + y) > 0$. Here $B + y$ has mean $p$ and $s_2 + |y| > s_1$, so this is the theorem at horizon $m$. For $n = 2$ there is no such $y$.
@@ -2290,7 +2290,7 @@ It has no condition on which machine has more data. If $X$ has less, the stateme
 
 *Proof.* We choose $K$ first and $c_0$ small enough for each use below, both depending only on $\kappa$. By (N), $n \le 2c_0s$ and $n^3 \le 2c_0^2s^2$. So all concentrations are at most $2s$, all means lie in $[\frac{\kappa}{2}, 1 - \frac{\kappa}{2}]$, and $`\mu\,|s_X - s_Y| \le \mu^* := 3n\mu \le \frac{3c_0}{s}`$ for each pair in $`\mathcal{C}_h`$. We use induction on $h$. The case $h = 1$ is clear. Let $h \ge 2$, $g = s_X - s_Y$ and $\delta = m_X - m_Y$. If $g = 0$, Berry's Theorem 5.1 gives $D_h(X, Y) \ge 0$. Let $g \ne 0$, so $\delta \ge \mu|g| > 0$.
 
-*First pull of $Y$.* If $Y$ loses, its mean falls by $`\frac{m_Y}{s_Y + 1} \ge \frac{\kappa}{6s} \ge \mu^*`$. So $D_{h-1}(X, Y^-) \ge 0$ by induction. If also $D_{h-1}(X, Y^+) \ge 0$, the identity of Step 2 gives $D_h(X, Y) = T_1 - 0 \ge 0$. So from here on let $D_{h-1}(X, Y^+) < 0$. By induction $`m_X - m_{Y^+} < \mu^*`$, and so $`\delta \le \mu^* + \frac{1}{s} \le \frac{2}{s}`$.
+*First pull of $`Y`$.* If $Y$ loses, its mean falls by $`\frac{m_Y}{s_Y + 1} \ge \frac{\kappa}{6s} \ge \mu^*`$. So $D_{h-1}(X, Y^-) \ge 0$ by induction. If also $D_{h-1}(X, Y^+) \ge 0$, the identity of Step 2 gives $D_h(X, Y) = T_1 - 0 \ge 0$. So from here on let $D_{h-1}(X, Y^+) < 0$. By induction $`m_X - m_{Y^+} < \mu^*`$, and so $`\delta \le \mu^* + \frac{1}{s} \le \frac{2}{s}`$.
 
 *The mirror bound.* Take $X$ for $A$ and $Y$ for $B$ in Step 14. As in the proof of Berry's criterion (Step 24), $`D_h(X, Y) \ge \mathrm{E}_{XY}[(\theta_1 - \theta_2)G]`$, $G \ge 0$ depends only on the first $h - 1$ results $x$ and $y$ of each stack, and
 
@@ -2309,7 +2309,7 @@ U(z) = \frac{s_X\,\delta}{s_X + j} - \frac{g\,R(z)}{(s_X + j)(s_Y + j)}. \tag{1}
 
 *Other records.* By (1), $|U(z)| \le \delta + \frac{n|g|}{s^2}$. Since $\frac{n|g|}{s^2} = \frac{n\mu|g|}{K\sqrt{n\log n}} \le n\delta$, this is at most $2n\delta$. It is also at most $\frac{2}{s} + \frac{3n^2}{s^2}$. The logarithm of $r(x)$ is a sum of $h - 1$ logarithms of ratios of predicted probabilities, each at most $\frac{2}{\kappa}|U(z)|$ in size. So $|\log r| \le \frac{2}{\kappa}\left(\frac{2n}{s} + \frac{3n^3}{s^2}\right) \le \log 2$ for $c_0$ small, and $\frac{1}{2} \le r \le 2$. Also $|\log r| \le \frac{4n^2\delta}{\kappa}$, so $|r(x) - r(y)| \le \frac{16n^2\delta}{\kappa}$. Together $\beta(x, y) \ge -8n\delta - \frac{16n^2\delta}{\kappa} \ge -\frac{20n^2\delta}{\kappa}$ for all $x$ and $y$.
 
-*Tail bound.* Under $Y$, $\frac{R(x)}{s_Y + h - 1}$ is the change of machine 2's mean. As in Step 21, it is a sum of martingale differences, the $j$-th in an interval of length $\frac{1}{s_Y + j}$. With $i = h - 1$, the squares of these lengths add up to at most $V = \frac{i}{s_Y(s_Y + i)}$. So the Hoeffding and Azuma inequality gives $`\mathrm{P}_Y(|R(x)| > \Lambda) \le 2e^{-2\Lambda^2/((s_Y + i)^2V)} \le 2e^{-\Lambda^2/n} = 2n^{-K^2/64}`$, because $(s_Y + i)^2V = \frac{i(s_Y + i)}{s_Y} \le 2n$.
+*Tail bound.* Under $Y$, $\frac{R(x)}{s_Y + h - 1}$ is the change of machine 2's mean. As in Step 21, it is a sum of martingale differences, the $`j`$-th in an interval of length $\frac{1}{s_Y + j}$. With $i = h - 1$, the squares of these lengths add up to at most $V = \frac{i}{s_Y(s_Y + i)}$. So the Hoeffding and Azuma inequality gives $`\mathrm{P}_Y(|R(x)| > \Lambda) \le 2e^{-2\Lambda^2/((s_Y + i)^2V)} \le 2e^{-\Lambda^2/n} = 2n^{-K^2/64}`$, because $(s_Y + i)^2V = \frac{i(s_Y + i)}{s_Y} \le 2n$.
 
 *The paths often stay apart.* Let $M_j$ be the mean of $Y + y_{1..j}$, and let $E$ be the event that $y_1$ is a win and, if $h \ge 3$, that $y_2$ is a win and $`M_j \ge b := m_{Y^+} + 2\mu^*`$ for $2 \le j \le h - 1$. On $E$ the strategy $\pi$ pulls machine 2 at all $h$ pulls:
 
@@ -2334,7 +2334,7 @@ m_X - m_Y = \frac{S(d)}{s_X} + \frac{\{pm\}^*}{s_Y} \ge \frac{\eta}{s_2 + n} \ge
 
 So the margin is reached if $`s_2 \ge \frac{2K}{\eta}\,n^{3/2}\sqrt{\log n}`$. Step 24 shows $\eta \ge \frac{1}{|d|} \ge \frac{1}{n}$. If $p = \frac{u}{v}$, then $`\eta \ge \{pm\}^* \ge \frac{1}{v}`$. With $C(\kappa) = \max\left(2K, \frac{K}{c_0}\right)$ the condition of the theorem gives this and (N). $\square$
 
-**Why it works.** The machine with more data, $X$, has the higher mean. A long run of wins would put $Y$ ahead, because results move $Y$'s mean by more. Berry's criterion has to exclude each such run. The mirror strategy compares averages, and runs of more than $K\sqrt{n\log n}$ extra wins are too rare to matter.
+**Why it works.** The machine with more data, $X$, has the higher mean. A long run of wins would put $Y$ ahead, because results move $`Y`$'s mean by more. Berry's criterion has to exclude each such run. The mirror strategy compares averages, and runs of more than $K\sqrt{n\log n}$ extra wins are too rare to matter.
 
 **How sharp the margin is.** [`long_horizons/margin.py`](long_horizons/margin.py) computes in floating point the smallest $m_X - m_Y$ for which $X$ is at least as good, for $X$ with $g$ more results ([`results/margin.txt`](results/margin.txt)). It is 0.17 to 0.38 times $\frac{g\sqrt h}{s^2}$ for $h$ from 5 to 40, three means and two sizes of $s$. These runs suggest that the margin lemma has the right size, up to the logarithm and the constant.
 
@@ -2393,8 +2393,8 @@ $$\mathrm{E}[(X_{n-1} + Y_{n-1})G] = \mathrm{E}\sum_{1 \le t < \min(H, n)}\Delta
 
 A *turn* is a pull on the other machine than the pull before. At step $t$, the move from time $t$ to $t + 1$, call the machine that a path does not pull *idle*. Let $k_t$ and $\bar k_t$ be the numbers of turns of $\pi$ and $\bar\pi$ up to and including step $t$. Let $1 \le t < \min(H, \theta, n)$.
 
-- (a) *At each step the idle value of $\pi$ is at most $k_t\varepsilon$, and that of $\bar\pi$ at most $\bar k_t\varepsilon$.* At first $\pi$ is on machine 2 and the idle value is $X_0 = 0$. By (1), when a path turns, the value it leaves is less than the old idle value plus $\varepsilon$.
-- (b) *If $\pi$ pulls machine 2 at step $t$, its idle value satisfies $X_i > -(k_t + 1)\varepsilon$. If $\bar\pi$ pulls machine 1, $Y_{j'} > -(\bar k_t + 1)\varepsilon$.*
+- (a) *At each step the idle value of $`\pi`$ is at most $`k_t\varepsilon`$, and that of $`\bar\pi`$ at most $`\bar k_t\varepsilon`$.* At first $\pi$ is on machine 2 and the idle value is $X_0 = 0$. By (1), when a path turns, the value it leaves is less than the old idle value plus $\varepsilon$.
+- (b) *If $`\pi`$ pulls machine 2 at step $`t`$, its idle value satisfies $`X_i > -(k_t + 1)\varepsilon`$. If $`\bar\pi`$ pulls machine 1, $`Y_{j'} > -(\bar k_t + 1)\varepsilon`$.*
 
 *Proof of (b).* We prove the first part. The second is its mirror image. We may assume $i \ge 1$. As $i < i'$, $\bar\pi$ has pulled machine 1 at a point $(i, b)$ with $b \le j' < j$. That was not its first pull, so (1) gives $Y_b < X_i + \varepsilon$. If $b = 0$, stop. If not, $\pi$ has pulled machine 2 at a point $(i_1, b)$ with $i_1 \le i$, and this was not its first pull, so $X_{i_1} < Y_b + \varepsilon < X_i + 2\varepsilon$. If $i_1 = i$, both paths passed $(i, b)$ and met. So $i_1 < i$. If $i_1 = 0$, stop. If not, repeat from $i_1$. The rows also fall strictly, since a repeated row $b$ would put both paths at $(i_1, b)$. So the descent stops after some number $m$ of full rounds, at a value 0 that is less than $X_i + (2m + 1)\varepsilon$. $\pi$ pulled machine 2 in each of the columns $i > i_1 > \dots > i_m$, so in $m + 1$ different runs, and $k_t \ge 2m$. $\square$
 
@@ -2412,7 +2412,7 @@ Let $J$ be the number of turns of $\pi$ onto machine 2 at steps $1 \le t < \min(
 \mathrm{P}(J \ge r + 1) \le \left(1 - \tfrac{\kappa}{2}\right)\mathrm{P}(J \ge r) \qquad \text{for } 1 \le r \le r_0 = \left\lfloor\frac{\kappa}{16\,\varepsilon}\right\rfloor,
 ```
 
-because $k_t \le 2r$ at the $r$-th such turn. As $\varepsilon \le \frac{Cc_1}{(\log n)^2}$, for $c_1$ small $J \le C\log n$ outside an event of probability at most any fixed power of $\frac{1}{n}$, which we also leave out. The same holds for the turns of $\bar\pi$ onto machine 1. So $k_t + \bar k_t \le C\log n$.
+because $k_t \le 2r$ at the $`r`$-th such turn. As $\varepsilon \le \frac{Cc_1}{(\log n)^2}$, for $c_1$ small $J \le C\log n$ outside an event of probability at most any fixed power of $\frac{1}{n}$, which we also leave out. The same holds for the turns of $\bar\pi$ onto machine 1. So $k_t + \bar k_t \le C\log n$.
 
 **The paths meet early.** $\mathrm{E}\min(H, \theta, n) \le C\sqrt{n\log n}$.
 
@@ -2422,8 +2422,8 @@ because $k_t \le 2r$ at the $r$-th such turn. As $\varepsilon \le \frac{Cc_1}{(\
 
 For $1 \le t \le n - 1$ let $E_t$ be the event that $X_u \ge \varepsilon$ and $Y_u \ge \varepsilon$ for $1 \le u \le t$. On $E_t$, by (1), $\pi$ has pulled only machine 2 and $\bar\pi$ only machine 1, and they do so once more. So $\Delta_t = 1$ and $V_t = X_t + Y_t > 0$. Let $a_t = \mathrm{E}[X_t;\ X_u \ge \varepsilon \text{ for } 1 \le u \le t]$ and let $b_t$ be the probability of the event in it.
 
-- *$a_t \ge c$.* Stop $X$ at the first $u \ge 1$ with $X_u < \varepsilon$. By optional stopping $a_t$ is minus the mean of $X$ at that time, if it comes by time $t$. This is at least $`(1 - p)\,\frac{p\,s_2}{s_2 + 1} - \varepsilon`$, from a loss at the first pull.
-- *$b_t \ge \frac{c}{\sqrt{t\log n}}$.* For $L = C\sqrt{t\log n}$ the tail bound gives $\mathrm{E}[X_t;\ X_t > L] \le \frac{a_t}{2}$, so $`L\,b_t \ge \frac{a_t}{2}`$.
+- *$``a_t \ge c``$.* Stop $X$ at the first $u \ge 1$ with $X_u < \varepsilon$. By optional stopping $a_t$ is minus the mean of $X$ at that time, if it comes by time $t$. This is at least $`(1 - p)\,\frac{p\,s_2}{s_2 + 1} - \varepsilon`$, from a loss at the first pull.
+- *$``b_t \ge \frac{c}{\sqrt{t\log n}}``$.* For $L = C\sqrt{t\log n}$ the tail bound gives $\mathrm{E}[X_t;\ X_t > L] \le \frac{a_t}{2}$, so $`L\,b_t \ge \frac{a_t}{2}`$.
 
 Hence $\sum_{t < n}\mathrm{E}[V_t;\ E_t] = 2\sum_{t < n}a_tb_t \ge c\sqrt{\frac{n}{\log n}}$. The other terms of (2) obey (3), so
 
@@ -2439,7 +2439,7 @@ Let $x$ and $y$ be the first $n - 1$ results of each stack and $`r = \mathrm{P}_
 \beta(x, y) = \lambda\left[X + Y + (r(x) - 1)X + (r(y) - 1)Y + \frac{s_1 + n - 1}{\tau}\,(r(x) - r(y))(X - Y)\right].
 ```
 
-*The size of $r - 1$.* For typical records $`|r(x) - 1| \le C\,\frac{\tau\,n\log n}{s^2}`$. To see this, write $R_j = R(x_{1..j})$, let $m_j$ be the mean of $B + x_{1..j}$, $e_j$ the next result minus $m_j$, and $w_j = \frac{1}{(s_1 + j)(s_2 + j)}$. The mean of $A + x_{1..j}$ is $m_j + U_j$ with $U_j = \tau w_jR_j$. So $\log r(x)$ is a sum over $j$ of $\frac{U_je_j}{m_j(1 - m_j)} + O(U_j^2)$. Replacing $m_j(1 - m_j)$ by $P = p(1 - p)$ costs at most $Cn \cdot \frac{\tau\Lambda}{s^2} \cdot \frac{\Lambda}{s}$ in total, and the squares cost at most $`Cn\,\frac{\tau^2\Lambda^2}{s^4}`$. Since $e_j = R_{j+1} - R_j - \frac{R_j}{s_2 + j}$,
+*The size of $`r - 1`$.* For typical records $`|r(x) - 1| \le C\,\frac{\tau\,n\log n}{s^2}`$. To see this, write $R_j = R(x_{1..j})$, let $m_j$ be the mean of $B + x_{1..j}$, $e_j$ the next result minus $m_j$, and $w_j = \frac{1}{(s_1 + j)(s_2 + j)}$. The mean of $A + x_{1..j}$ is $m_j + U_j$ with $U_j = \tau w_jR_j$. So $\log r(x)$ is a sum over $j$ of $\frac{U_je_j}{m_j(1 - m_j)} + O(U_j^2)$. Replacing $m_j(1 - m_j)$ by $P = p(1 - p)$ costs at most $Cn \cdot \frac{\tau\Lambda}{s^2} \cdot \frac{\Lambda}{s}$ in total, and the squares cost at most $`Cn\,\frac{\tau^2\Lambda^2}{s^4}`$. Since $e_j = R_{j+1} - R_j - \frac{R_j}{s_2 + j}$,
 
 $$\sum_jU_je_j = \frac{\tau}{2}\sum_jw_j\left(R_{j+1}^2 - R_j^2 - (R_{j+1} - R_j)^2\right) - \tau\sum_j\frac{w_jR_j^2}{s_2 + j}.$$
 
@@ -2469,7 +2469,7 @@ which is positive for $c_1$ small. $\square$
 
 **H2\*** fails too. Take $n = 4$, $q = 3/8$ and $A = \mathrm{Beta}(6307/20000,\ 20193/20000)$, with mean $p = 119/500$ and $s_1 = 53/40$. $A$ is the belief after one loss from $\mathrm{Beta}(6307/20000,\ 193/20000)$, whose mean 0.970 is above $q$, so the induction of Step 3 meets this case on its way to Lemma S. Exact arithmetic at $s = 12.09, 12.10, \dots, 12.13$ gives the same $D_4 = 3.617 \times 10^{-3}$ at every point, while $T_2$ rises by $1.41 \times 10^{-6}$ at each step (`python invariants.py` prints both). Per step the loss part of $T_2$, $(1 - q)\max(-D_3(A, B_s^-), 0)$ with $D_3(A, B_s^-) \approx -0.004$, rises by $2.0 \times 10^{-5}$, and the win part, $q\max(-D_3(A, B_s^+), 0)$ with $D_3(A, B_s^+) \approx -0.114$, falls by $1.9 \times 10^{-5}$. Machine 2's outcomes never change a decision here: pulling machine 2 first earns $4q$, and after pulling machine 1 first the strategy pulls machine 2 only once machine 1 has lost its first pull, or at the last pull. So $D_4$ cannot depend on $s$, $T_1$ rises exactly as fast as $T_2$, and H1 holds. A one-off float search over $q > p$ with $n \le 12$ found $T_2$ rising where $D_n > 0$ in 32 of 108,098 sequences with $s_1 < 1$, a class the induction never reaches, and in 3 of 44,512 with $s_1 \ge 1$.
 
-**Splitting $T_2$.** Write $`T_2 = q\,W + (1-q)\,L`$, where $W = \max(-D_{n-1}(A, B_s^+), 0)$ follows a win of machine 2 and $L = \max(-D_{n-1}(A, B_s^-), 0)$ a loss. With $p \ge q$, $L$ rose with $s$ in all 38 test sequences where it was nonzero (`invariants.py` at commit 9e8a03a; those sequences did not require $D_n > 0$). $L$ can also rise where $D_n > 0$. At $n = 2$, $A = \mathrm{Beta}(1, 1)$ and $q = 0.54$, exact arithmetic gives $D_2 = 0.023333$ at both $s = 20$ and $s = 21$, while $L$ rises from 0.014286 to 0.015455 and $T_2$ stays at exactly $1/25$. So the two terms cannot be bounded one at a time.
+**Splitting $`T_2`$.** Write $`T_2 = q\,W + (1-q)\,L`$, where $W = \max(-D_{n-1}(A, B_s^+), 0)$ follows a win of machine 2 and $L = \max(-D_{n-1}(A, B_s^-), 0)$ a loss. With $p \ge q$, $L$ rose with $s$ in all 38 test sequences where it was nonzero (`invariants.py` at commit 9e8a03a; those sequences did not require $D_n > 0$). $L$ can also rise where $D_n > 0$. At $n = 2$, $A = \mathrm{Beta}(1, 1)$ and $q = 0.54$, exact arithmetic gives $D_2 = 0.023333$ at both $s = 20$ and $s = 21$, while $L$ rises from 0.014286 to 0.015455 and $T_2$ stays at exactly $1/25$. So the two terms cannot be bounded one at a time.
 
 **Horizon monotonicity.** Fix machine 1 and give machine 2 at least as much data, $s_2 \ge s_1$. Let $\mu_h$ be the mean of machine 2 at which $D_h = 0$. $D_h$ falls as machine 2's mean rises (Berry and Fristedt 1985, Theorem 4.3.6), so $\mu_h$ is well defined, and $\mu_1$ is machine 1's mean. If $\mu_h$ never fell as $h$ grew, the conjecture would follow at once. It can fall. Take machine 1 as $\mathrm{Beta}(155583/400000,\ 434417/400000)$, with mean 0.2637 and $s_1 = 1.475$, and machine 2 with $s_2 = s_1 + 1/10$ and mean $120915/440228 \approx 0.27466$. Exact arithmetic gives $D_{15} = -1.21 \times 10^{-4}$, $D_{16} = 3.56 \times 10^{-5}$, $D_{17} = -3.02 \times 10^{-5}$ and $D_{18} = 5.36 \times 10^{-5}$. As the horizon runs from 15 to 18, the first pull goes to machine 2, 1, 2 and 1, and $\mu_{17} < \mu_{16}$. One-off searches, not in `invariants.py`, found drops of up to $1.1 \times 10^{-4}$ at gaps $s_2 - s_1$ up to 0.3. In floating point, with machine 1 $\mathrm{Beta}(0.303 \cdot 3.088,\ 0.697 \cdot 3.088)$ and a gap of 0.3, $\mu_{26}$ is $5.3 \times 10^{-6}$ below $\mu_{25}$. At gaps from 0.35 to 5 the searches found no drop: about 900 sequences of tie means checked to horizons between 30 and 63, and 98,000 more to horizon 8 or 16, with concentrations up to 5,000. Each drop spans at most about $10^{-4}$ in the mean, so random samples of the mean rarely land in one.
 
