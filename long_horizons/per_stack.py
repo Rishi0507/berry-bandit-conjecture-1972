@@ -2,7 +2,8 @@
 strategies read them; P1 starts on machine 1, P2 on machine 2, both then pull machine 1 iff D >= 0 (or D > 0).
 G(x, y) = N1(P1) - N1(P2). The per-x form says the mean of G(x, y) over the y with b wins never falls as b grows.
 For every stack pair and every loss y_k made a win, the script checks Lemma A (N1 of neither path rises), the per-x
-form, the sum over flips that both paths read (the remaining case), and the path count of Lemma P. Equal means, s1 <= s2, exhaustive stacks.
+form, the sum over flips that both paths read (the remaining case), and, for n <= 8,
+the path count of Lemma P. Equal means, s1 <= s2, exhaustive stacks.
 It also shows the both-read sum going negative at two priors outside the conjecture's region.
 About 30 s."""
 import numpy as np

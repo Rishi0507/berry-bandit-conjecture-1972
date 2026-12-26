@@ -2623,7 +2623,7 @@ So the per-x form follows from the **both-read inequality**: at each $x$ and $b$
 
 So in every case $L(w)$ is $L(w_1)$ if the rule pulls machine 1 at $w_1$, plus $L(w_2)$ if it pulls machine 2 at $w_2$. Unrolling this from $(0, 0)$ counts the self-confirming paths. $\square$
 
-So $g(\theta)$ is the expected number of self-confirming paths. Turning a loss $y_k$ into a win changes decisions only at nodes with $b \ge k$, and by Lemma A only from machine 1 to machine 2. So it can break machine 1 steps into those nodes and create machine 2 steps into them. In these terms the per-x form says that, at fixed $x$, the mean number of self-confirming paths over the stacks $y$ with $b$ wins never falls as $b$ grows. `per_stack.py` checks Lemma P against the two runs at every pair of stacks, for the rules above with $n \le 8$, and found no mismatch.
+So $g(\theta)$ is the expected number of self-confirming paths. Turning a loss $y_k$ into a win changes decisions only at nodes with $b \ge k$, and, as in the proof of Lemma A, only from machine 1 to machine 2. So it can break machine 1 steps into those nodes and create machine 2 steps into them. In these terms the per-x form says that, at fixed $x$, the mean number of self-confirming paths over the stacks $y$ with $b$ wins never falls as $b$ grows. `per_stack.py` checks Lemma P against the two runs at every pair of stacks, for the equal-means rules with $s_1 \le s_2$ and $n \le 8$ above, and found no mismatch.
 
 **Checks.** [`long_horizons/spread.py`](long_horizons/spread.py) tests these statements in floating point ([`results/spread.txt`](results/spread.txt), 60 s). The record form of $\Phi$ matched a central difference of $\widetilde D$ to a relative $1.1 \times 10^{-7}$ at 300 random priors with $n \le 16$. $\Phi$ was positive at all 3,000 random priors with $n \le 30$, half of them at $p = 1/2$, and its least ratio to the sum of the absolute values of its terms was $1.2 \times 10^{-2}$. A local search from 80 starts with $n \le 24$ brought that ratio down to $2.6 \times 10^{-3}$, at $n = 21$, $p = 0.086$, $s_1 \approx 10^{-4}$ and $s_2 = 0.053$. One-off runs found no negative value at 26,432 more random priors and in 829 more searches, up to $n = 36$.
 
@@ -2688,7 +2688,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma A, proven (Step 28) | every stack pair and change, $n \le 10$, both tie rules, `long_horizons/per_stack.py` | 1,300 rules | 0 |
 | Per-x form (Step 28) | equal means, $s_1 \le s_2$, every stack pair, $n \le 10$, `long_horizons/per_stack.py` | 1,300 rules | 0 |
 | Both-read inequality (Step 28) | as above, `long_horizons/per_stack.py` | 1,300 rules | 0 |
-| Lemma P, proven (Step 28) | path count against the two runs, every stack pair, $n \le 8$, `long_horizons/per_stack.py` | the rules above with $n \le 8$ | 0 |
+| Lemma P, proven (Step 28) | path count against the two runs, every stack pair, $n \le 8$, `long_horizons/per_stack.py` | the rules above with $s_1 \le s_2$ and $n \le 8$ | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
