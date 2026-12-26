@@ -2642,21 +2642,23 @@ summed over the states with $1 \le t \le n - 1$, since $N_1$ of a path is its fi
 
 **Static index rules (proven).** Take a rule that pulls machine 1 at a node iff $u_a \ge v_b$, where $u_a = I_1(\cdot)$ of machine 1's record after $a$ results and $v_b = I_2(\cdot)$ of machine 2's record after $b$ results, with indices that do not depend on the time. Write $U_a = \min(u_0, \dots, u_a)$, $V_b = \min(v_0, \dots, v_b)$ and $V^1_b = \min(v_1, \dots, v_b)$.
 
-- *Merge lemma.* The walk from $(0, 0)$ that also uses the rule at $(0, 0)$ pulls machine 1 at each node it visits iff $U_a \ge V_b$. Every visited node has $V_b \le U_{a-1}$ and $U_a < V_{b-1}$ (with $U_{-1} = V_{-1} = +\infty$): if $u_a \ge v_b$ then $U_a \ge V_b$, because $U_{a-1} \ge V_b$ and $u_a \ge v_b \ge V_b$, and the two bounds hold at $(a + 1, b)$; if $u_a < v_b$ then $U_a \le u_a < v_b$ and $U_a < V_{b-1}$, so $U_a < V_b$, and the bounds hold at $(a, b + 1)$. So the walk takes the entries of $U$ and $V$ in merged decreasing order, ties to $U$, and $U_a$ has $a + \#\{b : V_b > U_a\}$ entries ahead of it. The walk from $(0, 1)$ is the same with $V^1$ in place of $V$.
-- *Closed form.* Suppose $u_0 \ge v_0$. Then $P_1$ is the walk from $(0, 0)$ and $P_2$ the walk from $(0, 1)$, so $N_1(P_1) = \#\{a : a + \#\{b \ge 0 : V_b > U_a\} \le m\}$ and $N_1(P_2) = \#\{a : a + c(U_a) \le m - 1\}$, where $c(u) = \#\{b \ge 1 : V^1_b > u\}$. Let $\alpha = \#\{a \le m : U_a \ge v_0\}$. For $a < \alpha$ no $V_b$ exceeds $U_a$; for $a \ge \alpha$ the count is $1 + c(U_a)$. The terms with $a \ge \alpha$ cancel, and
+*Merge lemma.* The walk from $(0, 0)$ that also uses the rule at $(0, 0)$ pulls machine 1 at each node it visits iff $U_a \ge V_b$. Every visited node has $V_b \le U_{a-1}$ and $U_a < V_{b-1}$ (with $U_{-1} = V_{-1} = +\infty$): if $u_a \ge v_b$ then $U_a \ge V_b$, because $U_{a-1} \ge V_b$ and $u_a \ge v_b \ge V_b$, and the two bounds hold at $(a + 1, b)$; if $u_a < v_b$ then $U_a \le u_a < v_b$ and $U_a < V_{b-1}$, so $U_a < V_b$, and the bounds hold at $(a, b + 1)$. So the walk takes the entries of $U$ and $V$ in merged decreasing order, ties to $U$, and $U_a$ has $`a + \#\{b : V_b > U_a\}`$ entries ahead of it. The walk from $(0, 1)$ is the same with $V^1$ in place of $V$.
 
-  ```math
-  G = \#\{a \le \alpha - 1 : a + c(U_a) \ge m\}.
-  ```
+*Closed form.* Suppose $u_0 \ge v_0$. Then $P_1$ is the walk from $(0, 0)$ and $P_2$ the walk from $(0, 1)$, so $`N_1(P_1) = \#\{a : a + \#\{b \ge 0 : V_b > U_a\} \le m\}`$ and $`N_1(P_2) = \#\{a : a + c(U_a) \le m - 1\}`$, where $`c(u) = \#\{b \ge 1 : V^1_b > u\}`$. Let $`\alpha = \#\{a \le m : U_a \ge v_0\}`$. For $a < \alpha$ no $V_b$ exceeds $U_a$; for $a \ge \alpha$ the count is $1 + c(U_a)$. The terms with $a \ge \alpha$ cancel, and
 
-  A loss of machine 2 turned into a win raises $v_b$ from its position on when $I_2$ is swap-monotone ($I_2(w + 1, l - 1) \ge I_2(w, l)$). That raises $c$ and leaves $\alpha$ alone, so $G$ never falls.
-- *Equal starting indices.* If $u_0 = v_0$, then $U_a = v_0$ for every $a < \alpha$, so $c(U_a) = \beta$, the number of $b \ge 1$ with $v_1, \dots, v_b$ all above $v_0$, and
+```math
+G = \#\{a \le \alpha - 1 : a + c(U_a) \ge m\}.
+```
 
-  ```math
-  G = (\alpha + \beta - m)^+.
-  ```
+A loss of machine 2 turned into a win raises $v_b$ from its position on when $I_2$ is swap-monotone ($`I_2(w + 1, l - 1) \ge I_2(w, l)`$). That raises $c$ and leaves $\alpha$ alone, so $G$ never falls.
 
-  The lag depends only on how long machine 1's index stays at or above the common start and machine 2's stays strictly above it. With both indices swap-monotone, a loss turned into a win on either machine can only lengthen these runs, so $G$ never falls in either machine, result by result.
+*Equal starting indices.* If $u_0 = v_0$, then $U_a = v_0$ for every $a < \alpha$, so $c(U_a) = \beta$, the number of $b \ge 1$ with $v_1, \dots, v_b$ all above $v_0$, and
+
+```math
+G = (\alpha + \beta - m)^+.
+```
+
+The lag depends only on how long machine 1's index stays at or above the common start and machine 2's stays strictly above it. With both indices swap-monotone, a loss turned into a win on either machine can only lengthen these runs, so $G$ never falls in either machine, result by result.
 
 So for every rule $[I(r_1) \ge I(r_2)]$ with one swap-monotone index, such as the Gittins index of a discounted problem at identical priors, the pathwise form, the per-x form and Lemma KB all hold. The optimal rule for a fixed number of pulls compares records through an index that depends on the time, and the counterexamples need that. `long_horizons/static_index.py` ([`results/static-index.txt`](results/static-index.txt), about 40 s) matches both closed forms exactly at 436,800 stack pairs. It finds no fall with equal starting indices. When machine 1's index starts higher, $G$ falls only in machine 1 (430 of 1,705 random rules at $n = 6$), as the closed form allows. With a time-dependent bonus, $G$ falls in both machines (281 and 37 of 1,677).
 
