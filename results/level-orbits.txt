@@ -1,0 +1,6 @@
+level formula against the integrand, 200 priors, n 3-15, 30 x 30 level pairs: largest gap / largest term 6.1e-14
+3000 priors, n 3-20, 751 at p = 1/2, 70 levels:
+  bracket K - rho K' < 0 at some lam1 > lam2: 115 priors (1 at p = 1/2)
+  row version, average over lam2 < lam1 for each lam1, < 0 somewhere: 1 (0 at p = 1/2)
+  Phi from the grid < 0: 0
+  first row failure (n, p, s1, s2, lam1): (13, 0.0313, 0.89, 27.62, 4.29)

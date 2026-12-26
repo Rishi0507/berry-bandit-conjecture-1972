@@ -2569,6 +2569,21 @@ I_1 = (a - b)\big(g(a, b) - g(-a, -b)\big) + (a + b)\big(g(a, -b) - g(-a, b)\big
 
 and let $I_2$ be the same with each $g(x, y)$ replaced by $g(y, x)$. The four points with machine 1 at $\frac12 \pm a$ and machine 2 at $\frac12 \pm b$ have equal prior weight, and the sum of $g_v h$ over them is $`(\ell(\frac12 + b) - \ell(\frac12 + a))\, I_1`$, with a positive first factor. The four points with the deviations swapped give the same factor times $I_2$. Their weight is $\rho$ times as large, where $`\rho = \big((\frac14 - a^2)/(\frac14 - b^2)\big)^{v} \le 1`$, because the ratio of the two prior densities is a constant times $(\theta(1 - \theta))^v$. So $\Phi$ is an integral over $a > b > 0$ of a positive weight times $I_1 + \rho I_2$, and $\Phi \ge 0$ follows from the **eight-point inequality** $I_1 + \rho I_2 \ge 0$. It failed at 5 of the 3,000 priors, by at most $3.3 \times 10^{-3}$ after dividing $g$ by its largest value. So the eight-point inequality is false for some priors, and a proof at $p = 1/2$ has to average further. In these tests the failures it has to absorb were small and rare.
 
+**At any mean.** The same orbits exist away from $p = 1/2$. Describe each chance by its likelihood level $\lambda = \ell(p) - \ell(\theta) \ge 0$ and by its side of $p$, and write $d = \theta - p$. Each level $\lambda > 0$ has one chance above $p$ and one below. Since $`f(\theta) = e^{s \ell(\theta)} / (\theta (1 - \theta) Z(s))`$ and $|d\theta / d\lambda| = \theta (1 - \theta) / |d|$, the prior density in $\lambda$ on either side is a constant times $e^{-s\lambda} / |d|$. Pairing $(\lambda_1, \lambda_2)$ with $(\lambda_2, \lambda_1)$ as before gives
+
+```math
+\Phi = c \int_{\lambda_1 > \lambda_2} (\lambda_1 - \lambda_2)\, e^{-s_1 \lambda_1 - s_2 \lambda_2} \big[K(\lambda_1, \lambda_2) - \rho\, K(\lambda_2, \lambda_1)\big]\, d\lambda_1\, d\lambda_2, \qquad K(\lambda_1, \lambda_2) = \sum \Big(\frac{\operatorname{sgn} d_1}{|d_2|} - \frac{\operatorname{sgn} d_2}{|d_1|}\Big) g_v(\theta_1, \theta_2).
+```
+
+Here $c > 0$, $\rho = e^{-(s_2 - s_1)(\lambda_1 - \lambda_2)} \le 1$, and the sum runs over the four pairs of sides. At $p = 1/2$ the two sides have the same $|d|$, and the bracket is $(I_1 + \rho I_2)/(ab)$. Away from $1/2$ the weights $1/|d|$ differ between the two sides of $p$.
+
+[`long_horizons/level_orbits.py`](long_horizons/level_orbits.py) checks this formula against the integrand of $\Phi$ at every pair of levels ([`results/level-orbits.txt`](results/level-orbits.txt), 35 s). Across 200 priors the largest relative gap was $6 \times 10^{-14}$. On a grid of 70 levels, at 3,000 random priors with $n \le 20$, 751 of them at $p = 1/2$:
+- The bracket was negative somewhere at 115 priors, one of them at $p = 1/2$.
+- The **row version** averages the bracket over $\lambda_2 < \lambda_1$ with weight $(\lambda_1 - \lambda_2) e^{-s_2 \lambda_2}$, one value of $\lambda_1$ at a time. It was negative somewhere at one prior: $n = 13$, $p = 0.0313$, $s_1 = 0.89$, $s_2 = 27.62$, with $\lambda_1$ near 4. It stays negative on grids of 200 and 600 levels.
+- At $p = 1/2$ the row version is the average over machine 2's deviation $b < a$ of $I_1 + \rho I_2$, up to a positive factor. It held at all 751 priors here and at 10,537 in one-off runs.
+
+So at small means a proof has to average over machine 1's level as well.
+
 ![The flip inequality at one prior with mean 1/2](figures/flip.png)
 
 **The quadrant flip in two parts.** For $\theta_1, \theta_2 \ge 1/2$, write $g$ for $g_v$ and split
@@ -2683,6 +2698,9 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Spreading claim (Step 28) | equal means, $n \le 30$, half at $p = 1/2$, and a local search, `long_horizons/spread.py` | 3,000 priors and 80 searches | 0 |
 | Flip inequality on $\theta_1, \theta_2 > 1/2$ (Step 28) | $p = 1/2$, $n \le 20$, $81 \times 81$ grid, `long_horizons/spread.py` | 3,000 priors | 0 |
 | Eight-point inequality $I_1 + \rho I_2 \ge 0$ (Step 28) | $p = 1/2$, $n \le 22$, 120-point grid, `long_horizons/spread.py` | 3,000 priors | 5, at most $3.3 \times 10^{-3}$ |
+| Level-orbit formula (Step 28) | against the integrand at every pair of 30 levels, `long_horizons/level_orbits.py` | 200 priors | 0, largest relative gap $6 \times 10^{-14}$ |
+| Level-orbit bracket $\ge 0$ (Step 28) | any mean, $n \le 20$, 70 levels, `long_horizons/level_orbits.py` | 3,000 priors | 115, one at $p = 1/2$ |
+| Row version of the bracket (Step 28) | as above | 3,000 priors | 1, at $p = 0.0313$ |
 | $g$ nondecreasing in $\theta_2$ (Step 28) | any mean, $n \le 22$, $81 \times 81$ grid, `long_horizons/spread.py` | 1,000 priors | 0 |
 | Level-pair inequality $b_a \ge b_{n-a}$ (Step 28) | $p = 1/2$, $n \le 22$, `long_horizons/spread.py` | 491 priors | 0 |
 | Lemma A, proven (Step 28) | every stack pair and change, $n \le 10$, both tie rules, `long_horizons/per_stack.py` | 1,300 rules | 0 |
