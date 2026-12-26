@@ -1,0 +1,6 @@
+identity: 300 priors, n 2-16, largest relative gap between Phi and a central difference of Dt: 1.1e-07
+random: 3000 priors, n 2-30, half at p = 1/2: Phi < 0 at 0; least Phi / sum|terms| 1.22e-02
+  the part (m1 - p)/S1 + (m2 - p)/S2 is negative at 23, the part (m1 - m2)(L2 - L1) at 38; D itself falls at 1
+search: 80 starts x 25 steps, n 3-24: least Phi / sum|terms| 2.55e-03 at n 21, p 0.0855, s1 0.0001, s2 0.0526
+p = 1/2, 3000 priors, n 3-20, 81 x 81 grid: g(th) < g(1 - th) somewhere on the quadrant th1, th2 > 1/2 at 0,
+  somewhere on the mixed part of th1 + th2 > 1 at 2290; mixed part of Phi negative at 0, mixed / quadrant from 0.59 to 2.41
