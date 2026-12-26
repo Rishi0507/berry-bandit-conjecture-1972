@@ -1,8 +1,8 @@
 """PROOF.md Step 28, opening runs: G >= (r1 + r2 - n)^+, with r1 the pulls P1 makes on machine 1 before it first switches
 and r2 the pulls P2 makes on machine 2. For the one-index class it counts, at every rule up to n = 6 and at random rules
 for n = 7 to 9: stack pairs with G below that main term, rules with a positive excess G - (r1 + r2 - n)^+, falls of the
-main term's Bernstein coefficients and of the excess's, and the excess's share of the total of beta. Then it prints the
-smallest stack pair with a positive excess at one rule with n = 7 and both paths. About 15 s."""
+main term's Bernstein coefficients and of the excess's, and the excess's share of the total of beta. Then it prints one
+case at n = 7: the stack pair with the fewest wins and a positive excess at one random rule, and both paths. About 15 s."""
 import numpy as np
 from numba import njit
 from every_rule import every_rule, random_rule
@@ -82,7 +82,7 @@ def example(rng, n):
             return
 
 
-for n in (4, 5, 6):
+for n in (3, 4, 5, 6):
     tally(every_rule(n), n)
 rng = np.random.default_rng(59)
 for n, count in ((7, 600), (8, 300), (9, 120)):
