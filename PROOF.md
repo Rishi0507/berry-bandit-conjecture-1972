@@ -808,6 +808,22 @@ $$I(c_1, c_2) = a_1 \bar B_2 - \bar A_1 b_2 + a_2 \bar B_1 - \bar A_2 b_1.$$
 - The two factors of $g/v$ do not both favour machine 1 in every pair. In a one-off run, $D_m(A + \eta, B + \xi) \ge \left|D_m(A + \xi, B + \eta)\right|$ held in all 2,444 pairs with $v > 0$, at $n = 10$ and 16, but the weight ratio $`\mathrm{P}_A(\eta)\mathrm{P}_B(\xi) / (\mathrm{P}_A(\xi)\mathrm{P}_B(\eta))`$ was below 1 in 5 of them.
 - The unweighted sum in that item is $F_m(\eta, \xi)$ of Step 7, but claim P asks for it only at pairs with $\xi$ live, $\eta$ stopped and $v > 0$.
 
+**The margin as the gap closes.** At $\tau = s_2 - s_1 = 0$ each pair has $g = v$, so the margin of claim P at small gaps is $`c = \frac{d}{d\tau} \log(g/v)`$ at $\tau = 0$. Searches up to $n = 44$ found the least $c$ at pairs with $m = 1$, where $D_1$ is a difference of means. Write a record $r$ of $N_r$ pulls and $w_r$ wins, $\mu_r = (p s_1 + w_r)/(s_1 + N_r)$ for its posterior mean under $A$, and $\Delta = \mu_\eta - \mu_\xi > 0$. Machine 2's mean after $r$ changes at rate $`\frac{d}{d\tau}\mu = -(\mu_r - p)/(s_1 + N_r)`$, and its weight $`\mathrm{P}_B(r)`$ changes at rate $S(r)$, the $\tau$-derivative of $`\log \mathrm{P}_B(r)`$. Differentiating $`\log g - \log v`$ term by term gives
+
+```math
+c = S(\xi) - S(\eta) + \frac{1}{\Delta}\left(\frac{\mu_\xi - p}{s_1 + N_\xi} + \frac{\mu_\eta - p}{s_1 + N_\eta}\right), \qquad S(r) = \sum_{i < w_r} \frac{p}{p s_1 + i} + \sum_{j < N_r - w_r} \frac{1 - p}{(1 - p) s_1 + j} - \sum_{k < N_r} \frac{1}{s_1 + k}.
+```
+
+The minimizers share one shape: $\xi = (2 \text{ pulls}, 1 \text{ win})$, only just live, and $\eta$ with $n - 3$ pulls and $\lfloor (n-4)/2 \rfloor$ wins, at least one loss more than wins and only just stopped. They have $p$ near $1/2 - 0.6/n$ and $s_1$ between $`0.06\,n^2`$ and $`0.085\,n^2`$. Since $c$ shrinks like $1/s_1$ at a fixed $n$, the table reports $`c\,s_1`$, the margin per unit of relative gap $\tau/s_1$. [`long_horizons/claim_p_margin.py`](long_horizons/claim_p_margin.py) imposes every condition of claim P on this family and its two neighbours with one more or one fewer win in $\eta$ ([`results/claim-p-margin.txt`](results/claim-p-margin.txt)). It checks the formula against a central difference.
+
+| $n$ | 28 | 44 | 60 | 80 | 100 |
+|---|---|---|---|---|---|
+| least $`c\,s_1`$ | 2.07 | 1.69 | 1.63 | 1.41 | 1.43 |
+| $n(1/2 - p)$ | 0.73 | 0.65 | 0.60 | 0.59 | 0.57 |
+| $s_1/n^2$ | 0.071 | 0.073 | 0.075 | 0.064 | 0.065 |
+
+These values are upper bounds from a grid and a local search. Longer one-off searches found 1.50, 1.48, 1.40, 1.38 and 1.34 at $n = 60$, 70, 80, 90 and 100. No pair had $c < 0$. The margin stays positive and falls slowly. A power law $n^{-0.23}$ and a limit of about 1.1 fit these points equally well, so the run cannot tell a positive limit from 0. This is evidence for claim P, not a proof.
+
 ## Step 14. One N for every machine 2
 
 Step 12 leaves long horizons open only for machine 2 priors close to machine 1's. This step closes that case.
@@ -2538,6 +2554,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Sums of Step 27 | exact rationals, `lag_sum_check` in `invariants.py`, $n \le 6$ | 60 priors, all stacks | 0 |
 | Lemma G (Step 25) | exact rationals, `walk_check` in `invariants.py`, up to 7 pulls | 200 step laws | 0 |
 | Claim P (Step 13) | equal means, $n = 7$ to 30, `long_horizons/transitive.py` | 30,229 pairs of history groups from 984,658 priors | 0 |
+| Margin of claim P as $s_2 \to s_1$ (Step 13) | floating point, $m = 1$ family that minimizes it, $n = 28$ to 100, `long_horizons/claim_p_margin.py` | 5 horizons | 0, least $`c\,s_1 = 1.41`$ |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
