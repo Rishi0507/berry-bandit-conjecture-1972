@@ -96,7 +96,7 @@ flowchart TD
 
 [PROOF.md](PROOF.md) proves the conjecture for horizons $n \le 11$ and all priors: $n \le 7$ by hand, and $n = 8$ to $11$ by a computer proof. For every $n \ge 6$, it proves the conjecture when machine 2 has at least $n - 6$ more observations than machine 1. For each machine 1 prior, it proves the conjecture at every large enough $n$ and for every machine 2 prior, without saying how large $n$ has to be. It also proves it for every $n \le 3/(1 - p)$, where $p$ is machine 1's mean. When $b_1$ is small enough, with machine 1's mean bounded below, it proves the conjecture at every $n$ and for every machine 2 prior. It does the same when $s_1$ is small enough, and when $s_1 \le S$ and machine 1's mean is small enough for $S$. With explicit constants, it proves the conjecture at every $n$ once machine 2 has enough data, and the amount depends on machine 1's prior only. It also proves the conjecture at horizon $n$ for every machine 1 with $s_1 \ge \frac{4}{27}(n - 2)^3$ and every machine 2. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found none for the remaining priors. Berry (1972) supported the conjecture only by searches for counterexamples, and Berry and Fristedt (1985) still call it unresolved. The $n = 2$ case follows from a 1956 criterion of Bradt, Johnson and Karlin.
 
-For longer horizons, PROOF.md reduces the conjecture to any one of three claims: Lemma S, K_n and claim P. All three pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
+For longer horizons, PROOF.md reduces the conjecture to any one of four claims: Lemma S, K_n, claim P and the spreading claim. All four pass every numerical test but have no proof, so **this is not a proof of the conjecture**. The other steps are proven, including a strict form of Berry's dominance theorem. K_n says that at equal means, a win helps the machine with less data more than it helps the machine with more data.
 
 Lemma S says that once machine 1 is ahead, giving machine 2 more data at the same mean never shrinks machine 1's lead. An induction on the number of pulls derived Lemma S from a stronger claim, H2\*, which turned out false at $n = 4$ (exact counterexample in PROOF.md), so the diagram below draws that step dotted. Lemma S itself held in every test. The induction uses an identity $D_n = T_1 - T_2$ for the advantage $D_n = Q_1 - Q_2$, due to Berry (1972) and stated in [Yu (2011)](https://arxiv.org/abs/1103.3089), equations 7 to 9, and [Zhang and Wu (2023)](https://www.mdpi.com/2227-7390/11/3/733), equation 12. An earlier version rested on a stronger Lemma M. PROOF.md gives an exact counterexample to it.
 
@@ -142,6 +142,8 @@ Step 25 asks how large the lead is when $s_1$ is far larger than $n$. The bandit
 
 Steps 26 and 27 go further when $s_1$ is large, without explicit constants. Step 26 proves that the best plan is close to short-sighted: with $h$ pulls left, the machine with the higher mean is the right pull as soon as the means differ by more than a small margin, whichever machine has more data. Step 27 follows two mirror-image plans, one that starts with each machine, until they meet. For every mean away from 0 and 1 and every machine 2, it proves the conjecture up to a horizon of order $s_1^{2/3}$, up to a logarithm.
 
+Step 28 moves data from machine 1 to machine 2 and keeps the total fixed, at equal means. Multiply the advantage by the two Beta normalizing constants. Its derivative along that path is then an average of the lag between the two best plans against one fixed weight, and it contains no other value of $D_n$. The spreading claim says this average is never negative, which gives the conjecture at every horizon. It held at every prior tested up to 36 pulls. At mean 1/2 the weight changes sign when every result is flipped. The lag then has to be longer than with flipped results on average, and it was longer at every grid point where both chances exceed 1/2, but not where one is above 1/2 and the other below.
+
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
 The last chart shows the exponent measured between $n$ and $2n$. It rises toward the proven rate and has not reached it at 640 pulls, so the runs agree with the theorem without confirming the rate.
@@ -162,6 +164,7 @@ flowchart LR
     X["Every n, if s2 is<br/>large, explicit<br/>proven"] -->|"Steps 21, 22"| C
     Q["Every machine 2,<br/>if s1 is large for n<br/>proven"] -->|"Steps 24, 27"| C
     P["Claim P<br/>tested, unproven"] -->|"Step 13"| C
+    SP["Spreading claim<br/>tested, unproven"] -->|"Step 28"| C
 ```
 
 ## Run it
@@ -184,6 +187,7 @@ python large_n.py                # needed-triples check, PROOF.md Step 8
 python long_horizons/rate.py     # decay rates, PROOF.md Step 11 (6 min)
 python long_horizons/transitive.py  # exact formula and claim P, PROOF.md Step 13 (40 s)
 python long_horizons/claim_p_margin.py  # margin of claim P as the gap closes, PROOF.md Step 13 (2 min)
+python long_horizons/spread.py   # spreading claim, PROOF.md Step 28 (45 s)
 python long_horizons/near_diagonal.py  # gain and loss near equal priors, PROOF.md Step 14 (1 min)
 python long_horizons/few_losses.py  # pairs behind PROOF.md Step 15 (45 s)
 python long_horizons/few_failures.py  # size of D_n for small b1, PROOF.md Step 16 (20 s)

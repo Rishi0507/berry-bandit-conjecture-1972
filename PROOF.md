@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 11$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. Steps 16 and 17 prove it at every $n$ and for every machine 2 prior when $p$ is at least a fixed $p_0$ and $b_1$ is small enough, with no usable bound on how small. Steps 18 to 20 prove it at every $n$ and for every machine 2 prior when $s_1 \le S$ and $p$ is small enough for $S$, and for every mean when $s_1$ is small enough, again with no usable bounds. So one $N(S)$ serves every machine 1 prior with $s_1 \le S$ and every machine 2 prior. Steps 21 and 22 prove it with explicit constants when machine 2 has enough data: at horizon $n$ if $s_2 \ge 45(s_1 + 1)\log n/P^2$ with $P = p(1 - p)$, and at every horizon beyond an explicit $s_2$ that depends on machine 1's prior only. Step 23 turns one computation into a result for every larger $s_2$. Step 24 proves it for every machine 2 prior at each $n \le 2 + 3\left(\frac{s_1}{4(1 - p)}\right)^{1/3}$, and further for rational $p$: for $p = \frac{1}{2}$ up to $5 + 2\sqrt{s_1 + 2}$. Step 25 gives the size of the lead when $s_1$ is far larger than $n$. Steps 26 and 27 raise the horizons of Step 24, without explicit constants. For each mean in $[\kappa, 1 - \kappa]$ and every machine 2, Step 27 proves the conjecture up to a horizon of order $s_1^{2/3}/(\log s_1)^{5/3}$, with a factor that depends on $\kappa$ only. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 11$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. Steps 16 and 17 prove it at every $n$ and for every machine 2 prior when $p$ is at least a fixed $p_0$ and $b_1$ is small enough, with no usable bound on how small. Steps 18 to 20 prove it at every $n$ and for every machine 2 prior when $s_1 \le S$ and $p$ is small enough for $S$, and for every mean when $s_1$ is small enough, again with no usable bounds. So one $N(S)$ serves every machine 1 prior with $s_1 \le S$ and every machine 2 prior. Steps 21 and 22 prove it with explicit constants when machine 2 has enough data: at horizon $n$ if $s_2 \ge 45(s_1 + 1)\log n/P^2$ with $P = p(1 - p)$, and at every horizon beyond an explicit $s_2$ that depends on machine 1's prior only. Step 23 turns one computation into a result for every larger $s_2$. Step 24 proves it for every machine 2 prior at each $n \le 2 + 3\left(\frac{s_1}{4(1 - p)}\right)^{1/3}$, and further for rational $p$: for $p = \frac{1}{2}$ up to $5 + 2\sqrt{s_1 + 2}$. Step 25 gives the size of the lead when $s_1$ is far larger than $n$. Steps 26 and 27 raise the horizons of Step 24, without explicit constants. For each mean in $[\kappa, 1 - \kappa]$ and every machine 2, Step 27 proves the conjecture up to a horizon of order $s_1^{2/3}/(\log s_1)^{5/3}$, with a factor that depends on $\kappa$ only. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of four claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5), claim P (Step 13) or the spreading claim (Step 28). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. Step 28 moves data from machine 1 to machine 2 at a fixed total and writes the derivative of the advantage, with unnormalized priors, as an integral that is linear in the optimal strategies; the spreading claim says that integral is nonnegative. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -40,6 +40,7 @@ flowchart TD
     SQ["Every B,<br/>if s1 is large<br/>for n"]
     LT["Main term L0 ≥ 0"]
     CP["Claim P<br/>pairs of histories"]
+    SP["Spreading claim<br/>Φ ≥ 0"]
     C["Berry's conjecture"]
     ID -.-> H1
     ID --> SD
@@ -76,11 +77,12 @@ flowchart TD
     MB --> SQ
     SQ --> C
     CP --> C
+    SP --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
     classDef tested fill:#fff4d6,stroke:#f2a600,color:#191919
     classDef goal fill:#e6f0fc,stroke:#257de0,color:#191919
     class ID,SD,MON,LN,LG,EX,LN2,LT,MB,LN3,FL,FP,FQ,FM,BD,SQ proven
-    class H1,LS,KN,HM,CO,CP tested
+    class H1,LS,KN,HM,CO,CP,SP tested
     class C goal
 ```
 
@@ -2503,6 +2505,58 @@ which is positive for $c_1$ small. $\square$
 
 **Checks.** [`long_horizons/levels.py`](long_horizons/levels.py) computes the exact best plans in floating point for 240 random priors with $11 \le n \le 40$ and measures, for each, the smallest $\varepsilon$ that makes rule (1) true. With that $\varepsilon$, (a), (b) and (3) held at each step before the meeting on 4.8 million random pairs of stacks. The margins ran up to 9.3, far above what the proof needs. The mean number of steps before the meeting was at most $3.3\sqrt n$, and no pair of stacks had more than 4 turns ([`results/levels.txt`](results/levels.txt)). `lag_sum_check` in [`invariants.py`](invariants.py) tests (2), the formula for $\beta$ and the mirror bound in exact rational arithmetic over all pairs of stacks, at 60 random priors with $n \le 6$: 0 failures. It caught 10 of 11 planted errors. The eleventh makes the plan prefer the worse machine, and these sums hold for any plan. No run reaches the sizes where (V) holds with the constants of the proof.
 
+## Step 28. Spreading the data at a fixed total
+
+Steps 1 and 13 change machine 2's data alone. This step moves data from machine 1 to machine 2 and keeps the total fixed. It turns the conjecture into one inequality that is linear in the optimal strategies and contains no value of $D$.
+
+Fix the common mean $p$ and the total $s_1 + s_2 = 2c$. Write $s_1 = c - v$ and $s_2 = c + v$ with $0 \le v < c$, let $A_v$ and $B_v$ be the two Beta priors with mean $p$, and let $D(v) = D_n(A_v, B_v)$, so $D(0) = 0$. With $Z(s) = \mathrm{B}(ps, (1-p)s)$, the normalizing constant of the Beta prior of concentration $s$, set
+
+```math
+\widetilde D(v) = Z(c - v)\, Z(c + v)\, D(v).
+```
+
+This is the advantage computed with unnormalized densities, and it has the sign of $D(v)$. Write $\ell(\theta) = p \log \theta + (1 - p) \log(1 - \theta)$. For optimal strategies $\pi_1$ and $\pi_2$ at $v$ that start on machines 1 and 2, let $g_v(\theta) = \mathrm{E}_\theta[N_1(\pi_1) - N_1(\pi_2)]$. Here $N_1$ counts the pulls of machine 1, and $\theta = (\theta_1, \theta_2)$ are the true chances of a win.
+
+> **Lemma (spreading identity).** $\widetilde D$ is absolutely continuous on $[0, v_0]$ for each $v_0 < c$, and for almost every $v$
+> ```math
+> \widetilde D'(v) = Z(c - v)\, Z(c + v)\, \Phi(v), \qquad \Phi(v) = \mathrm{E}\left[(\theta_1 - \theta_2)\, g_v(\theta)\, \big(\ell(\theta_2) - \ell(\theta_1)\big)\right],
+> ```
+> with $\theta_1 \sim A_v$ and $\theta_2 \sim B_v$ independent.
+
+*Proof.* Let $f_s(\theta) = \theta^{ps-1}(1-\theta)^{(1-p)s-1}$, so $\partial_s f_s = \ell f_s$. A strategy $\pi$ maps records to machines, and its expected number of wins given $\theta$ is a polynomial $W^\pi(\theta)$. So $Z(c-v)Z(c+v)Q_1 = \max_\pi F_\pi(v)$ over the finitely many strategies that start on machine 1, where
+
+```math
+F_\pi(v) = \iint W^\pi(\theta)\, f_{c-v}(\theta_1)\, f_{c+v}(\theta_2)\, d\theta,
+```
+
+and $Z(c-v)Z(c+v)Q_2$ is the same maximum over strategies that start on machine 2. The density $f_s$ falls as $s$ grows, so for $v \le v_0$ the $v$-derivative of the integrand is at most $`n\,(|\ell(\theta_1)| + |\ell(\theta_2)|)\, f_{c-v_0}(\theta_1)\, f_c(\theta_2)`$ in size, which is integrable. Hence each $F_\pi$ is continuously differentiable on $[0, v_0]$, with
+
+```math
+F_\pi'(v) = \iint W^\pi(\theta)\, \big(\ell(\theta_2) - \ell(\theta_1)\big)\, f_{c-v}(\theta_1)\, f_{c+v}(\theta_2)\, d\theta.
+```
+
+A maximum of finitely many such functions is Lipschitz on $[0, v_0]$, so it is differentiable almost everywhere. Where it is, its derivative equals $F_\pi'$ for each $\pi$ that attains it, because the difference has a minimum there. So $\widetilde D' = F_{\pi_1}' - F_{\pi_2}'$ almost everywhere. Finally $`W^\pi = \theta_1\, \mathrm{E}_\theta N_1(\pi) + \theta_2\,(n - \mathrm{E}_\theta N_1(\pi))`$, so $`W^{\pi_1} - W^{\pi_2} = (\theta_1 - \theta_2)\, g_v`$. $\square$
+
+> **Spreading claim (tested, not proven).** $\Phi(v) \ge 0$ for every $n$, $p$ and $c$, and almost every $v \in (0, c)$.
+
+The claim implies Berry's conjecture at every $n$. It gives $\widetilde D(v) = \int_0^v Z(c - u)\, Z(c + u)\, \Phi(u)\, du \ge 0$, so $D_n \ge 0$ for every pair of priors with equal means and $s_1 \le s_2$, and the reduction of Step 5 removes the condition $q = p$.
+
+Three other forms of $\Phi$ help.
+
+- **In terms of $D$.** Let $\bar\ell(s)$ be the mean of $\ell$ under the prior of concentration $s$. Then $\bar\ell(s) = \frac{d}{ds} \log Z(s)$, so $\Phi = D' + D\,(\bar\ell(s_2) - \bar\ell(s_1))$. $\bar\ell$ increases with $s$, so where $D \ge 0$ the claim asks less than $D' \ge 0$. The trigamma integral gives $\bar\ell'(s) = \int_0^\infty u\, e^{-su}\, \big(1 + k(u/p) + k(u/(1-p)) - k(u)\big)\, du$ with $k(x) = 1/(e^x - 1)$, and $1/x - 1/2 < k(x) \le 1/x$ makes the bracket positive. The claim asks strictly less than $D' \ge 0$: $D$ itself fell along the path at 1 of the 3,000 random priors below, and at 3 of 6,813 in a one-off run, all with $p < 1/2$ near the end of the path, while $\Phi$ stayed positive.
+- **Record form.** Conditioning on the final record $r$ of each strategy gives
+  ```math
+  \Phi = \sum_r N_1(r)\,\big(\mathrm{P}_{\pi_1}(r) - \mathrm{P}_{\pi_2}(r)\big)\,H(r), \qquad H = (m_1 - m_2)(L_2 - L_1) + \frac{m_1 - p}{S_1} + \frac{m_2 - p}{S_2}.
+  ```
+  After $r$, machine $i$ has posterior $\mathrm{Beta}(\alpha_i, \beta_i)$ with concentration $S_i$ and mean $m_i$, and $L_i = p\,(\psi(\alpha_i) - \psi(S_i)) + (1-p)\,(\psi(\beta_i) - \psi(S_i))$ is the posterior mean of $\ell$. The terms $(m_i - p)/S_i$ come from $\mathrm{Cov}(\theta, \ell) = (p - m)/S$ under $\mathrm{Beta}(\alpha, \beta)$: tilting the density by $e^{t\ell}$ gives $\mathrm{Beta}(\alpha + pt, \beta + (1-p)t)$. Neither part of $H$ gives a sign alone. Over the 3,000 random priors, the sum with $(m_i - p)/S_i$ in place of $H$ was negative at 23, and the sum with $(m_1 - m_2)(L_2 - L_1)$ at 38.
+- **At $p = 1/2$.** Both priors and $\ell$ are symmetric about $1/2$. The function $h(\theta) = (\theta_1 - \theta_2)(\ell(\theta_2) - \ell(\theta_1))$ changes sign when each $\theta_i$ becomes $1 - \theta_i$. Since $\ell(\theta_2) - \ell(\theta_1) = \frac12 \log\frac{\theta_2(1 - \theta_2)}{\theta_1(1 - \theta_1)}$ has the sign of $(\theta_1 - \theta_2)(\theta_1 + \theta_2 - 1)$, $h$ has the sign of $\theta_1 + \theta_2 - 1$, and
+  ```math
+  \Phi(v) = \mathrm{E}\left[\big(g_v(\theta) - g_v(1 - \theta_1, 1 - \theta_2)\big)\, h(\theta);\ \theta_1 + \theta_2 > 1\right].
+  ```
+  Here $g_v(1 - \theta_1, 1 - \theta_2)$ is the expected lag when every result is flipped. So at $p = 1/2$ the claim would follow from a **flip inequality**: $g_v(\theta) \ge g_v(1 - \theta_1, 1 - \theta_2)$ whenever $\theta_1 + \theta_2 > 1$. At $n = 2$, $g_v(\theta) = \theta_1 + \theta_2$ and it holds. On an $81 \times 81$ grid, at 3,000 random priors with $n \le 20$, it held at every point of the quadrant $\theta_1, \theta_2 > 1/2$. It failed somewhere in the rest of the half-plane, where one chance is above $1/2$ and the other below, at 2,290 of them, and one-off runs found failures within two standard deviations of $1/2$. Yet the part of $\Phi$ from that region was positive at all 3,000, between 0.59 and 2.41 times the part from the quadrant on the grid. A proof has to bound the mixed region on average, since no pointwise inequality of this kind holds there.
+
+**Checks.** [`long_horizons/spread.py`](long_horizons/spread.py) tests these statements in floating point ([`results/spread.txt`](results/spread.txt), 45 s). The record form of $\Phi$ matched a central difference of $\widetilde D$ to a relative $1.1 \times 10^{-7}$ at 300 random priors with $n \le 16$. $\Phi$ was positive at all 3,000 random priors with $n \le 30$, half of them at $p = 1/2$, and its least ratio to the sum of the absolute values of its terms was $1.2 \times 10^{-2}$. A local search from 80 starts with $n \le 24$ brought that ratio down to $2.6 \times 10^{-3}$, at $n = 21$, $p = 0.086$, $s_1 = 10^{-4}$ and $s_2 = 0.053$. One-off runs found no negative value at 26,432 more random priors and in 829 more searches, up to $n = 36$.
+
 ## What failed
 
 **Lemma M** asked for more than Lemma S: that $D_n(A, B_s)$ itself never falls as $s$ grows when $p \ge q$. It is false. Take $n = 7$, $A = \mathrm{Beta}(0.9288, 11.7944)$ with $p \approx 0.0730$, and $q = 0.0715$. Exact rational arithmetic gives $D_7 = -0.040592$ at $s = 0.65$ and $D_7 = -0.041678$ at $s = 0.70$. Lemma M failed in 117 of 3,000 random sequences with $q$ just below $p$. Every drop started where $D_n \le 0$ and $s < a_1 + b_1$, a region where the conjecture says nothing. With the machines swapped, Lemma M is the equal-means case of Berry's (1972) Conjecture C. His note added in proof reports a counterexample to Conjecture C at $n = 3$, found by Charles Schoenfeldt, and suggests a repair: require that the arm with more data is not ahead afterwards. In our notation that is $D_n(A, B_{s'}) \ge 0$ at the larger concentration $s'$, which is close to Lemma S. Every failure had $p \le 0.18$ and began at $s \le 1.35$. The coarse grid has one prior with a mean that small, $\mathrm{Beta}(1, 9)$, and samples $s$ from 0.5 in steps of 0.25, so it missed them: the coarse $s$ grid catches 1 of the 117.
@@ -2555,6 +2609,9 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma G (Step 25) | exact rationals, `walk_check` in `invariants.py`, up to 7 pulls | 200 step laws | 0 |
 | Claim P (Step 13) | equal means, $n = 7$ to 30, `long_horizons/transitive.py` | 30,229 pairs of history groups from 984,658 priors | 0 |
 | Margin of claim P as $s_2 \to s_1$ (Step 13) | floating point, $m = 1$ family that minimizes it, $n = 28$ to 100, `long_horizons/claim_p_margin.py` | 5 horizons | 0, least $`c\,s_1 = 1.41`$ |
+| Spreading identity (Step 28) | floating point, record form against a central difference, `long_horizons/spread.py` | 300 priors, $n \le 16$ | 0, largest relative gap $1.1 \times 10^{-7}$ |
+| Spreading claim (Step 28) | equal means, $n \le 30$, half at $p = 1/2$, and a local search, `long_horizons/spread.py` | 3,000 priors and 80 searches | 0 |
+| Flip inequality on $\theta_1, \theta_2 > 1/2$ (Step 28) | $p = 1/2$, $n \le 20$, $81 \times 81$ grid, `long_horizons/spread.py` | 3,000 priors | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
