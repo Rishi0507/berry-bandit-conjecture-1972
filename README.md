@@ -71,7 +71,9 @@ On the left, Berry's conditions hold and $Q_1 - Q_2$ stays at or above zero for 
 
 With no pulls left, $V_0 = 0$. With $n$ pulls left and $p_1 = a_1/(a_1+b_1)$,
 
-$$Q_1 = p_1 \big(1 + V_{n-1}(a_1+1, b_1, a_2, b_2)\big) + (1-p_1)\, V_{n-1}(a_1, b_1+1, a_2, b_2),$$
+```math
+Q_1 = p_1 \big(1 + V_{n-1}(a_1+1, b_1, a_2, b_2)\big) + (1-p_1)\, V_{n-1}(a_1, b_1+1, a_2, b_2),
+```
 
 $Q_2$ is the same for machine 2, and $V_n = \max(Q_1, Q_2)$. [`berry.py`](berry.py) solves this recursion with Numba and reports a violation when a case meets the conditions and $Q_2$ exceeds $Q_1$ by more than $10^{-9}$.
 
@@ -114,7 +116,7 @@ Step 14 closes the case that Step 12 leaves, where the two priors are close. Com
 
 Step 15 uses the formula of Step 13 at shorter horizons. If $n \le 3/(1 - p)$, no pair of histories has enough losses to count against machine 1, so $D_n$ is at least the main term. If machine 2 were as good a first pull, the main term would be positive, a contradiction. The published range is $n \le 1/(1 - p)$. At $p = 0.9$ the proven range grows from 10 pulls to 32.
 
-Step 16 gives the first machine 1 priors in this repository with no open horizon. For each $a_* > 0$ there is a $b_* > 0$ such that the conjecture holds at every horizon and for every machine 2 prior once $a_1 \ge a_*$ and $b_1 \le b_*$. Step 15 covers horizons up to $3s_1/b_1$. Past that point machine 1's failure rate is spread over so many orders of magnitude that the gain in Step 14's comparison beats the loss at every horizon. The proof gives no usable value of $b_*$.
+Step 16 gives the first machine 1 priors in this repository with no open horizon. For each $`a_* > 0`$ there is a $`b_* > 0`$ such that the conjecture holds at every horizon and for every machine 2 prior once $`a_1 \ge a_*`$ and $`b_1 \le b_*`$. Step 15 covers horizons up to $3s_1/b_1$. Past that point machine 1's failure rate is spread over so many orders of magnitude that the gain in Step 14's comparison beats the loss at every horizon. The proof gives no usable value of $`b_*`$.
 
 Step 17 covers the case where you know almost nothing about machine 1. For each $p_0 > 0$ the conjecture holds at every horizon once machine 1's mean is at least $p_0$ and $b_1$ is small enough, whatever $a_1$ is. It also follows that one $N$ serves all machine 1 priors with mean at least $p_0$ and at most $S$ pseudo-observations.
 
