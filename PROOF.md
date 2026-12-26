@@ -2593,6 +2593,25 @@ One-off runs, not in any script, tested these two statements and related ones. `
 - Every Bernstein coefficient of $g(\theta) - g(1 - \theta)$ on the quadrant was nonnegative at 7,129 rational priors with $n \le 9$, under both tie rules. That proves the quadrant flip exactly at each of them.
 - The flip does not hold string by string. With both strategies reading the same strings, $N_1(\pi_1) - N_1(\pi_2)$ minus its value on the flipped strings is not monotone in machine 1's results from $n = 4$ on.
 
+**Monotonicity in $\theta_2$, one stack at a time.** Let both strategies read the same stacks. The stack $x$ holds machine 1's results in the order they are drawn, $y$ holds machine 2's, and each holds $n - 1$ results. Write $G(x, y) = N_1(\pi_1) - N_1(\pi_2)$. Then $g(\theta) = \mathrm{E}_\theta\, G$, with independent Bernoulli($\theta_1$) entries in $x$ and Bernoulli($\theta_2$) entries in $y$. Turning one loss in $y$ into a win can lower $G$. At $n = 8$, $p = 0.308$, $s_1 = 0.777$ and $s_2 = s_1 + 0.00971$ that happens for 256 choices of $x$, $y$ and the loss. The following form averages over the position of the loss.
+
+> **Per-x form.** For each $x$, the mean $M(x, b)$ of $G(x, y)$ over the stacks $y$ with $b$ wins never falls as $b$ grows.
+
+It gives the monotonicity of $g$ in $\theta_2$. Given $x$, the number of wins in $y$ is binomial, $g$ averages $M(x, b)$ over it, and the binomial rises stochastically with $\theta_2$. Take a uniform $y$ with $b$ wins and turn a uniform one of its losses into a win. The result is a uniform $y$ with $b + 1$ wins. So the per-x form says that at each $x$ and $b$, the change in $G$, summed over these pairs of a stack and a loss, is nonnegative.
+
+> **Lemma A.** If one loss in $y$ becomes a win, the number of machine 1 pulls does not rise, for either strategy and under either tie rule.
+
+*Proof.* Say the loss is $y_k$. A decision taken after $a$ pulls of machine 1 and $b$ of machine 2 depends on $x_1, \dots, x_a$ and $y_1, \dots, y_b$. So the change touches only decisions with $b \ge k$. At those, machine 2's record has one more win and one less loss, with the same number of pulls left. By Berry's Theorem 5.1, $D$ does not rise, so the new rule pulls machine 1 only where the old one does, under either tie rule. Let $a(t)$ and $a'(t)$ count the machine 1 pulls among the first $t$ pulls before and after the change. Both strategies take the same first pull. If $a(t) = a'(t)$, the two runs have pulled each machine equally often, so they face the old and the new rule at the same point. A machine 1 pull in the new run then forces one in the old: $a(t + 1) \ge a'(t + 1)$. If $a(t) > a'(t)$, then $a(t + 1) \ge a(t) \ge a'(t) + 1 \ge a'(t + 1)$. So $a(n) \ge a'(n)$. $\square$
+
+Let $J_1$ and $J_2$ count the machine 2 results that $\pi_1$ and $\pi_2$ use, which are the machine 2 pulls among the first $n - 1$. After $t$ pulls, $\pi_1$ has pulled machine 1 at least as often as $\pi_2$. The difference starts at 1 and moves by at most 1 per pull, and once it is 0 the two runs coincide. So $J_1 \le J_2$. Change $y_k$ from a loss to a win.
+- If $J_2 < k$, neither strategy uses $y_k$ and $G$ is unchanged.
+- If $J_1 < k \le J_2$, only $\pi_2$ uses it. The change in $G$ is minus the change in $N_1(\pi_2)$, which is nonnegative by Lemma A.
+- If $k \le J_1$, both use it, and the change in $G$ is the difference of two changes that are each at most 0.
+
+So the per-x form follows from the **both-read inequality**: at each $x$ and $b$, the change in $G$, summed over the stacks $y$ with $b$ wins and the losses $y_k$ with $k \le J_1$, is nonnegative. Every fall of $G$ comes from this third case.
+
+[`long_horizons/per_stack.py`](long_horizons/per_stack.py) enumerates every pair of stacks and every such change, under both tie rules, at equal means with $s_1 \le s_2$ ([`results/per-stack.txt`](results/per-stack.txt), 30 s). It covered 1,000 rules with $n \le 10$ and 300 rules with small $s_1$ and $s_2$ just above $s_1$. Lemma A, the per-x form and the both-read inequality had 0 failures there. $G$ itself fell at single changes in 6 of the 300 targeted rules. One-off runs found no failure of the per-x form in 2,306 further rules with $n \le 11$, or of the both-read inequality in 1,458 rules with $n \le 12$. The per-x form uses more than Berry's Theorem 5.1 and the rule to stay with a winner: random rules with both properties broke it at 1,281 of 4,497.
+
 **Checks.** [`long_horizons/spread.py`](long_horizons/spread.py) tests these statements in floating point ([`results/spread.txt`](results/spread.txt), 60 s). The record form of $\Phi$ matched a central difference of $\widetilde D$ to a relative $1.1 \times 10^{-7}$ at 300 random priors with $n \le 16$. $\Phi$ was positive at all 3,000 random priors with $n \le 30$, half of them at $p = 1/2$, and its least ratio to the sum of the absolute values of its terms was $1.2 \times 10^{-2}$. A local search from 80 starts with $n \le 24$ brought that ratio down to $2.6 \times 10^{-3}$, at $n = 21$, $p = 0.086$, $s_1 \approx 10^{-4}$ and $s_2 = 0.053$. One-off runs found no negative value at 26,432 more random priors and in 829 more searches, up to $n = 36$.
 
 ## What failed
@@ -2653,6 +2672,9 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Eight-point inequality $I_1 + \rho I_2 \ge 0$ (Step 28) | $p = 1/2$, $n \le 22$, 120-point grid, `long_horizons/spread.py` | 3,000 priors | 5, at most $3.3 \times 10^{-3}$ |
 | $g$ nondecreasing in $\theta_2$ (Step 28) | any mean, $n \le 22$, $81 \times 81$ grid, `long_horizons/spread.py` | 1,000 priors | 0 |
 | Level-pair inequality $b_a \ge b_{n-a}$ (Step 28) | $p = 1/2$, $n \le 22$, `long_horizons/spread.py` | 491 priors | 0 |
+| Lemma A, proven (Step 28) | every stack pair and change, $n \le 10$, both tie rules, `long_horizons/per_stack.py` | 1,300 rules | 0 |
+| Per-x form (Step 28) | equal means, $s_1 \le s_2$, every stack pair, $n \le 10$, `long_horizons/per_stack.py` | 1,300 rules | 0 |
+| Both-read inequality (Step 28) | as above, `long_horizons/per_stack.py` | 1,300 rules | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
