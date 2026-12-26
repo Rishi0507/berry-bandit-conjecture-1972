@@ -2614,6 +2614,17 @@ with nonnegative coefficients, so $G$ never falls when a result turns into a win
 
 One-off runs also tried, for every $v$, the mirror image of the best plan that starts on machine 2 as a plan that starts on machine 1. Its value minus $Q_2$ bounds $D_n$ below, but that bound was negative at 469 of 710 random priors with $v$ up to $0.97 c$, and, in a floating-point check during review, at about 3.5% of 4,443 random priors with $n \le 9$ already at $v = 10^{-4} c$.
 
+**One index for both machines.** Take identical priors with $D \ne 0$ at $v = 0$ at every state whose two records differ. Then the decisions just past $v = 0$ at those states come from one index for both machines. At $v = 0$ the priors agree, so $D(A + r_1, A + r_2) = -D(A + r_2, A + r_1)$ for records $r_1, r_2$. With $t$ pulls made, the record sizes pair off as $\{a, t - a\}$, and a record of size $a$ meets only records of size $t - a$. For $a \ne t - a$, Berry's Theorem 5.1 makes the choice of machine 1 rise with machine 1's wins and fall with machine 2's, so machine 1 is chosen exactly when $w_1 \ge \tau(w_2)$ for some nondecreasing $\tau$. Set $I_t = w_1$ on records of size $a$ and $I_t = \tau(w_2) - 1/2$ on records of size $t - a$: machine 1 is chosen exactly when its index is larger, and by antisymmetry the same holds when the two sizes swap machines. For $a = t - a$ and different records, Lemma D picks the record with more wins, so $I_t$ is the number of wins. At equal records $D = 0$ at $v = 0$, and the choice just past 0 can depend on the record.
+
+So the per-x form can be asked for rules with one index. Two more properties enter. SWW, to stay with a winner, holds for optimal rules (Berry 1972). C2 says that a loss on the machine not chosen keeps the choice: if machine 1 is chosen at a state, it is chosen after one more loss on machine 2, and the same with the machines swapped. Measured:
+
+- Rules with one index, monotone in wins at fixed record size, with SWW and C2 at every state: no per-x break. [`long_horizons/shared_index.py`](long_horizons/shared_index.py) draws random staircases and random mean-plus-bonus indices ([`results/shared-index.txt`](results/shared-index.txt), about 60 s): 1,189 rules with $n \le 9$, 0 breaks. One-off runs found none at 2,604 more, nor did an agent's 235 adversarial searches up to $n = 10$.
+- Without C2 the per-x form breaks: at 17 of 311 rules. With SWW and C2 at reachable states only, it breaks at 18 of 1,480.
+- In one-off searches, dropping SWW or the shared index also gave breaks ($n = 6$ and 7). C1, that a win on machine 1 and a loss on machine 2 together keep machine 1, follows from SWW and C2.
+- Optimal identical-prior rules (5,000, $n \le 10$, both tie rules): SWW held at all, C2 failed at some state at 248, and at a pair of states that the rule can both reach at none.
+
+So the per-x form for rules with one index, SWW and C2 is a question about decision rules alone. A proof would give the first-order result at identical priors whenever the rule just past 0 meets C2 at every state, which was about 95% of the priors tested. With $x$ fixed, the rule reads $w_y(b) < \tau(a, b)$ at the node with $a$ pulls of machine 1 and $b$ of machine 2. On the values of $w_y$ that occur, SWW and C2 make $`\tau(a, b + 1) - \tau(a, b) \in \{0, 1\}`$, $\tau(a + 1, b) \ge \tau(a, b)$ after a win of machine 1 and $\le$ after a loss (an agent's short proof, checked by the lead), so each decision compares two walks with steps 0 or 1.
+
 **The quadrant flip in two parts.** For $\theta_1, \theta_2 \ge 1/2$, write $g$ for $g_v$ and split
 
 ```math
@@ -2738,6 +2749,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Per-x form (Step 28) | equal means, $s_1 \le s_2$, every stack pair, $n \le 10$, `long_horizons/per_stack.py` | 1,300 rules | 0 |
 | Both-read inequality (Step 28) | as above, `long_horizons/per_stack.py` | 1,300 rules | 0 |
 | Lemma P, proven (Step 28) | path count against the two runs, every stack pair, $n \le 8$, `long_horizons/per_stack.py` | the rules above with $s_1 \le s_2$ and $n \le 8$ | 0 |
+| Per-x form, rules with one index, SWW and C2 at every state (Step 28) | random staircases and mean-plus-bonus indices, $n \le 9$, `long_horizons/shared_index.py` | 1,189 rules | 0 (17 of 311 without C2) |
 | $G$ never falls when a machine 2 loss turns into a win, identical priors (Step 28) | every stack pair and change, $n \le 10$, decisions of $v = 10^{-7} c$, both tie rules, floating point, `long_horizons/per_stack.py` | 200 rules | 0 in these 200; false in general (exact fall at $n = 8$, same script) |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
