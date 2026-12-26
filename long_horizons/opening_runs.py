@@ -232,9 +232,9 @@ for p, c in ((0.2994, 0.6726), (0.5, 1.3), (0.25, 0.3)):
 print(f"dynamic programs against the enumeration at n = 8, three priors: largest difference {err:.0e}")
 for n in (12, 20, 28):
     H = hyper(n - 1)
-    for p in (0.2, 0.5, 0.7):
+    for p in (0.12, 0.2, 0.5, 0.7):
         ratio = share = 0.0; least = np.inf
-        for c in np.geomspace(0.05, 20, 5):
+        for c in np.geomspace(0.05, 20, 5) if p != 0.12 or n < 28 else (0.112, ):
             F = near(n, p, float(c)); B = beta_dp(F, n, H); M = main_dp(F, n); E = B - M
             for ax in (0, 1):
                 dB, dM, dE = np.diff(B, axis=ax), np.diff(M, axis=ax), np.diff(E, axis=ax)
@@ -242,5 +242,6 @@ for n in (12, 20, 28):
                 if fall.any():
                     ratio = max(ratio, (-dE[fall] / np.maximum(dM[fall], 1e-300)).max())
             share = max(share, E.sum() / B.sum())
-        print(f"optimal rule, n = {n}, p = {p}, five c from 0.05 to 20: least step of beta and of the main term {least:.0e}; "
+        cs = "c = 0.112" if p == 0.12 and n == 28 else "five c from 0.05 to 20"
+        print(f"optimal rule (ties to machine 1), n = {n}, p = {p}, {cs}: least step of beta and of the main term {least:.0e}; "
               f"largest fall of the excess over the main term's rise at that step {ratio:.3f}; largest excess share {share:.3f}")

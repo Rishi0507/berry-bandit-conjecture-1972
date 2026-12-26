@@ -29,12 +29,15 @@ optimal rule, n = 24: largest p with an FT break 0.70 (p from 0.3 to 0.8, c from
 optimal rule, n = 28: largest p with an FT break 0.74 (p from 0.3 to 0.8, c from 0.02 to 40); at p = 1/2, 9 of 25 values of c
 n = 18, p = 0.6, c = 0.894: shortest break Y = (9, 2), R = (5, 1) (wins, losses), means 0.8018 and 0.8031
 dynamic programs against the enumeration at n = 8, three priors: largest difference 9e-16
-optimal rule, n = 12, p = 0.2, five c from 0.05 to 20: least step of beta and of the main term -2e-16; largest fall of the excess over the main term's rise at that step 0.025; largest excess share 0.003
-optimal rule, n = 12, p = 0.5, five c from 0.05 to 20: least step of beta and of the main term -4e-16; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
-optimal rule, n = 12, p = 0.7, five c from 0.05 to 20: least step of beta and of the main term -8e-16; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
-optimal rule, n = 20, p = 0.2, five c from 0.05 to 20: least step of beta and of the main term -8e-16; largest fall of the excess over the main term's rise at that step 0.046; largest excess share 0.010
-optimal rule, n = 20, p = 0.5, five c from 0.05 to 20: least step of beta and of the main term -1e-15; largest fall of the excess over the main term's rise at that step 0.006; largest excess share 0.001
-optimal rule, n = 20, p = 0.7, five c from 0.05 to 20: least step of beta and of the main term -1e-15; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
-optimal rule, n = 28, p = 0.2, five c from 0.05 to 20: least step of beta and of the main term -2e-15; largest fall of the excess over the main term's rise at that step 0.045; largest excess share 0.009
-optimal rule, n = 28, p = 0.5, five c from 0.05 to 20: least step of beta and of the main term -2e-15; largest fall of the excess over the main term's rise at that step 0.006; largest excess share 0.001
-optimal rule, n = 28, p = 0.7, five c from 0.05 to 20: least step of beta and of the main term -2e-15; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
+optimal rule (ties to machine 1), n = 12, p = 0.12, five c from 0.05 to 20: least step of beta and of the main term 0e+00; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
+optimal rule (ties to machine 1), n = 12, p = 0.2, five c from 0.05 to 20: least step of beta and of the main term -2e-16; largest fall of the excess over the main term's rise at that step 0.025; largest excess share 0.003
+optimal rule (ties to machine 1), n = 12, p = 0.5, five c from 0.05 to 20: least step of beta and of the main term -4e-16; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
+optimal rule (ties to machine 1), n = 12, p = 0.7, five c from 0.05 to 20: least step of beta and of the main term -8e-16; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
+optimal rule (ties to machine 1), n = 20, p = 0.12, five c from 0.05 to 20: least step of beta and of the main term -1e-15; largest fall of the excess over the main term's rise at that step 0.025; largest excess share 0.002
+optimal rule (ties to machine 1), n = 20, p = 0.2, five c from 0.05 to 20: least step of beta and of the main term -8e-16; largest fall of the excess over the main term's rise at that step 0.046; largest excess share 0.010
+optimal rule (ties to machine 1), n = 20, p = 0.5, five c from 0.05 to 20: least step of beta and of the main term -1e-15; largest fall of the excess over the main term's rise at that step 0.006; largest excess share 0.001
+optimal rule (ties to machine 1), n = 20, p = 0.7, five c from 0.05 to 20: least step of beta and of the main term -1e-15; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
+optimal rule (ties to machine 1), n = 28, p = 0.12, c = 0.112: least step of beta and of the main term -2e-15; largest fall of the excess over the main term's rise at that step 0.097; largest excess share 0.016
+optimal rule (ties to machine 1), n = 28, p = 0.2, five c from 0.05 to 20: least step of beta and of the main term -2e-15; largest fall of the excess over the main term's rise at that step 0.045; largest excess share 0.009
+optimal rule (ties to machine 1), n = 28, p = 0.5, five c from 0.05 to 20: least step of beta and of the main term -2e-15; largest fall of the excess over the main term's rise at that step 0.006; largest excess share 0.001
+optimal rule (ties to machine 1), n = 28, p = 0.7, five c from 0.05 to 20: least step of beta and of the main term -2e-15; largest fall of the excess over the main term's rise at that step 0.000; largest excess share 0.000
