@@ -1,0 +1,7 @@
+closed forms: 436800 stack pairs, 120 random rules with n = 3 to 8: mismatches 0 (general), 0 (equal start)
+equal start, n = 6: 1689 random rules; rules where G falls in machine 1: 0, in machine 2: 0
+equal start, n = 8: 223 random rules; rules where G falls in machine 1: 0, in machine 2: 0
+machine 1 starts higher, n = 6: 1705 random rules; rules where G falls in machine 1: 430, in machine 2: 0
+machine 1 starts higher, n = 8: 226 random rules; rules where G falls in machine 1: 78, in machine 2: 0
+index depends on time, n = 6: 1677 random rules; rules where G falls in machine 1: 281, in machine 2: 37
+index depends on time, n = 8: 217 random rules; rules where G falls in machine 1: 52, in machine 2: 6
