@@ -6,5 +6,6 @@ small s1, s2 just above s1: 300 rules (both tie rules), n 8-10; rules with
   Lemma A breaks 0; pathwise falls of G 6; per-x breaks 0; negative both-read sums 0; G < 0 or J1 > J2 0; G differs from the path count (n <= 8) 0
 identical priors, decisions of v = 1e-7 c: 200 rules (both tie rules), n 3-10; rules with
   Lemma A breaks 0; pathwise falls of G 0; per-x breaks 0; negative both-read sums 0; G < 0 or J1 > J2 0; G differs from the path count (n <= 8) 0
+identical priors, exact: n = 8, p = 2994/10000, c = 6726/10000, decisions of v = c/10^7: 0 tied states, smallest |D| 2.1e-09; x = 1000000, y = 1100100 -> 1110100 moves G from 3 to 2
 outside the conjecture's region, n = 4, p = 0.1351, q = 0.1351, s1 = 36.75, s2 = 6.85: negative both-read sums 16
 outside the conjecture's region, n = 3, p = 0.4486, q = 0.4599, s1 = 67.6, s2 = 87.9: negative both-read sums 4
