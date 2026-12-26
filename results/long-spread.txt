@@ -4,3 +4,12 @@ n = 64, 60 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 1.3
 n = 96, 15 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 1.59e-01 at p = 0.151, c = 0.043, v / c = 0.870. Phi_main < 0 at 0, excess < 0 at 0, largest -excess / Phi_main 0.000
 n = 128, 8 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 5.06e-01 at p = 0.719, c = 0.108, v / c = 0.276. Phi_main < 0 at 0, excess < 0 at 0, largest -excess / Phi_main 0.000
 400 random priors with n from 4 to 16: Phi < 0 at 0, Phi_main < 0 at 0, excess < 0 at 24; largest -excess / Phi_main 0.711 at n = 11, p = 0.215, c = 12.968, v / c = 0.963
+n = 16, p = 0.0203869645, s1 = 0.1609240146, s2 = 16.47628498: D = 1.720e-02, R = 0.1961, n R = 3.14
+n = 24, p = 0.02508, s1 = 0.1007, s2 = 26.4: D = 2.225e-02, R = 0.1277, n R = 3.07
+n = 32, p = 0.05393, s1 = 0.07762, s2 = 77.72: D = 4.736e-02, R = 0.0950, n R = 3.04
+n = 48, p = 0.03784, s1 = 0.04817, s2 = 109.4: D = 3.474e-02, R = 0.0622, n R = 2.99
+n = 64, p = 0.08123, s1 = 0.03921, s2 = 126.8: D = 7.197e-02, R = 0.0465, n R = 2.97
+n = 16, p = 0.006911, s1 = 0.5599, s2 = 16.71: D = 5.012e-03, R = 0.2980, n R = 4.77
+n = 32, p = 0.008852, s1 = 0.5, s2 = 33.78: D = 7.256e-03, R = 0.1787, n R = 5.72
+n = 16, p = 0.0619, s1 = 2.0, s2 = 26.49: D = 3.147e-02, R = 0.6487, n R = 10.38
+n = 32, p = 0.03795, s1 = 2.0, s2 = 66.31: D = 2.417e-02, R = 0.4423, n R = 14.15
