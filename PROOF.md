@@ -2587,13 +2587,13 @@ and the last factor is nonnegative for $\theta_1 \ge 1/2$. So the quadrant flip 
 - monotonicity of $g$ in $\theta_2$;
 - the **level-pair inequality** $b_a \ge b_{n-a}$ for $a > n/2$. With machine 2 fair, strings with more wins than losses on machine 1 give a longer mean lag than strings with those counts swapped.
 
-One-off runs, not in any script, tested these:
+These tests ran once, outside the scripts. `spread.py` repeats the first two in floating point at 1,000 random priors with $n \le 22$, 491 of them at $p = 1/2$, with 0 failures.
 - In floating point, $g$ never fell in $\theta_2$ at 19,854 random priors, at any mean. In $\theta_1$ it fell at 43% of them.
 - In exact rational arithmetic, the level-pair inequality held at 3,287 random priors with $n \le 9$ under the tie rule of the script, and at 1,430 with $n \le 10$ under the rule that pulls machine 1 only when $D > 0$.
 - Every Bernstein coefficient of $g(\theta) - g(1 - \theta)$ on the quadrant was nonnegative at 7,129 rational priors with $n \le 9$, under both tie rules. That proves the quadrant flip exactly at each of them.
 - The flip does not hold string by string. With both strategies reading the same strings, $N_1(\pi_1) - N_1(\pi_2)$ minus its value on the flipped strings is not monotone in machine 1's results from $n = 4$ on.
 
-**Checks.** [`long_horizons/spread.py`](long_horizons/spread.py) tests these statements in floating point ([`results/spread.txt`](results/spread.txt), 50 s). The record form of $\Phi$ matched a central difference of $\widetilde D$ to a relative $1.1 \times 10^{-7}$ at 300 random priors with $n \le 16$. $\Phi$ was positive at all 3,000 random priors with $n \le 30$, half of them at $p = 1/2$, and its least ratio to the sum of the absolute values of its terms was $1.2 \times 10^{-2}$. A local search from 80 starts with $n \le 24$ brought that ratio down to $2.6 \times 10^{-3}$, at $n = 21$, $p = 0.086$, $s_1 \approx 10^{-4}$ and $s_2 = 0.053$. One-off runs found no negative value at 26,432 more random priors and in 829 more searches, up to $n = 36$.
+**Checks.** [`long_horizons/spread.py`](long_horizons/spread.py) tests these statements in floating point ([`results/spread.txt`](results/spread.txt), 60 s). The record form of $\Phi$ matched a central difference of $\widetilde D$ to a relative $1.1 \times 10^{-7}$ at 300 random priors with $n \le 16$. $\Phi$ was positive at all 3,000 random priors with $n \le 30$, half of them at $p = 1/2$, and its least ratio to the sum of the absolute values of its terms was $1.2 \times 10^{-2}$. A local search from 80 starts with $n \le 24$ brought that ratio down to $2.6 \times 10^{-3}$, at $n = 21$, $p = 0.086$, $s_1 \approx 10^{-4}$ and $s_2 = 0.053$. One-off runs found no negative value at 26,432 more random priors and in 829 more searches, up to $n = 36$.
 
 ## What failed
 
@@ -2651,6 +2651,8 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Spreading claim (Step 28) | equal means, $n \le 30$, half at $p = 1/2$, and a local search, `long_horizons/spread.py` | 3,000 priors and 80 searches | 0 |
 | Flip inequality on $\theta_1, \theta_2 > 1/2$ (Step 28) | $p = 1/2$, $n \le 20$, $81 \times 81$ grid, `long_horizons/spread.py` | 3,000 priors | 0 |
 | Eight-point inequality $I_1 + \rho I_2 \ge 0$ (Step 28) | $p = 1/2$, $n \le 22$, 120-point grid, `long_horizons/spread.py` | 3,000 priors | 5, at most $3.3 \times 10^{-3}$ |
+| $g$ nondecreasing in $\theta_2$ (Step 28) | any mean, $n \le 22$, $81 \times 81$ grid, `long_horizons/spread.py` | 1,000 priors | 0 |
+| Level-pair inequality $b_a \ge b_{n-a}$ (Step 28) | $p = 1/2$, $n \le 22$, `long_horizons/spread.py` | 491 priors | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
 | Bad-branch conditions at needed triples (Step 8) | equal means, $n = 8$ to 20, `large_n.py` | 326,492 conditions | 0 |
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |

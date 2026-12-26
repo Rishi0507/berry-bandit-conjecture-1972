@@ -4,7 +4,7 @@ Phi = sum over final records r of N1(r) (P1(r) - P2(r)) H(r) and
 H = (m1 - m2)(L2 - L1) + (m1 - p)/S1 + (m2 - p)/S2 at the posterior after r (m mean, S concentration, L mean of
 l = p log th + (1-p) log(1-th)). The spreading claim is Phi >= 0. This script checks the identity against a finite
 difference, tests the claim at random priors and by a local search, counts the priors where D itself falls, and at
-p = 1/2 tests the flip inequality g(th) >= g(1 - th) on th1 + th2 > 1, by region and on eight-point orbits. About 50 s."""
+p = 1/2 tests the flip inequality g(th) >= g(1 - th) on th1 + th2 > 1, by region, on eight-point orbits, and in the two parts of the quadrant flip. About 60 s."""
 import numpy as np
 from numba import njit
 from scipy.special import betaln, digamma
@@ -194,9 +194,38 @@ def orbits(rng, count):
     print(f"  largest lag), where machine 2 is good at {f2}; I1 + rho I2 < 0 at some a > b at {f8} (worst {w8:.1e})")
 
 
+def quadrant(rng, count):
+    """The two parts of the quadrant flip: g never falls in th2 (any mean), and b_a >= b_{n-a} for a > n/2 at mean 1/2,
+    where b_a are the degree-n Bernstein coefficients of g(., 1/2)."""
+    from math import comb
+    T = np.linspace(0.0, 1.0, 81)
+    falls = pairs = half = 0
+    for _ in range(count):
+        n, p, c, v = draw(rng, 3, 22)
+        if rng.random() < 0.5:
+            p = 0.5
+        C = coef(n, table(n, p, c - v, c + v))
+        G = lag(n, C, T)
+        falls += np.diff(G, axis=1).min() < -1e-9 * np.abs(G).max()
+        if p == 0.5:
+            half += 1
+            b = np.zeros(n + 1)
+            for i in range(n + 1):
+                for j in range(n + 1 - i):
+                    for k in range(n + 1 - i - j):
+                        w = C[i, j, k, n - i - j - k] * 0.5 ** (n - i - j)
+                        for r in range(n - i - j + 1):
+                            b[i + r] += w * comb(n - i - j, r)
+            b /= np.array([comb(n, a) for a in range(n + 1)])
+            pairs += any(b[a] < b[n - a] - 1e-9 * np.abs(b).max() for a in range(n // 2 + 1, n + 1))
+    print(f"quadrant flip parts, {count} priors, n 3-22, half at p = 1/2: g falls in th2 somewhere at {falls};")
+    print(f"  level-pair inequality b_a >= b_(n-a) fails at {pairs} of the {half} at p = 1/2")
+
+
 if __name__ == "__main__":
     identity(np.random.default_rng(1), 300)
     random_test(np.random.default_rng(2), 3000)
     search(np.random.default_rng(3), 80, 25)
     flip(np.random.default_rng(4), 3000)
     orbits(np.random.default_rng(5), 3000)
+    quadrant(np.random.default_rng(6), 1000)

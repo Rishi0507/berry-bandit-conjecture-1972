@@ -189,7 +189,7 @@ python large_n.py                # needed-triples check, PROOF.md Step 8
 python long_horizons/rate.py     # decay rates, PROOF.md Step 11 (6 min)
 python long_horizons/transitive.py  # exact formula and claim P, PROOF.md Step 13 (40 s)
 python long_horizons/claim_p_margin.py  # margin of claim P as the gap closes, PROOF.md Step 13 (2 min)
-python long_horizons/spread.py   # spreading claim, PROOF.md Step 28 (50 s)
+python long_horizons/spread.py   # spreading claim, PROOF.md Step 28 (60 s)
 python long_horizons/near_diagonal.py  # gain and loss near equal priors, PROOF.md Step 14 (1 min)
 python long_horizons/few_losses.py  # pairs behind PROOF.md Step 15 (45 s)
 python long_horizons/few_failures.py  # size of D_n for small b1, PROOF.md Step 16 (20 s)
