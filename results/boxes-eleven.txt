@@ -1,0 +1,22 @@
+Lemma 4 shape of n = 11 (prove_shape(3, (1, 6), (0, 1), 0, 1/7) from boxes.py, PROOF.md Step 9):
+n = 11, h 3  c (0, 0)  d (1, 6)  p in (0, 1/7]  a_max 64.0  boxes 1506417  Berry 16576  corner 1288906  Lemma 4 12633  open 0  smallest corner value 9.71e-10  167 s
+lemma4_check(200, 23): 0 failures
+planted errors in Lemma 4's code (each run against lemma4_check, lemma4_holds and control):
+ 1. z+ numerator: caught
+ 2. z+ denominator: caught
+ 3. sign of the w(w+ - z+) term: caught
+ 4. 1 - z in L2: caught
+ 5. z+ in place of z- in L2: caught
+ 6. Bernstein weights inverted: caught
+ 7. Bernstein degree one too low: caught
+ 8. Bernstein threshold: caught
+ 9. shear tilt -2: caught
+10. p range 1/60: caught
+11. comparison sign: caught
+12. region: t1 test on t0: caught
+13. region: two corners only: caught
+14. region: upper band 4: caught
+15. region: p floor 1/40: caught
+16. Lemma 4 used on every shape: caught
+pytest test_berry.py:
+6 passed in 9.80s
