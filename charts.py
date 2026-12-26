@@ -194,7 +194,7 @@ def horizon():
     s1 = np.logspace(0, 4, 200)
     fig, ax = plt.subplots(figsize=(8, 4.2))
     lines = [(5 + 2 * np.sqrt(s1 + 2), "Step 24, mean 0.5: 5 + 2 sqrt(s1 + 2)"), (2 + 3 * (s1 / 2) ** (1 / 3), "Step 24, any mean near 0.5"),
-             (np.full(200, 10.0), "Step 9: 10")]
+             (np.full(200, 11.0), "Step 9: 11")]
     for (n, name), color in zip(lines, SERIES):
         ax.plot(s1, n, color=color, label=name)
         ax.annotate(f"{int(n[-1])}", (s1[-1], n[-1]), xytext=(6, 0), textcoords="offset points", va="center",
