@@ -1,0 +1,6 @@
+known pathwise counterexample, n = 8, p = 0.308, s1 = 0.777, s2 = s1 + 0.00971, rule D >= 0:
+  Lemma A breaks 0; pathwise falls of G 256; per-x breaks 0; negative both-read sums 0; G < 0 or J1 > J2 0
+random: 1000 rules (both tie rules), n 3-10; rules with
+  Lemma A breaks 0; pathwise falls of G 0; per-x breaks 0; negative both-read sums 0; G < 0 or J1 > J2 0
+small s1, s2 just above s1: 300 rules (both tie rules), n 8-10; rules with
+  Lemma A breaks 0; pathwise falls of G 6; per-x breaks 0; negative both-read sums 0; G < 0 or J1 > J2 0
