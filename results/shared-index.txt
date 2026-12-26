@@ -1,3 +1,4 @@
 shared-index rules with SWW at every state, n 4-9: with C2 1189 rules, per-x breaks at 0; without C2 311 rules, per-x breaks at 17
 shared-index rules with SWW at reachable states only, n 4-9: with C2 1480 rules, per-x breaks at 18; without C2 20 rules, per-x breaks at 7
-optimal identical-prior rules, 5000, n 4-10, both tie rules: SWW fails at 0; C2 fails at some state at 248, at a reachable pair at 0
+the same with a random machine at each pair of equal records: with C2 327 rules, per-x breaks at 0; without C2 73 rules, per-x breaks at 2
+optimal identical-prior rules, 5000, n 4-10, both tie rules: SWW fails at 0; C2 fails at some state at 248, at a reachable pair at 0; of the 248, 100 tie two different records at a reachable pair, and 148 of the other 148 can be changed at unreachable states into rules with one index, SWW and C2
