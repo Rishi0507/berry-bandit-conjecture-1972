@@ -1,5 +1,5 @@
-"""PROOF.md Step 28: the per-x form for rules with one index for both machines. Every rule here is antisymmetric and
-monotone in wins at fixed record size. stair draws a random staircase for each pair of record sizes {a, t - a} (more wins
+"""PROOF.md Step 28: the per-x form for rules with one index for both machines. Every rule here is antisymmetric where
+the two records differ and monotone in wins at fixed record size; each rule sends every pair of equal records to one machine. stair draws a random staircase for each pair of record sizes {a, t - a} (more wins
 wins at a = t - a); bonus compares posterior mean + beta_t * bonus(size). SWW: a win keeps the machine. C2: a loss on the
 machine not chosen keeps the choice. The script counts per-x breaks (per_stack.check) by class, then checks SWW and C2
 on optimal identical-prior rules (decisions of v = 1e-7 c), at every state and at reachable pairs of states. About 60 s."""
