@@ -1,0 +1,6 @@
+closed form c 0.02324415, central difference 0.02324414
+n =  28  valid grid points  37/400  least c * s1 2.070  c 3.70e-02  n(1/2 - p) 0.731  s1/n^2 0.0714  eta (25, 12)
+n =  44  valid grid points  31/400  least c * s1 1.690  c 1.20e-02  n(1/2 - p) 0.646  s1/n^2 0.0727  eta (41, 20)
+n =  60  valid grid points  15/256  least c * s1 1.633  c 6.02e-03  n(1/2 - p) 0.604  s1/n^2 0.0754  eta (57, 28)
+n =  80  valid grid points  10/144  least c * s1 1.407  c 3.45e-03  n(1/2 - p) 0.589  s1/n^2 0.0637  eta (77, 38)
+n = 100  valid grid points   7/100  least c * s1 1.429  c 2.21e-03  n(1/2 - p) 0.569  s1/n^2 0.0648  eta (97, 48)
