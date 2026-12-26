@@ -9,3 +9,8 @@ identical priors, decisions of v = 1e-7 c: 200 rules (both tie rules), n 3-10; r
 identical priors, exact: n = 8, p = 2994/10000, c = 6726/10000, decisions of v = c/10^7: 0 tied states, smallest |D| 2.1e-09; x = 1000000, y = 1100100 -> 1110100 moves G from 3 to 2
 outside the conjecture's region, n = 4, p = 0.1351, q = 0.1351, s1 = 36.75, s2 = 6.85: negative both-read sums 16
 outside the conjecture's region, n = 3, p = 0.4486, q = 0.4599, s1 = 67.6, s2 = 87.9: negative both-read sums 4
+forward chances against the listing, n = 9, 16 stacks x, two chances: largest difference 2e-15
+per-x form, optimal rule, n = 24, p = 0.15, c = 0.26, ties to machine 1, x = 10110111011101110000110: M(x, 18) - M(x, 17) = -1.1551e-02 over all 2^23 stacks y
+chance form, optimal rule, n = 28, p = 0.12, c = 0.112, ties to machine 1, x = 101111011011011100001110101: E G(x, y) = 1.71721 at th2 = 0.8, 1.70129 at th2 = 0.9
+per-x form, optimal rule, n = 24, p = 0.15, c = 0.26, ties to machine 2, x = 10110111011101110000110: M(x, 18) - M(x, 17) = -1.1551e-02 over all 2^23 stacks y
+chance form, optimal rule, n = 28, p = 0.12, c = 0.112, ties to machine 2, x = 101111011011011100001110101: E G(x, y) = 1.71721 at th2 = 0.8, 1.70129 at th2 = 0.9

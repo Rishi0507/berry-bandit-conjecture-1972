@@ -6,8 +6,11 @@ form, the sum over flips that both paths read (the remaining case), and, for n <
 the path count of Lemma P. Equal means, s1 <= s2, exhaustive stacks.
 It also shows the both-read sum going negative at two priors outside the conjecture's region, and runs the same
 checks at identical priors with the decisions just past v = 0 (those of v = 1e-7 c), and, in exact arithmetic, a pathwise
-fall of G at identical priors (n = 8). About 50 s."""
+fall of G at identical priors (n = 8). Last, the per-x form failing for the optimal rule just past identical priors at
+n = 24 (listing every y) and in chance form at n = 28 (forward chances over the nodes, checked against the listing at
+n = 9). About 20 s."""
 from fractions import Fraction
+from math import comb
 import numpy as np
 from numba import njit
 from transitive import advantages
@@ -151,6 +154,50 @@ def exact_fall():
     return ties, float(least), G(0b0000001, 0b0010011), G(0b0000001, 0b0010111)
 
 
+@njit(cache=True)
+def per_x(F, n, X):
+    """M(x, b): the mean of G(x, y) over the stacks y with b wins, listing every y."""
+    m = n - 1; S = np.zeros(m + 1); C = np.zeros(m + 1)
+    for Y in range(1 << m):
+        b = 0
+        for i in range(m):
+            b += (Y >> i) & 1
+        S[b] += walk(F, n, X, Y, 1)[0] - walk(F, n, X, Y, 2)[0]; C[b] += 1
+    return S / C
+
+
+@njit(cache=True)
+def lag_given_x(F, n, X, th):
+    """E G(x, y) with x fixed and independent Bernoulli(th) entries in y, by forward chances over the nodes (i, j, w2)."""
+    m = n - 1; W = np.zeros(n + 1, np.int64); tot = 0.0
+    for i in range(m):
+        W[i + 1] = W[i] + ((X >> i) & 1)
+    for start in (1, 2):
+        P = np.zeros((n + 1, n + 1, n + 1))
+        if start == 1:
+            P[1, 0, 0] = 1.0; tot += 1.0
+        else:
+            P[0, 1, 1] = th; P[0, 1, 0] = 1 - th
+        for t in range(1, n):
+            for i in range(max(0, t - m), min(t, m) + 1):
+                j = t - i
+                for w2 in range(j + 1):
+                    q = P[i, j, w2]
+                    if q == 0.0:
+                        continue
+                    if F[W[i], i - W[i], w2, j - w2] == 1:
+                        tot += q if start == 1 else -q
+                        if t <= n - 2:
+                            P[i + 1, j, w2] += q
+                    elif t <= n - 2:
+                        P[i, j + 1, w2 + 1] += q * th; P[i, j + 1, w2] += q * (1 - th)
+    return tot
+
+
+def near(n, p, c, strict=False):
+    return rule(n, p, c * (1 - 1e-7), c * (1 + 1e-7), strict)
+
+
 if __name__ == "__main__":
     names = "Lemma A breaks", "pathwise falls of G", "per-x breaks", "negative both-read sums", "G < 0 or J1 > J2", "G differs from the path count (n <= 8)"
     r = np.array(check(rule(8, 0.308, 0.777, 0.777 + 0.00971, False), 8))
@@ -169,3 +216,16 @@ if __name__ == "__main__":
     for n, p, q, s1, s2 in ((4, 0.1351, 0.1351, 36.75, 6.85), (3, 0.4486, 0.4599, 67.6, 87.9)):
         r = check(rule(n, p, s1, s2, False, q), n)
         print(f"outside the conjecture's region, n = {n}, p = {p}, q = {q}, s1 = {s1}, s2 = {s2}: negative both-read sums {r[3]}")
+    err = 0.0
+    for X in range(0, 256, 17):
+        M = per_x(near(9, 0.2994, 0.6726), 9, X)
+        for th in (0.3, 0.7):
+            err = max(err, abs(lag_given_x(near(9, 0.2994, 0.6726), 9, X, th) - sum(M[b] * comb(8, b) * th ** b * (1 - th) ** (8 - b) for b in range(9))))
+    print(f"forward chances against the listing, n = 9, 16 stacks x, two chances: largest difference {err:.0e}")
+    for strict in (False, True):
+        M = per_x(near(24, 0.15, 0.26, strict), 24, int("10110111011101110000110"[::-1], 2))
+        print(f"per-x form, optimal rule, n = 24, p = 0.15, c = 0.26, ties to machine {2 if strict else 1}, x = 10110111011101110000110: "
+              f"M(x, 18) - M(x, 17) = {M[18] - M[17]:.4e} over all 2^23 stacks y")
+        X = int("101111011011011100001110101"[::-1], 2); F = near(28, 0.12, 0.112, strict)
+        print(f"chance form, optimal rule, n = 28, p = 0.12, c = 0.112, ties to machine {2 if strict else 1}, x = 101111011011011100001110101: "
+              f"E G(x, y) = {lag_given_x(F, 28, X, 0.8):.5f} at th2 = 0.8, {lag_given_x(F, 28, X, 0.9):.5f} at th2 = 0.9")
