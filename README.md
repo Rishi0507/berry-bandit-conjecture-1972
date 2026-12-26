@@ -142,7 +142,9 @@ Step 25 asks how large the lead is when $s_1$ is far larger than $n$. The bandit
 
 Steps 26 and 27 go further when $s_1$ is large, without explicit constants. Step 26 proves that the best plan is close to short-sighted: with $h$ pulls left, the machine with the higher mean is the right pull as soon as the means differ by more than a small margin, whichever machine has more data. Step 27 follows two mirror-image plans, one that starts with each machine, until they meet. For every mean away from 0 and 1 and every machine 2, it proves the conjecture up to a horizon of order $s_1^{2/3}$, up to a logarithm.
 
-Step 28 moves data from machine 1 to machine 2 and keeps the total fixed, at equal means. Multiply the advantage by the two Beta normalizing constants. Its derivative along that path is then an average of the lag between the two best plans against one fixed weight, and it contains no other value of $D_n$. The spreading claim says this average is never negative, which gives the conjecture at every horizon. It held at every prior tested up to 36 pulls. At mean 1/2 the weight changes sign when every result is flipped. The lag then has to be longer than with flipped results on average, and it was longer at every grid point where both chances exceed 1/2, but not where one is above 1/2 and the other below.
+Step 28 moves data from machine 1 to machine 2 and keeps the total fixed, at equal means. Multiply the advantage by the two Beta normalizing constants. Its derivative along that path is then an average of the lag between the two best plans against one fixed weight, and it contains no other value of $D_n$. The spreading claim says this average is never negative, which gives the conjecture at every horizon. It held at every prior tested up to 36 pulls. At mean 1/2 the weight changes sign when every result is flipped. The lag then has to be longer than with flipped results on average, and it was longer at every grid point where both chances exceed 1/2. It fails mostly where machine 2, the machine with more data, is the good one, and that region carries less prior weight.
+
+![The flip inequality at one prior with mean 1/2](figures/flip.png)
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
@@ -187,7 +189,7 @@ python large_n.py                # needed-triples check, PROOF.md Step 8
 python long_horizons/rate.py     # decay rates, PROOF.md Step 11 (6 min)
 python long_horizons/transitive.py  # exact formula and claim P, PROOF.md Step 13 (40 s)
 python long_horizons/claim_p_margin.py  # margin of claim P as the gap closes, PROOF.md Step 13 (2 min)
-python long_horizons/spread.py   # spreading claim, PROOF.md Step 28 (45 s)
+python long_horizons/spread.py   # spreading claim, PROOF.md Step 28 (50 s)
 python long_horizons/near_diagonal.py  # gain and loss near equal priors, PROOF.md Step 14 (1 min)
 python long_horizons/few_losses.py  # pairs behind PROOF.md Step 15 (45 s)
 python long_horizons/few_failures.py  # size of D_n for small b1, PROOF.md Step 16 (20 s)
