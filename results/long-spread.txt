@@ -1,5 +1,6 @@
 Bernstein form against the record form of spread.py, 12 random priors with n from 4 to 14: largest difference over the sum of |terms| 3e-13
-n = 48, 300 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 1.04e-01 at p = 0.044, c = 0.049, v / c = 0.762
-n = 64, 60 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 1.36e-01 at p = 0.134, c = 0.040, v / c = 0.685
-n = 96, 15 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 1.59e-01 at p = 0.151, c = 0.043, v / c = 0.870
-n = 128, 8 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 5.06e-01 at p = 0.719, c = 0.108, v / c = 0.276
+n = 48, 300 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 1.04e-01 at p = 0.044, c = 0.049, v / c = 0.762. Phi_main < 0 at 0, excess < 0 at 12, largest -excess / Phi_main 0.110
+n = 64, 60 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 1.36e-01 at p = 0.134, c = 0.040, v / c = 0.685. Phi_main < 0 at 0, excess < 0 at 2, largest -excess / Phi_main 0.023
+n = 96, 15 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 1.59e-01 at p = 0.151, c = 0.043, v / c = 0.870. Phi_main < 0 at 0, excess < 0 at 0, largest -excess / Phi_main 0.000
+n = 128, 8 random (p, c, v): Phi < 0 at 0; least Phi over the sum of |terms| 5.06e-01 at p = 0.719, c = 0.108, v / c = 0.276. Phi_main < 0 at 0, excess < 0 at 0, largest -excess / Phi_main 0.000
+400 random priors with n from 4 to 16: Phi < 0 at 0, Phi_main < 0 at 0, excess < 0 at 24; largest -excess / Phi_main 0.711 at n = 11, p = 0.215, c = 12.968, v / c = 0.963
