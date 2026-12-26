@@ -4,3 +4,5 @@ random: 3000 priors, n 2-30, half at p = 1/2: Phi < 0 at 0; least Phi / sum|term
 search: 80 starts x 25 steps, n 3-24: least Phi / sum|terms| 2.55e-03 at n 21, p 0.0855, s1 0.0001, s2 0.0526
 p = 1/2, 3000 priors, n 3-20, 81 x 81 grid: g(th) < g(1 - th) somewhere on the quadrant th1, th2 > 1/2 at 0,
   somewhere on the mixed part of th1 + th2 > 1 at 2290; mixed part of Phi negative at 0, mixed / quadrant from 0.59 to 2.41
+p = 1/2, 3000 priors, n 3-22, 120-point grid: flip fails where machine 1 is good at 7 (worst -1.3e-02 of the
+  largest lag), where machine 2 is good at 2396; I1 + rho I2 < 0 at some a > b at 5 (worst -3.3e-03)

@@ -237,6 +237,43 @@ def proven_map(s1=100):
     save(fig, "proven-map.png")
 
 
+def flip_map(n=16, s1=3.0, s2=12.0):
+    """Step 28 at mean 1/2: g(th) - g(1 - th) on th1 + th2 > 1, with the prior's density as contours."""
+    import sys
+    sys.path.insert(0, str(ROOT / "long_horizons"))
+    from spread import coef, lag, table
+    m = 241
+    T = (np.arange(m) + 0.5) / m
+    G = lag(n, coef(n, table(n, 0.5, s1, s2)), T)
+    X1, X2 = np.meshgrid(T, T, indexing="ij")
+    F = np.ma.masked_where(X1 + X2 <= 1, (G - G[::-1, ::-1]) / np.abs(G).max())
+    cmap = LinearSegmentedColormap.from_list("diverging", ["#ec4647", "#f5a3a3", "#efefef", "#9dc8f7", "#2370cd"])
+    fig, ax = plt.subplots(figsize=(6.4, 5.4))
+    mesh = ax.pcolormesh(T, T, F.T, cmap=cmap, vmin=-1, vmax=1, rasterized=True)
+    dens = np.exp((s1 / 2 - 1) * np.log(X1 * (1 - X1)) + (s2 / 2 - 1) * np.log(X2 * (1 - X2)))
+    dens = np.ma.masked_where(X1 + X2 <= 1, dens / dens.max())
+    ax.contour(T, T, dens.T, levels=[0.1, 0.4, 0.8], colors=INK2, linewidths=1)
+    ax.plot([0.5, 0.5], [0.5, 1], color=INK, linewidth=1, linestyle=(0, (4, 3)))
+    ax.plot([0.5, 1], [0.5, 0.5], color=INK, linewidth=1, linestyle=(0, (4, 3)))
+    ax.plot([0, 1], [1, 0], color=AXIS, linewidth=1)
+    for x, y, text in ((0.75, 0.86, "both above 1/2:\nholds everywhere"), (0.80, 0.30, "machine 1 good:\nholds almost\neverywhere"),
+                       (0.27, 0.84, "machine 2 good:\noften fails"), (0.27, 0.27, "mirror image\nof the upper half,\nnot needed")):
+        ax.text(x, y, text, ha="center", va="center", fontsize=9, color=INK,
+                bbox=dict(facecolor="white", alpha=0.75, edgecolor="none", pad=2))
+    ax.set_aspect("equal")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.grid(False)
+    ax.set(xlabel="true chance of machine 1, the one with less data", ylabel="true chance of machine 2")
+    ax.set_title(f"Lag minus lag with every result flipped, n = {n}, s1 = {s1:g}, s2 = {s2:g}")
+    ax.text(0.02, 0.02, "grey lines: prior weight", transform=ax.transAxes, fontsize=8, color=INK2)
+    bar = fig.colorbar(mesh, ax=ax, shrink=0.8)
+    bar.set_label("share of the largest lag (blue: flip inequality holds)", color=INK2)
+    bar.outline.set_visible(False)
+    fig.tight_layout()
+    save(fig, "flip.png")
+
+
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
@@ -251,4 +288,5 @@ if __name__ == "__main__":
     rays()
     horizon()
     proven_map()
+    flip_map()
     print("figures written to", OUT.resolve())

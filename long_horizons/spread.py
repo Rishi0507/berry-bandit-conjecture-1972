@@ -4,7 +4,7 @@ Phi = sum over final records r of N1(r) (P1(r) - P2(r)) H(r) and
 H = (m1 - m2)(L2 - L1) + (m1 - p)/S1 + (m2 - p)/S2 at the posterior after r (m mean, S concentration, L mean of
 l = p log th + (1-p) log(1-th)). The spreading claim is Phi >= 0. This script checks the identity against a finite
 difference, tests the claim at random priors and by a local search, counts the priors where D itself falls, and at
-p = 1/2 tests the flip inequality g(th) >= g(1 - th) on th1 + th2 > 1. About 45 s."""
+p = 1/2 tests the flip inequality g(th) >= g(1 - th) on th1 + th2 > 1, by region and on eight-point orbits. About 50 s."""
 import numpy as np
 from numba import njit
 from scipy.special import betaln, digamma
@@ -164,8 +164,39 @@ def flip(rng, count):
     print(f"  somewhere on the mixed part of th1 + th2 > 1 at {fm}; mixed part of Phi negative at {mneg}, mixed / quadrant from {lo:.2f} to {hi:.2f}")
 
 
+def orbits(rng, count):
+    """p = 1/2: the flip inequality by region, and the eight-point inequality I1 + rho I2 >= 0 for deviations a > b > 0."""
+    m = 120
+    T = (np.arange(m) + 0.5) / m
+    U = T - 0.5
+    X1, X2 = np.meshgrid(T, T, indexing="ij")
+    one = (X1 + X2 > 1) & (X1 > 0.5) & (X2 < 0.5)
+    two = (X1 + X2 > 1) & (X2 > 0.5) & (X1 < 0.5)
+    A, B = np.meshgrid(np.arange(m // 2, m), np.arange(m // 2, m), indexing="ij")
+    A, B = A[U[A] > U[B]], B[U[A] > U[B]]
+    a, b, rA, rB = U[A], U[B], m - 1 - A, m - 1 - B
+    f1 = f2 = f8 = 0
+    w1 = w8 = 0.0
+    for _ in range(count):
+        n, _, c, v = draw(rng, 3, 22)
+        G = lag(n, coef(n, table(n, 0.5, c - v, c + v)), T)
+        G /= np.abs(G).max()
+        F = G - G[::-1, ::-1]
+        w1 = min(w1, F[one].min())
+        f1 += F[one].min() < -1e-9
+        f2 += F[two].min() < -1e-9
+        I1 = (a - b) * (G[A, B] - G[rA, rB]) + (a + b) * (G[A, rB] - G[rA, B])
+        I2 = (a - b) * (G[B, A] - G[rB, rA]) + (a + b) * (G[rB, A] - G[B, rA])
+        x = (I1 + ((0.25 - a ** 2) / (0.25 - b ** 2)) ** v * I2).min()
+        w8 = min(w8, x)
+        f8 += x < -1e-12
+    print(f"p = 1/2, {count} priors, n 3-22, {m}-point grid: flip fails where machine 1 is good at {f1} (worst {w1:.1e} of the")
+    print(f"  largest lag), where machine 2 is good at {f2}; I1 + rho I2 < 0 at some a > b at {f8} (worst {w8:.1e})")
+
+
 if __name__ == "__main__":
     identity(np.random.default_rng(1), 300)
     random_test(np.random.default_rng(2), 3000)
     search(np.random.default_rng(3), 80, 25)
     flip(np.random.default_rng(4), 3000)
+    orbits(np.random.default_rng(5), 3000)
