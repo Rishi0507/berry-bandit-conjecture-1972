@@ -2590,6 +2590,18 @@ So the row version alone cannot prove the claim at every mean. On this route, sm
 
 By the layer-cake formula, at each tested prior the grid sum of the integrand times $\varphi$ is nonnegative for every function $\varphi \ge 0$ on $\lambda_1 > \lambda_2$ that does not rise in either level. With $\varphi = e^{-\delta (\lambda_1 + \lambda_2)}$, this is $\Phi$ with $\delta$ added to both amounts of data in the weights, while $g_v$ stays the lag of the original priors. This stronger form is tested only, on the grid only.
 
+**One pair of levels.** Fix levels $\lambda_a > \lambda_b$ and call the chances at these levels $A_\pm$ and $B_\pm$, with $A_- < B_- < p < B_+ < A_+$. Let $D_{a\pm}$ and $D_{b\pm}$ be their distances from $p$, so $D_{b\pm} < D_{a\pm}$. Set $\gamma_\pm = 1/D_{b\pm} - 1/D_{a\pm} \ge 0$ and $\sigma = 1/D_{a+} + 1/D_{a-}$. Write $a_1, a_2, a_3, a_4$ for $g_v$ at $(A_+, B_+)$, $(A_+, B_-)$, $(A_-, B_+)$, $(A_-, B_-)$, with machine 1's chance first, and $b_1, b_2, b_3, b_4$ for $g_v$ at the swapped points $(B_+, A_+)$, $(B_-, A_+)$, $(B_+, A_-)$, $(B_-, A_-)$. Expanding the four terms of $K$ gives
+
+```math
+K(\lambda_a, \lambda_b) - \rho K(\lambda_b, \lambda_a) = \gamma_+ (a_1 - a_3) + \gamma_- (a_2 - a_4) + \rho \big[\gamma_+ (b_1 - b_3) + \gamma_- (b_2 - b_4)\big] + \sigma \big[(a_2 - b_3) + \rho (b_2 - a_3)\big] + \sigma (1 - \rho)(b_3 - a_3).
+```
+
+In each difference but the last, the first point lies at least as high as the second in both chances. So if $g_v$ never falls as either chance rises, the bracket is at least $\sigma (1 - \rho)(b_3 - a_3)$, and at $\rho = 1$ it is nonnegative. For $v$ well above 0 that hypothesis fails at many priors: in one-off runs at random $v$, $g_v$ fell in $\theta_1$ somewhere on a grid at 8,483 of 19,854 priors.
+
+**Identical priors.** At $v = 0$ both priors are $\mathrm{Beta}(pc, (1 - p)c)$ and $D_n = 0$. At each of the finitely many states, $D$ is built from rational functions of $v$ by sums, products and maxima, so it has finitely many sign changes near $v = 0$. So every decision is the same for all $v$ in some interval $(0, v_0)$. At states where $D$ vanishes for every $v$, as at $p = 1/2$ with balanced records, either machine is optimal: fix one choice for all of them. $\Phi$ does not depend on that choice, so it is enough that $g_{0+}$ never falls for one of them. There $g_v$ is one polynomial $g_{0+}$, the lag of the decisions just past $v = 0$, while $\rho \to 1$ as $v \to 0$. The strategies with these decisions attain the maxima in the proof of the lemma for $0 < v < v_0$, and by continuity at $v = 0$ too. So $\widetilde D = F_{\pi_1} - F_{\pi_2}$ on $[0, v_0)$ for two fixed strategies, each $F_\pi$ is continuously differentiable, and $\widetilde D(0) = 0$. Hence the right derivative of $D_n$ at $v = 0$ is $\Phi$ computed with $g = g_{0+}$ and both priors at $v = 0$. If $g_{0+}$ never falls as either chance rises, the bracket is nonnegative at every pair of levels, and that derivative is nonnegative. In words: if $g_{0+}$ never falls, then at identical priors moving a little data from machine 1 to machine 2 leaves machine 1 at least as good, to first order.
+
+[`long_horizons/identical.py`](long_horizons/identical.py) checks the identity against the bracket of `level_orbits.py` at 60 priors, with largest relative gap $4 \times 10^{-16}$ ([`results/identical.txt`](results/identical.txt), 30 s). At 2,000 identical priors with $n \le 22$, using the decisions of $v = 10^{-7} c$ as those just past 0, the script treats the states with $|D| < 10^{-12}$ there as ties and sends them all to machine 1, then all to machine 2. Under both rules the Bernstein coefficients of $g_{0+}$ in each chance did not fall along either index, including the 307 priors with ties. That certifies, in floating point, that $g_{0+}$ never falls in either chance at those priors. One-off runs found the same at 4,781 more priors. So at identical priors the spreading claim, to first order, would follow from one fact about the lag: it never falls as either chance rises. That fact is tested, not proven.
+
 **The quadrant flip in two parts.** For $\theta_1, \theta_2 \ge 1/2$, write $g$ for $g_v$ and split
 
 ```math
@@ -2706,6 +2718,8 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Level-orbit bracket $\ge 0$ (Step 28) | any mean, $n \le 20$, 70 levels, `long_horizons/level_orbits.py` | 3,000 priors | 115, one at $p = 1/2$ |
 | Row version of the bracket (Step 28) | as above | 3,000 priors | 1, at $p = 0.0313$ |
 | $\Phi$ over every set of level pairs closed downward (Step 28) | as above, dynamic program | 3,000 priors | 0 (36 over sets closed upward) |
+| Orbit identity for one pair of levels (Step 28) | against the bracket, 25 levels, `long_horizons/identical.py` | 60 priors | 0, largest relative gap $4 \times 10^{-16}$ |
+| $g_{0+}$ never falls in either chance, identical priors (Step 28) | $n \le 22$, Bernstein coefficients, decisions of $v = 10^{-7} c$, both tie rules, `long_horizons/identical.py` | 2,000 priors | 0 |
 | $g$ nondecreasing in $\theta_2$ (Step 28) | any mean, $n \le 22$, $81 \times 81$ grid, `long_horizons/spread.py` | 1,000 priors | 0 |
 | Level-pair inequality $b_a \ge b_{n-a}$ (Step 28) | $p = 1/2$, $n \le 22$, `long_horizons/spread.py` | 491 priors | 0 |
 | Lemma A, proven (Step 28) | every stack pair and change, $n \le 10$, both tie rules, `long_horizons/per_stack.py` | 1,300 rules | 0 |

@@ -1,0 +1,4 @@
+orbit identity against the bracket, 60 priors, n 3-15, 25 levels: largest gap / largest |bracket| 4.4e-16
+identical priors, 2000 priors, n 3-22, decisions of v = 1e-7 c, 307 with tied states: Bernstein form against g, largest gap 3.7e-16;
+  ties to machine 1: coefficients fall in machine 1's index at 0 priors, in machine 2's at 0
+  ties to machine 2: coefficients fall in machine 1's index at 0 priors, in machine 2's at 0
