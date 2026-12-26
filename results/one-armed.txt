@@ -1,0 +1,8 @@
+one-armed D against the two-armed D at s2 = 1e5, three priors: largest difference 4e-08
+(OA) at 60 random (n, p) with 3 <= n <= 40, 300 values of s each: D W rose at 0
+n = 16, p = 0.03218, s = 0.1654 (s n = 2.65): R = 0.2015, n R = 3.22
+n = 32, p = 0.04094, s = 0.0754 (s n = 2.41): R = 0.0954, n R = 3.05
+n = 64, p = 0.07345, s = 0.03845 (s n = 2.46): R = 0.0464, n R = 2.97
+n = 128, p = 0.07302, s = 0.01871 (s n = 2.40): R = 0.0229, n R = 2.93
+n = 256, p = 0.07126, s = 0.009189 (s n = 2.35): R = 0.0113, n R = 2.90
+n = 48, p = 0.1, s = 1.02 (s n = 48.98): R = 0.2980, n R = 14.30
