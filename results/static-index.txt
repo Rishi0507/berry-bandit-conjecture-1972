@@ -1,7 +1,7 @@
-closed forms: 436800 stack pairs, 120 random rules with n = 3 to 8: mismatches 0 (general), 0 (equal start)
-equal start, n = 6: 1689 random rules; rules where G falls in machine 1: 0, in machine 2: 0
-equal start, n = 8: 223 random rules; rules where G falls in machine 1: 0, in machine 2: 0
-machine 1 starts higher, n = 6: 1705 random rules; rules where G falls in machine 1: 430, in machine 2: 0
-machine 1 starts higher, n = 8: 226 random rules; rules where G falls in machine 1: 78, in machine 2: 0
-index depends on time, n = 6: 1677 random rules; rules where G falls in machine 1: 281, in machine 2: 37
-index depends on time, n = 8: 217 random rules; rules where G falls in machine 1: 52, in machine 2: 6
+closed forms, 120 random rules with n = 3 to 8: general form at 436800 stack pairs, mismatches 0; equal-start form at the 235136 pairs of the rules with equal starting indices, mismatches 0
+equal start, n = 6: 600 random rules; rules where G falls in machine 1: 0, in machine 2: 0
+equal start, n = 8: 100 random rules; rules where G falls in machine 1: 0, in machine 2: 0
+machine 1 starts higher, n = 6: 600 random rules; rules where G falls in machine 1: 148, in machine 2: 0
+machine 1 starts higher, n = 8: 100 random rules; rules where G falls in machine 1: 36, in machine 2: 0
+time-dependent term, n = 6: 600 random rules; rules where G falls in machine 1: 50, in machine 2: 49
+time-dependent term, n = 8: 100 random rules; rules where G falls in machine 1: 11, in machine 2: 13
