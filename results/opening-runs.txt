@@ -11,3 +11,20 @@ n = 7: x = 100000, y = 110000, G = 1, main term = 0
 cycle lemma, 80 random class rules at n = 7: stack pairs with a positive excess 848, with a cycle of comparisons 848
 cycle lemma, 25 random class rules at n = 8: stack pairs with a positive excess 1472, with a cycle of comparisons 1472
 cycle lemma, the rule just past identical priors at n = 8, p = 0.2994, c = 0.6726: stack pairs with a positive excess 384, with a cycle of comparisons 384
+fresh-arm lemma, random class rules at n = 7 and 8: 489 with FT, of which 489 have no excess
+optimal rule, n = 4, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at no rule
+optimal rule, n = 5, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at no rule
+optimal rule, n = 6, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at no rule
+optimal rule, n = 7, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at no rule
+optimal rule, n = 8, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at 10 rules, p from 0.22 to 0.30
+optimal rule, n = 9, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at 2 rules, p from 0.20 to 0.20
+optimal rule, n = 10, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at 20 rules, p from 0.18 to 0.28
+optimal rule, n = 11, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at 32 rules, p from 0.10 to 0.36
+optimal rule, n = 12, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at 22 rules, p from 0.08 to 0.40
+optimal rule, n = 13, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at 18 rules, p from 0.14 to 0.32
+optimal rule, n = 14, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at 52 rules, p from 0.06 to 0.40
+optimal rule, n = 16: largest p with an FT break 0.48 (p from 0.3 to 0.8, c from 0.02 to 40); at p = 1/2, 1 of 25 values of c
+optimal rule, n = 20: largest p with an FT break 0.60 (p from 0.3 to 0.8, c from 0.02 to 40); at p = 1/2, 3 of 25 values of c
+optimal rule, n = 24: largest p with an FT break 0.70 (p from 0.3 to 0.8, c from 0.02 to 40); at p = 1/2, 8 of 25 values of c
+optimal rule, n = 28: largest p with an FT break 0.74 (p from 0.3 to 0.8, c from 0.02 to 40); at p = 1/2, 9 of 25 values of c
+n = 18, p = 0.6, c = 0.894: shortest break Y = (9, 2), R = (5, 1) (wins, losses), means 0.8018 and 0.8031

@@ -4,7 +4,8 @@ for n = 7 to 9: stack pairs with G below that main term, rules with a positive e
 main term's Bernstein coefficients and of the excess's, and the excess's share of the total of beta. Then it prints one
 case at n = 7: the stack pair with the fewest wins and a positive excess at one random rule, and both paths. Last, the
 cycle lemma: at every stack pair with a positive excess, the comparisons the two paths make between different records
-contain a cycle. About 20 s."""
+contain a cycle. Then the fresh-arm lemma: class rules without a break of fresh-arm transitivity have no excess, and a
+map of the breaks for the optimal rule just past identical priors. About 35 s."""
 import numpy as np
 from numba import njit
 from every_rule import every_rule, random_rule
@@ -134,3 +135,36 @@ cycles((random_rule(rng, 7) for _ in range(80)), 7, "80 random class rules at n 
 cycles((random_rule(rng, 8) for _ in range(25)), 8, "25 random class rules at n = 8")
 c = 0.6726
 cycles([rule(8, 0.2994, c - 1e-7 * c, c + 1e-7 * c, False)], 8, "the rule just past identical priors at n = 8, p = 0.2994, c = 0.6726")
+
+
+def fresh_breaks(F, n):
+    """Pairs of records (Y, R), |Y| + |R| <= n - 1, where Y beats the untried record at time |Y|, the untried record
+    beats R at time |R|, and Y does not beat R at time |Y| + |R|: the breaks of fresh-arm transitivity (FT)."""
+    recs = [(w, s - w) for s in range(1, n) for w in range(s + 1)]
+    return [(Y, R) for Y in recs if F[Y + (0, 0)] == 1 for R in recs
+            if sum(Y) + sum(R) <= n - 1 and F[R + (0, 0)] == 2 and F[Y + R] != 1]
+
+
+def near(n, p, c, strict=False):
+    return rule(n, p, c * (1 - 1e-7), c * (1 + 1e-7), strict)
+
+
+k = clean = 0
+for n, count in ((7, 400), (8, 150)):
+    for _ in range(count):
+        F = random_rule(rng, n)
+        if not fresh_breaks(F, n):
+            k += 1; clean += parts(F, n)[3] == 0
+print(f"fresh-arm lemma, random class rules at n = 7 and 8: {k} with FT, of which {clean} have no excess")
+for n in range(4, 15):
+    hit = [p for p in np.linspace(0.02, 0.98, 49) for c in np.geomspace(0.02, 200, 14 if n <= 11 else 5) for strict in (False, True)
+           if fresh_breaks(near(n, float(p), float(c), strict), n)]
+    print(f"optimal rule, n = {n}, p from 0.02 to 0.98, c from 0.02 to 200: FT breaks at " +
+          (f"{len(hit)} rules, p from {min(hit):.2f} to {max(hit):.2f}" if hit else "no rule"))
+for n in (16, 20, 24, 28):
+    top = max([p for p in np.linspace(0.30, 0.80, 26) for c in np.geomspace(0.02, 40, 9) if fresh_breaks(near(n, float(p), float(c)), n)], default=0)
+    half = sum(bool(fresh_breaks(near(n, 0.5, float(c)), n)) for c in np.geomspace(0.02, 60, 25))
+    print(f"optimal rule, n = {n}: largest p with an FT break {top:.2f} (p from 0.3 to 0.8, c from 0.02 to 40); at p = 1/2, {half} of 25 values of c")
+Y, R = min(fresh_breaks(near(18, 0.6, 0.894), 18), key=lambda yr: sum(yr[0]) + sum(yr[1]))
+mean = lambda r: (0.6 * 0.894 + r[0]) / (0.894 + sum(r))
+print(f"n = 18, p = 0.6, c = 0.894: shortest break Y = {Y}, R = {R} (wins, losses), means {mean(Y):.4f} and {mean(R):.4f}")
