@@ -144,6 +144,8 @@ Steps 26 and 27 go further when $s_1$ is large, without explicit constants. Step
 
 Step 28 moves data from machine 1 to machine 2 and keeps the total fixed, at equal means. Multiply the advantage by the two Beta normalizing constants. Its derivative along that path is then an average of the lag between the two best plans against one fixed weight, and it contains no other value of $D_n$. The spreading claim says this average is never negative, which gives the conjecture at every horizon. It held at every prior tested up to 36 pulls. At mean 1/2 the weight changes sign when every result is flipped. The lag then has to be longer than with flipped results on average, and it was longer at every grid point where both chances exceed 1/2. In the tests it failed mostly where machine 2, the machine with more data, is the good one, and that region carries less prior weight.
 
+On the quadrant where both chances exceed 1/2, the flip follows from two tested statements. The first says the lag never shrinks as machine 2's chance rises. The second is a counting inequality on machine 1's results with machine 2 a fair coin. For fixed results, the lag counts the lattice paths that repeat the best plan's choice at every point they reach (Lemma P, proven). Turning a machine 2 loss into a win never adds a machine 1 pull to either plan (Lemma A, proven). So the first statement reduces to one inequality over the results that both plans read. That inequality held in every test inside Berry's region, and fails outside it at 3 and 4 pulls.
+
 ![The flip inequality at one prior with mean 1/2](figures/flip.png)
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
