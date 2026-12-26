@@ -2640,6 +2640,28 @@ A proof of Lemma KB would give the first-order result at identical priors whenev
 
 summed over the states with $1 \le t \le n - 1$, since $N_1$ of a path is its first pull plus its machine-1 choices. The arrays $\rho$ do not depend on $a$ or $b$, and raising $b$ raises each $H_b(j, \cdot)$ in likelihood ratio. A one-off computer check matched this formula to $10^{-15}$ at every rule of the class with $n \le 6$ and at random ones with $n \le 9$. The natural sufficient condition, that for each $a$ and each prefix length $j$ the $H_a$-weighted sum is nondecreasing in $w_2$, fails at almost every class rule (for example 4,480 of 4,608 at $n = 6$). The weaker condition that, for each prefix length $j$, the $H_b$-mean of that sum rises with $b$ fails at the same numbers of rules for $n = 4$ to 6 (one-off check, worst step $-0.8$ at $n = 6$). So the cancellation that Lemma KB needs runs across prefix lengths.
 
+**Static index rules (proven).** Take a rule that pulls machine 1 at a node iff $u_a \ge v_b$, where $u_a = I_1(\cdot)$ of machine 1's record after $a$ results and $v_b = I_2(\cdot)$ of machine 2's record after $b$ results, with indices that do not depend on the time. Write $U_a = \min(u_0, \dots, u_a)$, $V_b = \min(v_0, \dots, v_b)$ and $V^1_b = \min(v_1, \dots, v_b)$.
+
+*Merge lemma.* The walk from $(0, 0)$ that also uses the rule at $(0, 0)$ pulls machine 1 at each node it visits iff $U_a \ge V_b$. Every visited node has $V_b \le U_{a-1}$ and $U_a < V_{b-1}$ (with $U_{-1} = V_{-1} = +\infty$): if $u_a \ge v_b$ then $U_a \ge V_b$, because $U_{a-1} \ge V_b$ and $u_a \ge v_b \ge V_b$, and the two bounds hold at $(a + 1, b)$; if $u_a < v_b$ then $U_a \le u_a < v_b$ and $U_a < V_{b-1}$, so $U_a < V_b$, and the bounds hold at $(a, b + 1)$. So the walk takes the entries of $U$ and $V$ in merged decreasing order, ties to $U$, and $U_a$ has $`a + \#\{b : V_b > U_a\}`$ entries ahead of it. The walk from $(0, 1)$ is the same with $V^1$ in place of $V$.
+
+*Closed form.* Suppose $u_0 \ge v_0$. Then $P_1$ is the walk from $(0, 0)$ and $P_2$ the walk from $(0, 1)$, so $`N_1(P_1) = \#\{a : a + \#\{b \ge 0 : V_b > U_a\} \le m\}`$ and $`N_1(P_2) = \#\{a : a + c(U_a) \le m - 1\}`$, where $`c(u) = \#\{b \ge 1 : V^1_b > u\}`$. Let $`\alpha = \#\{a \le m : U_a \ge v_0\}`$. For $a < \alpha$ no $V_b$ exceeds $U_a$; for $a \ge \alpha$ the count is $1 + c(U_a)$. The terms with $a \ge \alpha$ cancel, and
+
+```math
+G = \#\{a \le \alpha - 1 : a + c(U_a) \ge m\}.
+```
+
+A loss of machine 2 turned into a win raises $v_b$ from its position on when $I_2$ is swap-monotone ($`I_2(w + 1, l - 1) \ge I_2(w, l)`$). That raises $c$ and leaves $\alpha$ alone, so $G$ never falls.
+
+*Equal starting indices.* If $u_0 = v_0$, then $U_a = v_0$ for every $a < \alpha$, so $c(U_a) = \beta$, the number of $b \ge 1$ with $v_1, \dots, v_b$ all above $v_0$, and
+
+```math
+G = (\alpha + \beta - m)^+.
+```
+
+The lag depends only on how long machine 1's index stays at or above the common start and machine 2's stays strictly above it. With both indices swap-monotone, a loss turned into a win on either machine can only lengthen these runs, so $G$ never falls in either machine, result by result.
+
+So for every rule $[I(r_1) \ge I(r_2)]$ with one swap-monotone index, such as the Gittins index of a discounted problem at identical priors, the pathwise form, the per-x form and Lemma KB all hold. The optimal rule for a fixed number of pulls compares records through an index that depends on the time, so a pathwise counterexample at identical priors cannot come from a static index rule with a common start. `long_horizons/static_index.py` ([`results/static-index.txt`](results/static-index.txt), about 30 s) matches the general closed form exactly at 436,800 stack pairs, and the equal-start form at the 235,136 of them that come from rules with equal starting indices. It finds no fall with equal starting indices (600 random rules at $n = 6$, 100 at $n = 8$). When machine 1's index starts higher, $G$ falls only in machine 1 (148 of 600 at $n = 6$), as the closed form allows. When both indices get the same time-dependent term $T(t)\,|r|$, with $t$ the number of pulls and $|r|$ the record size, $G$ falls in both machines (50 and 49 of 600 at $n = 6$).
+
 With $x$ fixed, the rule reads $w_y(b) < \psi(a, b)$ at the node with $a$ pulls of machine 1 and $b$ of machine 2. On the values of $w_y$ that occur, SWW and C2 make $`\psi(a, b + 1) - \psi(a, b) \in \{0, 1\}`$, $\psi(a + 1, b) \ge \psi(a, b)$ after a win of machine 1 and $\le$ after a loss (an agent's short proof, checked by the lead), so each decision compares two walks in $b$ with steps 0 or 1.
 
 **The quadrant flip in two parts.** For $\theta_1, \theta_2 \ge 1/2$, write $g$ for $g_v$ and split
@@ -2770,6 +2792,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Optimal identical-prior rules that fail C2, with no tie between different records, can be changed at unreachable states into that class (Step 28) | 2-SAT, $n \le 10$, both tie rules, `long_horizons/shared_index.py` | 148 of 5,000 rules | 0 that cannot |
 | Per-x form at every rule of the one-index class (Step 28) | all rules, $n \le 6$, `long_horizons/every_rule.py` | 5,400 rules | 0 |
 | Per-x form at random rules of the one-index class (Step 28) | $n = 10$, `long_horizons/every_rule.py` | 200 rules | 2 (false) |
+| Static index rules: closed forms for the lag, exact (Step 28) | $n$ from 3 to 8, `long_horizons/static_index.py` | 436,800 stack pairs | 0 |
 | Lemma KB: Bernstein coefficients of the lag rise in both indices, one-index class (Step 28) | all rules $n \le 6$ and 200 random at $n = 10$, `long_horizons/every_rule.py` | 5,600 rules | 0 |
 | $G$ never falls when a machine 2 loss turns into a win, identical priors (Step 28) | every stack pair and change, $n \le 10$, decisions of $v = 10^{-7} c$, both tie rules, floating point, `long_horizons/per_stack.py` | 200 rules | 0 in these 200; false in general (exact fall at $n = 8$, same script) |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
