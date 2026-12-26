@@ -6,3 +6,5 @@ p = 1/2, 3000 priors, n 3-20, 81 x 81 grid: g(th) < g(1 - th) somewhere on the q
   somewhere on the mixed part of th1 + th2 > 1 at 2290; mixed part of Phi negative at 0, mixed / quadrant from 0.59 to 2.41
 p = 1/2, 3000 priors, n 3-22, 120-point grid: flip fails where machine 1 is good at 7 (worst -1.3e-02 of the
   largest lag), where machine 2 is good at 2396; I1 + rho I2 < 0 at some a > b at 5 (worst -3.3e-03)
+quadrant flip parts, 1000 priors, n 3-22, half at p = 1/2: g falls in th2 somewhere at 0;
+  level-pair inequality b_a >= b_(n-a) fails at 0 of the 491 at p = 1/2
