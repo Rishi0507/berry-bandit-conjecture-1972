@@ -1,5 +1,5 @@
-n = 3: 8 rules in the class; per-x breaks at 0, pathwise falls at 0; stay after a first win and switch after a first loss at 8
-n = 4: 16 rules in the class; per-x breaks at 0, pathwise falls at 0; stay after a first win and switch after a first loss at 16
-n = 5: 768 rules in the class; per-x breaks at 0, pathwise falls at 0; stay after a first win and switch after a first loss at 768
-n = 6: 4608 rules in the class; per-x breaks at 0, pathwise falls at 0; stay after a first win and switch after a first loss at 4608
-n = 10: 200 random rules of the class, per-x breaks at 2; first break, direct recount: least step of M(x, b) -0.1667
+n = 3: 8 rules in the class; per-x breaks at 0, pathwise falls at 0; stay after a first win and switch after a first loss at 8; Bernstein falls at 0
+n = 4: 16 rules in the class; per-x breaks at 0, pathwise falls at 0; stay after a first win and switch after a first loss at 16; Bernstein falls at 0
+n = 5: 768 rules in the class; per-x breaks at 0, pathwise falls at 0; stay after a first win and switch after a first loss at 768; Bernstein falls at 0
+n = 6: 4608 rules in the class; per-x breaks at 0, pathwise falls at 0; stay after a first win and switch after a first loss at 4608; Bernstein falls at 0
+n = 10: 200 random rules of the class, per-x breaks at 2; first break, direct recount: least step of M(x, b) -0.1667; Bernstein falls at 0
