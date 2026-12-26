@@ -12,7 +12,8 @@ from long_spread import phi
 
 @njit(cache=True)
 def root_values(n, a, b, lam):
-    """V_{n-1} at the records (1, 0), (0, 1) and (0, 0) of machine 1, against a known chance lam."""
+    """V_{n-1} at the records (1, 0), (0, 1) and (0, 0) of machine 1, against a known chance lam. A pull of the known arm
+    teaches nothing, so once it is optimal it stays optimal, and its value with h pulls left is lam h."""
     V = np.zeros((n + 1, n + 1))
     for h in range(1, n):
         Vn = np.zeros((n + 1, n + 1))
