@@ -1,0 +1,4 @@
+layered rule equals per_stack.rule at every state, n = 12, two priors: True; beta and M against listing every pair of stacks, n = 10, two priors: largest difference 2e-15
+n = 64, 8 priors: least step of beta -5e-15; largest excess fall over the main term's rise 0.146 at p = 0.080, c = 0.100 (excess share 0.0201)
+n = 96, 8 priors: least step of beta -8e-15; largest excess fall over the main term's rise 0.115 at p = 0.080, c = 0.200 (excess share 0.0137)
+n = 128, 8 priors: least step of beta -1e-14; largest excess fall over the main term's rise 0.136 at p = 0.029, c = 0.045 (excess share 0.0100)
