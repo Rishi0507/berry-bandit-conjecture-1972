@@ -2571,6 +2571,28 @@ and let $I_2$ be the same with each $g(x, y)$ replaced by $g(y, x)$. The four po
 
 ![The flip inequality at one prior with mean 1/2](figures/flip.png)
 
+**The quadrant flip in two parts.** For $\theta_1, \theta_2 \ge 1/2$, write $g$ for $g_v$ and split
+
+```math
+g(\theta) - g(1 - \theta) = \big[g(\theta_1, \theta_2) - g(\theta_1, \tfrac12)\big] + \big[g(1 - \theta_1, \tfrac12) - g(1 - \theta_1, 1 - \theta_2)\big] + \big[g(\theta_1, \tfrac12) - g(1 - \theta_1, \tfrac12)\big].
+```
+
+The first two brackets are nonnegative if $g$ never falls as $\theta_2$ grows. In the third, machine 2 is a fair coin. Then $g(\cdot, \frac12)$ is a polynomial of degree at most $n$ in $\theta_1$. Its Bernstein coefficient $b_a$ is the mean of $N_1(\pi_1) - N_1(\pi_2)$ over machine 1 result strings of length $n$ with $a$ wins, with machine 2 fair. Pairing $a$ with $n - a$ gives
+
+```math
+g(\theta_1, \tfrac12) - g(1 - \theta_1, \tfrac12) = \sum_{a > n/2} \binom{n}{a} \big(b_a - b_{n-a}\big) \big(\theta_1^a (1 - \theta_1)^{n-a} - \theta_1^{n-a} (1 - \theta_1)^a\big),
+```
+
+and the last factor is nonnegative for $\theta_1 \ge 1/2$. So the quadrant flip follows from two statements:
+- monotonicity of $g$ in $\theta_2$;
+- the **level-pair inequality** $b_a \ge b_{n-a}$ for $a > n/2$. With machine 2 fair, strings with more wins than losses on machine 1 give a longer mean lag than strings with those counts swapped.
+
+One-off runs, not in any script, tested these:
+- In floating point, $g$ never fell in $\theta_2$ at 19,854 random priors, at any mean. In $\theta_1$ it fell at 43% of them.
+- In exact rational arithmetic, the level-pair inequality held at 3,287 random priors with $n \le 9$ under the tie rule of the script, and at 1,430 with $n \le 10$ under the rule that pulls machine 1 only when $D > 0$.
+- Every Bernstein coefficient of $g(\theta) - g(1 - \theta)$ on the quadrant was nonnegative at 7,129 rational priors with $n \le 9$, under both tie rules. That proves the quadrant flip exactly at each of them.
+- The flip does not hold string by string. With both strategies reading the same strings, $N_1(\pi_1) - N_1(\pi_2)$ minus its value on the flipped strings is not monotone in machine 1's results from $n = 4$ on.
+
 **Checks.** [`long_horizons/spread.py`](long_horizons/spread.py) tests these statements in floating point ([`results/spread.txt`](results/spread.txt), 50 s). The record form of $\Phi$ matched a central difference of $\widetilde D$ to a relative $1.1 \times 10^{-7}$ at 300 random priors with $n \le 16$. $\Phi$ was positive at all 3,000 random priors with $n \le 30$, half of them at $p = 1/2$, and its least ratio to the sum of the absolute values of its terms was $1.2 \times 10^{-2}$. A local search from 80 starts with $n \le 24$ brought that ratio down to $2.6 \times 10^{-3}$, at $n = 21$, $p = 0.086$, $s_1 \approx 10^{-4}$ and $s_2 = 0.053$. One-off runs found no negative value at 26,432 more random priors and in 829 more searches, up to $n = 36$.
 
 ## What failed
