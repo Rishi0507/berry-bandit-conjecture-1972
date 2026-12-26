@@ -1,0 +1,78 @@
+n = 11 (PROOF.md Step 9). boxes.prove_shape over shapes(11), run in six interleaved parts (shape i in part i mod 6) at
+below-normal priority, with the Lemma 4 shape run separately. Shapes that needed corner values:
+  h 3  c (0, 0)  d (1, 2)  p in (0, 1/3]  boxes    153  Berry     55  corner     79  open 0  smallest corner value 5.60e-04  1 s
+  h 4  c (0, 0)  d (1, 3)  p in (0, 1/4]  boxes  19505  Berry   1535  corner  15532  open 0  smallest corner value 9.60e-06  2 s
+  h 4  c (0, 0)  d (2, 3)  p in (0, 2/5]  boxes   1793  Berry    338  corner   1231  open 0  smallest corner value 9.28e-05  0 s
+  h 4  c (1, 0)  d (3, 2)  p in (1/2, 3/5]  boxes  50481  Berry   2525  corner  41646  open 0  smallest corner value 5.23e-07  5 s
+part 0 of 6: 95 shapes, 0 skipped, 6 settled by the h = 2 lemma, 71955 boxes, 0 open, 8 s
+  h 3  c (0, 0)  d (1, 3)  p in (0, 1/4]  boxes   5769  Berry    739  corner   4309  open 0  smallest corner value 1.41e-06  1 s
+  h 4  c (0, 0)  d (1, 4)  p in (0, 1/5]  boxes 167185  Berry   5699  corner 140588  open 0  smallest corner value 1.11e-07  14 s
+  h 4  c (0, 0)  d (2, 4)  p in (0, 1/3]  boxes  12985  Berry   1275  corner  10087  open 0  smallest corner value 1.79e-05  1 s
+  h 5  c (0, 0)  d (2, 2)  p in (0, 1/2]  boxes    193  Berry     79  corner     90  open 0  smallest corner value 2.94e-03  0 s
+  h 7  c (0, 0)  d (1, 2)  p in (0, 1/3]  boxes   8737  Berry    840  corner   6805  open 0  smallest corner value 9.66e-06  1 s
+part 1 of 6: 95 shapes, 0 skipped, 5 settled by the h = 2 lemma, 194888 boxes, 0 open, 18 s
+  h 3  c (0, 0)  d (1, 4)  p in (0, 1/5]  boxes  60817  Berry   2892  corner  50323  open 0  smallest corner value 5.65e-07  6 s
+  h 3  c (0, 0)  d (2, 3)  p in (0, 2/5]  boxes    337  Berry    112  corner    183  open 0  smallest corner value 5.04e-04  0 s
+  h 3  c (0, 0)  d (3, 3)  p in (0, 1/2]  boxes     73  Berry     44  corner     20  open 0  smallest corner value 4.42e-03  0 s
+  h 3  c (1, 0)  d (3, 2)  p in (1/2, 3/5]  boxes   5201  Berry    790  corner   3761  open 0  smallest corner value 3.33e-05  1 s
+  h 4  c (0, 0)  d (1, 5)  p in (0, 1/6]  boxes 1203337  Berry  16221  corner 1036699  open 0  smallest corner value 1.33e-08  103 s
+  h 5  c (0, 0)  d (1, 2)  p in (0, 1/3]  boxes   2169  Berry    363  corner   1535  open 0  smallest corner value 2.17e-04  0 s
+  h 5  c (0, 0)  d (2, 3)  p in (0, 2/5]  boxes   5385  Berry    669  corner   4043  open 0  smallest corner value 3.99e-06  1 s
+  h 6  c (0, 0)  d (2, 2)  p in (0, 1/2]  boxes    393  Berry    124  corner    220  open 0  smallest corner value 1.07e-03  0 s
+part 2 of 6: 94 shapes, 0 skipped, 6 settled by the h = 2 lemma, 1277731 boxes, 0 open, 111 s
+  h 3  c (0, 0)  d (1, 5)  p in (0, 1/6]  boxes 337305  Berry   7177  corner 287965  open 0  smallest corner value 1.31e-08  30 s
+  h 3  c (0, 0)  d (2, 4)  p in (0, 1/3]  boxes   3097  Berry    553  corner   2157  open 0  smallest corner value 1.36e-05  0 s
+  h 3  c (0, 0)  d (3, 4)  p in (0, 3/7]  boxes    601  Berry    172  corner    354  open 0  smallest corner value 5.45e-05  0 s
+  h 3  c (1, 1)  d (2, 3)  p in (1/3, 2/5]  boxes   5857  Berry    817  corner   4308  open 0  smallest corner value 4.51e-03  0 s
+  h 5  c (0, 0)  d (1, 3)  p in (0, 1/4]  boxes  57121  Berry   2861  corner  47120  open 0  smallest corner value 1.94e-08  6 s
+part 3 of 6: 94 shapes, 0 skipped, 6 settled by the h = 2 lemma, 404004 boxes, 0 open, 37 s
+  skipped Lemma 4 shape h 3 c (0, 0) d (1, 6) p in (0, 1/7] (recorded separately)
+  h 3  c (0, 0)  d (2, 5)  p in (0, 2/7]  boxes  14489  Berry   1509  corner  11169  open 0  smallest corner value 1.53e-08  2 s
+  h 5  c (0, 0)  d (1, 4)  p in (0, 1/5]  boxes 475921  Berry  10288  corner 406143  open 0  smallest corner value 8.89e-09  43 s
+  h 6  c (0, 0)  d (1, 2)  p in (0, 1/3]  boxes   4089  Berry    579  corner   2999  open 0  smallest corner value 4.81e-05  0 s
+part 4 of 6: 93 shapes, 1 skipped, 6 settled by the h = 2 lemma, 494518 boxes, 0 open, 45 s
+  h 2  c (1, 0)  d (4, 3)  p in (1/2, 4/7]  boxes  49241  Berry   2586  corner  40500  open 0  smallest corner value 3.15e-07  4 s
+  h 4  c (0, 0)  d (1, 2)  p in (0, 1/3]  boxes    641  Berry    150  corner    411  open 0  smallest corner value 8.78e-05  0 s
+  h 4  c (0, 0)  d (2, 2)  p in (0, 1/2]  boxes     73  Berry     38  corner     26  open 0  smallest corner value 1.56e-02  0 s
+  h 4  c (0, 0)  d (3, 3)  p in (0, 1/2]  boxes    361  Berry    135  corner    181  open 0  smallest corner value 7.28e-04  0 s
+  h 5  c (0, 0)  d (3, 2)  p in (0, 3/5]  boxes     57  Berry     36  corner     14  open 0  smallest corner value 8.31e-03  0 s
+  h 6  c (0, 0)  d (1, 3)  p in (0, 1/4]  boxes 125561  Berry   4949  corner 104917  open 0  smallest corner value 1.12e-07  11 s
+part 5 of 6: 94 shapes, 0 skipped, 6 settled by the h = 2 lemma, 175955 boxes, 0 open, 16 s
+Lemma 4 shape, run separately:
+n = 11, h 3  c (0, 0)  d (1, 6)  p in (0, 1/7]  a_max 64.0  boxes 1506417  Berry 16576  corner 1288906  Lemma 4 12633  open 0  smallest corner value 9.71e-10  167 s
+n = 11: 566 shapes (565 in the six parts and the Lemma 4 shape), 35 settled by the h = 2 lemma, 32 needed corner values,
+4,125,468 boxes (2,619,051 in the parts and 1,506,417 for the Lemma 4 shape), 0 open, 402 s (235 s and 167 s)
+
+checks from python boxes.py (n = 8 and the six checks):
+n = 8: 117 shapes, 14 settled by the h = 2 lemma, 6582 boxes, 0 open
+control, D_3(A + (1, 7), B-) at n = 12, depth 5: 5857 boxes, 3582 open, including those around the exact negative value
+Berry check: berry_gap matches the posterior means at 300 random points, the data reach h - 1, and a zero of g is decided exactly
+corner check: in 300 random boxes the worst corner bounds all 8 vertices, and D_h moves the right way
+float check: in 300 random boxes the rounding lowers D_h, and float_advantage is within 1e-12 of exact
+lemma check: D_2(Z, B-) >= 2p / ((b + 1)(b + 2)) at 400 random priors with mean(Z) >= p
+Lemma 4 check: the certificate holds and fails with L1 and L2 swapped or with L1 twice, the numerators match the posterior means, the Bernstein form matches, and D_3 >= max(L1, L2), the comparisons, the comparison box and the region test hold at 200 random points
+
+planted errors in Lemma 4's code (each run against lemma4_check, lemma4_holds and control):
+ 1. z+ numerator: caught
+ 2. z+ denominator: caught
+ 3. sign of the w(w+ - z+) term: caught
+ 4. 1 - z in L2: caught
+ 5. z+ in place of z- in L2: caught
+ 6. Bernstein weights inverted: caught
+ 7. Bernstein degree one too low: caught
+ 8. Bernstein threshold: caught
+ 9. shear tilt -2: caught
+10. p range 1/60: caught
+11. comparison sign: caught
+12. region: t1 test on t0: caught
+13. region: no t0 >= 0 test: caught
+14. certificate tests P1 only (review): caught
+15. comparison corners stop at a = 14/3 (review): caught
+16. comparison corners at t = 0 only (review): caught
+17. region: two corners only: caught
+18. region: upper band 4: caught
+19. region: p floor 1/40: caught
+20. Lemma 4 used on every shape: caught
+
+pytest test_berry.py:
+6 passed in 10.06s
