@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. Steps 16 and 17 prove it at every $n$ and for every machine 2 prior when $p$ is at least a fixed $p_0$ and $b_1$ is small enough, with no usable bound on how small. Steps 18 to 20 prove it at every $n$ and for every machine 2 prior when $s_1 \le S$ and $p$ is small enough for $S$, and for every mean when $s_1$ is small enough, again with no usable bounds. So one $N(S)$ serves every machine 1 prior with $s_1 \le S$ and every machine 2 prior. Steps 21 and 22 prove it with explicit constants when machine 2 has enough data: at horizon $n$ if $s_2 \ge 45(s_1 + 1)\log n/P^2$ with $P = p(1 - p)$, and at every horizon beyond an explicit $s_2$ that depends on machine 1's prior only. Step 23 turns one computation into a result for every larger $s_2$. Step 24 proves it for every machine 2 prior at each $n \le 2 + 3\left(\frac{s_1}{4(1 - p)}\right)^{1/3}$, and further for rational $p$: for $p = \frac{1}{2}$ up to $5 + 2\sqrt{s_1 + 2}$. Step 25 gives the size of the lead when $s_1$ is far larger than $n$. Step 26 raises the horizons of Step 24, without explicit constants: to an order of $(s_1/\sqrt{\log s_1})^{2/5}$ at every mean and $(s_1/\sqrt{\log s_1})^{2/3}$ at a fixed rational mean. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. Steps 16 and 17 prove it at every $n$ and for every machine 2 prior when $p$ is at least a fixed $p_0$ and $b_1$ is small enough, with no usable bound on how small. Steps 18 to 20 prove it at every $n$ and for every machine 2 prior when $s_1 \le S$ and $p$ is small enough for $S$, and for every mean when $s_1$ is small enough, again with no usable bounds. So one $N(S)$ serves every machine 1 prior with $s_1 \le S$ and every machine 2 prior. Steps 21 and 22 prove it with explicit constants when machine 2 has enough data: at horizon $n$ if $s_2 \ge 45(s_1 + 1)\log n/P^2$ with $P = p(1 - p)$, and at every horizon beyond an explicit $s_2$ that depends on machine 1's prior only. Step 23 turns one computation into a result for every larger $s_2$. Step 24 proves it for every machine 2 prior at each $n \le 2 + 3\left(\frac{s_1}{4(1 - p)}\right)^{1/3}$, and further for rational $p$: for $p = \frac{1}{2}$ up to $5 + 2\sqrt{s_1 + 2}$. Step 25 gives the size of the lead when $s_1$ is far larger than $n$. Steps 26 and 27 raise the horizons of Step 24, without explicit constants. For each mean in $[\kappa, 1 - \kappa]$ and every machine 2, Step 27 proves the conjecture up to a horizon of order $s_1^{2/3}/(\log s_1)^{5/3}$, with a factor that depends on $\kappa$ only. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -37,7 +37,7 @@ flowchart TD
     FQ["Every B, every n,<br/>if s1 is small"]
     FM["Every B, every n,<br/>if p is small"]
     BD["Every n,<br/>if s2 is large<br/>(explicit)"]
-    SQ["Every B,<br/>if s1 is large<br/>for n<br/>(explicit)"]
+    SQ["Every B,<br/>if s1 is large<br/>for n"]
     LT["Main term L0 ≥ 0"]
     CP["Claim P<br/>pairs of histories"]
     C["Berry's conjecture"]
@@ -73,6 +73,7 @@ flowchart TD
     FM --> C
     EX --> BD
     BD --> C
+    MB --> SQ
     SQ --> C
     CP --> C
     classDef proven fill:#e3f2e6,stroke:#0aac23,color:#191919
@@ -83,7 +84,7 @@ flowchart TD
     class C goal
 ```
 
-Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1, and Step 14 removes that condition. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Step 15 shows that no pair has $v > 0$ when $n \le 3/(1 - p)$, so claim P is settled there. Step 16 combines Step 15 with the mirror bound to cover every horizon when machine 1 has few pseudo-losses, and Step 17 extends that to a machine 1 with almost no data. Steps 18 and 19 cover a machine 1 that rarely wins, while $s_1$ stays in a fixed range. Step 20 lets $s_1$ go to 0 as well, which frees Step 17's case of its condition on $p$. Steps 21 and 22 use the exchange lemma alone and give explicit constants when machine 2 has far more data. Step 24 takes the K_n route with Berry's criterion and covers every machine 2 once $s_1$ is of order $n^3$, or of order $n^2$ for a fixed rational $p$. Blue is the goal.
+Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1, and Step 14 removes that condition. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Step 15 shows that no pair has $v > 0$ when $n \le 3/(1 - p)$, so claim P is settled there. Step 16 combines Step 15 with the mirror bound to cover every horizon when machine 1 has few pseudo-losses, and Step 17 extends that to a machine 1 with almost no data. Steps 18 and 19 cover a machine 1 that rarely wins, while $s_1$ stays in a fixed range. Step 20 lets $s_1$ go to 0 as well, which frees Step 17's case of its condition on $p$. Steps 21 and 22 use the exchange lemma alone and give explicit constants when machine 2 has far more data. Step 24 takes the K_n route with Berry's criterion and covers every machine 2 once $s_1$ is of order $n^3$, or of order $n^2$ for a fixed rational $p$, with explicit constants. Step 27 needs only an order of $n^{3/2}$, up to a logarithm, and uses the mirror bound and a margin lemma. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -2146,7 +2147,7 @@ $$U(z) = \frac{s_X\,\delta}{s_X + j} - \frac{g\,R(z)}{(s_X + j)(s_Y + j)}. \tag{
 
 *Other records.* By (1), $|U(z)| \le \delta + \frac{n|g|}{s^2}$. Since $\frac{n|g|}{s^2} = \frac{n\mu|g|}{K\sqrt{n\log n}} \le n\delta$, this is at most $2n\delta$. It is also at most $\frac{2}{s} + \frac{3n^2}{s^2}$. The logarithm of $r(x)$ is a sum of $h - 1$ logarithms of ratios of predicted probabilities, each at most $\frac{2}{\kappa}|U(z)|$ in size. So $|\log r| \le \frac{2}{\kappa}\left(\frac{2n}{s} + \frac{3n^3}{s^2}\right) \le \log 2$ for $c_0$ small, and $\frac{1}{2} \le r \le 2$. Also $|\log r| \le \frac{4n^2\delta}{\kappa}$, so $|r(x) - r(y)| \le \frac{16n^2\delta}{\kappa}$. Together $\beta(x, y) \ge -8n\delta - \frac{16n^2\delta}{\kappa} \ge -\frac{20n^2\delta}{\kappa}$ for all $x$ and $y$.
 
-*Tail bound.* Under $Y$, $\frac{R(x)}{s_Y + h - 1}$ is the change of machine 2's mean. As in Step 21, it is a sum of martingale differences, the $j$-th in an interval of length $\frac{1}{s_Y + j}$. The Hoeffding and Azuma inequality gives $\mathrm{P}_Y(|R(x)| > \Lambda) \le 2e^{-\Lambda^2/n} = 2n^{-K^2/64}$, because $s_Y + h - 1 \le 2s_Y$.
+*Tail bound.* Under $Y$, $\frac{R(x)}{s_Y + h - 1}$ is the change of machine 2's mean. As in Step 21, it is a sum of martingale differences, the $j$-th in an interval of length $\frac{1}{s_Y + j}$. With $i = h - 1$, the squares of these lengths add up to at most $V = \frac{i}{s_Y(s_Y + i)}$. So the Hoeffding and Azuma inequality gives $\mathrm{P}_Y(|R(x)| > \Lambda) \le 2e^{-2\Lambda^2/((s_Y + i)^2V)} \le 2e^{-\Lambda^2/n} = 2n^{-K^2/64}$, because $(s_Y + i)^2V = \frac{i(s_Y + i)}{s_Y} \le 2n$.
 
 *The paths often stay apart.* Let $M_j$ be the mean of $Y + y_{1..j}$, and let $E$ be the event that $y_1$ is a win and, if $h \ge 3$, that $y_2$ is a win and $M_j \ge b := m_{Y^+} + 2\mu^*$ for $2 \le j \le h - 1$. On $E$ the strategy $\pi$ pulls machine 2 at all $h$ pulls:
 
@@ -2174,6 +2175,113 @@ So the margin is reached if $s_2 \ge \frac{2K}{\eta}\,n^{3/2}\sqrt{\log n}$. Ste
 **How sharp the margin is.** [`long_horizons/margin.py`](long_horizons/margin.py) computes in floating point the smallest $m_X - m_Y$ for which $X$ is at least as good, for $X$ with $g$ more results ([`results/margin.txt`](results/margin.txt)). It is 0.17 to 0.38 times $\frac{g\sqrt h}{s^2}$ for $h$ from 5 to 40, three means and two sizes of $s$. These runs suggest that the margin lemma has the right size, up to the logarithm and the constant.
 
 **What it leaves.** The route through Lemma F, unrolled as in Step 7, ends near these horizons. When the two means differ by about $\eta/s$ and $\sqrt h\,g$ is large against $\eta\,s$, the machine with less data can be ahead, and then the bad-branch condition itself is false. An example in floating point: $p = \frac{1}{2}$, $s_1 = s_2 = 100$, $n = 80$, $h = 27$, $c = (0, 0)$ and $d = (26, 26)$ give $D_h(A + d, B + c^-) = -5.2 \times 10^{-4}$. Step 8 needs fewer conditions, and we have not studied its list at these horizons. The next range, $n$ up to a multiple of $s_1$, needs another route.
+
+## Step 27. The longer range at every mean
+
+Step 26 reaches horizons of order $s_1^{2/3}$, up to a logarithm, at a fixed rational mean, but only $s_1^{2/5}$ at other means. The route through Lemma F, unrolled as in Step 7, ends near there. This step drops Lemma F. It uses the margin lemma and the mirror strategy directly, and it treats every mean alike.
+
+> **Theorem.** For each $\kappa \in (0, \frac{1}{2}]$ there is a $c_1(\kappa) > 0$ such that, for $\kappa \le p \le 1 - \kappa$, $q \le p$, $s_2 \ge s_1$ and $n \ge 2$, $D_n(A, B) \ge 0$ if
+> $$n^{3/2}(\log n)^{5/2} \le c_1(\kappa)\,s_1. \tag{V}$$
+> The inequality is strict if $n \ge 11$, $B \ne A$ and $s_2 - s_1 < n$.
+
+```mermaid
+flowchart LR
+    M["Margin lemma<br/>of Step 26"] --> L["Levels: both<br/>paths turn only<br/>near a tie"]
+    L --> T["Few turns, and<br/>the paths meet<br/>early"]
+    S["Exact sum over<br/>the steps before<br/>the meeting"] --> G["Main term is<br/>positive"]
+    T --> G
+    G --> C["Every B, every<br/>mean, n up to<br/>about s1^(2/3)"]
+```
+
+**Reduction.** Step 9 covers $n \le 10$, and Step 10 covers $s_2 - s_1 \ge n - 6$. For $s_2 = s_1$ use Step 4. If $q < p$, the reduction of Step 5 raises machine 2's mean to $p$ without raising $D_n$ or changing $s_2$. So let $n \ge 11$, $q = p$ and $0 < \tau = s_2 - s_1 < n$. Constants $c, C > 0$ depend only on $\kappa$ and may change from line to line. $K$ is the constant of the margin lemma, and $c_1$ is chosen last. By (V), $\frac{n}{s_1}$ and $\frac{n^3}{s_1^2}$ are as small as we like. Write $s = s_1$.
+
+**Strict form of the margin lemma.** If also $m_X > m_Y$, then $D_h(X, Y) > 0$. This follows by the same induction. For $h = 1$ it is clear, and for $g = 0$ it is Step 4. If $D_{h-1}(X, Y^+) \ge 0$, then $D_h(X, Y) = T_1 \ge m_X D_{h-1}(X^+, Y) > 0$, because a win raises the mean of $X$ by more than $\mu^*$. Otherwise the last display of the proof is positive.
+
+### Setup
+
+Take $\pi$, $\bar\pi$ and $G$ from Step 14 for the pair $(A, B)$. For records $x$ and $y$ let $R(x_{1..i})$ be the wins minus $pi$, and put
+
+$$X_i = \frac{s_2\,R(x_{1..i})}{s_2 + i}, \qquad Y_j = \frac{s_2\,R(y_{1..j})}{s_2 + j}.$$
+
+So $p + X_i/s_2$ is the mean of $B + x_{1..i}$. Let $\mathrm{P}$ and $\mathrm{E}$ stand for two independent stacks, both with the law of machine 2's results. Then $X$ and $Y$ are independent martingales that start at 0 and move by less than 1 per result. Let $\mathcal{F}_t$ contain the results that $\pi$ or $\bar\pi$ has seen after $t$ pulls. After $t$ pulls let $\pi$ be at $(i, j)$ and $\bar\pi$ at $(i', j')$, and let $H$ be the first $t \ge 1$ at which they meet. For $1 \le t < H$, $i < i'$ and $j' < j$. So $x_{i'+1}$ and $y_{j+1}$ are new to both strategies.
+
+*Typical records.* Let $\Lambda = K_1\sqrt{n\log n}$, and let $\theta$ be the first $t$ at which $\mathcal{F}_t$ contains a record with $|R| > \Lambda$. The tail bound of Step 26 gives $\mathrm{P}(|R(x_{1..i})| > \Lambda) \le 2n^{-K_1^2}$ for each $i \le n$. With $K_1$ large, depending on $\kappa$, the records with $|R| > \Lambda$ change each expectation below by less than any fixed power of $\frac{1}{n}$, because every quantity in them is at most a power of $n$. The one factor for which this is not evident is $\frac{s_1 + n - 1}{\tau}(r(x) - r(y))$ in the last part of the proof. For all records $|U_j| \le \frac{\tau n}{s^2}$ there, so $|r - 1| \le C\,\frac{\tau n^2}{s^2}$ and the factor is at most $C\,\frac{n^2}{s} \le Cn$. We leave these terms out.
+
+*The rule.* There is an $\varepsilon = C\,\frac{n^{3/2}\sqrt{\log n}}{s}$ such that, for $1 \le t < \min(\theta, n)$,
+
+$$\text{at a point } (i, j) \text{ each path pulls machine 1 next if } X_i - Y_j \ge \varepsilon, \text{ and machine 2 next if } X_i - Y_j \le -\varepsilon. \tag{1}$$
+
+For $\pi$ the two means are $p + \frac{R(x_{1..i})}{s_1 + i}$ and $p + \frac{Y_j}{s_2}$. The first differs from $p + \frac{X_i}{s_2}$ by at most $\frac{\tau\Lambda}{s^2} \le \frac{n\Lambda}{s^2}$. So a difference of $\varepsilon$ makes the means differ by more than $\mu^* = \frac{3Kn\sqrt{n\log n}}{s^2}$, and the strict margin lemma applies. The pair is in the class $\mathcal{C}_{n-t}$, since at most $t$ results were added to $A$ and $B$. For $\bar\pi$ exchange the machines. $X$ and $Y$ are defined alike, so the rule is the same. By (V), $\varepsilon \le \frac{Cc_1}{(\log n)^2}$.
+
+### The exact sum
+
+Let $V_t = X_{i'} + Y_j$ after $t$ pulls, and for $1 \le t < \min(H, n)$ let $\Delta_t = 1$ if pull $t + 1$ of $\bar\pi$ is on machine 1 and that of $\pi$ on machine 2, $\Delta_t = -1$ in the opposite case, and $\Delta_t = 0$ if both pull the same machine. Then
+
+$$\mathrm{E}[(X_{n-1} + Y_{n-1})G] = \mathrm{E}\sum_{1 \le t < \min(H, n)}\Delta_t V_t. \tag{2}$$
+
+*Proof.* Let $Z_t = i' - i$ for $t < H$ and $Z_t = 0$ for $t \ge H$. $Z_{t+1}$ is known from $\mathcal{F}_t$, and $G = Z_n$. Given $\mathcal{F}_{n-1}$, the expectations of $X_{n-1}$ and $Y_{n-1}$ are their last seen values, so the left side is $\mathrm{E}[V_{n-1}Z_n]$. While the paths are apart, $V$ moves only with new results, so $\mathrm{E}[V_tZ_t] = \mathrm{E}[V_{t-1}Z_t]$ with $V_0 = 0$. Hence $\mathrm{E}[V_{n-1}Z_n] = \sum_{t=1}^{n-1}\mathrm{E}[V_t(Z_{t+1} - Z_t)]$. $\square$
+
+### Levels
+
+A *turn* is a pull on the other machine than the pull before. At step $t$, the move from time $t$ to $t + 1$, call the machine that a path does not pull *idle*. Let $k_t$ and $\bar k_t$ be the numbers of turns of $\pi$ and $\bar\pi$ up to and including step $t$. Let $1 \le t < \min(H, \theta, n)$.
+
+- (a) *At each step the idle value of $\pi$ is at most $k_t\varepsilon$, and that of $\bar\pi$ at most $\bar k_t\varepsilon$.* At first $\pi$ is on machine 2 and the idle value is $X_0 = 0$. By (1), when a path turns, the value it leaves is less than the old idle value plus $\varepsilon$.
+- (b) *If $\pi$ pulls machine 2 at step $t$, its idle value satisfies $X_i > -(k_t + 1)\varepsilon$. If $\bar\pi$ pulls machine 1, $Y_{j'} > -(\bar k_t + 1)\varepsilon$.*
+
+*Proof of (b).* We prove the first part. The second is its mirror image. We may assume $i \ge 1$. As $i < i'$, $\bar\pi$ has pulled machine 1 at a point $(i, b)$ with $b \le j' < j$. That was not its first pull, so (1) gives $Y_b < X_i + \varepsilon$. If $b = 0$, stop. If not, $\pi$ has pulled machine 2 at a point $(i_1, b)$ with $i_1 \le i$, and this was not its first pull, so $X_{i_1} < Y_b + \varepsilon < X_i + 2\varepsilon$. If $i_1 = i$, both paths passed $(i, b)$ and met. So $i_1 < i$. If $i_1 = 0$, stop. If not, repeat from $i_1$. The rows also fall strictly, since a repeated row $b$ would put both paths at $(i_1, b)$. So the descent stops after some number $m$ of full rounds, at a value 0 that is less than $X_i + (2m + 1)\varepsilon$. $\pi$ pulled machine 2 in each of the columns $i > i_1 > \dots > i_m$, so in $m + 1$ different runs, and $k_t \ge 2m$. $\square$
+
+*Signs in (2).* If $\Delta_t = 1$, (1) gives $Y_j > X_i - \varepsilon$ and $X_{i'} > Y_{j'} - \varepsilon$, so $V_t > -(k_t + \bar k_t + 4)\varepsilon$ by (b). If $\Delta_t = -1$, both $Y_j$ and $X_{i'}$ are idle, and $V_t \le (k_t + \bar k_t)\varepsilon$ by (a). In both cases
+
+$$\Delta_tV_t \ge -(k_t + \bar k_t + 4)\,\varepsilon. \tag{3}$$
+
+### Few turns
+
+Let $J$ be the number of turns of $\pi$ onto machine 2 at steps $1 \le t < \min(H, \theta, n)$. Suppose $\pi$ makes such a turn at $(i, j)$ and $(2k_t + 4)\varepsilon \le \frac{\kappa}{2}$. By (a) before the turn, $Y_j < k_t\varepsilon$. The next result $y_{j+1}$ is new, and it is a loss with probability at least $\frac{\kappa}{2}$. A loss lowers $Y$ by at least $\frac{\kappa}{2}$, so $Y_{j+1} < k_t\varepsilon - \frac{\kappa}{2}$. By (b) and (1), $\pi$ then turns to machine 1. For another turn onto machine 2 before $\min(H, \theta, n)$ it needs a point $(i_2, j + 1)$ with $X_{i_2} < Y_{j+1} + \varepsilon < (k_t + 1)\varepsilon - \frac{\kappa}{2}$, while (b) gives $X_{i_2} > -(k_t + 3)\varepsilon$ there. That is impossible. So
+
+$$\mathrm{P}(J \ge r + 1) \le \left(1 - \tfrac{\kappa}{2}\right)\mathrm{P}(J \ge r) \qquad \text{for } 1 \le r \le r_0 = \left\lfloor\frac{\kappa}{16\,\varepsilon}\right\rfloor,$$
+
+because $k_t \le 2r$ at the $r$-th such turn. As $\varepsilon \le \frac{Cc_1}{(\log n)^2}$, for $c_1$ small $J \le C\log n$ outside an event of probability at most any fixed power of $\frac{1}{n}$, which we also leave out. The same holds for the turns of $\bar\pi$ onto machine 1. So $k_t + \bar k_t \le C\log n$.
+
+**The paths meet early.** $\mathrm{E}\min(H, \theta, n) \le C\sqrt{n\log n}$.
+
+*Proof.* For $t < H$, $t = i + j \le i' + j$, and $j$ is the total length of the runs of $\pi$ on machine 2. At the start of each run $|Y_j| \le 1$ and the idle value is above $-1$, by (a), (b) and (1), because $k_t\varepsilon \le \frac{Cc_1}{\log n}$ is small. So the run is over when $Y \le -2$. All its results are new. Let $\zeta$ be its length, cut off at $\min(H, \theta, n)$. Over the run $Y + 4$ is a martingale with values in $[0, \Lambda + 5]$ that starts at 5 or less, so the mean of $(Y + 4)^2$ at its end is at most $5(\Lambda + 5)$. Each result adds at least $c$ to that mean, because its conditional variance is at least $c$. So $\mathrm{E}\,\zeta \le C\Lambda$, given the past. By the bound for $J$ the expected number of runs is at most $C$. The same holds for $i'$ and the runs of $\bar\pi$ on machine 1. $\square$
+
+### The main term
+
+For $1 \le t \le n - 1$ let $E_t$ be the event that $X_u \ge \varepsilon$ and $Y_u \ge \varepsilon$ for $1 \le u \le t$. On $E_t$, by (1), $\pi$ has pulled only machine 2 and $\bar\pi$ only machine 1, and they do so once more. So $\Delta_t = 1$ and $V_t = X_t + Y_t > 0$. Let $a_t = \mathrm{E}[X_t;\ X_u \ge \varepsilon \text{ for } 1 \le u \le t]$ and let $b_t$ be the probability of the event in it.
+
+- *$a_t \ge c$.* Stop $X$ at the first $u \ge 1$ with $X_u < \varepsilon$. By optional stopping $a_t$ is minus the mean of $X$ at that time, if it comes by time $t$. This is at least $(1 - p)\,\frac{p\,s_2}{s_2 + 1} - \varepsilon$, from a loss at the first pull.
+- *$b_t \ge \frac{c}{\sqrt{t\log n}}$.* For $L = C\sqrt{t\log n}$ the tail bound gives $\mathrm{E}[X_t;\ X_t > L] \le \frac{a_t}{2}$, so $L\,b_t \ge \frac{a_t}{2}$.
+
+Hence $\sum_{t < n}\mathrm{E}[V_t;\ E_t] = 2\sum_{t < n}a_tb_t \ge c\sqrt{\frac{n}{\log n}}$. The other terms of (2) obey (3), so
+
+$$\mathrm{E}[(X_{n-1} + Y_{n-1})G] \ge c\,\sqrt{\frac{n}{\log n}} - C\varepsilon\log n \cdot \sqrt{n\log n} \ge c\,\sqrt{\frac{n}{\log n}} - C\,\frac{n^2(\log n)^2}{s}. \tag{4}$$
+
+### From the main term to the conjecture
+
+Let $x$ and $y$ be the first $n - 1$ results of each stack and $r = \mathrm{P}_A/\mathrm{P}_B$. As in Step 26, $D_n(A, B) \ge \frac{1}{2}\mathrm{E}[G\,\beta(x, y)]$. Here $m_A(x) - m_B(x) = \lambda X_{n-1}$ with $\lambda = \frac{\tau}{(s_1 + n - 1)\,s_2}$, and $m_B(x) - m_B(y) = \frac{X_{n-1} - Y_{n-1}}{s_2}$. So, with $X = X_{n-1}$ and $Y = Y_{n-1}$,
+
+$$\beta(x, y) = \lambda\left[X + Y + (r(x) - 1)X + (r(y) - 1)Y + \frac{s_1 + n - 1}{\tau}\,(r(x) - r(y))(X - Y)\right].$$
+
+*The size of $r - 1$.* For typical records $|r(x) - 1| \le C\,\frac{\tau\,n\log n}{s^2}$. To see this, write $R_j = R(x_{1..j})$, let $m_j$ be the mean of $B + x_{1..j}$, $e_j$ the next result minus $m_j$, and $w_j = \frac{1}{(s_1 + j)(s_2 + j)}$. The mean of $A + x_{1..j}$ is $m_j + U_j$ with $U_j = \tau w_jR_j$. So $\log r(x)$ is a sum over $j$ of $\frac{U_je_j}{m_j(1 - m_j)} + O(U_j^2)$. Replacing $m_j(1 - m_j)$ by $P = p(1 - p)$ costs at most $Cn \cdot \frac{\tau\Lambda}{s^2} \cdot \frac{\Lambda}{s}$ in total, and the squares cost at most $Cn\,\frac{\tau^2\Lambda^2}{s^4}$. Since $e_j = R_{j+1} - R_j - \frac{R_j}{s_2 + j}$,
+
+$$\sum_jU_je_j = \frac{\tau}{2}\sum_jw_j\left(R_{j+1}^2 - R_j^2 - (R_{j+1} - R_j)^2\right) - \tau\sum_j\frac{w_jR_j^2}{s_2 + j}.$$
+
+$w_j$ falls in $j$ and is at most $\frac{1}{s^2}$, so by partial summation this is at most $C\tau\left(\frac{\Lambda^2}{s^2} + \frac{n}{s^2} + \frac{n\Lambda^2}{s^3}\right)$ in size. Each of these terms is at most $C\,\frac{\tau\,n\log n}{s^2}$.
+
+*The error.* So the terms of $\beta/\lambda$ after $X + Y$ are at most $C\Lambda\left(\frac{\tau n\log n}{s^2} + \frac{n\log n}{s}\right) \le C\,\frac{(n\log n)^{3/2}}{s}$ in size. $G$ is 0 if the paths meet and at most $n$ if they do not, so $\mathrm{E}\,G \le \mathrm{E}\min(H, n) \le C\sqrt{n\log n}$. The error is at most $C\,\frac{n^2(\log n)^2}{s}$. With (4),
+
+$$D_n(A, B) \ge \frac{\lambda}{2}\left[c\,\sqrt{\frac{n}{\log n}} - C\,\frac{n^2(\log n)^2}{s}\right] = \frac{\lambda}{2}\,\sqrt{\frac{n}{\log n}}\left[c - C\,\frac{n^{3/2}(\log n)^{5/2}}{s}\right],$$
+
+which is positive for $c_1$ small. $\square$
+
+**Why it works.** Start $\pi$ on machine 2 and its mirror image on machine 1. Until the paths meet, the lag between them grows when both machines run above the level where they are left, and it shrinks when both have fallen back. So the lag is large when the results are good, and good results raise the mean of the machine with less data by more. Near ties the best plan can depart from this picture, but only within the margin of Step 26, and each near tie ends with a fixed chance at the next loss.
+
+**What it adds.** For every mean in $[\kappa, 1 - \kappa]$ and every machine 2 the conjecture now holds up to a horizon of order $s_1^{2/3}/(\log s_1)^{5/3}$. At means that are not rational with a small denominator, Step 26 has the exponent $\frac{2}{5}$. At a fixed rational mean Step 26 still reaches slightly further, because its condition has $\sqrt{\log n}$ in place of $(\log n)^{5/2}$. The proof gives no usable $c_1$, so the explicit bounds of Step 24 keep their use.
+
+**What it leaves.** At a large enough multiple of $s_1^{2/3}$ the margin is no longer small. In one-off runs with $h = g = \frac{n}{2}$ and mean $\frac{1}{2}$, the machine with less data was still the better pull with a mean one full result lower from about $n = 6.5\,s^{2/3}$ on. At horizons of order $s_1$ the problem is close to a bandit of two Gaussian arms, and for that we know no proof.
+
+**Checks.** [`long_horizons/levels.py`](long_horizons/levels.py) computes the exact best plans in floating point for 240 random priors with $11 \le n \le 40$ and measures, for each, the smallest $\varepsilon$ that makes rule (1) true. With that $\varepsilon$, (a), (b) and (3) held at each step before the meeting on 4.8 million random pairs of stacks. The margins ran up to 9.3, far above what the proof needs. The mean number of steps before the meeting was at most $3.3\sqrt n$, and no pair of stacks had more than 4 turns ([`results/levels.txt`](results/levels.txt)). `lag_sum_check` in [`invariants.py`](invariants.py) tests (2), the formula for $\beta$ and the mirror bound in exact rational arithmetic over all pairs of stacks, at 60 random priors with $n \le 6$: 0 failures. It caught 10 of 11 planted errors. The eleventh makes the plan prefer the worse machine, and these sums hold for any plan. No run reaches the sizes where (V) holds with the constants of the proof.
 
 ## What failed
 
@@ -2222,6 +2330,8 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Lemma I (Step 23) | exact rationals, `ray_check` in `invariants.py`, $n \le 9$ | 180 cases | 0 |
 | Berry's criterion and the cases of Step 24 | exact rationals, `common_record_check` in `invariants.py`, $h \le 8$ and $n < 18$; 11 of 14 planted code errors caught, the others only weaken the test or stay within the slack of (U) | 200 pairs, 52,766 conditions | 0 |
 | Size of the margin (Step 26) | floating point, `long_horizons/margin.py`, $h \le 40$ | 72 pairs | margin is 0.17 to 0.38 times $g\sqrt h/s^2$ |
+| Path claims (a), (b) and (3) of Step 27 | floating point, `long_horizons/levels.py`, $11 \le n \le 40$ | 240 priors, 4.8 million pairs of stacks | 0 |
+| Sums of Step 27 | exact rationals, `lag_sum_check` in `invariants.py`, $n \le 6$ | 60 priors, all stacks | 0 |
 | Lemma G (Step 25) | exact rationals, `walk_check` in `invariants.py`, up to 7 pulls | 200 step laws | 0 |
 | Claim P (Step 13) | equal means, $n = 7$ to 30, `long_horizons/transitive.py` | 30,229 pairs of history groups from 984,658 priors | 0 |
 | $F_h(c, d) \ge 0$ for good offsets | equal means, $h < 13$, offsets of up to 6 outcomes | 18,171 pairs | 0 |
@@ -2240,7 +2350,7 @@ The identity matched the solver at 300 random states, with a largest error of $4
 
 ## What is open
 
-Steps 16 and 17 settle machine 1 priors with $p \ge p_0$ and $b_1 \le b_*(p_0)$, and with Step 14 they give one $N(p_0, S)$ for all priors with $p \ge p_0$ and $s_1 \le S$. Steps 18 and 19 settle priors with $s_- \le s_1 \le s_+$ and $p \le p_*(s_-, s_+)$. Step 20 settles every prior with $s_1 \le s_0$, so one $N(S)$ serves every prior with $s_1 \le S$. Step 22 settles each machine 1 prior against every machine 2 prior beyond an explicit amount of data, so the open cases have $s_2$ between $s_1$ and that amount. For each other machine 1 prior, Steps 9, 14 and 15 leave the horizons from $\max(11, \lfloor e \rfloor + \lfloor 2e \rfloor + 3)$, with $e = 1/(1 - p)$, up to some $N(A)$. The proofs do not say how large $N$ is. An explicit $N$ is the natural next goal, together with a treatment of the one edge where no single $N$ is known: $s_1$ very large with $b_1$ not small. There Step 14 still gives an $N(A)$ for each prior, and Step 24 covers horizons up to a multiple of $s_1^{1/3}$, or of $\sqrt{s_1}$ for a fixed rational $p$. Step 26 raises the exponents to $\frac{2}{5}$ and $\frac{2}{3}$, up to logarithms and without explicit constants. Between that point and $N(A)$ the conjecture is open there. For each single horizon $n$, Step 24 leaves only pairs with $s_2 < \frac{4}{27}(n - 2)^3$. Three other claims are open, and any one of them would prove the conjecture: Lemma S (Step 1), K_n (Step 5) and claim P (Step 13). Claim P asks for one weighted inequality between two values of $D_m$ with the same number of pulls left, at each pair of histories in the sum of Step 13. Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
+Steps 16 and 17 settle machine 1 priors with $p \ge p_0$ and $b_1 \le b_*(p_0)$, and with Step 14 they give one $N(p_0, S)$ for all priors with $p \ge p_0$ and $s_1 \le S$. Steps 18 and 19 settle priors with $s_- \le s_1 \le s_+$ and $p \le p_*(s_-, s_+)$. Step 20 settles every prior with $s_1 \le s_0$, so one $N(S)$ serves every prior with $s_1 \le S$. Step 22 settles each machine 1 prior against every machine 2 prior beyond an explicit amount of data, so the open cases have $s_2$ between $s_1$ and that amount. For each other machine 1 prior, Steps 9, 14 and 15 leave the horizons from $\max(11, \lfloor e \rfloor + \lfloor 2e \rfloor + 3)$, with $e = 1/(1 - p)$, up to some $N(A)$. The proofs do not say how large $N$ is. An explicit $N$ is the natural next goal, together with a treatment of the one edge where no single $N$ is known: $s_1$ very large with $b_1$ not small. There Step 14 still gives an $N(A)$ for each prior, and Step 24 covers horizons up to a multiple of $s_1^{1/3}$, or of $\sqrt{s_1}$ for a fixed rational $p$. Step 27 raises the exponent to $\frac{2}{3}$ at every mean away from 0 and 1, up to a logarithm and without explicit constants. Between that point and $N(A)$ the conjecture is open there. For each single horizon $n$, Step 24 leaves only pairs with $s_2 < \frac{4}{27}(n - 2)^3$. Three other claims are open, and any one of them would prove the conjecture: Lemma S (Step 1), K_n (Step 5) and claim P (Step 13). Claim P asks for one weighted inequality between two values of $D_m$ with the same number of pulls left, at each pair of histories in the sum of Step 13. Step 8 reduces K_n to HM at gaps above 1 and the corner conditions, which leaves HM as the main gap on that route. Step 3 reduced Lemma S to H2\*, but H2\* is false. In its counterexample $T_1$ and $T_2$ rise at the same rate and $D_n$ stays constant. The proof of Step 2 shows why: $T_1 = Q_1 - C$ and $T_2 = Q_2 - C$, with the common part $C = p + q + \mathrm{E}\left[V_{n-2}(A', B')\right]$. There $C$ falls as $s$ grows while $Q_1$ and $Q_2$ stay fixed. So an argument for H1 has to work with $Q_1$ and $Q_2$ themselves: where $D_n > 0$, more data on machine 2 must not lower $Q_1$ by more than it lowers $Q_2$. Five facts about $T_2$ may still help.
 
 - H2 holds at $n = 2$ for any means, so H2\* holds at $n = 2$. There $T_2 = \mathrm{E}\left[(m' - p)^+\right]$, where $m'$ is machine 2's mean after one pull: $m^+$ with probability $q$ and $m^-$ otherwise. As $s$ grows, both values move toward $q$ while their average stays $q$, and the average of a convex function such as $(x - p)^+$ cannot rise under that squeeze. The argument does not extend: past $n = 2$ the terms of $T_2$ are no longer of the form $(x - p)^+$, and H2 itself fails at $n = 5$.
 - Where $D_n > 0$, the loss term is almost always zero: it was positive at 364 of 105,486 such test points. The win term $W$ alone never rose there. The counterexample to H2\* is one of the rare points with $L > 0$.
