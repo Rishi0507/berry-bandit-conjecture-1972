@@ -1,0 +1,90 @@
+"""PROOF.md Step 28, opening runs: G >= (r1 + r2 - n)^+, with r1 the pulls P1 makes on machine 1 before it first switches
+and r2 the pulls P2 makes on machine 2. For the one-index class it counts, at every rule up to n = 6 and at random rules
+for n = 7 to 9: stack pairs with G below that main term, rules with a positive excess G - (r1 + r2 - n)^+, falls of the
+main term's Bernstein coefficients and of the excess's, and the excess's share of the total of beta. Then it prints one
+case at n = 7: the stack pair with the fewest wins and a positive excess at one random rule, and both paths. About 15 s."""
+import numpy as np
+from numba import njit
+from every_rule import every_rule, random_rule
+from per_stack import walk
+
+
+@njit(cache=True)
+def run(F, n, S, machine):
+    r = 1; w = S & 1
+    while r < n and ((F[w, r - w, 0, 0] == 1) if machine == 1 else (F[0, 0, w, r - w] == 2)):
+        if r < n - 1:
+            w += (S >> r) & 1
+        r += 1
+    return r
+
+
+@njit(cache=True)
+def parts(F, n):
+    m = n - 1; N = 1 << m; S = np.zeros((m + 1, m + 1)); M = np.zeros((m + 1, m + 1)); C = np.zeros((m + 1, m + 1))
+    below = 0; positive = 0
+    for X in range(N):
+        r1 = run(F, n, X, 1); a = 0
+        for i in range(m):
+            a += (X >> i) & 1
+        for Y in range(N):
+            r2 = run(F, n, Y, 2); b = 0
+            for i in range(m):
+                b += (Y >> i) & 1
+            G = walk(F, n, X, Y, 1)[0] - walk(F, n, X, Y, 2)[0]; main = max(0, r1 + r2 - n)
+            below += G < main; positive += G > main
+            S[a, b] += G; M[a, b] += main; C[a, b] += 1
+    return S / C, M / C, below, positive
+
+
+def least_step(B):
+    return min(np.diff(B, axis=0).min(), np.diff(B, axis=1).min())
+
+
+def tally(rules, n):
+    k = below = positive = main_falls = excess_falls = 0; share = 0.0
+    for F in rules:
+        B, M, bl, ps = parts(F, n); k += 1; below += bl > 0; positive += ps > 0
+        main_falls += least_step(M) < -1e-12; excess_falls += least_step(B - M) < -1e-12
+        share = max(share, (B - M).sum() / B.sum())
+    print(f"n = {n}: {k} rules; G below the main term at {below}; positive excess at {positive}; Bernstein falls of the "
+          f"main term at {main_falls}, of the excess at {excess_falls}; largest excess share of beta {share:.3f}")
+
+
+def trace(F, n, X, Y, start):
+    m = n - 1; i = j = wx = wy = 0; out = []
+    for t in range(n):
+        c = start if t == 0 else F[wx, i - wx, wy, j - wy]
+        S, k = (X, i) if c == 1 else (Y, j)
+        out.append(f"{c}{'-' if k >= m else 'W' if (S >> k) & 1 else 'L'}")
+        if c == 1:
+            wx += (X >> i) & 1 if i < m else 0; i += 1
+        else:
+            wy += (Y >> j) & 1 if j < m else 0; j += 1
+    return " ".join(out)
+
+
+def example(rng, n):
+    m = n - 1
+    while True:
+        F = random_rule(rng, n); best = None
+        for X in range(1 << m):
+            for Y in range(1 << m):
+                G = walk(F, n, X, Y, 1)[0] - walk(F, n, X, Y, 2)[0]; main = max(0, run(F, n, X, 1) + run(F, n, Y, 2) - n)
+                key = bin(X).count("1") + bin(Y).count("1")
+                if G > main and (best is None or key < best[0]):
+                    best = (key, X, Y, G, main)
+        if best:
+            _, X, Y, G, main = best
+            print(f"n = {n}: x = {format(X, f'0{m}b')[::-1]}, y = {format(Y, f'0{m}b')[::-1]}, G = {G}, main term = {main}")
+            for start in (1, 2):
+                print(f"   P{start}: {trace(F, n, X, Y, start)}")
+            return
+
+
+for n in (3, 4, 5, 6):
+    tally(every_rule(n), n)
+rng = np.random.default_rng(59)
+for n, count in ((7, 600), (8, 300), (9, 120)):
+    tally((random_rule(rng, n) for _ in range(count)), n)
+example(rng, 7)

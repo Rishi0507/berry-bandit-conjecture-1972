@@ -1,0 +1,10 @@
+n = 3: 8 rules; G below the main term at 0; positive excess at 0; Bernstein falls of the main term at 0, of the excess at 0; largest excess share of beta 0.000
+n = 4: 16 rules; G below the main term at 0; positive excess at 0; Bernstein falls of the main term at 0, of the excess at 0; largest excess share of beta 0.000
+n = 5: 768 rules; G below the main term at 0; positive excess at 0; Bernstein falls of the main term at 0, of the excess at 0; largest excess share of beta 0.000
+n = 6: 4608 rules; G below the main term at 0; positive excess at 0; Bernstein falls of the main term at 0, of the excess at 0; largest excess share of beta 0.000
+n = 7: 600 rules; G below the main term at 0; positive excess at 46; Bernstein falls of the main term at 0, of the excess at 46; largest excess share of beta 0.016
+n = 8: 300 rules; G below the main term at 0; positive excess at 48; Bernstein falls of the main term at 0, of the excess at 48; largest excess share of beta 0.037
+n = 9: 120 rules; G below the main term at 0; positive excess at 25; Bernstein falls of the main term at 0, of the excess at 25; largest excess share of beta 0.043
+n = 7: x = 100000, y = 110000, G = 1, main term = 0
+   P1: 1W 1L 1L 2W 2W 2L 2L
+   P2: 2W 2W 2L 2L 1W 1L 2L
