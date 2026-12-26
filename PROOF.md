@@ -1,6 +1,6 @@
 # Proof attempt
 
-**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 10$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. Steps 16 and 17 prove it at every $n$ and for every machine 2 prior when $p$ is at least a fixed $p_0$ and $b_1$ is small enough, with no usable bound on how small. Steps 18 to 20 prove it at every $n$ and for every machine 2 prior when $s_1 \le S$ and $p$ is small enough for $S$, and for every mean when $s_1$ is small enough, again with no usable bounds. So one $N(S)$ serves every machine 1 prior with $s_1 \le S$ and every machine 2 prior. Steps 21 and 22 prove it with explicit constants when machine 2 has enough data: at horizon $n$ if $s_2 \ge 45(s_1 + 1)\log n/P^2$ with $P = p(1 - p)$, and at every horizon beyond an explicit $s_2$ that depends on machine 1's prior only. Step 23 turns one computation into a result for every larger $s_2$. Step 24 proves it for every machine 2 prior at each $n \le 2 + 3\left(\frac{s_1}{4(1 - p)}\right)^{1/3}$, and further for rational $p$: for $p = \frac{1}{2}$ up to $5 + 2\sqrt{s_1 + 2}$. Step 25 gives the size of the lead when $s_1$ is far larger than $n$. Steps 26 and 27 raise the horizons of Step 24, without explicit constants. For each mean in $[\kappa, 1 - \kappa]$ and every machine 2, Step 27 proves the conjecture up to a horizon of order $s_1^{2/3}/(\log s_1)^{5/3}$, with a factor that depends on $\kappa$ only. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
+**Status: not a proof of the conjecture.** Steps 5 to 7 prove it for horizons $n \le 7$ and all priors, and Step 9 extends that to $n \le 11$ with a computer proof. Step 10 proves it for every $n$ when $s_2 - s_1 \ge \max(0, n - 6)$. Steps 11, 12 and 14 prove it, for each fixed machine 1 prior, at every large enough $n$ and for every machine 2 prior, with no usable bound on how large $n$ has to be. Step 15 proves it for every $n \le 3/(1 - p)$ and every machine 2 prior. Steps 16 and 17 prove it at every $n$ and for every machine 2 prior when $p$ is at least a fixed $p_0$ and $b_1$ is small enough, with no usable bound on how small. Steps 18 to 20 prove it at every $n$ and for every machine 2 prior when $s_1 \le S$ and $p$ is small enough for $S$, and for every mean when $s_1$ is small enough, again with no usable bounds. So one $N(S)$ serves every machine 1 prior with $s_1 \le S$ and every machine 2 prior. Steps 21 and 22 prove it with explicit constants when machine 2 has enough data: at horizon $n$ if $s_2 \ge 45(s_1 + 1)\log n/P^2$ with $P = p(1 - p)$, and at every horizon beyond an explicit $s_2$ that depends on machine 1's prior only. Step 23 turns one computation into a result for every larger $s_2$. Step 24 proves it for every machine 2 prior at each $n \le 2 + 3\left(\frac{s_1}{4(1 - p)}\right)^{1/3}$, and further for rational $p$: for $p = \frac{1}{2}$ up to $5 + 2\sqrt{s_1 + 2}$. Step 25 gives the size of the lead when $s_1$ is far larger than $n$. Steps 26 and 27 raise the horizons of Step 24, without explicit constants. For each mean in $[\kappa, 1 - \kappa]$ and every machine 2, Step 27 proves the conjecture up to a horizon of order $s_1^{2/3}/(\log s_1)^{5/3}$, with a factor that depends on $\kappa$ only. For $n \ge 3$, the published proofs we found cover horizon $n$ only when $p \ge (n-1)/n$, unless $a_1 \ge a_2$. We found no published proof for the remaining priors. Berry (1972) states the conjecture as his Conjecture B and supports it only by searches for counterexamples. Berry and Fristedt (1985, p. 236) still call it unresolved, after finding an error in a claimed proof by Joshi (1975). The $n = 2$ case is known: it follows from a criterion of Bradt, Johnson and Karlin (1956). For every horizon, the conjecture follows from any one of three claims that hold in every numerical test: Lemma S (Step 1), K_n (Step 5) or claim P (Step 13). Step 13 gives an exact formula for $D_n$ at equal means: two terms proven nonnegative, plus a sum that claim P says is nonnegative pair by pair. The other steps are proven, including a strict form of Berry's dominance theorem (Step 4). Earlier versions of this file derived Lemma S from Lemma M and then from H2\*, and both turned out to be false. The section [What failed](#what-failed) gives the counterexamples.
 
 ## Setup
 
@@ -26,7 +26,7 @@ flowchart TD
     HM["HM<br/>at gaps above 1"]
     CO["Corner conditions"]
     LN["Lemma N<br/>needed triples"]
-    KN["K_n, all priors<br/>proven for n ≤ 10"]
+    KN["K_n, all priors<br/>proven for n ≤ 11"]
     LG["Every n when<br/>s2 − s1 ≥ n − 6"]
     EX["Exchange lemma"]
     LN2["Every n ≥ N<br/>unless B is<br/>close to A"]
@@ -84,7 +84,7 @@ flowchart TD
     class C goal
 ```
 
-Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 10$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1, and Step 14 removes that condition. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Step 15 shows that no pair has $v > 0$ when $n \le 3/(1 - p)$, so claim P is settled there. Step 16 combines Step 15 with the mirror bound to cover every horizon when machine 1 has few pseudo-losses, and Step 17 extends that to a machine 1 with almost no data. Steps 18 and 19 cover a machine 1 that rarely wins, while $s_1$ stays in a fixed range. Step 20 lets $s_1$ go to 0 as well, which frees Step 17's case of its condition on $p$. Steps 21 and 22 use the exchange lemma alone and give explicit constants when machine 2 has far more data. Step 24 takes the K_n route with Berry's criterion and covers every machine 2 once $s_1$ is of order $n^3$, or of order $n^2$ for a fixed rational $p$, with explicit constants. Step 27 needs only an order of $n^{3/2}$, up to a logarithm, and uses the mirror bound and a margin lemma. Blue is the goal.
+Green boxes are proven. Yellow boxes hold in every test but have no proof, except that K_n has one for all priors when $n \le 11$. Step 3 derived H1 from a stronger claim, H2\*, which is false (see [What failed](#what-failed)), so H1 and Lemma S have no proof. The dashed arrow marks that broken step. Step 8 derives K_n for every $n$ from HM, the corner conditions and the conjecture at lower horizons. Step 10 proves the conjecture at every $n \ge 6$ when machine 2 has at least $n - 6$ more data than machine 1. Steps 11 and 12 prove it at every large enough $n$ when machine 2 stays a fixed distance from machine 1, and Step 14 removes that condition. Step 13 needs both of its boxes: the main term, which is proven, and claim P, which is not. Step 15 shows that no pair has $v > 0$ when $n \le 3/(1 - p)$, so claim P is settled there. Step 16 combines Step 15 with the mirror bound to cover every horizon when machine 1 has few pseudo-losses, and Step 17 extends that to a machine 1 with almost no data. Steps 18 and 19 cover a machine 1 that rarely wins, while $s_1$ stays in a fixed range. Step 20 lets $s_1$ go to 0 as well, which frees Step 17's case of its condition on $p$. Steps 21 and 22 use the exchange lemma alone and give explicit constants when machine 2 has far more data. Step 24 takes the K_n route with Berry's criterion and covers every machine 2 once $s_1$ is of order $n^3$, or of order $n^2$ for a fixed rational $p$, with explicit constants. Step 27 needs only an order of $n^{3/2}$, up to a logarithm, and uses the mirror bound and a margin lemma. Blue is the goal.
 
 ## Step 1. Reduce the conjecture to Lemma S and strict dominance
 
@@ -349,7 +349,7 @@ So $K_7 \ge 0$, and the conjecture holds at $n = 7$. $\square$
 
 `python invariants.py` checks this case in exact rational arithmetic on 303 cases. Of the 300 random ones, a fifth sit at $p = 1/4$, $1/3$ or $1/2$. The other three have $p \le 1/50$ and $b - a = 21/8$, where $y^+ \le x$ for $d = (1, 3)$, which no random case reaches. For each case the check lists every bad-branch condition that $n = 7$ needs and confirms that $h = 1$, the conjecture, dominance or one of the four open cases covers it: the case of $n = 6$ and the three above. Then it checks each step of the three proofs above, including the identity behind $\Phi$, and $K_7 \ge 0$ and $D_7 \ge 0$. Breaking any one of 18 checked formulas makes the check fail.
 
-**Beyond n = 7.** Step 9 settles $n = 8$ to $10$ with a computer proof, and finds one condition at $n = 11$ that reaches 0 at the prior $p = 1/7$, $a = b = 14/3$. The first one we found to fail is at $n = 12$, where the route needs $D_3(A + (1, 7), B^-) \ge 0$ for $p \le 1/8$. Exact arithmetic gives $D_3 = -2.87 \times 10^{-4}$ at $p = 0.1249$, $a = 3.256$ and $b = 4.188$. So Lemma F, unrolled this way, cannot prove the conjecture for all priors past $n = 11$. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one other case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. Taking this route to every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
+**Beyond n = 7.** Step 9 settles $n = 8$ to $11$ with a computer proof. At $n = 11$ one condition reaches 0 at the prior $p = 1/7$, $a = b = 14/3$, and Lemma 4 of Step 9 settles it near that prior. The first one we found to fail is at $n = 12$, where the route needs $D_3(A + (1, 7), B^-) \ge 0$ for $p \le 1/8$. Exact arithmetic gives $D_3 = -2.87 \times 10^{-4}$ at $p = 0.1249$, $a = 3.256$ and $b = 4.188$. So Lemma F, unrolled this way, cannot prove the conjecture for all priors past $n = 11$. With $h < 13$ and offsets of up to 6 outcomes, `invariants.py` found one other case with $D_h(A + d, B + c^-) < 0$, and $F_h(c^-, d) \ge 0$ still held there. $F_h(c, d) \ge 0$ held for all 18,171 good pairs it drew. Taking this route to every $n$ would need a version of Lemma F that also covers pairs with one bad offset.
 
 ## Step 8. Needed triples, and a reduction for every n
 
@@ -403,9 +403,9 @@ $D_n \ge 0$ held in every case. At every HM step, the first two rules had alread
 
 The case of Step 7 that fails at $n = 12$ does not reach a needed triple. With those values of $p$, $a$ and $b$, all 659 needed triples have their conditions settled, none of them negative, and $D_3(A + (1, 7), B^-) < 0$ is never asked for.
 
-## Step 9. n ≤ 10 by a computer proof
+## Step 9. n ≤ 11 by a computer proof
 
-> **Theorem.** Berry's conjecture holds for $n \le 10$ and all real Beta priors.
+> **Theorem.** Berry's conjecture holds for $n \le 11$ and all real Beta priors.
 
 *Proof.* Induction on $n$, starting from Step 7. By Step 7, horizon $n$ needs only the bad-branch conditions
 
@@ -422,7 +422,7 @@ $$D_h(A + d, B + e) \ge D_h\Big(\mathrm{Beta}\big(p_0 a_0 + k_d,\ (1 - p_0) a_1 
 
 The script rounds the four parameters on the right to doubles, each in the direction that lowers $D_h$, so the bound still holds, and computes $D_h$ there in floating point. By Lemma R below, a float value of at least $\tau = 10^{-10}$ proves the box and a value at most $-\tau$ fails it. A value in between is recomputed in exact rationals. The script evaluates $g$ the same way. Its float error is at most $9u/(1 - 9u)$ times the sum of the absolute values of its four terms, which is below $4X^2$ with $X = 1 + a + t + |d| + |e| + 2h$, so a float value beyond $10^{-12} X^2$ has the right sign, and closer values are recomputed exactly.
 
-Each shape starts as one box. A box passes when $g \ge 0$ at its corners for every $s + f \le h - 1$, or when its corner value is at least 0. Otherwise it splits into 8 halves, down to a depth of 12. A box that still fails there stays open. No box stays open for $n \le 10$. $\square$
+Each shape starts as one box. A box passes when $g \ge 0$ at its corners for every $s + f \le h - 1$, or when its corner value is at least 0. Otherwise it splits into 8 halves, down to a depth of 12. A box that still fails there stays open. No box stays open for $n \le 10$. At $n = 11$ one shape also uses Lemma 4 below, and no box stays open. $\square$
 
 > **Lemma 2** (named for its horizon). If $Z$ has mean $z \ge p$, then $D_2(Z, B^-) \ge 2p/((b + 1)(b + 2)) > 0$, whatever $`Z`$'s concentration.
 
@@ -434,15 +434,15 @@ $$\frac{p}{b + 1} - \frac{pb}{b + 1} \cdot \frac{(1 - 2p)^+}{b + 2} \ge \frac{p}
 
 *Proof.* Each operation on doubles is rounded to nearest, with relative error at most $u$, and Numba compiles the function without fast-math. Let $\varepsilon_r$ bound the error of every value with $r$ pulls left, so $\varepsilon_0 = 0$. A posterior mean takes five roundings, so its error is at most $5.1u$, and $1 - x$ then has error at most $6.2u$. Each $Q = x(1 + V^+) + (1 - x)V^-$ adds four roundings on terms of size at most $r$, and the errors of $x$ and $1 - x$ enter multiplied by values at most $r$, so $\varepsilon_r \le (1 + 6u)\varepsilon_{r-1} + 15.3ur$. Hence $`\varepsilon_h \le 7.7u\,h(h + 1) < 1.4 \times 10^{-13}`$, and the root values $Q_1$ and $Q_2$ each have error at most $\varepsilon_h$, so their difference is within $2\varepsilon_h + uh < 3 \times 10^{-13}$. $\square$
 
-| | $n = 8$ | $n = 9$ | $n = 10$ |
-|---|---|---|---|
-| shapes | 117 | 210 | 353 |
-| settled by Lemma 2 | 14 | 20 | 27 |
-| shapes that needed corner values | 3 | 8 | 17 |
-| boxes | 6,582 | 89,504 | 665,593 |
-| open boxes | 0 | 0 | 0 |
-| smallest corner value used | $1.4 \times 10^{-6}$ | $5.7 \times 10^{-7}$ | $1.3 \times 10^{-8}$ |
-| time for the proof alone | 1 s | 7 s | 57 s |
+| | $n = 8$ | $n = 9$ | $n = 10$ | $n = 11$ |
+|---|---|---|---|---|
+| shapes | 117 | 210 | 353 | 566 |
+| settled by Lemma 2 | 14 | 20 | 27 | 35 |
+| shapes that needed corner values | 3 | 8 | 17 | 32 |
+| boxes | 6,582 | 89,504 | 665,593 | 4,125,468 |
+| open boxes | 0 | 0 | 0 | 0 |
+| smallest corner value used | $1.4 \times 10^{-6}$ | $5.7 \times 10^{-7}$ | $1.3 \times 10^{-8}$ | $9.7 \times 10^{-10}$ |
+| time for the proof alone | 1 s | 7 s | 57 s | 402 s |
 
 All but one of the shapes that needed corner values have $c = 0$, so they read $D_h(A + d, B^-) \ge 0$, the family of Step 7's three hand proofs. The exception is $D_3(A + (3, 2), B + (1, 1))$ at $n = 10$, for $1/2 < p \le 3/5$. At each $n$, $D_3(A + (1, n - 5), B^-)$ for $p \le 1/(n - 4)$ has the smallest corner value and needs the most boxes, 337,305 at $n = 10$. The output is in [`results/boxes.txt`](results/boxes.txt).
 
@@ -476,7 +476,7 @@ Over the positive denominator $(a + 7)(a + 8)(a + t + 1)(a + t + 2)$, $L_1$ and 
 
 At $p = 1/7$ and $t = 0$, $L_2$ is the $L$ of the family formula above at $m = 6$, and $L_1 = L - (1 - p)\varphi$. The split along $a = 14/3 - 3t$ follows the picture at the zero: $L_1$ rises with $a$ and $L_2$ falls. Swapping the two sides makes both certificates fail, and so does using $P_1$ on both sides. `boxes.py` asserts all three.
 
-`boxes.py` lets a box of the shape $D_3(A + (1, 6), B^-)$ pass when it lies inside the region of Lemma 4. The region is convex, so a box lies in it when its 8 corners do. With that rule the shape takes 1,506,417 boxes: Lemma 4 settles 12,633 of them, Berry's criterion 16,576 and corner values 1,288,906, the smallest corner value used is $9.7 \times 10^{-10}$, and none stays open. The run took 167 s ([`results/boxes-eleven.txt`](results/boxes-eleven.txt)). The other shapes of $n = 11$ do not use the new rule. An earlier run of the previous code passed all of them, but its output was not saved, and one of them, $D_4(A + (1, 5), B^-)$, alone takes more than 80 s. So $n = 11$ for all priors still waits on one full run of `python boxes.py 11`, estimated at 7 to 8 minutes, and no human expert has checked Lemma 4.
+`boxes.py` lets a box of the shape $D_3(A + (1, 6), B^-)$ pass when it lies inside the region of Lemma 4. The region is convex, so a box lies in it when its 8 corners do. With that rule the shape takes 1,506,417 boxes: Lemma 4 settles 12,633 of them, Berry's criterion 16,576 and corner values 1,288,906, the smallest corner value used is $9.7 \times 10^{-10}$, and none stays open. The run took 167 s. The other 565 shapes of $n = 11$ do not use the new rule. They ran in six parts at below-normal priority, 235 s in all, and took 2,619,051 boxes with none open. The largest, $D_4(A + (1, 5), B^-)$, took 1,203,337 boxes and 103 s. The output is in [`results/boxes-eleven.txt`](results/boxes-eleven.txt). An independent review found Lemma 4 sound after text fixes, and no human expert has checked it.
 
 A sixth check, `lemma4_check`, guards the lemma's code. The certificate must hold, and fail with the two sides swapped or with $P_1$ on both. Another shape must not use the lemma. $P_1$ and $P_2$ must equal $L_1$ and $L_2$ computed from the posterior means on a $6 \times 6 \times 6$ grid of rationals; both sides have degree at most 4 in each variable, so this proves the two polynomials equal. The Bernstein coefficients must reproduce both polynomials at 20 random points. At 200 random points of the region, exact $D_3$ must be at least $\max(L_1, L_2)$, the six comparisons must hold, the point must lie in the box of the comparisons, and the sheared polynomial must equal $P_1$ or $P_2$. And the region test must agree with the region's definition at the vertices of 200 random boxes. Twenty planted errors each made the check fail: five in the numerators, four in the Bernstein step, two in the change of variables, three in the comparisons, five in the region test, and one that used the lemma for every shape. An independent review added three of them.
 
@@ -484,7 +484,7 @@ A sixth check, `lemma4_check`, guards the lemma's code. The certificate must hol
 
 > **Theorem.** For every horizon $n$, Berry's conjecture holds whenever $s_2 - s_1 \ge \max(0, n - 6)$.
 
-Put the other way round: if $p \ge q$ and machine 2 has $\Gamma = s_2 - s_1 \ge 0$ more data, the conjecture holds at every horizon $n \le \Gamma + 6$, and with Step 9 at every $n \le \max(10, \Gamma + 6)$. At equal means, Berry's dominance theorem needs $s_1 = s_2$, and Zhang and Wu need $p \ge (n - 1)/n$. This theorem needs neither.
+Put the other way round: if $p \ge q$ and machine 2 has $\Gamma = s_2 - s_1 \ge 0$ more data, the conjecture holds at every horizon $n \le \Gamma + 6$, and with Step 9 at every $n \le \max(11, \Gamma + 6)$. At equal means, Berry's dominance theorem needs $s_1 = s_2$, and Zhang and Wu need $p \ge (n - 1)/n$. This theorem needs neither.
 
 The proof uses Lemma 2 of Step 9 and one more closed-form lemma at horizon 3. As in Step 5, $B = \mathrm{Beta}(pb, (1 - p)b)$, and $B^-$ is $B$ after a loss.
 
@@ -528,7 +528,7 @@ $$(b - a) + |c| + 1 - |d| \ge (n - 6) + |c| + 1 - (n - 1 - h - |c|) = h - 4 + 2|
 
 This is at least $h - 4$ when $h \ge 4$, and at least 0 when $h \le 3$ and $c \ne 0$. Since $h - 4 \ge \max(0, h - 6)$, the theorem at horizon $h < n$ gives every condition. $\square$
 
-Four places leave no slack. Lemma 3 is used at its limit when $h = 3$, $c = 0$ and $|d| = n - 4$. The gap is exactly 0 at $h = 2$ with $c = (1, 0)$ and $|d| = n - 4$, and at $h = 4$ with $c = 0$ and $|d| = n - 5$. And $D_{n-1}(A^+, B)$ has gap exactly $(n - 1) - 6$. A one-off enumeration of the conditions for $n = 7$ to $30$, not part of any script, confirms that Lemma 2, Lemma 3 or a gap of at least $\max(0, h - 6)$ settles every condition. Going on to $n - 7$ would need new lemmas at $h = 2$, 3 and 4 for negative gaps, and Lemma 3 itself fails with two extra data. Step 9 already covers $n \le 10$ for all priors, so the new cases are $n \ge 11$. HM would give the conjecture at every $n$ once $s_2 > s_1 + 1$ (Step 8). This theorem gets a weaker version of that unconditionally: the required gap grows with $n$, but nothing is assumed.
+Four places leave no slack. Lemma 3 is used at its limit when $h = 3$, $c = 0$ and $|d| = n - 4$. The gap is exactly 0 at $h = 2$ with $c = (1, 0)$ and $|d| = n - 4$, and at $h = 4$ with $c = 0$ and $|d| = n - 5$. And $D_{n-1}(A^+, B)$ has gap exactly $(n - 1) - 6$. A one-off enumeration of the conditions for $n = 7$ to $30$, not part of any script, confirms that Lemma 2, Lemma 3 or a gap of at least $\max(0, h - 6)$ settles every condition. Going on to $n - 7$ would need new lemmas at $h = 2$, 3 and 4 for negative gaps, and Lemma 3 itself fails with two extra data. Step 9 already covers $n \le 11$ for all priors, so the new cases are $n \ge 12$. HM would give the conjecture at every $n$ once $s_2 > s_1 + 1$ (Step 8). This theorem gets a weaker version of that unconditionally: the required gap grows with $n$, but nothing is assumed.
 
 ## Step 11. Every pair of priors, once n is large
 
@@ -650,7 +650,7 @@ $\varepsilon^{b_1} = \kappa^{b_1}n^{-r}$ with $r = b_1/(1 + b_2)$. Because $b_1 
 
 A set that reaches $A = B$ is not covered. Step 12 drops the compactness of $B$.
 
-**What the theorem adds.** Steps 9 and 10 settle each pair of priors up to $n = \max(10, \Gamma + 6)$, with $\Gamma = s_2 - s_1$. Step 11 settles all but finitely many of the horizons after that. What stays open is the stretch between, whose length the proof does not bound for priors close to each other. The upper bound shows that $D_n$ tends to 0, so any proof for every $n$ has to work with a margin that vanishes.
+**What the theorem adds.** Steps 9 and 10 settle each pair of priors up to $n = \max(11, \Gamma + 6)$, with $\Gamma = s_2 - s_1$. Step 11 settles all but finitely many of the horizons after that. What stays open is the stretch between, whose length the proof does not bound for priors close to each other. The upper bound shows that $D_n$ tends to 0, so any proof for every $n$ has to work with a margin that vanishes.
 
 **Checks.** `python invariants.py` tests Lemma E in exact rationals on 200 random priors with $n \le 4$ and random stopping rules, over every sequence of results: the count $\max(N, T)$, the extra reward, (E1) and (E2). Seven deliberate errors in the check each made it fail. `python long_horizons/rate.py` measures the decay exponent $\log_2(D_n/D_{2n})$ for six pairs up to $n = 640$ ([`results/decay-rate.txt`](results/decay-rate.txt)). For $\mathrm{Beta}(1, 0.1)$ against $\mathrm{Beta}(1, 0.3)$ it climbs from 0.049 to 0.067, against $r = 0.077$. For $\mathrm{Beta}(1, 1)$ against $\mathrm{Beta}(1, 2)$ it climbs from 0.125 to 0.237, against $r = 0.333$. No pair has reached $r$ by $n = 640$, so the runs agree with the rate and do not confirm it.
 
@@ -814,7 +814,7 @@ Step 12 leaves long horizons open only for machine 2 priors close to machine 1's
 
 > **Theorem.** Let $\mathcal{K} \subset (0, \infty)^2$ be a compact set of priors $A$. There is an $N$ such that $D_n(A, B) > 0$ for every $n \ge N$, every $A \in \mathcal{K}$ and every $B \ne A$ with $q \le p$ and $s_2 \ge s_1$.
 
-So for each machine 1 prior, Berry's conjecture holds at every long horizon, whatever machine 2's prior is. With Step 9, what stays open for $A$ is the finite range $11 \le n < N(A)$. The proof gives no usable value of $N(A)$, and $N(A)$ may grow without bound as $A$ leaves every compact set.
+So for each machine 1 prior, Berry's conjecture holds at every long horizon, whatever machine 2's prior is. With Step 9, what stays open for $A$ is the finite range $12 \le n < N(A)$. The proof gives no usable value of $N(A)$, and $N(A)$ may grow without bound as $A$ leaves every compact set.
 
 ```mermaid
 flowchart TD
@@ -1050,7 +1050,7 @@ Since $\lfloor e \rfloor + \lfloor 2e \rfloor > 3e - 2$, every $n \le 3/(1 - p)$
 | $p \ge 9/10$ | $n \le 10$ | $n \le 32$ |
 | $p \ge 99/100$ | $n \le 100$ | $n \le 302$ |
 
-The first row gives $n \le 5$ for all priors without the calculations of Steps 5 to 7. From $p = 2/3$ on, the horizons go past the $n \le 10$ of Step 9.
+The first row gives $n \le 5$ for all priors without the calculations of Steps 5 to 7. From $p = 3/4$ on, the horizons go past the $n \le 11$ of Step 9.
 
 *Proof.* Induction on $n$. Write $N(p)$ for the upper limit, which does not fall as $p$ grows. The theorem at smaller horizons, with $D_1 = p - q$, gives:
 
@@ -1423,7 +1423,7 @@ The difference $`p\,R(0, 0) - p(1 - p)R'(0, 0)`$ is at least $p(1 - p)\left[pH_{
 
 ## Step 18. Machine 1 with a small mean
 
-When $p$ is small and $s_1$ stays in a fixed range, the steps so far reach only $n \le 10$ (Step 9), $n \le s_2 - s_1 + 6$ (Step 10) and an unknown $N(A)$ upward (Step 14). This step covers the horizons in between up to any fixed multiple of $1/p$.
+When $p$ is small and $s_1$ stays in a fixed range, the steps so far reach only $n \le 11$ (Step 9), $n \le s_2 - s_1 + 6$ (Step 10) and an unknown $N(A)$ upward (Step 14). This step covers the horizons in between up to any fixed multiple of $1/p$.
 
 > **Theorem.** Let $0 < s_- \le s_+$ and $X \ge 1$. There is a $`p_* > 0`$ such that, for every $A$ with $s_- \le s_1 \le s_+$ and mean $`p \le p_*`$, Berry's conjecture holds at every horizon $n \le X/p$: $D_n(A, B) \ge 0$ for every machine 2 prior $B$ with $q \le p$ and $s_2 \ge s_1$, with strict inequality for $n \ge 2$ and $B \ne A$.
 
@@ -2063,7 +2063,7 @@ In both ranges the proposition gives $D_n(A, B) > 0$. $\square$
 
 **Checks.** [`long_horizons/data_ratio.py`](long_horizons/data_ratio.py) tests Lemmas Z and Y and both conditions of the proposition in floating point ([`results/data-ratio.txt`](results/data-ratio.txt)). In 5,000 random cases the left side of Lemma Z was at least 19 times the right side, and in 400,000 cases the probability in Lemma Y stayed below its bound. In 2.5 million cases with $s_1$ up to $10^{12}$ both conditions held, and the second holds with almost no room at moderate horizons, as the proof has it. No run reaches the horizons where this step goes beyond Step 21.
 
-**What is left.** For each $A$, the open cases have $11 \le n < N(A)$ and $s_1 < s_2 < s_1 + n - 6$, with $s_2$ below the bounds of Steps 21 and 22. For $n \ge \max(S^4, P^{-32})$ a multiple of $\max(s_1, 1)$ is enough. The logarithm in the theorem comes from using Step 21 below that horizon.
+**What is left.** For each $A$, the open cases have $12 \le n < N(A)$ and $s_1 < s_2 < s_1 + n - 6$, with $s_2$ below the bounds of Steps 21 and 22. For $n \ge \max(S^4, P^{-32})$ a multiple of $\max(s_1, 1)$ is enough. The logarithm in the theorem comes from using Step 21 below that horizon.
 
 ## Step 23. One computation settles a whole ray
 
@@ -2106,7 +2106,7 @@ For these 12 priors and at these horizons, the open cases have machine 2 with le
 
 ## Step 24. Enough data on machine 1 for the horizon
 
-Lemma F reduces the conjecture to bad-branch conditions (Step 7). Step 9 settles them box by box for $n \le 10$, mostly with Berry's criterion. This step uses the same criterion by hand and settles them all, for every machine 2, whenever machine 1 has enough data for the number of pulls left. The bounds are explicit.
+Lemma F reduces the conjecture to bad-branch conditions (Step 7). Step 9 settles them box by box for $n \le 11$, mostly with Berry's criterion. This step uses the same criterion by hand and settles them all, for every machine 2, whenever machine 1 has enough data for the number of pulls left. The bounds are explicit.
 
 > **Theorem.** Let $A$ have mean $p$, and let $q \le p$ and $s_2 \ge s_1$. Then $D_n(A, B) \ge 0$ if
 > ```math
@@ -2176,7 +2176,7 @@ In both cases Berry's criterion gives $D_h(X, Y) \ge 0$. $\square$
 
 **What it adds.** Step 10 needs $n \le s_2 - s_1 + 6$, and Step 15 covers $n$ up to about $\frac{3}{1 - p}$. Here the horizon grows with machine 1's data at every mean. At $p = \frac{1}{2}$ every machine 2 is covered up to $n = 25$ for $s_1 = 100$, $n = 68$ for $s_1 = 1000$ and $n = 205$ for $s_1 = 10^4$. At an irrational mean near $\frac{1}{2}$, (U) gives 13, 25 and 53. The published proofs we found cover only $n \le \frac{1}{1 - p}$ at such means unless $a_1 \ge a_2$.
 
-It also leaves a bounded problem at each fixed horizon. Suppose the conjecture fails at some $n \ge 11$. By the reduction of Step 5 it then fails for a pair with $q = p$. For that pair $s_1 \le s_2 < \frac{4}{27}(n - 2)^3$ by (U), $s_1 > s_0$ by Step 20, $p < 1 - \frac{3}{n}$ by Step 15, and $p$ is above a positive bound that depends only on $n$, by Step 19 with $s_- = s_0$ and $s_+ = \frac{4}{27}(n - 2)^3$. So for each $n$ the open triples $(p, s_1, s_2)$ lie in a bounded box where $p$ stays away from 0 and 1 and $s_1$ from 0. This does not make the problem finite. The box contains the diagonal $s_2 = s_1$, where $D_n = 0$, and it is not explicit, because $s_0$ and the bound of Step 19 are not.
+It also leaves a bounded problem at each fixed horizon. Suppose the conjecture fails at some $n \ge 12$. By the reduction of Step 5 it then fails for a pair with $q = p$. For that pair $s_1 \le s_2 < \frac{4}{27}(n - 2)^3$ by (U), $s_1 > s_0$ by Step 20, $p < 1 - \frac{3}{n}$ by Step 15, and $p$ is above a positive bound that depends only on $n$, by Step 19 with $s_- = s_0$ and $s_+ = \frac{4}{27}(n - 2)^3$. So for each $n$ the open triples $(p, s_1, s_2)$ lie in a bounded box where $p$ stays away from 0 and 1 and $s_1$ from 0. This does not make the problem finite. The box contains the diagonal $s_2 = s_1$, where $D_n = 0$, and it is not explicit, because $s_0$ and the bound of Step 19 are not.
 
 **What it leaves.** For $n$ much larger than these bounds Berry's criterion no longer applies: after a long run of wins, the machine with less data has the higher mean.
 
@@ -2499,13 +2499,13 @@ which is positive for $c_1$ small. $\square$
 
 **Horizon monotonicity.** Fix machine 1 and give machine 2 at least as much data, $s_2 \ge s_1$. Let $\mu_h$ be the mean of machine 2 at which $D_h = 0$. $D_h$ falls as machine 2's mean rises (Berry and Fristedt 1985, Theorem 4.3.6), so $\mu_h$ is well defined, and $\mu_1$ is machine 1's mean. If $\mu_h$ never fell as $h$ grew, the conjecture would follow at once. It can fall. Take machine 1 as $\mathrm{Beta}(155583/400000,\ 434417/400000)$, with mean 0.2637 and $s_1 = 1.475$, and machine 2 with $s_2 = s_1 + 1/10$ and mean $120915/440228 \approx 0.27466$. Exact arithmetic gives $D_{15} = -1.21 \times 10^{-4}$, $D_{16} = 3.56 \times 10^{-5}$, $D_{17} = -3.02 \times 10^{-5}$ and $D_{18} = 5.36 \times 10^{-5}$. As the horizon runs from 15 to 18, the first pull goes to machine 2, 1, 2 and 1, and $\mu_{17} < \mu_{16}$. One-off searches, not in `invariants.py`, found drops of up to $1.1 \times 10^{-4}$ at gaps $s_2 - s_1$ up to 0.3. In floating point, with machine 1 $\mathrm{Beta}(0.303 \cdot 3.088,\ 0.697 \cdot 3.088)$ and a gap of 0.3, $\mu_{26}$ is $5.3 \times 10^{-6}$ below $\mu_{25}$. At gaps from 0.35 to 5 the searches found no drop: about 900 sequences of tie means checked to horizons between 30 and 63, and 98,000 more to horizon 8 or 16, with concentrations up to 5,000. Each drop spans at most about $10^{-4}$ in the mean, so random samples of the mean rarely land in one.
 
-**Weaker forms of horizon monotonicity.** Two weaker statements would still give the conjecture at every $n$. The first, $\mu_h \ge \mu_{h-2}$, skips the parity wobble. The second asks only that $\mu_h$ never fall below its smallest value over the previous $k$ horizons; with Step 9, any $k \le 10$ would do. Both fail at small gaps. In one-off float searches with gaps from 0.02 to 0.3, $\mu_h < \mu_{h-2}$ in 73 of 1,899 sequences to horizon 40, by up to $1.3 \times 10^{-4}$. With machine 1 of mean 0.228, $s_1 = 1.168$ and a gap of 0.05, $\mu_{22}$ lies below $\mu_{11}, \dots, \mu_{21}$, so the second form needs $k \ge 12$ there (checked to horizon 150). The conjecture itself kept a wide margin in the same runs. In that case $(\mu_h - \mu_1)/(s_2 - s_1)$ rises from 0.052 at $h = 2$ to 0.205 at $h = 150$, while the drop at $h = 22$ is about 0.002 per unit gap. An induction over the horizon has to carry more than the sign of $D_h$.
+**Weaker forms of horizon monotonicity.** Two weaker statements would still give the conjecture at every $n$. The first, $\mu_h \ge \mu_{h-2}$, skips the parity wobble. The second asks only that $\mu_h$ never fall below its smallest value over the previous $k$ horizons; with Step 9, any $k \le 11$ would do. Both fail at small gaps. In one-off float searches with gaps from 0.02 to 0.3, $\mu_h < \mu_{h-2}$ in 73 of 1,899 sequences to horizon 40, by up to $1.3 \times 10^{-4}$. With machine 1 of mean 0.228, $s_1 = 1.168$ and a gap of 0.05, $\mu_{22}$ lies below $\mu_{11}, \dots, \mu_{21}$, so the second form needs $k \ge 12$ there (checked to horizon 150). The conjecture itself kept a wide margin in the same runs. In that case $(\mu_h - \mu_1)/(s_2 - s_1)$ rises from 0.052 at $h = 2$ to 0.205 at $h = 150$, while the drop at $h = 22$ is about 0.002 per unit gap. An induction over the horizon has to carry more than the sign of $D_h$.
 
 **A submodularity shortcut.** $K_n$ would follow from the conjecture at horizon $n - 1$ if $D_h(A^+, B) + D_h(A, B^+) \ge D_h(A, B) + D_h(A^+, B^+)$, since both terms on the right are nonnegative there. The inequality fails in 256,127 of 535,371 random equal-mean cases with $s_1 \le s_2$ and $2 \le h \le 24$ (one-off float run), by up to 0.057.
 
 ## Evidence
 
-From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-test.txt), the Step 8 rows from `python large_n.py`, saved in [`results/large-n.txt`](results/large-n.txt), and the Step 9 rows from `python boxes.py 8 9 10`, saved in [`results/boxes.txt`](results/boxes.txt). Each sequence fixes $A$, $q$ and $n$ and runs $s$ over a grid. A step smaller than $10^{-12}$ counts as rounding.
+From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-test.txt), the Step 8 rows from `python large_n.py`, saved in [`results/large-n.txt`](results/large-n.txt), and the Step 9 rows from `python boxes.py 8 9 10`, saved in [`results/boxes.txt`](results/boxes.txt), and from the $n = 11$ run in [`results/boxes-eleven.txt`](results/boxes-eleven.txt). Each sequence fixes $A$, $q$ and $n$ and runs $s$ over a grid. A step smaller than $10^{-12}$ counts as rounding.
 
 | Claim | Test | Sequences | Failures |
 |---|---|---|---|
@@ -2543,6 +2543,8 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | $F_h(c, d) \ge 0$ at needed triples (Step 8) | the same 3,250 cases | 1,031,922 triples | 0 |
 | HM: tie mean never falls, gaps 1 to 3 | $h \le 20$, `large_n.py` | 250 cases | 0 |
 | Bad-branch conditions, $n = 8$ to 10 (Step 9, a proof) | every prior, boxes with proven float bounds and exact rationals near 0 | 680 shapes, 761,679 boxes | 0 open |
+| Bad-branch conditions, $n = 11$ (Step 9, a proof) | the same, with Lemma 4 for one shape | 566 shapes, 4,125,468 boxes | 0 open |
+| Lemma 4 as coded (Step 9) | exact rationals: grid, random points and boxes; 20 planted code errors all caught | 216 grid points, 200 points, 200 boxes | 0 |
 | Step 9's rules as coded: worst corner, rounding, float values, Berry's criterion, Lemma 2 | random boxes and points against exact rationals; 19 code errors all caught | 600 boxes, 700 points | 0 |
 | Strict dominance (proven in Step 4) | equal concentration, $p > q$, $n < 30$ | 3,000 cases | 0, smallest $D_n / (p - q) = 0.144$ |
 | Lemma M (false) | $q$ just below $p$ | 3,000 | 117 |
