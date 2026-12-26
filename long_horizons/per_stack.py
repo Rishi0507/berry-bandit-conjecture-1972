@@ -2,7 +2,8 @@
 strategies read them; P1 starts on machine 1, P2 on machine 2, both then pull machine 1 iff D >= 0 (or D > 0).
 G(x, y) = N1(P1) - N1(P2). The per-x form says the mean of G(x, y) over the y with b wins never falls as b grows.
 For every stack pair and every loss y_k made a win, the script checks Lemma A (N1 of neither path rises), the per-x
-form, and the sum over flips that both paths read (the remaining case). Equal means, s1 <= s2, exhaustive stacks.
+form, the sum over flips that both paths read (the remaining case), and, for n <= 8,
+the path count of Lemma P. Equal means, s1 <= s2, exhaustive stacks.
 It also shows the both-read sum going negative at two priors outside the conjecture's region.
 About 30 s."""
 import numpy as np
@@ -30,9 +31,29 @@ def walk(F, n, X, Y, start):
 
 
 @njit(cache=True)
+def confirming(F, n, X, Y, C, wx, wy):
+    """Number of lattice paths of n - 1 steps from (0, 0) that land, at every step, on a node whose decision repeats
+    that step (Lemma P). C, wx, wy are work arrays."""
+    m = n - 1
+    for i in range(m):
+        wx[i + 1] = wx[i] + ((X >> i) & 1); wy[i + 1] = wy[i] + ((Y >> i) & 1)
+    C[:, :] = 0; C[0, 0] = 1; tot = 0
+    for t in range(1, n):
+        for a in range(t + 1):
+            b = t - a; c = F[wx[a], a - wx[a], wy[b], b - wy[b]]
+            if c == 1 and a > 0:
+                C[a, b] = C[a - 1, b]
+            elif c == 2 and b > 0:
+                C[a, b] = C[a, b - 1]
+            if t == m:
+                tot += C[a, b]
+    return tot
+
+
+@njit(cache=True)
 def check(F, n):
     """Counts over one rule: Lemma A breaks, pathwise falls of G, per-x breaks, negative sums over flips both paths read,
-    and breaks of G >= 0 or J1 <= J2."""
+    breaks of G >= 0 or J1 <= J2, and stack pairs where G differs from the count of Lemma P (checked for n <= 8)."""
     m = n - 1; N = 1 << m
     A1 = np.zeros((N, N), np.int64); B1 = np.zeros((N, N), np.int64)
     A2 = np.zeros((N, N), np.int64); B2 = np.zeros((N, N), np.int64)
@@ -43,13 +64,16 @@ def check(F, n):
         for Y in range(N):
             A1[X, Y], B1[X, Y] = walk(F, n, X, Y, 1)
             A2[X, Y], B2[X, Y] = walk(F, n, X, Y, 2)
-    lemma = path = perx = both = basic = 0
+    lemma = path = perx = both = basic = paths = 0
+    C = np.zeros((n, n), np.int64); wx = np.zeros(n, np.int64); wy = np.zeros(n, np.int64)
     for X in range(N):
         tot = np.zeros(m + 1); cnt = np.zeros(m + 1); s11 = np.zeros(m + 1); has11 = np.zeros(m + 1, np.bool_)
         for Y in range(N):
             G = A1[X, Y] - A2[X, Y]
             if G < 0 or B1[X, Y] > B2[X, Y]:
                 basic += 1
+            if n <= 8 and confirming(F, n, X, Y, C, wx, wy) != G:
+                paths += 1
             tot[pc[Y]] += G; cnt[pc[Y]] += 1
             for k in range(m):
                 if (Y >> k) & 1 == 0:
@@ -69,7 +93,7 @@ def check(F, n):
         for b in range(m + 1):
             if has11[b] and s11[b] < 0:
                 both += 1
-    return lemma, path, perx, both, basic
+    return lemma, path, perx, both, basic, paths
 
 
 def rule(n, p, s1, s2, strict, q=None):
@@ -79,7 +103,7 @@ def rule(n, p, s1, s2, strict, q=None):
 
 
 def run(rng, count, nlo, nhi, targeted):
-    tot = np.zeros(5, np.int64); rules = np.zeros(5, np.int64)
+    tot = np.zeros(6, np.int64); rules = np.zeros(6, np.int64)
     for _ in range(count):
         n = int(rng.integers(nlo, nhi + 1)); p = float(rng.uniform(0.03, 0.97))
         if targeted:
@@ -93,7 +117,7 @@ def run(rng, count, nlo, nhi, targeted):
 
 
 if __name__ == "__main__":
-    names = "Lemma A breaks", "pathwise falls of G", "per-x breaks", "negative both-read sums", "G < 0 or J1 > J2"
+    names = "Lemma A breaks", "pathwise falls of G", "per-x breaks", "negative both-read sums", "G < 0 or J1 > J2", "G differs from the path count (n <= 8)"
     r = np.array(check(rule(8, 0.308, 0.777, 0.777 + 0.00971, False), 8))
     print("known pathwise counterexample, n = 8, p = 0.308, s1 = 0.777, s2 = s1 + 0.00971, rule D >= 0:")
     print("  " + "; ".join(f"{a} {b}" for a, b in zip(names, r)))
