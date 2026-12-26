@@ -146,6 +146,8 @@ Step 28 moves data from machine 1 to machine 2 and keeps the total fixed, at equ
 
 On the quadrant where both chances exceed 1/2, the flip follows from two tested statements. The first says the lag never shrinks as machine 2's chance rises. The second is a counting inequality on machine 1's results with machine 2 a fair coin. For fixed results, the lag counts the lattice paths that repeat the best plan's choice at every point they reach (Lemma P, proven). Turning a machine 2 loss into a win never adds a machine 1 pull to either plan (Lemma A, proven). So the first statement reduces to one inequality over the results that both plans read. That inequality held in every test inside Berry's region, and fails outside it at 3 and 4 pulls.
 
+At any mean, describe each chance by its likelihood level. Grouping eight chances, two levels per machine on both sides of the mean, writes the average as a sum over pairs of levels. For one pair of levels the summand is exactly a sum of increases of the lag between results ordered in both chances, plus one term that vanishes when both machines have the same amount of data. So at identical priors the conjecture holds to first order at every horizon if the lag never shrinks as either chance rises. That monotonicity held at 6,781 identical priors up to 22 pulls, and it has no proof. Away from identical priors the summand can be negative, but in the tests its sum over each set of level pairs closed downward in both levels stayed nonnegative.
+
 ![The flip inequality at one prior with mean 1/2](figures/flip.png)
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
