@@ -1,0 +1,4 @@
+priors 240, stacks 4800000: broken (a) 0, (b) 0, (3) 0
+margin eps: smallest 0.0000, median 0.371, largest 9.32
+mean steps before the meeting / sqrt(n): 0.16 to 3.23
+most turns before the meeting on one pair of stacks: 4
