@@ -3,6 +3,7 @@ strategies read them; P1 starts on machine 1, P2 on machine 2, both then pull ma
 G(x, y) = N1(P1) - N1(P2). The per-x form says the mean of G(x, y) over the y with b wins never falls as b grows.
 For every stack pair and every loss y_k made a win, the script checks Lemma A (N1 of neither path rises), the per-x
 form, and the sum over flips that both paths read (the remaining case). Equal means, s1 <= s2, exhaustive stacks.
+It also shows the both-read sum going negative at two priors outside the conjecture's region.
 About 30 s."""
 import numpy as np
 from numba import njit
@@ -71,8 +72,9 @@ def check(F, n):
     return lemma, path, perx, both, basic
 
 
-def rule(n, p, s1, s2, strict):
-    D = advantages(n, p * s1, (1 - p) * s1, p * s2, (1 - p) * s2)
+def rule(n, p, s1, s2, strict, q=None):
+    q = p if q is None else q
+    D = advantages(n, p * s1, (1 - p) * s1, q * s2, (1 - q) * s2)
     return np.where(D > 1e-12 if strict else D >= -1e-12, 1, 2).astype(np.int8)
 
 
@@ -99,3 +101,6 @@ if __name__ == "__main__":
         rules = run(np.random.default_rng(1 if label == "random" else 2), *args)
         print(f"{label}: {2 * args[0]} rules (both tie rules), n {args[1]}-{args[2]}; rules with")
         print("  " + "; ".join(f"{a} {b}" for a, b in zip(names, rules)))
+    for n, p, q, s1, s2 in ((4, 0.1351, 0.1351, 36.75, 6.85), (3, 0.4486, 0.4599, 67.6, 87.9)):
+        r = check(rule(n, p, s1, s2, False, q), n)
+        print(f"outside the conjecture's region, n = {n}, p = {p}, q = {q}, s1 = {s1}, s2 = {s2}: negative both-read sums {r[3]}")
