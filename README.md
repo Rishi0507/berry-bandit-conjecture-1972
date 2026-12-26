@@ -138,7 +138,7 @@ The next chart puts the explicit bounds together for one machine 1, with mean 1/
 
 Step 25 asks how large the lead is when $s_1$ is far larger than $n$. The bandit then becomes a race of two random walks, and there the matching statement has a short proof for every horizon: when two payouts start level, start with the one that takes the larger steps. For nearly equal priors the lead is at least about $\kappa_n(1/s_1 - 1/s_2)$, with a formula for $\kappa_n \ge p(1 - p)$.
 
-Step 26 goes further when $s_1$ is large, without explicit constants. It proves that the best plan is close to short-sighted: with $h$ pulls left, the machine with the higher mean is the right pull as soon as the means differ by more than a small margin, whichever machine has more data. This raises the horizons of Step 24 from order $s_1^{1/3}$ to $s_1^{2/5}$ for every mean, and from order $s_1^{1/2}$ to $s_1^{2/3}$ for a fixed rational mean, up to logarithms.
+Steps 26 and 27 go further when $s_1$ is large, without explicit constants. Step 26 proves that the best plan is close to short-sighted: with $h$ pulls left, the machine with the higher mean is the right pull as soon as the means differ by more than a small margin, whichever machine has more data. Step 27 follows two mirror-image plans, one that starts with each machine, until they meet. For every mean away from 0 and 1 and every machine 2, it proves the conjecture up to a horizon of order $s_1^{2/3}$, up to a logarithm.
 
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
@@ -158,7 +158,7 @@ flowchart LR
     E["Every machine 2,<br/>every n, small b1<br/>proven"] -->|"Steps 16, 17"| C
     R["Every machine 2,<br/>every n, small s1<br/>or small p<br/>proven"] -->|"Steps 18 to 20"| C
     X["Every n, if s2 is<br/>large, explicit<br/>proven"] -->|"Steps 21, 22"| C
-    Q["Every machine 2,<br/>s1 ≥ 4(n − 2)³/27<br/>proven"] -->|"Step 24"| C
+    Q["Every machine 2,<br/>if s1 is large for n<br/>proven"] -->|"Steps 24, 27"| C
     P["Claim P<br/>tested, unproven"] -->|"Step 13"| C
 ```
 
@@ -190,6 +190,7 @@ python long_horizons/data_ratio.py  # inequalities behind PROOF.md Step 22 (5 s)
 python long_horizons/rays.py     # settled data ratios, PROOF.md Step 23 (1 min)
 python long_horizons/walks.py    # size of the lead, PROOF.md Step 25 (5 s)
 python long_horizons/margin.py   # mean gap that offsets more data, PROOF.md Step 26 (10 s)
+python long_horizons/levels.py   # path claims of PROOF.md Step 27 (10 s)
 python boxes.py                  # proof of n = 8, PROOF.md Step 9; boxes.py 8 9 10 adds n = 9 and 10 (80 s)
 ```
 
