@@ -2579,12 +2579,16 @@ and let $I_2$ be the same with each $g(x, y)$ replaced by $g(y, x)$. The four po
 
 Here $C_0 > 0$, $\rho = e^{-(s_2 - s_1)(\lambda_1 - \lambda_2)} \le 1$, and the sum runs over the four pairs of sides. At $p = 1/2$ the two sides have the same $|d|$, and the bracket is $(I_1 + \rho I_2)/(ab)$. Away from $1/2$ the weights $1/|d|$ differ between the two sides of $p$.
 
-[`long_horizons/level_orbits.py`](long_horizons/level_orbits.py) checks the change of variables, the term $(\lambda_1 - \lambda_2) e^{-s_1 \lambda_1 - s_2 \lambda_2} K$, against the integrand of $\Phi$ at every pair of levels ([`results/level-orbits.txt`](results/level-orbits.txt), 35 s). Across 200 priors the largest relative gap was $6 \times 10^{-14}$. On a grid of 70 levels, at 3,000 random priors with $n \le 20$, 751 of them at $p = 1/2$:
+[`long_horizons/level_orbits.py`](long_horizons/level_orbits.py) checks the change of variables, the term $(\lambda_1 - \lambda_2) e^{-s_1 \lambda_1 - s_2 \lambda_2} K$, against the integrand of $\Phi$ at every pair of levels ([`results/level-orbits.txt`](results/level-orbits.txt), 45 s). Across 200 priors the largest relative gap was $6 \times 10^{-14}$. On a grid of 70 levels, at 3,000 random priors with $n \le 20$, 751 of them at $p = 1/2$:
 - The bracket was negative somewhere at 115 priors, one of them at $p = 1/2$.
 - The **row version** averages the bracket over $\lambda_2 < \lambda_1$ with weight $(\lambda_1 - \lambda_2) e^{-s_2 \lambda_2}$, one value of $\lambda_1$ at a time. It was negative somewhere at one prior: $n = 13$, $p = 0.0313$, $s_1 = 0.89$, $s_2 = 27.62$, for large $\lambda_1$. The minimum on the 70-level grid sits near $\lambda_1 = 4$. On grids of 200 and 600 levels the row version stays negative, with its minimum near $\lambda_1 = 5.3$ and $6.4$.
 - At $p = 1/2$ the row version is, up to a positive factor, the average of $I_1 + \rho I_2$ over machine 2's deviation $b < a$, weighted by $\lambda_1 - \lambda_2$ times machine 2's prior density. It held at all 751 priors here and at 10,537 in one-off runs.
 
 So the row version alone cannot prove the claim at every mean. On this route, small means need averaging over machine 1's level too.
+
+**Regions closed downward.** Summing the bracket over $\lambda_2 < \lambda_1 \le t$ gives $\Phi$ restricted to the square where both chances have level at most $t$. Both chances then lie in the likelihood interval $`\{\theta : \ell(\theta) \ge \ell(p) - t\}`$. Call a set of level pairs closed downward if, with each pair, it contains every pair that is no higher in either level. The script finds the least value of $\Phi$ over all such sets on the grid by dynamic programming over staircases, and checks that program against brute force on 300 small random matrices. At all 3,000 priors above the least value was 0, the value of the empty set. Over the complements, the sets closed upward, it was negative at 36. The negative part of the integrand was at most 3.4% of its integral in absolute value. So wherever the bracket is negative, the pairs below that point in both levels outweigh it. In one-off runs, the least value over sets closed downward had no negative value at 3,397 more priors on 100 levels and 1,302 on 200. Squares in $\theta$ itself, both chances in $[p - a, p + a]$, gave a negative value at 344 of 1,205 priors, so the likelihood levels matter.
+
+By the layer-cake formula, the test says the integrand has a nonnegative integral against every function $\varphi \ge 0$ on $\lambda_1 > \lambda_2$ that does not rise in either level. With $\varphi = e^{-\delta (\lambda_1 + \lambda_2)}$, this is $\Phi$ with $\delta$ added to both amounts of data in the weights, while $g_v$ stays the lag of the original priors. This stronger form is tested only, on the grid only.
 
 **The quadrant flip in two parts.** For $\theta_1, \theta_2 \ge 1/2$, write $g$ for $g_v$ and split
 
@@ -2701,6 +2705,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Level-orbit formula (Step 28) | against the integrand at every pair of 30 levels, `long_horizons/level_orbits.py` | 200 priors | 0, largest relative gap $6 \times 10^{-14}$ |
 | Level-orbit bracket $\ge 0$ (Step 28) | any mean, $n \le 20$, 70 levels, `long_horizons/level_orbits.py` | 3,000 priors | 115, one at $p = 1/2$ |
 | Row version of the bracket (Step 28) | as above | 3,000 priors | 1, at $p = 0.0313$ |
+| $\Phi$ over every set of level pairs closed downward (Step 28) | as above, dynamic program | 3,000 priors | 0 (36 over sets closed upward) |
 | $g$ nondecreasing in $\theta_2$ (Step 28) | any mean, $n \le 22$, $81 \times 81$ grid, `long_horizons/spread.py` | 1,000 priors | 0 |
 | Level-pair inequality $b_a \ge b_{n-a}$ (Step 28) | $p = 1/2$, $n \le 22$, `long_horizons/spread.py` | 491 priors | 0 |
 | Lemma A, proven (Step 28) | every stack pair and change, $n \le 10$, both tie rules, `long_horizons/per_stack.py` | 1,300 rules | 0 |
