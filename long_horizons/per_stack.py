@@ -4,8 +4,8 @@ G(x, y) = N1(P1) - N1(P2). The per-x form says the mean of G(x, y) over the y wi
 For every stack pair and every loss y_k made a win, the script checks Lemma A (N1 of neither path rises), the per-x
 form, the sum over flips that both paths read (the remaining case), and, for n <= 8,
 the path count of Lemma P. Equal means, s1 <= s2, exhaustive stacks.
-It also shows the both-read sum going negative at two priors outside the conjecture's region.
-About 30 s."""
+It also shows the both-read sum going negative at two priors outside the conjecture's region, and runs the same
+checks at identical priors with the decisions just past v = 0 (those of v = 1e-7 c). About 45 s."""
 import numpy as np
 from numba import njit
 from transitive import advantages
@@ -116,6 +116,17 @@ def run(rng, count, nlo, nhi, targeted):
     return rules
 
 
+def identical(rng, count):
+    """Identical priors Beta(pc, (1-p)c), decisions of v = 1e-7 c; the two tie rules send |D| <= 1e-12 to either machine."""
+    rules = np.zeros(6, np.int64)
+    for _ in range(count):
+        n = int(rng.integers(3, 11)); p = 0.5 if rng.random() < 0.3 else float(rng.uniform(0.03, 0.97))
+        c = 10 ** rng.uniform(-0.5, 2.3); v = 1e-7 * c
+        for strict in (False, True):
+            rules += np.array(check(rule(n, p, c - v, c + v, strict), n)) > 0
+    return rules
+
+
 if __name__ == "__main__":
     names = "Lemma A breaks", "pathwise falls of G", "per-x breaks", "negative both-read sums", "G < 0 or J1 > J2", "G differs from the path count (n <= 8)"
     r = np.array(check(rule(8, 0.308, 0.777, 0.777 + 0.00971, False), 8))
@@ -125,6 +136,9 @@ if __name__ == "__main__":
         rules = run(np.random.default_rng(1 if label == "random" else 2), *args)
         print(f"{label}: {2 * args[0]} rules (both tie rules), n {args[1]}-{args[2]}; rules with")
         print("  " + "; ".join(f"{a} {b}" for a, b in zip(names, rules)))
+    rules = identical(np.random.default_rng(3), 100)
+    print("identical priors, decisions of v = 1e-7 c: 200 rules (both tie rules), n 3-10; rules with")
+    print("  " + "; ".join(f"{a} {b}" for a, b in zip(names, rules)))
     for n, p, q, s1, s2 in ((4, 0.1351, 0.1351, 36.75, 6.85), (3, 0.4486, 0.4599, 67.6, 87.9)):
         r = check(rule(n, p, s1, s2, False, q), n)
         print(f"outside the conjecture's region, n = {n}, p = {p}, q = {q}, s1 = {s1}, s2 = {s2}: negative both-read sums {r[3]}")
