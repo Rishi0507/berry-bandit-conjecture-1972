@@ -12,7 +12,8 @@ from math import comb
 import numpy as np
 from numba import njit
 from every_rule import every_rule, random_rule
-from per_stack import rule, walk
+from long_kb import main_term, tables
+from per_stack import near, rule, walk
 
 
 @njit(cache=True)
@@ -148,10 +149,6 @@ def fresh_breaks(F, n):
             if sum(Y) + sum(R) <= n - 1 and F[R + (0, 0)] == 2 and F[Y + R] != 1]
 
 
-def near(n, p, c, strict=False):
-    return rule(n, p, c * (1 - 1e-7), c * (1 + 1e-7), strict)
-
-
 k = clean = 0
 for n, count in ((7, 400), (8, 150)):
     for _ in range(count):
@@ -173,16 +170,6 @@ mean = lambda r: (0.6 * 0.894 + r[0]) / (0.894 + sum(r))
 print(f"n = 18, p = 0.6, c = 0.894: shortest break Y = {Y}, R = {R} (wins, losses), means {mean(Y):.4f} and {mean(R):.4f}")
 
 
-def hyper(m):
-    """H[i, w, a]: chance that the first i of m results hold w wins, given a wins in all."""
-    H = np.zeros((m + 1, m + 1, m + 1))
-    for i in range(m + 1):
-        for w in range(i + 1):
-            for a in range(w, m - i + w + 1):
-                H[i, w, a] = comb(i, w) * comb(m - i, a - w) / comb(m, a)
-    return H
-
-
 def beta_dp(F, n, H):
     """The exact formula for beta: 1 + sum over states of H_a H_b (rho_P1 - rho_P2) [F = 1], with the reach counts
     of each path's prefix pairs found state by state."""
@@ -201,41 +188,17 @@ def beta_dp(F, n, H):
     return 1 + np.einsum("iwjv,iwa,jvb->ab", C, H, H)
 
 
-def runs_dp(F, n, machine):
-    """d[a, r]: chance that the opening run on the machine is r, given a wins in its stack."""
-    m = n - 1; d = np.zeros((m + 1, n + 1)); cnt = {0: 1, 1: 1}
-    for i in range(1, n):
-        nxt = {}
-        for w, k in cnt.items():
-            stay = F[w, i - w, 0, 0] == 1 if machine == 1 else F[0, 0, w, i - w] == 2
-            if not stay:
-                for a in range(w, m - i + w + 1):
-                    d[a, i] += k * comb(m - i, a - w) / comb(m, a)
-            elif i == n - 1:
-                d[w, n] += k / comb(m, w)
-            else:
-                for b in (0, 1):
-                    nxt[w + b] = nxt.get(w + b, 0) + k
-        cnt = nxt
-    return d
-
-
-def main_dp(F, n):
-    r = np.arange(n + 1)
-    return runs_dp(F, n, 1) @ np.maximum(0, r[:, None] + r[None, :] - n) @ runs_dp(F, n, 2).T
-
-
-H = hyper(7); err = 0.0
+H = tables(8)[0]; err = 0.0
 for p, c in ((0.2994, 0.6726), (0.5, 1.3), (0.25, 0.3)):
     F = near(8, p, c); B, M, _, _ = parts(F, 8)
-    err = max(err, abs(beta_dp(F, 8, H) - B).max(), abs(main_dp(F, 8) - M).max())
+    err = max(err, abs(beta_dp(F, 8, H) - B).max(), abs(main_term(F, 8) - M).max())
 print(f"dynamic programs against the enumeration at n = 8, three priors: largest difference {err:.0e}")
 for n in (12, 20, 28):
-    H = hyper(n - 1)
+    H = tables(n)[0]
     for p in (0.12, 0.2, 0.5, 0.7):
         ratio = share = 0.0; least = np.inf
         for c in np.geomspace(0.05, 20, 5) if p != 0.12 or n < 28 else (0.112, ):
-            F = near(n, p, float(c)); B = beta_dp(F, n, H); M = main_dp(F, n); E = B - M
+            F = near(n, p, float(c)); B = beta_dp(F, n, H); M = main_term(F, n); E = B - M
             for ax in (0, 1):
                 dB, dM, dE = np.diff(B, axis=ax), np.diff(M, axis=ax), np.diff(E, axis=ax)
                 least = min(least, dB.min(), dM.min()); fall = dE < -1e-12
