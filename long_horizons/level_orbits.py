@@ -2,7 +2,8 @@
 l(th) = p log th + (1-p) log(1-th), and by its side of p. Then, up to a positive constant,
 Phi = int_{lam1 > lam2} (lam1 - lam2) e^{-s1 lam1 - s2 lam2} [K(lam1, lam2) - rho K(lam2, lam1)] dlam1 dlam2,
 rho = e^{-(s2 - s1)(lam1 - lam2)}, K(lam1, lam2) = sum over the four side pairs of (sgn d1/|d2| - sgn d2/|d1|) g(th1, th2),
-d = th - p. The script checks this formula against the integrand of Phi at each pair of levels, then tests the bracket pointwise and
+d = th - p. The script checks the change of variables, the term (lam1 - lam2) e^{-s1 lam1 - s2 lam2} K, against the
+integrand of Phi at each pair of levels, then tests the bracket pointwise and
 averaged over machine 2's level (the row version), on a grid of 70 levels. About 35 s."""
 import numpy as np
 from scipy.special import betaln
