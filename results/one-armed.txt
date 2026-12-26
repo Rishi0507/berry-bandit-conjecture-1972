@@ -7,3 +7,4 @@ n = 128, p = 0.07302, s = 0.01871 (s n = 2.40): R = 0.0229, n R = 2.93
 n = 256, p = 0.07126, s = 0.009189 (s n = 2.35): R = 0.0113, n R = 2.90
 n = 48, p = 0.1, s = 1.02 (s n = 48.98): R = 0.2980, n R = 14.30
 one-armed level inequality at 40 random (n, p, s) with 3 <= n <= 60, 120 levels each: fails at 0
+exact, n = 26, p = 29/50, s = 4/5, level 4.7545 (th+ = 0.9999976, th- = 8.5216e-05): g(th+) - g(th-) <= -2.762e-05 (ties to machine 1), -2.762e-05 (ties to machine 2); exact g(0.3) against the floating-point lag: difference 2e-15
