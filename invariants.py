@@ -841,6 +841,68 @@ def walk_check(count, seed):
     return fails
 
 
+def lag_sum_check(count, seed):
+    """The exact sum (2) of PROOF.md Step 27 and the formula for beta, in exact rational arithmetic over all pairs of
+    stacks, at random equal-mean priors with s1 < s2 and n <= 6. Returns the failed checks: the sum over the steps
+    before the meeting against E[(X + Y) G], E[beta G] / 2 against E[(theta1 - theta2) G], and that against D_n."""
+    from fractions import Fraction as F
+    from functools import lru_cache
+    from itertools import product
+
+    rng, fails = np.random.default_rng(seed), 0
+    for _ in range(count):
+        n, p = int(rng.integers(2, 7)), F(int(rng.integers(5, 96)), 100)
+        s1 = F(int(rng.integers(5, 2000)), 100)
+        s2 = s1 + F(int(rng.integers(1, 400)), 100)
+
+        @lru_cache(None)
+        def lead(i, w, j, v):
+            """D after w wins in i pulls of machine 1 and v wins in j pulls of machine 2."""
+            x, y = (p * s1 + w) / (s1 + i), (p * s2 + v) / (s2 + j)
+            if i + j == n - 1:
+                return x - y
+            return (x * max(lead(i + 1, w + 1, j, v), 0) + (1 - x) * max(lead(i + 1, w, j, v), 0)
+                    + y * min(lead(i, w, j + 1, v + 1), 0) + (1 - y) * min(lead(i, w, j + 1, v), 0))
+
+        def path(x, y):
+            points, last = [(0, 0), (0, 1)], 2
+            while sum(points[-1]) < n:
+                i, j = points[-1]
+                d = lead(i, sum(x[:i]), j, sum(y[:j]))
+                last = 1 if d > 0 else 2 if d < 0 else last
+                points.append((i + 1, j) if last == 1 else (i, j + 1))
+            return points
+
+        def record(s, x):
+            """Probability of the results x under mean p and concentration s, and the mean after them."""
+            chance, w = F(1), 0
+            for i, win in enumerate(x):
+                m = (p * s + w) / (s + i)
+                chance, w = chance * (m if win else 1 - m), w + win
+            return chance, (p * s + w) / (s + len(x))
+
+        stacks = list(product((0, 1), repeat=n - 1))
+        paths = {(x, y): path(x, y) for x in stacks for y in stacks}
+        value = {x: [s2 * (record(s2, x[:i])[1] - p) for i in range(n)] for x in stacks}
+        a, b = ({x: record(s, x) for x in stacks} for s in (s1, s2))
+        total = steps = half = direct = 0
+        for x, y in paths:
+            ours, mirror = paths[x, y], [(i, j) for j, i in paths[y, x]]
+            chance, t = b[x][0] * b[y][0], 1
+            while t < n and ours[t] != mirror[t]:
+                change = (mirror[t + 1][0] - mirror[t][0]) - (ours[t + 1][0] - ours[t][0])
+                steps += chance * change * (value[x][mirror[t][0]] + value[y][ours[t][1]])
+                t += 1
+            lag = mirror[n][0] - ours[n][0] if ours[t] != mirror[t] else 0
+            X, Y, rx, ry = value[x][-1], value[y][-1], a[x][0] / b[x][0], a[y][0] / b[y][0]
+            beta = X + Y + (rx - 1) * X + (ry - 1) * Y + (s1 + n - 1) / (s2 - s1) * (rx - ry) * (X - Y)
+            total += chance * (X + Y) * lag
+            half += chance * beta * lag * (s2 - s1) / ((s1 + n - 1) * s2) / 2
+            direct += a[x][0] * b[y][0] * (a[x][1] - b[y][1]) * lag
+        fails += (steps != total) + (half != direct) + (direct > lead(0, 0, 0, 0))
+    return fails
+
+
 def route_limit():
     """D_3(A + (1, 7), B-) at p = 0.1249, a = 3.256, b = 4.188, exactly. n = 12 needs it to be >= 0."""
     from fractions import Fraction as F
@@ -979,6 +1041,7 @@ if __name__ == "__main__":
     criterion, theorem, first, second = common_record_check(200, 120, seed=23)
     print(f"{'Step 24, exact check':32s} pairs       200, failed checks {criterion:3d}; conditions {first} + {second}, failed {theorem}")
     print(f"{'Lemma G, exact check':32s} cases       200, failed checks {walk_check(200, seed=22):3d}")
+    print(f"{'Step 27 sums, exact check':32s} cases        60, failed checks {lag_sum_check(60, seed=24):3d}")
     print(f"{'route limit, n = 12':32s} D_3(A+(1,7), B-) = {float(route_limit()):+.3e}")
     d = ", ".join(f"{float(x):+.3e}" for x in horizon_counterexample())
     print(f"{'tie mean vs horizon, gap 1/10':32s} D_15 to D_18 = {d}")
