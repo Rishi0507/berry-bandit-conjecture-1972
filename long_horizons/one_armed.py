@@ -201,5 +201,5 @@ if __name__ == "__main__":
     for x in (2.40, 2.466, 2.485, 2.495, 2.52):
         s = x / n; S = stay(n, p * s, (1 - p) * s, p); v0 = root_values(n, p * s, (1 - p) * s, p)[1]; D = advantage(n, p, s)
         print(f"n = 64, p = {p:.4f}, s n = {x}: pull again after a first loss: horizon n {S[n - 1, 0, 1]}, horizon n - 1 "
-              f"{S[n - 2, 0, 1]}; D = {D:.5f}, (1 - p)(p + v) = {(1 - p) * (v0 - (n - 2) * p):.5f}, D / s = {D / s:.4f}, "
+              f"{S[n - 2, 0, 1]}; D = {D:.5f}, (1 - p)(p + max(v, 0)) = {(1 - p) * (v0 - (n - 2) * p):.5f}, D / s = {D / s:.4f}, "
               f"W D = {np.exp(betaln(p * s, (1 - p) * s) - s * lp) * D:.4f}, R = {margin(n, p, s):.4f}")
