@@ -2760,7 +2760,7 @@ Since $(\log Z)' = \bar\ell$ and $\bar\ell(s) \to \ell(p)$ as $s \to \infty$, $Z
 \sum_{t \ge 0} \mathrm{E}\Big[(m_t - p)\, c_t\, \big(1\{t < \tau\} - 1\{t < \tau'\}\big)\Big] \ge 0, \qquad c_t = \ell(p) - L_t + \frac{1}{S_t},
 ```
 
-and $D^{(1)}_n \ge 0$ is the same sum with $c_t = 1$. This holds because $`\tau - \tau' = \sum_t (1\{t < \tau\} - 1\{t < \tau'\})`$, each event depends only on the first $t$ results, and given those results the posterior mean of $`(\theta - p)\,\mathrm{KL}(p \| \theta)`$ is $`(m_t - p)\, c_t`$, by $\mathrm{Cov}(\theta, \ell(\theta)) = (p - m_t)/S_t$ as above. Here $c_t \ge 1/S_t > 0$, since $L_t \le \ell(m_t) \le \ell(p)$. The step from the second to the first is open.
+and $D^{(1)}_n \ge 0$ is the same sum with $c_t = 1$. This holds because $`\tau - \tau' = \sum_t (1\{t < \tau\} - 1\{t < \tau'\})`$, each event depends only on the first $t$ results, and given those results the posterior mean of $`(\theta - p)\,\mathrm{KL}(p \| \theta)`$ is $`(m_t - p)\, c_t`$, by $\mathrm{Cov}(\theta, \ell(\theta)) = (p - m_t)/S_t$ as above. Here $c_t \ge 1/S_t > 0$, since $L_t \le \ell(m_t) \le \ell(p)$. The step from the second to the first is open in general; *Two martingales* at the end of this step proves it under a condition on the records where the two rules part.
 
 [`long_horizons/one_armed.py`](long_horizons/one_armed.py) ([`results/one-armed.txt`](results/one-armed.txt), about 2 minutes) computes $D^{(1)}_n$ by a dynamic program. It agrees with the two-armed $D_n$ at $s_2 = 10^5$ to $4 \times 10^{-8}$ at three priors. (OA) held on grids of 300 values of $s$ at 60 random $(n, p)$ with $3 \le n \le 40$. One-off local searches over $(p, s)$ found least $R^{(1)}$ with $nR^{(1)}$ equal to 3.22, 3.05, 2.97, 2.93 and 2.90 at $n = 16$, 32, 64, 128 and 256, and 2.88 at $n = 512$ (a scan in $s$ at $p = 0.0713$), at $sn$ between 2.34 and 2.65 and $p$ between 0.03 and 0.08. The script evaluates $R^{(1)}$ at these points. At $n = 16$, 32 and 64 the least two-armed $R$ found above lies within 3% of the one-armed one, and at the point $n = 48$, $p = 0.1$, $s_1 = 1.02$ the one-armed value is 0.298 against 0.295 at $s_2 = 159$. So in these searches the claim is tightest near the one-armed limit, and there the margin falls like $2.9/n$ without reaching 0.
 
@@ -2832,7 +2832,39 @@ The rules agreed before the last pull at 1,460 of the 3,000 random priors in `on
 \sum_{x \in \mathcal{L}} P_x d_x c_x \;-\; P_e\,(p - m_e)\,(c_e - \bar c),
 ```
 
-where $`\mathcal{L}`$ is the set of records at the last pull that both rules reach, so not through $e$, and $`\bar c`$ is the signed average of $c$ over the rule's pulls after that win. So $`R^{(1)} = R_{\mathrm{out}} - J_1 J_2`$, where $`R_{\mathrm{out}}`$ is the margin of the records in $`\mathcal{L}`$ alone, $`J_1 = P_e (p - m_e)/D^{(1)}_n`$ and $`J_2 = (c_e - \bar c)/(\ell(p) - \bar\ell(s))`$. The proof above gives $`R_{\mathrm{out}} \ge 1`$ (proven), because the records in $`\mathcal{L}`$ come from an increasing event. In a one-off run over 2,157 edges where $e$ is the only such record, with $8 \le n \le 69$ and $p$ from 0.005 to 0.98 on a log scale, the split matched the (OA) sum to a relative $`4 \times 10^{-10}`$. There $`J_1 \le 1`$ at every edge, $`J_2 > 1`$ at 320, $`R_{\mathrm{out}} \ge 1.03`$, and $`R^{(1)}`$ just inside the window was at least 0.043. So at an edge (OA) asks for $`J_1 J_2 \le R_{\mathrm{out}}`$; $`J_1 \le 1`$ alone would not do, since $`J_1 J_2 > 1`$ at some edges with $p$ near 0.3.
+where $`\mathcal{L}`$ is the set of records at the last pull that both rules reach, so not through $e$, and $`\bar c`$ is the signed average of $c$ over the rule's pulls after that win. So $`R^{(1)} = R_{\mathrm{out}} - J_1 J_2`$, where $`R_{\mathrm{out}}`$ is the margin of the records in $`\mathcal{L}`$ alone, $`J_1 = P_e (p - m_e)/D^{(1)}_n`$ and $`J_2 = (c_e - \bar c)/(\ell(p) - \bar\ell(s))`$. The proof above gives $`R_{\mathrm{out}} \ge 1`$ (proven), because the records in $`\mathcal{L}`$ come from an increasing event. In a one-off run over 2,157 edges where $e$ is the only such record, with $8 \le n \le 69$ and $p$ from 0.005 to 0.98 on a log scale, the split matched the (OA) sum to a relative $`4 \times 10^{-10}`$. There $`J_1 \le 1`$ at every edge (proven below), $`J_2 > 1`$ at 320, $`R_{\mathrm{out}} \ge 1.03`$, and $`R^{(1)}`$ just inside the window was at least 0.043. So at an edge (OA) asks for $`J_1 J_2 \le R_{\mathrm{out}}`$; $`J_1 \le 1`$ alone would not do, since $`J_1 J_2 > 1`$ at some edges with $p$ near 0.3.
+
+*Two martingales (proven).* The early losses in the (OA) sum cancel against the prior mean. Take $n \ge 2$, and write $`f_x = d_x c_x`$ for each record $x$, the posterior mean of $`(\theta - p)\,\mathrm{KL}(p \| \theta)`$. Let $\sigma$ be the first record where the rule for horizon $n - 1$ has stopped, or the record at the last pull if that comes first. Call $\sigma$ *parted* if it comes before the last pull and the rule for horizon $n$ goes on there. Let $U(x)$ and $G(x)$ be the posterior means of the sums of $d$ and of $f$ over the pulls that the rule for horizon $n$ still makes from $x$ on. Write $x^+$ and $x^-$ for $x$ after one more win or loss, $`O = \sum_x P_x d_x c_x`$ for the (OA) sum, and $`y^+ = \max(y, 0)`$, $`y^- = \max(-y, 0)`$ for numbers.
+
+> **Theorem (martingale split).** Sum over the values $x$ of $\sigma$. Then
+>
+> ```math
+> D^{(1)}_n = \sum_{x} P_x\,(p - m_x)^+ + \sum_{x\ \text{parted}} P_x\,U(x), \qquad O = \sum_{x\ \text{not parted}} P_x\,f_x^- + \sum_{x\ \text{parted}} P_x\,m_x\,G(x^+),
+> ```
+>
+> and $G(z) \ge 0$ at every record $z$ with mean at least $p$. So (OA) holds at $s$ if every parted record has mean at least $p$ after one more win. For a record of $w$ wins and $l$ losses that condition reads $w + 1 \ge p\,(w + l + 1)$. In particular (OA) holds at every $s$ if $p \le 1/(n - 1)$.
+
+*Proof.* Let $`g_h(x) = m_x - p + m_x U_{h-1}(x^+) + (1 - m_x) U_{h-1}(x^-)`$ be the gain from going on at $x$ with $h$ pulls left, and $`U_h = \max(g_h, 0)`$, $`U_0 = 0`$. Three facts about the rules:
+
+- They are nested, and each stops for good, since $`U_h`$ and $`g_h`$ never fall as $h$ grows.
+- At a mean of at least $p$ both go on. So a rule that stops before its last pull stops at a mean below $p$.
+- $`U_h(x^+) \ge U_h(x) \ge U_h(x^-)`$ and $`g_h(x^+) \ge g_h(x) \ge g_h(x^-)`$, by induction on $h$: a loss lowers the mean and both later values, and it moves weight to the smaller one. A win does the reverse.
+
+At a parted $x$ let $h \ge 2$ pulls be left for horizon $n$. The rule for horizon $n - 1$ stops there, so $`g_{h-1}(x) < 0`$. Then $`g_{h-1}(x^-) < 0`$, and the rule for horizon $n$ stops after a loss at $x$. Hence $`G(x^-) = 0`$ and $`G(x) = f_x + m_x G(x^+)`$.
+
+Both $d$ and $f$ are posterior means of a fixed function of $\theta$ with prior mean 0, so they are martingales, and $\sigma$ is a bounded stopping time: $`\sum_x P_x d_x = \sum_x P_x f_x = 0`$. The records that only the rule for horizon $n$ pulls at are those at the last pull with mean at least $p$, and those from a parted record on. At the values of $\sigma$ before the last pull $`d_x < 0`$. So the last-pull records add $`\sum_x P_x d_x^+ = \sum_x P_x d_x^-`$ to $`D^{(1)}_n`$, the parted ones add $`P_x U(x)`$ each, and the first formula follows. Since $`c_x > 0`$, $`f_x`$ has the sign of $`d_x`$, and in the same way $`O = \sum_x P_x f_x^- + \sum_{x\ \text{parted}} P_x G(x)`$. At a parted $x$, $`f_x^- + G(x) = m_x G(x^+)`$, which gives the second formula.
+
+For the sign of $G$, let $h$ pulls be left at $z$ and let the rule make $\tau$ of them, stopping at the record $y$. All $h$ pulls would collect $`h f_z`$ in the mean, by the martingale property, and the $h - \tau$ pulls not made would collect $`(h - \tau) f_y`$ given $y$. So
+
+```math
+G(z) = h\,f_z + \mathrm{E}_z\big[(h - \tau)\,f_y^-\big],
+```
+
+because $`f_y < 0`$ whenever $\tau < h$. If the mean at $z$ is at least $p$, then $`f_z \ge 0`$ and $`G(z) \ge 0`$. The condition on $x$ is $`(ps + w + 1)/(s + w + l + 1) \ge p`$, where $s$ cancels. A parted record has $w + l \le n - 2$, so $p \le 1/(n - 1)$ is enough. $\square$
+
+Three consequences. First, $`D^{(1)}_n \ge P_x (p - m_x)`$ at every parted $x$, so $`J_1 \le 1`$ at every edge. Second, at an edge where the only parted record is the run of $L$ losses, $`p\,(L + 1) \le 1`$ gives (OA) with no estimate of $`J_2`$. The four window points named above with $s = 1$ or in the corner meet it. Third, $G \ge 0$ says that $`W\,U_h`$ never rises along $`(p, 1 - p)`$ at any mean at least $p$, because the derivative of $`W\,U_h`$ there is $`-W\,G`$. That is Claim E+ summed over the horizons up to $h$.
+
+A parted record whose mean stays below $p$ after a win is not covered, and there $`G(x^+)`$ can be negative. [`long_horizons/one_armed_split.py`](long_horizons/one_armed_split.py) ([`results/one-armed-split.txt`](results/one-armed-split.txt), about 40 s) checks both formulas against `gap_terms` at 2,500 random priors with $3 \le n < 50$, to a relative $`10^{-12}`$. The theorem gives (OA) at 1,748 of them. In one-off runs some $`G(x^+)`$ was negative at 188 of 24,894 random priors with $5 \le n < 100$, all with $p \ge 0.7$, and at 114 of 517 with $200 \le n < 500$, some with $p$ below 0.3. The negative terms added up to at most 20% of the first sum of $O$ at each prior. So what is left of (OA) is a bound on these terms.
 
 ## What failed
 
@@ -2890,6 +2922,7 @@ From `python invariants.py`, saved in [`results/lemma-test.txt`](results/lemma-t
 | Spreading claim (Step 28) | equal means, $n \le 30$, half at $p = 1/2$, and a local search, `long_horizons/spread.py` | 3,000 priors and 80 searches | 0 |
 | Spreading claim, long horizons (Step 28) | equal means, $n = 48$, 64, 96, 128, Bernstein form, `long_horizons/long_spread.py` | 383 draws | 0 |
 | (OA) in martingale form, and $\sum P_x d_x$ over level sets of $c$ (Step 28) | random $(n, p, s)$, $3 \le n \le 40$, `long_horizons/one_armed.py` | 3,000 | 0 for (OA) and for lower sets; upper sets fail at 147 |
+| Martingale split of $`D^{(1)}_n`$ and of the (OA) sum (Step 28) | floating point, against the record sum, $3 \le n < 50$, `long_horizons/one_armed_split.py` | 2,500 priors | 0, largest relative gap $`9.4 \times 10^{-13}`$ |
 | Claim E+, (OA) at any mean at least $`p`$ (Step 28) | random $`(h, p, m, s)`$, $`2 \le h \le 30`$, `long_horizons/one_armed.py` | 100,000 | 0, largest elasticity $`-0.198`$ |
 | (OA), the one-armed limit of the spreading claim (Step 28) | grids of $s$, $3 \le n \le 40$, and points from one-off searches up to $n = 512$, `long_horizons/one_armed.py` | 60 pairs $(n, p)$ | 0, least $R^{(1)} = 0.0056$ at $n = 512$ |
 | One-armed level inequality (Step 28) | optimal one-armed rule, $3 \le n \le 60$, 120 levels, `long_horizons/one_armed.py` | 40 triples $(n, p, s)$ | 0 there, but FALSE (exact, $n = 17$, 25, 26 and 36; $n = 25$ at $p = 1/2$) |
