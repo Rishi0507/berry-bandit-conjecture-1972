@@ -158,6 +158,10 @@ In one-off searches the scale-free margin $R$ of the spreading claim (PROOF.md S
 
 ![Least margin found, times n, for one and two unknown arms](figures/corner-margin.png)
 
+On log axes the two regimes separate. In the corner the least margin found sits on the heuristic $2.865/n$. At $s = 1$ it falls like $1/\sqrt n$; the dashed line $1.86/\sqrt n$ is a fit to the three points the script finds, at 32 to 128 pulls.
+
+![Least one-armed margin found against n, in the corner and at s = 1](figures/margin-rates.png)
+
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
 The last chart shows the exponent measured between $n$ and $2n$. It rises toward the proven rate and has not reached it at 640 pulls, so the runs agree with the theorem without confirming the rate.
