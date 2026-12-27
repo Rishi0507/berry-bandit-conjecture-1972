@@ -4,7 +4,7 @@ with W(s) = B(ps, (1-p)s) / (p^(ps) (1-p)^((1-p)s)). Equivalently R = 1 - (d log
 differences, l(p) = p log p + (1-p) log(1-p), lbar(s) the prior mean of l). Checks the one-armed D against the two-armed D at
 s2 = 1e5, tests (OA) on grids of s, and evaluates R at points that one-off local searches found. Last, the one-armed level
 inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and g is the lag in machine 1 pulls between the
-optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 26 and 36.
+optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 25 (p = 1/2), 26 and 36.
 Then the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
@@ -214,7 +214,10 @@ if __name__ == "__main__":
     k3, lo3, out3 = exact_counterexample(36, Fr(477, 1000), Fr(917, 20), Fr(423, 500))
     print(f"exact, n = 36, p = 477/1000, s = 917/20, level {k3:.4f} (th+ = 0.846, th- = {lo3:.4f}): g(th+) - g(th-) <= "
           f"{float(out3[0][0]):.4f} (ties to machine 1), {float(out3[1][0]):.4f} (ties to machine 2)")
-    assert all(o[0] < 0 for o in out + out2 + out3)
+    k4, lo4, out4 = exact_counterexample(25, Fr(1, 2), Fr(10), Fr(963281, 10 ** 6))
+    print(f"exact, n = 25, p = 1/2, s = 10, level {k4:.4f} (th+ = 0.963281, th- = {lo4:.6f}): g(th+) - g(th-) <= "
+          f"{float(out4[0][0]):.4f} (ties to machine 1), {float(out4[1][0]):.4f} (ties to machine 2)")
+    assert all(o[0] < 0 for o in out + out2 + out3 + out4)
     worst = 0.0
     for n, p, s in ((16, 0.03217939107, 0.1654331364), (32, 0.04093842619, 0.07539728478), (64, 0.07344871618, 0.03844649402),
                     (12, 0.3, 1.5), (20, 0.6, 4.0), (36, 0.477, 45.85)):
