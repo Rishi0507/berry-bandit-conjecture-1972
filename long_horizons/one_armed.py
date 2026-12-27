@@ -7,7 +7,7 @@ inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and 
 optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 26 and 36.
 Then the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
-the level sets {c <= gamma} and {c >= gamma} are tested. About 15 s."""
+the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64. About 15 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -197,3 +197,9 @@ if __name__ == "__main__":
         up_f += np.cumsum((P * d)[np.argsort(-c)]).min() < -1e-12 * tot; lo_f += np.cumsum((P * d)[np.argsort(c)]).min() < -1e-12 * tot
     print(f"{cases} random (n, p, s) with 3 <= n <= 40: martingale sum of (OA) negative at {neg}; sum of P d over "
           f"{{c <= gamma}} negative at {lo_f}, over {{c >= gamma}} negative at {up_f}")
+    n, p = 64, 0.07344871618; lp = p * np.log(p) + (1 - p) * np.log1p(-p)
+    for x in (2.40, 2.466, 2.485, 2.495, 2.52):
+        s = x / n; S = stay(n, p * s, (1 - p) * s, p); v0 = root_values(n, p * s, (1 - p) * s, p)[1]; D = advantage(n, p, s)
+        print(f"n = 64, p = {p:.4f}, s n = {x}: pull again after a first loss: horizon n {S[n - 1, 0, 1]}, horizon n - 1 "
+              f"{S[n - 2, 0, 1]}; D = {D:.5f}, (1 - p)(p + max(v, 0)) = {(1 - p) * (v0 - (n - 2) * p):.5f}, D / s = {D / s:.4f}, "
+              f"W D = {np.exp(betaln(p * s, (1 - p) * s) - s * lp) * D:.4f}, R = {margin(n, p, s):.4f}")
