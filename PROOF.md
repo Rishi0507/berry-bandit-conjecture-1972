@@ -1530,7 +1530,7 @@ G = 1\{\sigma(y) = n\} \quad\text{unless there is an early return.}
 
 Let $f_n(\theta) = \mathrm{P}(\sigma = n \mid \theta_2 = \theta)$. It is a nondecreasing polynomial (Step 13, and the formula with ties in Step 15), and $f_n(\theta) \le \theta$, because $\sigma = 1 < n$ if $y_1$ is a loss.
 
-> **Claim 2.** $`M = \mathrm{E}_{AA}\left[(g(\theta_1) - g(\theta_2))(\theta_2 - \theta_1)(1 - \theta_1)f_n(\theta_2);\ \theta_1 < p,\ \theta_1 < \theta_2\right] \ge c_0\,p\,\mu`$ for $a$ small, with $c_0 > 0$ independent of $n$.
+> **Claim 2.** $`M = \mathrm{E}_{AA}\left[(g(\theta_1) - g(\theta_2))(\theta_2 - \theta_1)(1 - \theta_1)f_n(\theta_2);\ \theta_1 < p,\ \theta_1 < \theta_2\right] \ge c_0\,p\,\mu`$ for $a$ small, with $c_0 > 0$ independent of $n$. This uses the standing assumption $`D_n(A, B) \le 0`$, without which $M$ can be 0.
 
 *Proof.* Compare $M$ with $`M_1 = \mathrm{E}_{AA}\left[(g(\theta_1) - g(\theta_2))\,\theta_2f_n(\theta_2)\right] = \mathrm{E}_A\left[\theta(1 - g(\theta))f_n(\theta)\right]`$, which uses $`\mathrm{E}_Ag = 1`$. The factors $`(\theta_2 - \theta_1)(1 - \theta_1)1\{\theta_1 < p,\ \theta_1 < \theta_2\}`$ and $\theta_2$ differ by at most $`\theta_2\,1\{\theta_1 \ge p\} + 2\theta_1\,1\{\theta_1 < p\}`$. By (G), $f_n(\theta) \le \theta$ and (A1) to (A3), $`|M - M_1| \le C\mu\left(p\,a\log\frac{1}{a} + p\cdot ap\right) \le C\mu p\,a\log\frac{1}{a}`$.
 
@@ -1548,7 +1548,7 @@ Since $f_n(\frac{1}{4}) \le \frac{1}{4}$, $f_n$ grows by at least $\frac{1}{4}$ 
 
 ### No early return while many pulls are left
 
-> **Lemma N′.** Let $\varepsilon_1 > 0$. For $a$ small (depending also on $\varepsilon_1$) the following holds. Let $y$ be a record of $j$ results that starts with a win, and let $h = n - 1 - j \ge \varepsilon_1/a$. If $D_{h+1}(A, B + y) \le 0$, then $D_h(A + y, B^-) \ge 0$.
+> **Lemma N′.** Let $\varepsilon_1 > 0$, $\lambda \le \Lambda$ and $n \le X/p$, and let the theorem hold at smaller horizons. For $a$ small (depending also on $\varepsilon_1$) the following holds. Let $y$ be a record of $j$ results that starts with a win, and let $h = n - 1 - j \ge \varepsilon_1/a$. If $D_{h+1}(A, B + y) \le 0$, then $D_h(A + y, B^-) \ge 0$.
 
 In words: if machine 2 with the results $y$ is worth keeping against a fresh machine 1, then a machine 1 with the same results beats a machine 2 that has just lost. In this proof constants may depend on $\varepsilon_1$. *If $`y`$ has no loss*, use $D_{n-1}(A, B^-) > 0$ and Lemma W. So let $y$ have $w \ge 1$ wins and $l \ge 1$ losses. Write $S = B + y$, $S' = A + y$, $F = B^-$, and suppose that $D_{h+1}(A, S) \le 0$ and $D_h(S', F) < 0$.
 
@@ -1581,7 +1581,7 @@ So $0 > D_h(S', F) \ge \frac{\varepsilon}{4}\mathrm{P}(\theta_{S'} \ge t_1) - CK
 **(iii) The two are incompatible.** Let $\alpha' = a + w \ge 1$ and $\beta' = b + l \ge 1$ be the parameters of $S'$, and $J = \alpha' + \beta' = s + j$.
 
 - *From $`S`$ to $`S'`$.* The density of $S$ is that of $S'$ times $`\varphi/\mathrm{E}_{S'}\varphi`$ with $\varphi(\theta) = \theta^{\mu a}(1 - \theta)^{\mu b}$. By Jensen's inequality $`\mathrm{E}_{S'}\theta^{\mu a} \ge 1 - \mu a\,\mathrm{E}_{S'}\log\frac{1}{\theta} \ge 1 - Ca\log\frac{1}{a}`$, because $\alpha' \ge 1$ and $J \le C/a$. With (ii), $`\mathrm{E}_{S'}[\theta^{\mu a};\ \theta \le t_2] \ge \frac{1}{2}`$ for $a$ small. So $`\mathrm{E}_{S'}\varphi \ge \frac{1}{2}(1 - t_2)^{\mu b}`$, and $`\mathrm{P}(\theta_S > t_2) \le 2\,\mathrm{P}(\theta_{S'} > t_2)`$.
-- *Decay.* The density $e^{\chi}$ of $S'$ is log-concave. If its mean were at least $t_1$, then $\mathrm{P}(\theta_{S'} \ge t_1) \ge 1/e$, by Grünbaum's inequality (1960) for log-concave densities, against (ii). So $\alpha' < t_1J$. For $\theta \ge t_1 + \varepsilon$, $\chi'(\theta) = \frac{\alpha' - 1}{\theta} - \frac{\beta' - 1}{1 - \theta} \le \frac{\alpha' - J\theta}{\theta(1 - \theta)} + \frac{1}{1 - \theta} \le -\frac{J\varepsilon - 1}{1 - \theta}$, which is at most $-(J\varepsilon - 1)$ if $J\varepsilon \ge 1$. If $J\varepsilon < 1$, $J$ is bounded and the next point is not needed. If not, shift by $2\varepsilon$: $`\mathrm{P}(\theta_{S'} > t_2) \le e^{-2\varepsilon(J\varepsilon - 1)}\,\mathrm{P}(\theta_{S'} > t_1)`$.
+- *Decay.* The density $e^{\chi}$ of $S'$ is log-concave. If its mean were at least $t_1$, then $\mathrm{P}(\theta_{S'} \ge t_1) \ge 1/e$, against (ii). This is Grünbaum's inequality (1960) for log-concave densities: the logarithm of the tail is concave and its mean under the distribution itself is $-1$, so by Jensen's inequality it is at least $-1$ at the mean. So $\alpha' < t_1J$. For $\theta \ge t_1 + \varepsilon$, $\chi'(\theta) = \frac{\alpha' - 1}{\theta} - \frac{\beta' - 1}{1 - \theta} \le \frac{\alpha' - J\theta}{\theta(1 - \theta)} + \frac{1}{1 - \theta} \le -\frac{J\varepsilon - 1}{1 - \theta}$, which is at most $-(J\varepsilon - 1)$ if $J\varepsilon \ge 1$. If $J\varepsilon < 1$, $J$ is bounded and the next point is not needed. If not, shift by $2\varepsilon$: $`\mathrm{P}(\theta_{S'} > t_2) \le e^{-2\varepsilon(J\varepsilon - 1)}\,\mathrm{P}(\theta_{S'} > t_1)`$.
 - *So $`J`$ is small.* By (i) and (ii), $`c\,a \le 2e^{-2\varepsilon(J\varepsilon - 1)}\,C\,a\log\frac{1}{a}`$, and hence $J \le C\log\log\frac{1}{a}$.
 - *But then (ii) fails.* $\mathrm{B}(\alpha', \beta') \le 1$, so $`\mathrm{P}(\theta_{S'} \ge t_1) \ge \int_{t_1}^{(1 + t_1)/2}\theta^{\alpha' - 1}(1 - \theta)^{\beta' - 1}d\theta \ge c\,e^{-CJ} \ge \left(\log\frac{1}{a}\right)^{-C}`$, which exceeds $`C\,a\log\frac{1}{a}`$ for $a$ small. $\square$
 
@@ -2158,7 +2158,7 @@ flowchart LR
 
 It has no condition on which machine has more data. Step 14's mirror strategy gives a short proof.
 
-*Proof.* Take $X$ for $A$ and $Y$ for $B$ in Step 14. The inequality $`D_h(X, Y) \ge \mathrm{E}_{XY}[(\theta_1 - \theta_2)G]`$ holds for any two priors: it uses only that $\pi$ is optimal among the strategies that start with machine 2. $G \ge 0$ is symmetric in the two stacks. The last result cannot change a pull, so $G$ depends only on the first $h - 1$ results $x$ and $y$ of each stack. Write $`\mathrm{P}_X(x)`$ for the probability of $x$ under $X$ and $m_X(x)$ for the mean of $X + x$, and likewise for $Y$. Adding the terms of $(x, y)$ and $(y, x)$,
+*Proof.* Take $X$ for $A$ and $Y$ for $B$ in Step 14. The inequality $`D_h(X, Y) \ge \mathrm{E}_{XY}[(\theta_1 - \theta_2)G]`$ holds for any two priors: it uses only that $\pi$ is optimal among the strategies that start with machine 2, and the tie rule does not depend on the sign of $D_h(X, Y)$. $G \ge 0$ is symmetric in the two stacks. The last result cannot change a pull, so $G$ depends only on the first $h - 1$ results $x$ and $y$ of each stack. Write $`\mathrm{P}_X(x)`$ for the probability of $x$ under $X$ and $m_X(x)$ for the mean of $X + x$, and likewise for $Y$. Adding the terms of $(x, y)$ and $(y, x)$,
 
 ```math
 \mathrm{E}_{XY}[(\theta_1 - \theta_2)G] = \tfrac{1}{2}\sum_{x, y} G(x, y)\left[\mathrm{P}_X(x)\mathrm{P}_Y(y)(m_X(x) - m_Y(y)) + \mathrm{P}_X(y)\mathrm{P}_Y(x)(m_X(y) - m_Y(x))\right].
