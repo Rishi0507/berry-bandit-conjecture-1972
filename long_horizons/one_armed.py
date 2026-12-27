@@ -9,7 +9,7 @@ Then the martingale form: gap_terms lists the records x where only the horizon-n
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
 at n = 128 and 256 against the heuristic limit corner_limit. Then the least R at s = 1 for n = 32, 64 and 128, with the
-longest run of losses from the start that each rule pulls through. Last, Claim E+ at random priors with any mean. About 40 s."""
+longest run of losses from the start that each rule pulls through. Last, Claim E+ at random priors with any mean. About 35 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
