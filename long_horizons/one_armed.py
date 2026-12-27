@@ -8,7 +8,8 @@ optimal strategies that start on machines 1 and 2: it is false, and exact_counte
 Then the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
-at n = 128 and 256 against the heuristic limit corner_limit. About 25 s."""
+at n = 128 and 256 against the heuristic limit corner_limit. Then the least R at s = 1 for n = 32, 64 and 128, with the
+longest run of losses from the start that each rule pulls through. About 25 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -154,6 +155,11 @@ def window(n, p):
     return out
 
 
+def run_through(n, h0, S):
+    """Longest run of losses from the start that the rule starting with h0 pulls left keeps pulling through."""
+    return next(l for l in range(1, h0) if S[h0 - l, 0, l] == 0) - 1
+
+
 def advantage(n, p, s):
     v1, v0, vm = root_values(n, p * s, (1 - p) * s, p)
     return p * (1 + v1) + (1 - p) * v0 - p - vm
@@ -233,3 +239,12 @@ if __name__ == "__main__":
                   f"{S[n - 2, 0, 2] == 0}; n R = {n * r:.4f}, limit {corner_limit(p):.4f}")
     best = minimize_scalar(corner_limit, bounds=(0.005, 0.5), method="bounded", options={"xatol": 1e-8})
     print(f"least heuristic limit of n R over p: {best.fun:.4f} at p = {best.x:.4f}")
+    for n in (32, 64, 128):
+        ps = np.linspace(0.004, 0.7, 800); R = np.array([margin(n, q, 1.0) for q in ps]); best = (R.min(), ps[R.argmin()])
+        for i in np.argsort(R)[:5]:
+            for q in np.linspace(ps[max(i - 1, 0)], ps[min(i + 1, 799)], 41):
+                r = margin(n, q, 1.0)
+                if r < best[0]: best = (r, q)
+        S = stay(n, best[1], 1 - best[1], best[1])
+        print(f"s = 1, n = {n}: least R on the grid {best[0]:.4f} at p = {best[1]:.5f}, sqrt(n) R = {np.sqrt(n) * best[0]:.3f}; "
+              f"losses pulled through: horizon n {run_through(n, n, S)}, horizon n - 1 {run_through(n, n - 1, S)}")
