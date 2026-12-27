@@ -5,7 +5,9 @@ differences, l(p) = p log p + (1-p) log(1-p), lbar(s) the prior mean of l). Chec
 s2 = 1e5, tests (OA) on grids of s, and evaluates R at points that one-off local searches found. Last, the one-armed level
 inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and g is the lag in machine 1 pulls between the
 optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 26 and 36.
-About 10 s."""
+Then the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
+weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
+the level sets {c <= gamma} and {c >= gamma} are tested. About 15 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -108,6 +110,28 @@ def exact_counterexample(n=26, p=Fr(29, 50), s=Fr(4, 5), hi=Fr(9999976, 10 ** 7)
     return float(k), float(lo), out
 
 
+def gap_terms(n, p, s):
+    """Records x reached with the horizon-n rule still on machine 1 and the horizon-(n-1) rule stopped: Bayes weight P,
+    d = m_x - p, c = l(p) - L_x + 1/S_x, with L_x the posterior mean of l and S_x the posterior concentration."""
+    a0, b0 = p * s, (1 - p) * s; S = stay(n, a0, b0, p); lp = p * np.log(p) + (1 - p) * np.log1p(-p)
+    A, G, P, d, c = {(0, 0): 1.0}, {}, [], [], []
+    for t in range(n):
+        A2, G2 = {}, {}
+        for (w, l), q in A.items():
+            a1 = t == 0 or S[n - t, w, l] == 1; a2 = t < n - 1 and (t == 0 or S[n - 1 - t, w, l] == 1)
+            if a1: (A2 if a2 else G2)[(w, l)] = (A2 if a2 else G2).get((w, l), 0) + q
+        for (w, l), q in G.items():
+            if S[n - t, w, l] == 1: G2[(w, l)] = G2.get((w, l), 0) + q
+        for (w, l), q in G2.items():
+            a, b = a0 + w, b0 + l; T = a + b
+            P.append(q); d.append(a / T - p); c.append(lp - p * (digamma(a) - digamma(T)) - (1 - p) * (digamma(b) - digamma(T)) + 1 / T)
+        A, G = {}, {}
+        for src, dst in ((A2, A), (G2, G)):
+            for (w, l), q in src.items():
+                m = (a0 + w) / (a0 + b0 + t); dst[(w + 1, l)] = dst.get((w + 1, l), 0) + q * m; dst[(w, l + 1)] = dst.get((w, l + 1), 0) + q * (1 - m)
+    return np.array(P), np.array(d), np.array(c)
+
+
 def advantage(n, p, s):
     v1, v0, vm = root_values(n, p * s, (1 - p) * s, p)
     return p * (1 + v1) + (1 - p) * v0 - p - vm
@@ -157,3 +181,19 @@ if __name__ == "__main__":
     print(f"exact, n = 36, p = 477/1000, s = 917/20, level {k3:.4f} (th+ = 0.846, th- = {lo3:.4f}): g(th+) - g(th-) <= "
           f"{float(out3[0][0]):.4f} (ties to machine 1), {float(out3[1][0]):.4f} (ties to machine 2)")
     assert all(o[0] < 0 for o in out + out2 + out3)
+    worst = 0.0
+    for n, p, s in ((16, 0.03217939107, 0.1654331364), (32, 0.04093842619, 0.07539728478), (64, 0.07344871618, 0.03844649402),
+                    (12, 0.3, 1.5), (20, 0.6, 4.0), (36, 0.477, 45.85)):
+        P, d, c = gap_terms(n, p, s); lbar = p * (digamma(p * s) - digamma(s)) + (1 - p) * (digamma((1 - p) * s) - digamma(s))
+        Rm = (P * d * c).sum() / ((P * d).sum() * (p * np.log(p) + (1 - p) * np.log1p(-p) - lbar))
+        worst = max(worst, abs(Rm - margin(n, p, s)))
+    print(f"R from the martingale sum against R from differences, six points: largest difference {worst:.1e}")
+    rng = np.random.default_rng(193); cases = up_f = lo_f = neg = 0
+    while cases < 3000:
+        n = int(rng.integers(3, 41)); p = float(rng.uniform(0.02, 0.98)); s = float(10 ** rng.uniform(-2, 2.5))
+        P, d, c = gap_terms(n, p, s)
+        if len(P) == 0: continue
+        cases += 1; tot = (P * np.abs(d)).sum(); neg += (P * d * c).sum() < -1e-12 * tot * c.max()
+        up_f += np.cumsum((P * d)[np.argsort(-c)]).min() < -1e-12 * tot; lo_f += np.cumsum((P * d)[np.argsort(c)]).min() < -1e-12 * tot
+    print(f"{cases} random (n, p, s) with 3 <= n <= 40: martingale sum of (OA) negative at {neg}; sum of P d over "
+          f"{{c <= gamma}} negative at {lo_f}, over {{c >= gamma}} negative at {up_f}")
