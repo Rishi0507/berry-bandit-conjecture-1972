@@ -9,7 +9,7 @@ Then the martingale form: gap_terms lists the records x where only the horizon-n
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
 at n = 128 and 256 against the heuristic limit corner_limit. Then the least R at s = 1 for n = 32, 64 and 128, with the
-longest run of losses from the start that each rule pulls through. About 25 s."""
+longest run of losses from the start that each rule pulls through. Last, Claim E+ at random priors with any mean. About 40 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -160,6 +160,12 @@ def run_through(n, h0, S):
     return next(l for l in range(1, h0) if S[h0 - l, 0, l] == 0) - 1
 
 
+def weighted_gain_step(h, a, b, p):
+    """W(a, b) (U_h - U_{h-1})(a, b), with U_h = V_h - h p the gain of h pulls over the known arm (Claim E+)."""
+    Uh = root_values(h + 1, a, b, p)[2] - h * p; Uh1 = root_values(h, a, b, p)[2] - (h - 1) * p
+    return np.exp(betaln(a, b) - a * np.log(p) - b * np.log1p(-p)) * (Uh - Uh1)
+
+
 def advantage(n, p, s):
     v1, v0, vm = root_values(n, p * s, (1 - p) * s, p)
     return p * (1 + v1) + (1 - p) * v0 - p - vm
@@ -248,3 +254,15 @@ if __name__ == "__main__":
         S = stay(n, best[1], 1 - best[1], best[1])
         print(f"s = 1, n = {n}: least R on the grid {best[0]:.4f} at p = {best[1]:.5f}, sqrt(n) R = {np.sqrt(n) * best[0]:.3f}; "
               f"losses pulled through: horizon n {run_through(n, n, S)}, horizon n - 1 {run_through(n, n - 1, S)}")
+    rng = np.random.default_rng(31); top = {False: (-np.inf, None), True: (-np.inf, None)}
+    for _ in range(100000):
+        h = int(rng.integers(2, 31)); p = float(rng.uniform(0.02, 0.98)); s = float(10 ** rng.uniform(-1.5, 2))
+        for below in (False, True):
+            m = float(rng.uniform(max(0.001, p - 0.3), p)) if below else float(rng.uniform(p, min(0.999, p + 0.5)))
+            a, b = m * s, (1 - m) * s; e = 1e-5 * s; e0 = weighted_gain_step(h, a, b, p)
+            if e0 <= 0: continue   # both rules stop
+            r = s * (weighted_gain_step(h, a + e * p, b + e * (1 - p), p) - e0) / (e * e0)   # elasticity along (p, 1 - p)
+            if r > top[below][0]: top[below] = (r, (h, round(p, 4), round(m, 4), round(s, 4)))
+    for below in (False, True):
+        print(f"Claim E+, 100000 random priors with mean {'below' if below else 'at least'} p, h 2 to 30, where W (U_h - U_(h-1)) > 0: largest s (log W (U_h - U_(h-1)))' "
+              f"along (p, 1 - p) = {top[below][0]:.4g} at (h, p, mean, s) {top[below][1]}")

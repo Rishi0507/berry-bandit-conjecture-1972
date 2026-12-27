@@ -1,3 +1,5 @@
+one_armed.py:263: RuntimeWarning: invalid value encountered in scalar divide
+  r = s * (weighted_gain_step(h, a + e * p, b + e * (1 - p), p) - e0) / (e * e0)   # elasticity along (p, 1 - p)
 one-armed D against the two-armed D at s2 = 1e5, three priors: largest difference 4e-08
 (OA) at 60 random (n, p) with 3 <= n <= 40, 300 values of s each: D W rose at 0
 n = 16, p = 0.03218, s = 0.1654 (s n = 2.65): R = 0.2015, n R = 3.22
@@ -28,3 +30,5 @@ least heuristic limit of n R over p: 2.8651 at p = 0.0823
 s = 1, n = 32: least R on the grid 0.3342 at p = 0.02221, sqrt(n) R = 1.890; losses pulled through: horizon n 4, horizon n - 1 3
 s = 1, n = 64: least R on the grid 0.2344 at p = 0.02264, sqrt(n) R = 1.875; losses pulled through: horizon n 6, horizon n - 1 5
 s = 1, n = 128: least R on the grid 0.1640 at p = 0.01628, sqrt(n) R = 1.855; losses pulled through: horizon n 9, horizon n - 1 8
+Claim E+, 100000 random priors with mean at least p, h 2 to 30: largest s (log W (U_h - U_(h-1)))' along (p, 1 - p) = -0.1984 at (h, p, mean, s) (22, 0.1417, 0.1449, 0.1519)
+Claim E+, 100000 random priors with mean below p, h 2 to 30: largest s (log W (U_h - U_(h-1)))' along (p, 1 - p) = 4.871e+04 at (h, p, mean, s) (5, 0.1778, 0.0685, 0.8336)
