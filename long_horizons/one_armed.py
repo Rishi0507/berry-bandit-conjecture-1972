@@ -7,11 +7,14 @@ inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and 
 optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 26 and 36.
 Then the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
-the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64. About 15 s."""
+the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
+at n = 128 and 256 against the heuristic limit corner_limit. About 25 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
 from numba import njit
+from scipy.integrate import quad
+from scipy.optimize import minimize_scalar
 from scipy.special import betaln, digamma
 from long_kb import tables
 from long_spread import phi
@@ -132,6 +135,25 @@ def gap_terms(n, p, s):
     return np.array(P), np.array(d), np.array(c)
 
 
+def corner_limit(p):
+    """Heuristic limit of n R in the corner window: (2 / (1-p)^2) E[KL(p || th)], th with density 2 (th - p) / (1-p)^2 on (p, 1)."""
+    kl = lambda t: p * np.log(p / t) + (1 - p) * np.log((1 - p) / (1 - t))
+    return 4 * quad(lambda t: (t - p) * kl(t), p, 1, limit=200)[0] / (1 - p) ** 4
+
+
+def window(n, p):
+    """Values of s where the rules for horizons n and n - 1 start to pull machine 1 again after a first loss, by bisection."""
+    out, lo = [], 0.25 / (1 - p) ** 2 / n
+    for h in (n - 1, n - 2):
+        a, b = lo, 5 / (1 - p) ** 2 / n
+        for _ in range(30):
+            mid = (a + b) / 2
+            if stay(n, p * mid, (1 - p) * mid, p)[h, 0, 1] == 1: b = mid
+            else: a = mid
+        out.append(b); lo = b
+    return out
+
+
 def advantage(n, p, s):
     v1, v0, vm = root_values(n, p * s, (1 - p) * s, p)
     return p * (1 + v1) + (1 - p) * v0 - p - vm
@@ -203,3 +225,11 @@ if __name__ == "__main__":
         print(f"n = 64, p = {p:.4f}, s n = {x}: pull again after a first loss: horizon n {S[n - 1, 0, 1]}, horizon n - 1 "
               f"{S[n - 2, 0, 1]}; D = {D:.5f}, (1 - p)(p + max(v, 0)) = {(1 - p) * (v0 - (n - 2) * p):.5f}, D / s = {D / s:.4f}, "
               f"W D = {np.exp(betaln(p * s, (1 - p) * s) - s * lp) * D:.4f}, R = {margin(n, p, s):.4f}")
+    for p in (0.0713, 0.2, 0.5):
+        for n in (128, 256):
+            a, b = window(n, p); mid = (a + b) / 2; S = stay(n, p * mid, (1 - p) * mid, p)
+            r = min(margin(n, p, a + f * (b - a)) for f in (0.25, 0.5, 0.75))
+            print(f"p = {p}, n = {n}: window s n in ({a * n:.4f}, {b * n:.4f}), limit {2 / (1 - p) ** 2:.4f}; quits after two losses "
+                  f"{S[n - 2, 0, 2] == 0}; n R = {n * r:.4f}, limit {corner_limit(p):.4f}")
+    best = minimize_scalar(corner_limit, bounds=(0.005, 0.5), method="bounded", options={"xatol": 1e-8})
+    print(f"least heuristic limit of n R over p: {best.fun:.4f} at p = {best.x:.4f}")
