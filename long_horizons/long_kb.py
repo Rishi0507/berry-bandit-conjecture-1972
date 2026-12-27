@@ -1,4 +1,4 @@
-"""PROOF.md Step 28: Lemma KB for the optimal rule just past identical priors at long horizons. Layered programs: the rule
+"""PROOF.md Step 28: Claim KB for the optimal rule just past identical priors at long horizons. Layered programs: the rule
 (decisions of v = 1e-7 c; values within 1e-12 count as a tie, which goes to machine 1) keeps one layer of values at a time and stores its choices as int8; beta comes
 from the exact formula with the reach counts found layer by layer and the sum done in two stages; the main term
 (r1 + r2 - n)^+ comes from the law of the opening runs. Checked against per_stack.rule and against listing every pair of
