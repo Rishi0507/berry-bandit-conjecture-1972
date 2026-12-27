@@ -303,6 +303,30 @@ def corner_margin():
     save(fig, "corner-margin.png")
 
 
+def margin_rates():
+    """Step 28: least one-armed margin found against n, in the corner (s n ~ 2.4) and at s = 1, from results/one-armed.txt."""
+    lines = (ROOT / "results" / "one-armed.txt").read_text().splitlines()
+    rows = [re.search(r"^n = (\d+), p = [\d.e-]+, s = [\d.e-]+ \(s n = ([\d.]+)\): R = ([\d.]+)", line) for line in lines]
+    corner = [(int(m[1]), float(m[3])) for m in rows if m and float(m[2]) < 3]
+    fixed = [(int(m[1]), float(m[2])) for m in (re.search(r"^s = 1, n = (\d+): least R on the grid ([\d.]+)", line) for line in lines) if m]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    for rows, color, text in ((fixed, SERIES[0], "s = 1"), (corner, SERIES[1], "corner, s n near 2.4")):
+        n, r = zip(*rows)
+        ax.plot(n, r, "o-", color=color, markersize=8, markeredgecolor="white", markeredgewidth=2)
+        ax.annotate(text, (n[-1], r[-1]), xytext=(10, 0), textcoords="offset points", va="center", fontsize=9, color=INK)
+    x = np.array([14, 560])
+    for y, text in ((2.865 / x, "2.865/n (heuristic)"), (1.86 / np.sqrt(x), "1.86/sqrt(n) (fit)")):
+        ax.plot(x, y, color=INK2, linewidth=1.5, linestyle=(0, (6, 4)))
+        ax.annotate(text, (x[0], y[0]), xytext=(4, 6), textcoords="offset points", fontsize=9, color=INK2)
+    ax.set_xscale("log", base=2); ax.set_yscale("log")
+    ax.set_xticks([16, 32, 64, 128, 256, 512], ["16", "32", "64", "128", "256", "512"])
+    ax.set_xlim(13, 1600)
+    ax.set(xlabel="pulls, n (log scale)", ylabel="least margin R found (log scale)")
+    ax.set_title("One unknown arm: the least margin falls like 1/n in the corner and like 1/sqrt(n) at s = 1")
+    fig.tight_layout()
+    save(fig, "margin-rates.png")
+
+
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
@@ -319,4 +343,5 @@ if __name__ == "__main__":
     proven_map()
     flip_map()
     corner_margin()
+    margin_rates()
     print("figures written to", OUT.resolve())
