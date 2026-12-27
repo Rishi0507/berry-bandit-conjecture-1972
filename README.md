@@ -154,6 +154,10 @@ A sharper criterion is proven for rules that are antisymmetric where the records
 
 ![The flip inequality at one prior with mean 1/2](figures/flip.png)
 
+The scale-free margin $R$ of the spreading claim (PROOF.md Step 28) is smallest where machine 1 has almost no data ($s_1 n \approx 2.4$), machine 2 has much more, and the mean is small. In that corner the claim implies a statement about one unknown arm against a known arm with the same mean (proven). The least margins found for the two agree, fall like $2.9/n$, and stay positive up to 512 pulls. The points come from one-off local searches in floating point, so the true least margin could be lower.
+
+![Least margin found, times n, for one and two unknown arms](figures/corner-margin.png)
+
 ![Measured decay rate of the lead of machine 1, against the proven rates](figures/decay-rate.png)
 
 The last chart shows the exponent measured between $n$ and $2n$. It rises toward the proven rate and has not reached it at 640 pulls, so the runs agree with the theorem without confirming the rate.

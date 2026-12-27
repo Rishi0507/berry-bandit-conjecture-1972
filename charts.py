@@ -274,6 +274,33 @@ def flip_map(n=16, s1=3.0, s2=12.0):
     save(fig, "flip.png")
 
 
+def corner_margin():
+    """Step 28: least scale-free margin found, times n, at the corner s1 n ~ 2.4, from results/one-armed.txt
+    (one unknown arm) and results/long-spread.txt (two arms)."""
+    def read(name, pattern):
+        rows = [re.search(pattern, line) for line in (ROOT / "results" / name).read_text().splitlines()]
+        return [(int(m[1]), float(m[2]), float(m[3])) for m in rows if m]
+    one = [(n, r) for n, x, r in read("one-armed.txt", r"^n = (\d+), p = [\d.e-]+, s = [\d.e-]+ \(s n = ([\d.]+)\): R = [\d.]+, n R = ([\d.]+)") if x < 3]
+    two = [(n, r) for n, x, r in read("long-spread.txt", r"^n = (\d+), p = [\d.e-]+, s1 = ([\d.e-]+), s2 = [\d.e-]+: D = [\d.e+-]+, R = [\d.]+, n R = ([\d.]+)")
+           if n * x < 3]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    for rows, color, text, offset, va in ((one, SERIES[0], "one unknown arm\n(machine 2 known)", (10, 0), "center"),
+                                         (two, SERIES[1], "two arms,\nmachine 2 with much data", (0, -14), "top")):
+        n, r = zip(*rows)
+        ax.plot(n, r, "o-", color=color, markersize=8, markeredgecolor="white", markeredgewidth=2)
+        ax.annotate(f"{text}: {r[-1]:.2f}", (n[-1], r[-1]), xytext=offset, textcoords="offset points", va=va,
+                    ha="left" if va == "center" else "center", fontsize=9, color=INK)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([16, 32, 64, 128, 256, 512], ["16", "32", "64", "128", "256", "512"])
+    ax.set_xlim(13, 1600)
+    ax.set_ylim(0, 3.6)
+    ax.set(xlabel="pulls, n (log scale)", ylabel="n times least margin R found")
+    ax.set_title("The spreading claim's margin falls like 2.9/n at its tightest corner and stays positive")
+    ax.text(14, 0.12, "R = 0 would break the claim", fontsize=9, color=INK2)
+    fig.tight_layout()
+    save(fig, "corner-margin.png")
+
+
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
@@ -289,4 +316,5 @@ if __name__ == "__main__":
     horizon()
     proven_map()
     flip_map()
+    corner_margin()
     print("figures written to", OUT.resolve())
