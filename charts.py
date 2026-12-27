@@ -331,8 +331,9 @@ def margin_law():
     """Step 28: least one-armed margin found, times sqrt(n / s), against s, from results/one-armed.txt."""
     lines = (ROOT / "results" / "one-armed.txt").read_text().splitlines()
     fixed = [m for m in (re.search(r"^s = ([\d.]+), n = (\d+): least R on (?:the|a log) grid ([\d.]+)", line) for line in lines) if m]
-    rows = [re.search(r"^n = (\d+), p = [\d.e-]+, s = ([\d.e-]+) \(s n = ([\d.]+)\): R = ([\d.]+)", line) for line in lines]
-    corner = sorted((float(m[2]), np.sqrt(int(m[1]) / float(m[2])) * float(m[4])) for m in rows if m and float(m[3]) < 3)
+    rows = [re.search(r"^n = (\d+), p = [\d.e-]+, s = ([\d.e-]+) \(s n = ([\d.]+)\): R = [\d.]+, n R = ([\d.]+)", line) for line in lines]
+
+    corner = sorted((float(m[2]), float(m[4]) / np.sqrt(int(m[1]) * float(m[2]))) for m in rows if m and float(m[3]) < 3)   # n R / sqrt(n s)
     fig, ax = plt.subplots(figsize=(8, 4.2))
     series = [(sorted((float(m[1]), np.sqrt(int(m[2]) / float(m[1])) * float(m[3])) for m in fixed if int(m[2]) == n), SERIES[i], f"n = {n}, fixed s")
               for i, n in enumerate((64, 128))] + [(corner, SERIES[2], "corner, s near 2.4/n,\nn = 512 to 16")]
@@ -347,7 +348,7 @@ def margin_law():
     ax.set_xscale("log")
     ax.set_xlim(0.003, 300); ax.set_ylim(0, 2.6)
     ax.set(xlabel="prior data on the unknown arm, s (log scale)", ylabel="sqrt(n / s) times least margin R found")
-    ax.set_title("One unknown arm: the least margin found is close to 1.86 sqrt(s / n) at every s tried")
+    ax.set_title("One unknown arm: the least margin found is within about 10% of 1.86 sqrt(s / n) at every s tried")
     fig.tight_layout()
     save(fig, "margin-law.png")
 
