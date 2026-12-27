@@ -154,7 +154,7 @@ A sharper criterion is proven for rules that are antisymmetric where the records
 
 ![The flip inequality at one prior with mean 1/2](figures/flip.png)
 
-In one-off searches the scale-free margin $R$ of the spreading claim (PROOF.md Step 28) was smallest where machine 1 has almost no data ($s_1 n \approx 2.4$), machine 2 has much more, and the mean is small. In that corner the claim implies a statement about one unknown arm against a known arm with the same mean (proven). The least margins found for the two agree up to 64 pulls, where the two-armed searches stop, and fall like $2.9/n$. The one-armed searches go on to 512 pulls, the last point from a scan in $s$ at a fixed mean, and stay positive. The points come from one-off local searches in floating point, so the true least margin could be lower.
+In one-off searches the scale-free margin $R$ of the spreading claim (PROOF.md Step 28) was smallest where machine 1 has almost no data ($s_1 n \approx 2.4$), machine 2 has much more, and the mean is small. In that corner the claim implies a statement about one unknown arm against a known arm with the same mean (proven). The least margins found for the two agree up to 64 pulls, where the two-armed searches stop, and fall like $2.9/n$. The one-armed searches go on to 512 pulls, the last point from a scan in $s$ at a fixed mean, and stay positive. A heuristic expansion (PROOF.md Step 28) predicts, assuming one unproven step, that $n$ times the least margin in that window tends to 2.865, the dashed line. The points come from one-off local searches in floating point, so the true least margin could be lower.
 
 ![Least margin found, times n, for one and two unknown arms](figures/corner-margin.png)
 

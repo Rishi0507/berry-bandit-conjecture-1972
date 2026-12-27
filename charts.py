@@ -296,6 +296,8 @@ def corner_margin():
     ax.set_ylim(0, 3.6)
     ax.set(xlabel="pulls, n (log scale)", ylabel="n times least margin R found")
     ax.set_title("Least margin found is about 2.9/n and stayed positive (one arm to n = 512, two arms to n = 64)")
+    ax.plot([13, 540], [2.865, 2.865], color=INK2, linewidth=1.5, linestyle=(0, (6, 4)))
+    ax.annotate("heuristic limit 2.865", (13.5, 2.865), xytext=(0, -12), textcoords="offset points", fontsize=9, color=INK2)
     ax.text(14, 0.12, "R = 0 would break the claim", fontsize=9, color=INK2)
     fig.tight_layout()
     save(fig, "corner-margin.png")
