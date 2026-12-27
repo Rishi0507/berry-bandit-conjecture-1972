@@ -9,14 +9,15 @@ The main block, in order:
   n = 17, 25 (p = 1/2), 26 and 36;
 - the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
   weight P, d = m_x - p and c = ell(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (ell(p) - lbar(p, s))), checked against
-  margin, and the level sets {c <= gamma} and {c >= gamma} and the records at times >= t and <= t are tested;
+  margin, and the level sets {c <= gamma} and {c >= gamma} and the records at times >= t and <= t are tested; where the
+  rules agree before the last pull, R >= 1 (D does not increase) is checked;
 - the corner window at n = 64, and the window found by bisection at n = 128 and 256 against the heuristic limit corner_limit;
 - the least R at s = 1 for n = 32, 64 and 128, with the longest run of losses from the start that each rule pulls through;
 - Claim E+ at random priors with any mean;
 - the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p;
 - the Poisson limit: x = n / s and a = p s fixed while s grows;
 - the two-armed windows at s1 = 1, n = 32 and 64.
-About 75 s."""
+About 2 minutes."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -273,7 +274,7 @@ if __name__ == "__main__":
         Rm = (P * d * c).sum() / ((P * d).sum() * (ell(p) - lbar(p, s)))
         worst = max(worst, abs(Rm - margin(n, p, s)))
     print(f"R from the martingale sum against R from differences, six points: largest difference {worst:.1e}")
-    rng = np.random.default_rng(193); cases = up_f = lo_f = neg = suf_f = pre_f = 0
+    rng = np.random.default_rng(193); cases = up_f = lo_f = neg = suf_f = pre_f = agree = below1 = 0
     while cases < 3000:
         n = int(rng.integers(3, 41)); p = float(rng.uniform(0.02, 0.98)); s = float(10 ** rng.uniform(-2, 2.5))
         P, d, c, tt = gap_terms(n, p, s)
@@ -282,9 +283,11 @@ if __name__ == "__main__":
         up_f += np.cumsum((P * d)[np.argsort(-c)]).min() < -1e-12 * tot; lo_f += np.cumsum((P * d)[np.argsort(c)]).min() < -1e-12 * tot
         by_t = np.bincount(np.unique(tt, return_inverse=True)[1], P * d * c)   # (OA) sum at each time
         suf_f += np.cumsum(by_t[::-1]).min() < -1e-12 * tot * c.max(); pre_f += np.cumsum(by_t).min() < -1e-12 * tot * c.max()
+        if tt.min() == n - 1: agree += 1; below1 += margin(n, p, s) < 1 - 1e-6   # rules agree before the last pull
     print(f"{cases} random (n, p, s) with 3 <= n <= 40: martingale sum of (OA) negative at {neg}; sum of P d over "
           f"{{c <= gamma}} negative at {lo_f}, over {{c >= gamma}} negative at {up_f}")
     print(f"same priors: (OA) sum over the records at times >= t negative for some t at {suf_f}, over times <= t at {pre_f}")
+    print(f"same priors, rules agreeing before the last pull at {agree}: R below 1 at {below1}")
     n, p = 64, 0.07344871618; lp = ell(p)
     for x in (2.40, 2.466, 2.485, 2.495, 2.52):
         s = x / n; S = stay(n, p * s, (1 - p) * s, p); v0 = root_values(n, p * s, (1 - p) * s, p)[1]; D = advantage(n, p, s)
