@@ -273,6 +273,7 @@ def prove(n):
                   f"Berry {r['Berry']:5d}  corner {r['corner']:5d}  open {len(r['open'])}  "
                   f"smallest corner value {float(r['smallest'] or 0):.2e}" + (f"  Lemma 4 {r['Lemma 4']}" if r["Lemma 4"] else ""))
     print(f"n = {n}: {total} shapes, {lemma} settled by the h = 2 lemma, {boxes} boxes, {still_open} open")
+    assert still_open == 0
 
 
 def control():
