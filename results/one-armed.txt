@@ -31,3 +31,13 @@ s = 1, n = 64: least R on the grid 0.2344 at p = 0.02264, sqrt(n) R = 1.875; los
 s = 1, n = 128: least R on the grid 0.1640 at p = 0.01628, sqrt(n) R = 1.855; losses pulled through: horizon n 9, horizon n - 1 8
 Claim E+, 100000 random priors with mean at least p, h 2 to 30, where W (U_h - U_(h-1)) > 0: largest s (log W (U_h - U_(h-1)))' along (p, 1 - p) = -0.1984 at (h, p, mean, s) (22, 0.1417, 0.1449, 0.1519)
 Claim E+, 100000 random priors with mean below p, h 2 to 30, where W (U_h - U_(h-1)) > 0: largest s (log W (U_h - U_(h-1)))' along (p, 1 - p) = 4.871e+04 at (h, p, mean, s) (5, 0.1778, 0.0685, 0.8336)
+s = 0.1, n = 64: least R on a log grid 0.0667 at p = 0.39960 (ps = 0.0400), sqrt(n / s) R = 1.687
+s = 0.1, n = 128: least R on a log grid 0.0477 at p = 0.19864 (ps = 0.0199), sqrt(n / s) R = 1.706
+s = 0.3, n = 64: least R on a log grid 0.1244 at p = 0.07458 (ps = 0.0224), sqrt(n / s) R = 1.817
+s = 0.3, n = 128: least R on a log grid 0.0874 at p = 0.09772 (ps = 0.0293), sqrt(n / s) R = 1.805
+s = 3, n = 64: least R on a log grid 0.4112 at p = 0.01086 (ps = 0.0326), sqrt(n / s) R = 1.899
+s = 3, n = 128: least R on a log grid 0.2898 at p = 0.00950 (ps = 0.0285), sqrt(n / s) R = 1.893
+s = 10, n = 64: least R on a log grid 0.7390 at p = 0.00475 (ps = 0.0475), sqrt(n / s) R = 1.870
+s = 10, n = 128: least R on a log grid 0.5288 at p = 0.00176 (ps = 0.0176), sqrt(n / s) R = 1.892
+s = 30, n = 64: least R on a log grid 1.1644 at p = 0.00123 (ps = 0.0370), sqrt(n / s) R = 1.701
+s = 30, n = 128: least R on a log grid 0.8729 at p = 0.00046 (ps = 0.0138), sqrt(n / s) R = 1.803

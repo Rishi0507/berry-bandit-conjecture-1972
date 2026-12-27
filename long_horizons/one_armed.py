@@ -9,7 +9,8 @@ Then the martingale form: gap_terms lists the records x where only the horizon-n
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
 at n = 128 and 256 against the heuristic limit corner_limit. Then the least R at s = 1 for n = 32, 64 and 128, with the
-longest run of losses from the start that each rule pulls through. Last, Claim E+ at random priors with any mean. About 35 s."""
+longest run of losses from the start that each rule pulls through. Then Claim E+ at random priors with any mean. Last, the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p.
+About 50 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -269,3 +270,12 @@ if __name__ == "__main__":
     for below in (False, True):
         print(f"Claim E+, 100000 random priors with mean {'below' if below else 'at least'} p, h 2 to 30, where W (U_h - U_(h-1)) > 0: largest s (log W (U_h - U_(h-1)))' "
               f"along (p, 1 - p) = {top[below][0]:.4g} at (h, p, mean, s) {top[below][1]}")
+    for s in (0.1, 0.3, 3.0, 10.0, 30.0):
+        for n in (64, 128):
+            ps = np.geomspace(2e-4, 0.97, 600); R = np.array([margin(n, q, s) for q in ps]); best = (R.min(), ps[R.argmin()])
+            for i in np.argsort(R)[:5]:
+                for q in np.linspace(ps[max(i - 1, 0)], ps[min(i + 1, 599)], 31):
+                    r = margin(n, q, s)
+                    if r < best[0]: best = (r, q)
+            print(f"s = {s:g}, n = {n}: least R on a log grid {best[0]:.4f} at p = {best[1]:.5f} (ps = {best[1] * s:.4f}), "
+                  f"sqrt(n / s) R = {np.sqrt(n / s) * best[0]:.3f}")

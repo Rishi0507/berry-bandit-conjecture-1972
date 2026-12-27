@@ -327,6 +327,31 @@ def margin_rates():
     save(fig, "margin-rates.png")
 
 
+def margin_law():
+    """Step 28: least one-armed margin found, times sqrt(n / s), against s, from results/one-armed.txt."""
+    lines = (ROOT / "results" / "one-armed.txt").read_text().splitlines()
+    fixed = [m for m in (re.search(r"^s = ([\d.]+), n = (\d+): least R on (?:the|a log) grid ([\d.]+)", line) for line in lines) if m]
+    rows = [re.search(r"^n = (\d+), p = [\d.e-]+, s = ([\d.e-]+) \(s n = ([\d.]+)\): R = ([\d.]+)", line) for line in lines]
+    corner = sorted((float(m[2]), np.sqrt(int(m[1]) / float(m[2])) * float(m[4])) for m in rows if m and float(m[3]) < 3)
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    series = [(sorted((float(m[1]), np.sqrt(int(m[2]) / float(m[1])) * float(m[3])) for m in fixed if int(m[2]) == n), SERIES[i], f"n = {n}, fixed s")
+              for i, n in enumerate((64, 128))] + [(corner, SERIES[2], "corner, s near 2.4/n,\nn = 512 to 16")]
+    for rows, color, text in series:
+        s, y = zip(*rows)
+        ax.plot(s, y, "o-", color=color, markersize=8, markeredgecolor="white", markeredgewidth=2)
+        end = 0 if text.startswith("corner") else -1
+        ax.annotate(text, (s[end], y[end]), xytext=(0, -16) if end == 0 else (10, 0), textcoords="offset points",
+                    va="top" if end == 0 else "center", ha="left", fontsize=9, color=INK)
+    ax.plot([0.003, 40], [1.86, 1.86], color=INK2, linewidth=1.5, linestyle=(0, (6, 4)))
+    ax.annotate("1.86", (0.0032, 1.86), xytext=(0, 6), textcoords="offset points", fontsize=9, color=INK2)
+    ax.set_xscale("log")
+    ax.set_xlim(0.003, 300); ax.set_ylim(0, 2.6)
+    ax.set(xlabel="prior data on the unknown arm, s (log scale)", ylabel="sqrt(n / s) times least margin R found")
+    ax.set_title("One unknown arm: the least margin found is close to 1.86 sqrt(s / n) at every s tried")
+    fig.tight_layout()
+    save(fig, "margin-law.png")
+
+
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
@@ -344,4 +369,5 @@ if __name__ == "__main__":
     flip_map()
     corner_margin()
     margin_rates()
+    margin_law()
     print("figures written to", OUT.resolve())
