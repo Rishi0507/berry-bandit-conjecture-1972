@@ -4,7 +4,7 @@ with W(s) = B(ps, (1-p)s) / (p^(ps) (1-p)^((1-p)s)). Equivalently R = 1 - (d log
 differences, l(p) = p log p + (1-p) log(1-p), lbar(s) the prior mean of l). Checks the one-armed D against the two-armed D at
 s2 = 1e5, tests (OA) on grids of s, and evaluates R at points that one-off local searches found. Last, the one-armed level
 inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and g is the lag in machine 1 pulls between the
-optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 26 and n = 17.
+optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 26 and 36.
 About 10 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
@@ -153,4 +153,7 @@ if __name__ == "__main__":
     k2, lo2, out2 = exact_counterexample(17, Fr(27, 50), Fr(5, 4), Fr(999999462, 10 ** 9))
     print(f"exact, n = 17, p = 27/50, s = 5/4, level {k2:.4f} (th+ = 0.999999462, th- = {lo2:.4e}): g(th+) - g(th-) <= "
           f"{float(out2[0][0]):.3e} (ties to machine 1), {float(out2[1][0]):.3e} (ties to machine 2)")
-    assert all(o[0] < 0 for o in out + out2)
+    k3, lo3, out3 = exact_counterexample(36, Fr(477, 1000), Fr(917, 20), Fr(423, 500))
+    print(f"exact, n = 36, p = 477/1000, s = 917/20, level {k3:.4f} (th+ = 0.846, th- = {lo3:.4f}): g(th+) - g(th-) <= "
+          f"{float(out3[0][0]):.4f} (ties to machine 1), {float(out3[1][0]):.4f} (ties to machine 2)")
+    assert all(o[0] < 0 for o in out + out2 + out3)
