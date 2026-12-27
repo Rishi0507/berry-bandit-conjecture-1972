@@ -332,7 +332,6 @@ def margin_law():
     lines = (ROOT / "results" / "one-armed.txt").read_text().splitlines()
     fixed = [m for m in (re.search(r"^s = ([\d.]+), n = (\d+): least R on (?:the|a log) grid ([\d.]+)", line) for line in lines) if m]
     rows = [re.search(r"^n = (\d+), p = [\d.e-]+, s = ([\d.e-]+) \(s n = ([\d.]+)\): R = [\d.]+, n R = ([\d.]+)", line) for line in lines]
-
     corner = sorted((float(m[2]), float(m[4]) / np.sqrt(int(m[1]) * float(m[2]))) for m in rows if m and float(m[3]) < 3)   # n R / sqrt(n s)
     fig, ax = plt.subplots(figsize=(8, 4.2))
     series = [(sorted((float(m[1]), np.sqrt(int(m[2]) / float(m[1])) * float(m[3])) for m in fixed if int(m[2]) == n), SERIES[i], f"n = {n}, fixed s")
