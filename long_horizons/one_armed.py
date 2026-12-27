@@ -9,8 +9,8 @@ Then the martingale form: gap_terms lists the records x where only the horizon-n
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
 at n = 128 and 256 against the heuristic limit corner_limit. Then the least R at s = 1 for n = 32, 64 and 128, with the
-longest run of losses from the start that each rule pulls through. Then Claim E+ at random priors with any mean. Then the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p. Last, the Poisson limit:
-x = n / s and a = p s fixed while s grows. About 65 s."""
+longest run of losses from the start that each rule pulls through. Then Claim E+ at random priors with any mean. Then the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p. Then the Poisson limit:
+x = n / s and a = p s fixed while s grows. Last, the two-armed windows at s1 = 1, n = 32 and 64. About 90 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -167,6 +167,18 @@ def weighted_gain_step(h, a, b, p):
     return np.exp(betaln(a, b) - a * np.log(p) - b * np.log1p(-p)) * (Uh - Uh1)
 
 
+def two_armed_window(n, s1, s2s, ps):
+    """Least two-armed margin R of the spreading claim over a grid of (s2, p), refined around the best point."""
+    H, binom = tables(n)
+    lb = lambda p, s: p * (digamma(p * s) - digamma(s)) + (1 - p) * (digamma((1 - p) * s) - digamma(s))
+    def R(p, s2):
+        F, _, _, D = phi(n, p, (s1 + s2) / 2, (s2 - s1) / 2, H, binom)
+        return F / (D * (lb(p, s2) - lb(p, s1))) if D > 1e-13 else np.inf
+    best = min((R(p, s2), s2, p) for s2 in s2s for p in ps)
+    return min([best] + [(R(p, s2), s2, p) for s2 in np.linspace(0.95 * best[1], 1.05 * best[1], 7)
+                         for p in np.linspace(0.98 * best[2], 1.02 * best[2], 7)])
+
+
 def advantage(n, p, s):
     v1, v0, vm = root_values(n, p * s, (1 - p) * s, p)
     return p * (1 + v1) + (1 - p) * v0 - p - vm
@@ -285,3 +297,6 @@ if __name__ == "__main__":
             n = int(round(x * s)); R = np.array([margin(n, a / s, s) for a in a_grid]); i = R.argmin()
             print(f"Poisson limit, x = n / s = {x}, s = {s:g} (n = {n}): least R {R[i]:.4f} at a = ps = {a_grid[i]:.4f}; "
                   f"R at a = 0.01, 0.03, 0.1: " + ", ".join(f"{np.interp(np.log(v), np.log(a_grid), R):.3f}" for v in (0.01, 0.03, 0.1)))
+    for n, s2s, ps in ((32, np.geomspace(20, 300, 29), np.geomspace(0.005, 0.1, 80)), (64, np.geomspace(60, 160, 9), np.linspace(0.020, 0.025, 11))):
+        r, s2, p = two_armed_window(n, 1.0, s2s, ps)
+        print(f"two arms, s1 = 1, n = {n}: least R {r:.4f} at s2 = {s2:.2f}, p = {p:.5f}, sqrt(n / s1) R = {np.sqrt(n) * r:.3f}")
