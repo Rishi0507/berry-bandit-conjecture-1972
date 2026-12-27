@@ -4,7 +4,8 @@ the record where the horizon-(n-1) rule stops or the last pull, and call x parte
   D = sum_sigma P_x (p - m_x)^+ + sum_parted P_x U(x),   O = sum_{sigma, not parted} P_x f_x^- + sum_parted P_x m_x G(x + win),
 U and G the sums of d and f over the pulls that the horizon-n rule still makes. The script compares both sides with gap_terms
 at random priors, checks that the horizon-n rule stops after a loss at a parted x and that G >= 0 at every mean >= p, and
-counts the priors where the theorem gives (OA): each parted x has mean >= p after one win. About 40 s."""
+counts the priors where the theorem gives (OA): each parted x has mean >= p after one win, or no x is parted (the case that
+the agreement result covers already). About 40 s."""
 import numpy as np
 from one_armed import ell, gap_terms, stay
 from scipy.special import digamma
