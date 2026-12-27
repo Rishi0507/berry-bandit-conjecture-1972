@@ -14,6 +14,7 @@ exact, n = 36, p = 477/1000, s = 917/20, level 0.3661 (th+ = 0.846, th- = 0.1261
 exact, n = 25, p = 1/2, s = 10, level 0.9778 (th+ = 0.963281, th- = 0.036719): g(th+) - g(th-) <= -0.0368 (ties to machine 1), -0.0368 (ties to machine 2)
 R from the martingale sum against R from differences, six points: largest difference 5.3e-07
 3000 random (n, p, s) with 3 <= n <= 40: martingale sum of (OA) negative at 0; sum of P d over {c <= gamma} negative at 0, over {c >= gamma} negative at 147
+same priors: (OA) sum over the records at times >= t negative for some t at 0, over times <= t at 1540
 n = 64, p = 0.0734, s n = 2.4: pull again after a first loss: horizon n 0, horizon n - 1 0; D = 0.06560, (1 - p)(p + max(v, 0)) = 0.06805, D / s = 1.7493, W D = 25.9549, R = 1.0364
 n = 64, p = 0.0734, s n = 2.466: pull again after a first loss: horizon n 1, horizon n - 1 0; D = 0.06569, (1 - p)(p + max(v, 0)) = 0.06821, D / s = 1.7048, W D = 25.3018, R = 0.0465
 n = 64, p = 0.0734, s n = 2.485: pull again after a first loss: horizon n 1, horizon n - 1 0; D = 0.06617, (1 - p)(p + max(v, 0)) = 0.06871, D / s = 1.7041, W D = 25.2928, R = 0.0469
