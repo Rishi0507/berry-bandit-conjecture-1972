@@ -295,7 +295,7 @@ def corner_margin():
     ax.set_xlim(13, 1600)
     ax.set_ylim(0, 3.6)
     ax.set(xlabel="pulls, n (log scale)", ylabel="n times least margin R found")
-    ax.set_title("The spreading claim's margin falls like 2.9/n at its tightest corner and stays positive")
+    ax.set_title("Least margin found is about 2.9/n and stayed positive (one arm to n = 512, two arms to n = 64)")
     ax.text(14, 0.12, "R = 0 would break the claim", fontsize=9, color=INK2)
     fig.tight_layout()
     save(fig, "corner-margin.png")
