@@ -4,7 +4,10 @@ with W(s) = B(ps, (1-p)s) / (p^(ps) (1-p)^((1-p)s)). Equivalently R = 1 - (d log
 differences, l(p) = p log p + (1-p) log(1-p), lbar(s) the prior mean of l). Checks the one-armed D against the two-armed D at
 s2 = 1e5, tests (OA) on grids of s, and evaluates R at points that one-off local searches found. Last, the one-armed level
 inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and g is the lag in machine 1 pulls between the
-optimal strategies that start on machines 1 and 2. About 10 s."""
+optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 26 and n = 17.
+About 10 s."""
+from decimal import Decimal, getcontext
+from fractions import Fraction as Fr
 import numpy as np
 from numba import njit
 from scipy.special import betaln, digamma
@@ -65,6 +68,46 @@ def levels(p, k):
     return out
 
 
+def exact_counterexample(n=26, p=Fr(29, 50), s=Fr(4, 5), hi=Fr(9999976, 10 ** 7)):
+    """Upper bound on g(th+) - g(th-) at the level of th+ = hi, for each tie rule. Exact rule and path counts (Fractions),
+    levels in 60-digit decimals, th- bracketed to width 1e-30; |g'| <= n^2 / (2 x (1 - x)) covers the bracket."""
+    getcontext().prec = 60; a0, b0 = p * s, (1 - p) * s; out = []
+    for tie1 in (True, False):
+        S, V = {}, {}
+        for h in range(1, n + 1):
+            Vn = {}
+            for t in range(n - h + 1):
+                for w in range(t + 1):
+                    l = t - w; m = (a0 + w) / (a0 + b0 + t)
+                    q1 = m * (1 + V.get((w + 1, l), 0)) + (1 - m) * V.get((w, l + 1), 0)
+                    Vn[(w, l)] = max(q1, p * h); S[(h, w, l)] = q1 > p * h or (tie1 and q1 == p * h)
+            V = Vn
+        A, G, C = {(0, 0): 1}, {}, {}              # alive for both rules; alive for the horizon-n rule only
+        for t in range(n):
+            A2, G2 = {}, {}
+            for (w, l), c in A.items():
+                a1 = t == 0 or S[(n - t, w, l)]; a2 = t < n - 1 and (t == 0 or S[(n - 1 - t, w, l)])
+                if a1: (A2 if a2 else G2)[(w, l)] = (A2 if a2 else G2).get((w, l), 0) + c
+            for (w, l), c in G.items():
+                if S[(n - t, w, l)]: G2[(w, l)] = G2.get((w, l), 0) + c
+            for (w, l), c in G2.items(): C[(t, w)] = C.get((t, w), 0) + c
+            A, G = {}, {}
+            for src, dst in ((A2, A), (G2, G)):
+                for (w, l), c in src.items():
+                    dst[(w + 1, l)] = dst.get((w + 1, l), 0) + c; dst[(w, l + 1)] = dst.get((w, l + 1), 0) + c
+        g = lambda x: sum(c * x ** w * (1 - x) ** (t - w) for (t, w), c in C.items())
+        dec = lambda f: Decimal(f.numerator) / Decimal(f.denominator)
+        kl = lambda x: dec(p) * (dec(p) / dec(x)).ln() + (1 - dec(p)) * ((1 - dec(p)) / (1 - dec(x))).ln()
+        k, lo, up = kl(hi), Fr(1, 10 ** 12), p - Fr(1, 10 ** 9)
+        assert kl(lo) > k > kl(up)
+        while up - lo > Fr(1, 10 ** 30):
+            mid = (lo + up) / 2
+            if kl(mid) > k: lo = mid
+            else: up = mid
+        out.append((g(hi) - g(lo) + Fr(n * n, 2) / (lo * (1 - lo)) * (up - lo), g(Fr(3, 10)), S))
+    return float(k), float(lo), out
+
+
 def advantage(n, p, s):
     v1, v0, vm = root_values(n, p * s, (1 - p) * s, p)
     return p * (1 + v1) + (1 - p) * v0 - p - vm
@@ -102,3 +145,12 @@ if __name__ == "__main__":
             if pulls(S, n, hi) - pulls(S, n - 1, hi) < pulls(S, n, lo) - pulls(S, n - 1, lo) - 1e-10:
                 fails += 1; break
     print(f"one-armed level inequality at 40 random (n, p, s) with 3 <= n <= 60, 120 levels each: fails at {fails}")
+    k, lo, out = exact_counterexample(); S = stay(26, 0.58 * 0.8, 0.42 * 0.8, 0.58)
+    fl = pulls(S, 26, 0.3) - pulls(S, 25, 0.3)
+    print(f"exact, n = 26, p = 29/50, s = 4/5, level {k:.4f} (th+ = 0.9999976, th- = {lo:.4e}): g(th+) - g(th-) <= "
+          f"{float(out[0][0]):.3e} (ties to machine 1), {float(out[1][0]):.3e} (ties to machine 2); exact g(0.3) against the "
+          f"floating-point lag: difference {abs(float(out[0][1]) - fl):.0e}")
+    k2, lo2, out2 = exact_counterexample(17, Fr(27, 50), Fr(5, 4), Fr(999999462, 10 ** 9))
+    print(f"exact, n = 17, p = 27/50, s = 5/4, level {k2:.4f} (th+ = 0.999999462, th- = {lo2:.4e}): g(th+) - g(th-) <= "
+          f"{float(out2[0][0]):.3e} (ties to machine 1), {float(out2[1][0]):.3e} (ties to machine 2)")
+    assert all(o[0] < 0 for o in out + out2)
