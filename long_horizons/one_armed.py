@@ -9,8 +9,8 @@ Then the martingale form: gap_terms lists the records x where only the horizon-n
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
 at n = 128 and 256 against the heuristic limit corner_limit. Then the least R at s = 1 for n = 32, 64 and 128, with the
-longest run of losses from the start that each rule pulls through. Then Claim E+ at random priors with any mean. Last, the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p.
-About 50 s."""
+longest run of losses from the start that each rule pulls through. Then Claim E+ at random priors with any mean. Then the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p. Last, the Poisson limit:
+x = n / s and a = p s fixed while s grows. About 65 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -279,3 +279,9 @@ if __name__ == "__main__":
                     if r < best[0]: best = (r, q)
             print(f"s = {s:g}, n = {n}: least R on a log grid {best[0]:.4f} at p = {best[1]:.5f} (ps = {best[1] * s:.4f}), "
                   f"sqrt(n / s) R = {np.sqrt(n / s) * best[0]:.3f}")
+    for x, svals, k in ((16, (1, 2, 4, 8), 200), (64, (1, 2), 200), (256, (0.5, 1), 120)):
+        a_grid = np.geomspace(0.004, 0.4, k)
+        for s in svals:
+            n = int(round(x * s)); R = np.array([margin(n, a / s, s) for a in a_grid]); i = R.argmin()
+            print(f"Poisson limit, x = n / s = {x}, s = {s:g} (n = {n}): least R {R[i]:.4f} at a = ps = {a_grid[i]:.4f}; "
+                  f"R at a = 0.01, 0.03, 0.1: " + ", ".join(f"{np.interp(np.log(v), np.log(a_grid), R):.3f}" for v in (0.01, 0.03, 0.1)))
