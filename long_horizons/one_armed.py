@@ -1,16 +1,22 @@
 """PROOF.md Step 28: the one-armed limit of the spreading claim. Machine 2 known with chance p, machine 1 Beta(ps, (1-p)s),
 horizon n, D_n(s) the advantage of pulling machine 1 first. The spreading claim implies (OA): D_n(s) W(s) never rises in s,
-with W(s) = B(ps, (1-p)s) / (p^(ps) (1-p)^((1-p)s)). Equivalently R = 1 - (d log D / ds) / (l(p) - lbar(s)) >= 0 (one-sided
-differences, l(p) = p log p + (1-p) log(1-p), lbar(s) the prior mean of l). Checks the one-armed D against the two-armed D at
-s2 = 1e5, tests (OA) on grids of s, and evaluates R at points that one-off local searches found. Last, the one-armed level
-inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and g is the lag in machine 1 pulls between the
-optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 25 (p = 1/2), 26 and 36.
-Then the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
-weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
-the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
-at n = 128 and 256 against the heuristic limit corner_limit. Then the least R at s = 1 for n = 32, 64 and 128, with the
-longest run of losses from the start that each rule pulls through. Then Claim E+ at random priors with any mean. Then the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p. Then the Poisson limit:
-x = n / s and a = p s fixed while s grows. Last, the two-armed windows at s1 = 1, n = 32 and 64. About 75 s."""
+with W(s) = B(ps, (1-p)s) / (p^(ps) (1-p)^((1-p)s)). Equivalently R = 1 - (d log D / ds) / (ell(p) - lbar(p, s)) >= 0 (one-sided
+differences), with ell(p) = p log p + (1-p) log(1-p) and lbar(p, s) the prior mean of p log th + (1-p) log(1-th).
+The main block, in order:
+- the one-armed D against the two-armed D at s2 = 1e5; (OA) on grids of s; R at points that one-off local searches found;
+- the level inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and g is the lag in machine 1 pulls
+  between the optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at
+  n = 17, 25 (p = 1/2), 26 and 36;
+- the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
+  weight P, d = m_x - p and c = ell(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (ell(p) - lbar(p, s))), checked against
+  margin, and the level sets {c <= gamma} and {c >= gamma} are tested;
+- the corner window at n = 64, and the window found by bisection at n = 128 and 256 against the heuristic limit corner_limit;
+- the least R at s = 1 for n = 32, 64 and 128, with the longest run of losses from the start that each rule pulls through;
+- Claim E+ at random priors with any mean;
+- the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p;
+- the Poisson limit: x = n / s and a = p s fixed while s grows;
+- the two-armed windows at s1 = 1, n = 32 and 64.
+About 75 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
@@ -20,6 +26,18 @@ from scipy.optimize import minimize_scalar
 from scipy.special import betaln, digamma
 from long_kb import tables
 from long_spread import phi
+
+CORNER = ((16, 0.03217939107, 0.1654331364), (32, 0.04093842619, 0.07539728478), (64, 0.07344871618, 0.03844649402))
+
+
+def ell(p):
+    """p log p + (1-p) log(1-p)."""
+    return p * np.log(p) + (1 - p) * np.log1p(-p)
+
+
+def lbar(p, s):
+    """Mean of p log th + (1-p) log(1-th) under th ~ Beta(ps, (1-p)s)."""
+    return p * (digamma(p * s) - digamma(s)) + (1 - p) * (digamma((1 - p) * s) - digamma(s))
 
 
 @njit(cache=True)
@@ -111,14 +129,15 @@ def exact_counterexample(n=26, p=Fr(29, 50), s=Fr(4, 5), hi=Fr(9999976, 10 ** 7)
             mid = (lo + up) / 2
             if kl(mid) > k: lo = mid
             else: up = mid
-        out.append((g(hi) - g(lo) + Fr(n * n, 2) / (lo * (1 - lo)) * (up - lo), g(Fr(3, 10)), S))
+        out.append((g(hi) - g(lo) + Fr(n * n, 2) / (lo * (1 - lo)) * (up - lo), g(Fr(3, 10))))
     return float(k), float(lo), out
 
 
 def gap_terms(n, p, s):
     """Records x reached with the horizon-n rule still on machine 1 and the horizon-(n-1) rule stopped: Bayes weight P,
-    d = m_x - p, c = l(p) - L_x + 1/S_x, with L_x the posterior mean of l and S_x the posterior concentration."""
-    a0, b0 = p * s, (1 - p) * s; S = stay(n, a0, b0, p); lp = p * np.log(p) + (1 - p) * np.log1p(-p)
+    d = m_x - p, c = ell(p) - L_x + 1/S_x, with L_x the posterior mean of p log th + (1-p) log(1-th) and S_x the posterior
+    concentration."""
+    a0, b0 = p * s, (1 - p) * s; S = stay(n, a0, b0, p); lp = ell(p)
     A, G, P, d, c = {(0, 0): 1.0}, {}, [], [], []
     for t in range(n):
         A2, G2 = {}, {}
@@ -172,10 +191,9 @@ def two_armed_window(n, s1, s2s, ps):
     the window opens (R jumps from about 1.2 to about 0.3 there), so for p near the best grid point the opening edge is found
     by bisection between the grid value below and the best one, and R is taken just inside it."""
     H, binom = tables(n)
-    lb = lambda p, s: p * (digamma(p * s) - digamma(s)) + (1 - p) * (digamma((1 - p) * s) - digamma(s))
     def R(p, s2):
         F, _, _, D = phi(n, p, (s1 + s2) / 2, (s2 - s1) / 2, H, binom)
-        return F / (D * (lb(p, s2) - lb(p, s1))) if D > 1e-13 else np.inf
+        return F / (D * (lbar(p, s2) - lbar(p, s1))) if D > 1e-13 else np.inf
     r, i, p0 = min((R(p, s2), i, p) for i, s2 in enumerate(s2s) for p in ps); best = (r, s2s[i], p0)
     for p in np.linspace(0.97 * p0, 1.03 * p0, 13):
         lo, hi = s2s[max(i - 1, 0)], s2s[i]
@@ -195,8 +213,17 @@ def advantage(n, p, s):
 
 def margin(n, p, s, e=1e-6):
     d = np.log(advantage(n, p, s)); up = np.log(advantage(n, p, s * (1 + e))) - d; down = d - np.log(advantage(n, p, s * (1 - e)))
-    lbar = p * (digamma(p * s) - digamma(s)) + (1 - p) * (digamma((1 - p) * s) - digamma(s))
-    return 1 - max(up, down) / (s * e) / (p * np.log(p) + (1 - p) * np.log1p(-p) - lbar)
+    r = 1 - max(up, down) / (s * e) / (ell(p) - lbar(p, s))
+    assert np.isfinite(r), (n, p, s)
+    return r
+
+
+def least_margin(n, s, ps, k):
+    """Least R over the grid ps, refined with k points around each of the five lowest grid values: (R, p)."""
+    R = np.array([margin(n, q, s) for q in ps]); best = (R.min(), ps[R.argmin()])
+    for i in np.argsort(R)[:5]:
+        best = min([best] + [(margin(n, q, s), q) for q in np.linspace(ps[max(i - 1, 0)], ps[min(i + 1, len(ps) - 1)], k)])
+    return best
 
 
 if __name__ == "__main__":
@@ -209,11 +236,11 @@ if __name__ == "__main__":
     for _ in range(60):
         n = int(rng.integers(3, 41)); p = float(rng.uniform(0.02, 0.98))
         s = np.geomspace(10 ** rng.uniform(-2, 0), 10 ** rng.uniform(0.5, 2.5), 300)
-        F = [np.log(advantage(n, p, x)) + betaln(p * x, (1 - p) * x) - x * (p * np.log(p) + (1 - p) * np.log1p(-p)) for x in s]
+        F = [np.log(advantage(n, p, x)) + betaln(p * x, (1 - p) * x) - x * ell(p) for x in s]
+        assert np.all(np.isfinite(F))
         rises += np.diff(F).max() > 1e-10
     print(f"(OA) at 60 random (n, p) with 3 <= n <= 40, 300 values of s each: D W rose at {rises}")
-    for n, p, s in ((16, 0.03217939107, 0.1654331364), (32, 0.04093842619, 0.07539728478), (64, 0.07344871618, 0.03844649402),
-                    (128, 0.07302439621, 0.01871403667), (256, 0.07126169016, 0.009189005733), (512, 0.07126, 0.00456201171875), (48, 0.1, 1.0205)):
+    for n, p, s in CORNER + ((128, 0.07302439621, 0.01871403667), (256, 0.07126169016, 0.009189005733), (512, 0.07126, 0.00456201171875), (48, 0.1, 1.0205)):
         R = margin(n, p, s)
         print(f"n = {n}, p = {p:.4g}, s = {s:.4g} (s n = {s * n:.2f}): R = {R:.4f}, n R = {n * R:.2f}")
     rng = np.random.default_rng(139); fails = 0
@@ -241,10 +268,9 @@ if __name__ == "__main__":
           f"{float(out4[0][0]):.4f} (ties to machine 1), {float(out4[1][0]):.4f} (ties to machine 2)")
     assert all(o[0] < 0 for o in out + out2 + out3 + out4)
     worst = 0.0
-    for n, p, s in ((16, 0.03217939107, 0.1654331364), (32, 0.04093842619, 0.07539728478), (64, 0.07344871618, 0.03844649402),
-                    (12, 0.3, 1.5), (20, 0.6, 4.0), (36, 0.477, 45.85)):
-        P, d, c = gap_terms(n, p, s); lbar = p * (digamma(p * s) - digamma(s)) + (1 - p) * (digamma((1 - p) * s) - digamma(s))
-        Rm = (P * d * c).sum() / ((P * d).sum() * (p * np.log(p) + (1 - p) * np.log1p(-p) - lbar))
+    for n, p, s in CORNER + ((12, 0.3, 1.5), (20, 0.6, 4.0), (36, 0.477, 45.85)):
+        P, d, c = gap_terms(n, p, s)
+        Rm = (P * d * c).sum() / ((P * d).sum() * (ell(p) - lbar(p, s)))
         worst = max(worst, abs(Rm - margin(n, p, s)))
     print(f"R from the martingale sum against R from differences, six points: largest difference {worst:.1e}")
     rng = np.random.default_rng(193); cases = up_f = lo_f = neg = 0
@@ -256,7 +282,7 @@ if __name__ == "__main__":
         up_f += np.cumsum((P * d)[np.argsort(-c)]).min() < -1e-12 * tot; lo_f += np.cumsum((P * d)[np.argsort(c)]).min() < -1e-12 * tot
     print(f"{cases} random (n, p, s) with 3 <= n <= 40: martingale sum of (OA) negative at {neg}; sum of P d over "
           f"{{c <= gamma}} negative at {lo_f}, over {{c >= gamma}} negative at {up_f}")
-    n, p = 64, 0.07344871618; lp = p * np.log(p) + (1 - p) * np.log1p(-p)
+    n, p = 64, 0.07344871618; lp = ell(p)
     for x in (2.40, 2.466, 2.485, 2.495, 2.52):
         s = x / n; S = stay(n, p * s, (1 - p) * s, p); v0 = root_values(n, p * s, (1 - p) * s, p)[1]; D = advantage(n, p, s)
         print(f"n = 64, p = {p:.4f}, s n = {x}: pull again after a first loss: horizon n {S[n - 1, 0, 1]}, horizon n - 1 "
@@ -271,11 +297,7 @@ if __name__ == "__main__":
     best = minimize_scalar(corner_limit, bounds=(0.005, 0.5), method="bounded", options={"xatol": 1e-8})
     print(f"least heuristic limit of n R over p: {best.fun:.4f} at p = {best.x:.4f}")
     for n in (32, 64, 128):
-        ps = np.linspace(0.004, 0.7, 800); R = np.array([margin(n, q, 1.0) for q in ps]); best = (R.min(), ps[R.argmin()])
-        for i in np.argsort(R)[:5]:
-            for q in np.linspace(ps[max(i - 1, 0)], ps[min(i + 1, 799)], 41):
-                r = margin(n, q, 1.0)
-                if r < best[0]: best = (r, q)
+        best = least_margin(n, 1.0, np.linspace(0.004, 0.7, 800), 41)
         S = stay(n, best[1], 1 - best[1], best[1])
         print(f"s = 1, n = {n}: least R on the grid {best[0]:.4f} at p = {best[1]:.5f}, sqrt(n) R = {np.sqrt(n) * best[0]:.3f}; "
               f"losses pulled through: horizon n {run_through(n, n, S)}, horizon n - 1 {run_through(n, n - 1, S)}")
@@ -293,11 +315,7 @@ if __name__ == "__main__":
               f"along (p, 1 - p) = {top[below][0]:.4g} at (h, p, mean, s) {top[below][1]}")
     for s in (0.1, 0.3, 3.0, 10.0, 30.0):
         for n in (64, 128):
-            ps = np.geomspace(2e-4, 0.97, 600); R = np.array([margin(n, q, s) for q in ps]); best = (R.min(), ps[R.argmin()])
-            for i in np.argsort(R)[:5]:
-                for q in np.linspace(ps[max(i - 1, 0)], ps[min(i + 1, 599)], 31):
-                    r = margin(n, q, s)
-                    if r < best[0]: best = (r, q)
+            best = least_margin(n, s, np.geomspace(2e-4, 0.97, 600), 31)
             print(f"s = {s:g}, n = {n}: least R on a log grid {best[0]:.4f} at p = {best[1]:.5f} (ps = {best[1] * s:.4f}), "
                   f"sqrt(n / s) R = {np.sqrt(n / s) * best[0]:.3f}")
     for x, svals, k in ((16, (1, 2, 4, 8), 200), (64, (1, 2), 200), (256, (0.5, 1), 120)):
