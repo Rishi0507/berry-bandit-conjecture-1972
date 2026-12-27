@@ -162,7 +162,7 @@ On log axes the two regimes separate. In the corner the least margin found sits 
 
 ![Least one-armed margin found against n, in the corner and at s = 1](figures/margin-rates.png)
 
-Scaled by $\sqrt{n/s}$, the least margins found at fixed $s$ from 0.1 to 30 and in the corner all sit close to 1.86. So in these searches the least margin stays within about 10% of $1.86\sqrt{s/n}$. If that holds, a proof of the spreading claim where $s_1 > s_0$ needs relative precision of order $\sqrt{s_0/n}$.
+Scaled by $\sqrt{n/s}$, the least margins found at fixed $s$ from 0.1 to 30 and in the corner all sit close to 1.86. So in these searches the least margin stays within about 10% of $1.86\sqrt{s/n}$. Searches with two unknown arms at $s_1 = 1$ suggest the same law with a constant near 1.6, at $s_2$ a little above $n s_1$ (three horizons, one of them from a one-off run). If that holds, a proof of the spreading claim where $s_1 > s_0$ needs relative precision of order $\sqrt{s_0/n}$.
 
 ![The least one-armed margin found, times the square root of n over s, against s](figures/margin-law.png)
 
@@ -216,7 +216,7 @@ python long_horizons/static_index.py   # lag of an index rule that ignores the t
 python long_horizons/opening_runs.py   # the lag as opening runs plus a small excess from cycles, PROOF.md Step 28 (50 s)
 python long_horizons/long_kb.py        # Lemma KB for the optimal rule at 64 to 128 pulls, PROOF.md Step 28 (35 s)
 python long_horizons/long_spread.py    # the spreading claim at 48 to 128 pulls, and its opening-run part, PROOF.md Step 28 (50 s)
-python long_horizons/one_armed.py      # the one-armed limit (OA) of the spreading claim: level inequality, martingale form, corner and fixed-s margins, Claim E+, the margin law and its Poisson limit, PROOF.md Step 28 (65 s)
+python long_horizons/one_armed.py      # the one-armed limit (OA) of the spreading claim: level inequality, martingale form, corner and fixed-s margins, Claim E+, the margin law, its Poisson limit and the two-armed windows, PROOF.md Step 28 (75 s)
 python long_horizons/every_rule.py     # every rule of that class up to 6 pulls, random ones at 10, Lemma KB, PROOF.md Step 28 (40 s)
 python long_horizons/level_orbits.py   # the spreading claim by likelihood level, any mean, PROOF.md Step 28 (45 s)
 python long_horizons/identical.py      # one pair of levels, and the lag at identical priors, PROOF.md Step 28 (30 s)
