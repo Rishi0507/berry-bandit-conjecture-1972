@@ -8,3 +8,4 @@ n = 256, p = 0.07126, s = 0.009189 (s n = 2.35): R = 0.0113, n R = 2.90
 n = 48, p = 0.1, s = 1.02 (s n = 48.98): R = 0.2980, n R = 14.30
 one-armed level inequality at 40 random (n, p, s) with 3 <= n <= 60, 120 levels each: fails at 0
 exact, n = 26, p = 29/50, s = 4/5, level 4.7545 (th+ = 0.9999976, th- = 8.5216e-05): g(th+) - g(th-) <= -2.762e-05 (ties to machine 1), -2.762e-05 (ties to machine 2); exact g(0.3) against the floating-point lag: difference 2e-15
+exact, n = 17, p = 27/50, s = 5/4, level 5.9503 (th+ = 0.999999462, th- = 4.5662e-06): g(th+) - g(th-) <= -1.062e-06 (ties to machine 1), -1.062e-06 (ties to machine 2)
