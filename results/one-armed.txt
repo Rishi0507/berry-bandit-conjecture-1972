@@ -49,5 +49,5 @@ Poisson limit, x = n / s = 64, s = 1 (n = 64): least R 0.2348 at a = ps = 0.0222
 Poisson limit, x = n / s = 64, s = 2 (n = 128): least R 0.2358 at a = ps = 0.0124; R at a = 0.01, 0.03, 0.1: 1.142, 1.181, 1.297
 Poisson limit, x = n / s = 256, s = 0.5 (n = 128): least R 0.1142 at a = ps = 0.0188; R at a = 0.01, 0.03, 0.1: 1.085, 1.125, 1.222
 Poisson limit, x = n / s = 256, s = 1 (n = 256): least R 0.1153 at a = ps = 0.0256; R at a = 0.01, 0.03, 0.1: 1.087, 1.131, 1.243
-two arms, s1 = 1, n = 32: least R 0.2845 at s2 = 37.39, p = 0.02209, sqrt(n / s1) R = 1.609
-two arms, s1 = 1, n = 64: least R 0.1982 at s2 = 82.34, p = 0.02265, sqrt(n / s1) R = 1.586
+two arms, s1 = 1, n = 32: least R 0.2840 at s2 = 36.98, p = 0.02216, sqrt(n / s1) R = 1.606
+two arms, s1 = 1, n = 64: least R 0.1975 at s2 = 78.70, p = 0.02261, sqrt(n / s1) R = 1.580

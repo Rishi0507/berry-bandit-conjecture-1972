@@ -168,15 +168,24 @@ def weighted_gain_step(h, a, b, p):
 
 
 def two_armed_window(n, s1, s2s, ps):
-    """Least two-armed margin R of the spreading claim over a grid of (s2, p), refined around the best point."""
+    """Least two-armed margin R of the spreading claim over a grid of (s2, p). The margin is least just inside the s2 where
+    the window opens (R jumps from about 1.2 to about 0.3 there), so for p near the best grid point the opening edge is found
+    by bisection between the grid value below and the best one, and R is taken just inside it."""
     H, binom = tables(n)
     lb = lambda p, s: p * (digamma(p * s) - digamma(s)) + (1 - p) * (digamma((1 - p) * s) - digamma(s))
     def R(p, s2):
         F, _, _, D = phi(n, p, (s1 + s2) / 2, (s2 - s1) / 2, H, binom)
         return F / (D * (lb(p, s2) - lb(p, s1))) if D > 1e-13 else np.inf
-    best = min((R(p, s2), s2, p) for s2 in s2s for p in ps)
-    return min([best] + [(R(p, s2), s2, p) for s2 in np.linspace(0.95 * best[1], 1.05 * best[1], 7)
-                         for p in np.linspace(0.98 * best[2], 1.02 * best[2], 7)])
+    r, i, p0 = min((R(p, s2), i, p) for i, s2 in enumerate(s2s) for p in ps); best = (r, s2s[i], p0)
+    for p in np.linspace(0.97 * p0, 1.03 * p0, 13):
+        lo, hi = s2s[max(i - 1, 0)], s2s[i]
+        if R(p, hi) >= 0.7 or R(p, lo) < 0.7: continue
+        for _ in range(14):
+            mid = (lo + hi) / 2
+            if R(p, mid) < 0.7: hi = mid
+            else: lo = mid
+        best = min(best, (R(p, hi), hi, p))
+    return best
 
 
 def advantage(n, p, s):
@@ -297,6 +306,6 @@ if __name__ == "__main__":
             n = int(round(x * s)); R = np.array([margin(n, a / s, s) for a in a_grid]); i = R.argmin()
             print(f"Poisson limit, x = n / s = {x}, s = {s:g} (n = {n}): least R {R[i]:.4f} at a = ps = {a_grid[i]:.4f}; "
                   f"R at a = 0.01, 0.03, 0.1: " + ", ".join(f"{np.interp(np.log(v), np.log(a_grid), R):.3f}" for v in (0.01, 0.03, 0.1)))
-    for n, s2s, ps in ((32, np.geomspace(20, 300, 29), np.geomspace(0.005, 0.1, 80)), (64, np.geomspace(60, 160, 9), np.linspace(0.020, 0.025, 11))):
+    for n, s2s, ps in ((32, np.geomspace(20, 300, 29), np.geomspace(0.005, 0.1, 80)), (64, np.geomspace(60, 110, 6), np.linspace(0.020, 0.025, 7))):
         r, s2, p = two_armed_window(n, 1.0, s2s, ps)
         print(f"two arms, s1 = 1, n = {n}: least R {r:.4f} at s2 = {s2:.2f}, p = {p:.5f}, sqrt(n / s1) R = {np.sqrt(n) * r:.3f}")

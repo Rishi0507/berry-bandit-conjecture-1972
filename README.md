@@ -162,7 +162,7 @@ On log axes the two regimes separate. In the corner the least margin found sits 
 
 ![Least one-armed margin found against n, in the corner and at s = 1](figures/margin-rates.png)
 
-Scaled by $\sqrt{n/s}$, the least margins found at fixed $s$ from 0.1 to 30 and in the corner all sit close to 1.86. So in these searches the least margin stays within about 10% of $1.86\sqrt{s/n}$. Searches with two unknown arms at $s_1 = 1$ give the same law with a constant near 1.6, at $s_2$ a little above $n s_1$. If that holds, a proof of the spreading claim where $s_1 > s_0$ needs relative precision of order $\sqrt{s_0/n}$.
+Scaled by $\sqrt{n/s}$, the least margins found at fixed $s$ from 0.1 to 30 and in the corner all sit close to 1.86. So in these searches the least margin stays within about 10% of $1.86\sqrt{s/n}$. Searches with two unknown arms at $s_1 = 1$ suggest the same law with a constant near 1.6, at $s_2$ a little above $n s_1$ (three horizons, one of them from a one-off run). If that holds, a proof of the spreading claim where $s_1 > s_0$ needs relative precision of order $\sqrt{s_0/n}$.
 
 ![The least one-armed margin found, times the square root of n over s, against s](figures/margin-law.png)
 
