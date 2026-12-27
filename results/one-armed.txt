@@ -25,3 +25,6 @@ p = 0.2, n = 256: window s n in (3.1946, 3.2074), limit 3.1250; quits after two 
 p = 0.5, n = 128: window s n in (8.9805, 9.0574), limit 8.0000; quits after two losses True; n R = 4.7815, limit 4.0000
 p = 0.5, n = 256: window s n in (8.5613, 8.5967), limit 8.0000; quits after two losses True; n R = 4.4444, limit 4.0000
 least heuristic limit of n R over p: 2.8651 at p = 0.0823
+s = 1, n = 32: least R on the grid 0.3342 at p = 0.02221, sqrt(n) R = 1.890; losses pulled through: horizon n 4, horizon n - 1 3
+s = 1, n = 64: least R on the grid 0.2344 at p = 0.02264, sqrt(n) R = 1.875; losses pulled through: horizon n 6, horizon n - 1 5
+s = 1, n = 128: least R on the grid 0.1640 at p = 0.01628, sqrt(n) R = 1.855; losses pulled through: horizon n 9, horizon n - 1 8
