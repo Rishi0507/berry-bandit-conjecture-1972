@@ -4,7 +4,7 @@ with W(s) = B(ps, (1-p)s) / (p^(ps) (1-p)^((1-p)s)). Equivalently R = 1 - (d log
 differences, l(p) = p log p + (1-p) log(1-p), lbar(s) the prior mean of l). Checks the one-armed D against the two-armed D at
 s2 = 1e5, tests (OA) on grids of s, and evaluates R at points that one-off local searches found. Last, the one-armed level
 inequality g(th+(k)) >= g(th-(k)), where th- < p < th+ have KL(p || th) = k and g is the lag in machine 1 pulls between the
-optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 26 and 36.
+optimal strategies that start on machines 1 and 2: it is false, and exact_counterexample certifies failures at n = 17, 25 (p = 1/2), 26 and 36.
 Then the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
 weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (l(p) - lbar(s))), checked against margin, and
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
