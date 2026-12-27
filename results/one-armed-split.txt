@@ -1,0 +1,7 @@
+2500 random priors, 3 <= n < 50: largest relative gap 2.8e-13 for D and 9.4e-13 for O against gap_terms
+least G at a mean >= p: 2.5e-08; parted records where the horizon-n rule goes on after a loss: 0
+the rules part before the last pull at 1382 priors; the theorem gives (OA) at 1748 of 2500; G < 0 after a win at some parted record: 3
+window n = 32, p = 0.02220, s = 1.00000: rules part early True, theorem applies True, O = 5.2632e-03 (gap_terms 5.2632e-03)
+window n = 64, p = 0.02261, s = 1.00000: rules part early True, theorem applies True, O = 3.9908e-03 (gap_terms 3.9908e-03)
+window n = 128, p = 0.01630, s = 1.00000: rules part early True, theorem applies True, O = 2.1668e-03 (gap_terms 2.1668e-03)
+window n = 64, p = 0.07345, s = 0.03845: rules part early True, theorem applies True, O = 7.8423e-02 (gap_terms 7.8423e-02)
