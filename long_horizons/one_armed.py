@@ -9,7 +9,7 @@ The main block, in order:
   n = 17, 25 (p = 1/2), 26 and 36;
 - the martingale form: gap_terms lists the records x where only the horizon-n rule is still pulling machine 1, with Bayes
   weight P, d = m_x - p and c = ell(p) - L_x + 1/S_x; R equals sum P d c / (sum P d (ell(p) - lbar(p, s))), checked against
-  margin, and the level sets {c <= gamma} and {c >= gamma} are tested;
+  margin, and the level sets {c <= gamma} and {c >= gamma} and the records at times >= t and <= t are tested;
 - the corner window at n = 64, and the window found by bisection at n = 128 and 256 against the heuristic limit corner_limit;
 - the least R at s = 1 for n = 32, 64 and 128, with the longest run of losses from the start that each rule pulls through;
 - Claim E+ at random priors with any mean;
@@ -136,9 +136,9 @@ def exact_counterexample(n=26, p=Fr(29, 50), s=Fr(4, 5), hi=Fr(9999976, 10 ** 7)
 def gap_terms(n, p, s):
     """Records x reached with the horizon-n rule still on machine 1 and the horizon-(n-1) rule stopped: Bayes weight P,
     d = m_x - p, c = ell(p) - L_x + 1/S_x, with L_x the posterior mean of p log th + (1-p) log(1-th) and S_x the posterior
-    concentration."""
+    concentration, and the time t of each record."""
     a0, b0 = p * s, (1 - p) * s; S = stay(n, a0, b0, p); lp = ell(p)
-    A, G, P, d, c = {(0, 0): 1.0}, {}, [], [], []
+    A, G, P, d, c, ts = {(0, 0): 1.0}, {}, [], [], [], []
     for t in range(n):
         A2, G2 = {}, {}
         for (w, l), q in A.items():
@@ -148,12 +148,12 @@ def gap_terms(n, p, s):
             if S[n - t, w, l] == 1: G2[(w, l)] = G2.get((w, l), 0) + q
         for (w, l), q in G2.items():
             a, b = a0 + w, b0 + l; T = a + b
-            P.append(q); d.append(a / T - p); c.append(lp - p * (digamma(a) - digamma(T)) - (1 - p) * (digamma(b) - digamma(T)) + 1 / T)
+            P.append(q); ts.append(t); d.append(a / T - p); c.append(lp - p * (digamma(a) - digamma(T)) - (1 - p) * (digamma(b) - digamma(T)) + 1 / T)
         A, G = {}, {}
         for src, dst in ((A2, A), (G2, G)):
             for (w, l), q in src.items():
                 m = (a0 + w) / (a0 + b0 + t); dst[(w + 1, l)] = dst.get((w + 1, l), 0) + q * m; dst[(w, l + 1)] = dst.get((w, l + 1), 0) + q * (1 - m)
-    return np.array(P), np.array(d), np.array(c)
+    return np.array(P), np.array(d), np.array(c), np.array(ts)
 
 
 def corner_limit(p):
@@ -269,19 +269,22 @@ if __name__ == "__main__":
     assert all(o[0] < 0 for o in out + out2 + out3 + out4)
     worst = 0.0
     for n, p, s in CORNER + ((12, 0.3, 1.5), (20, 0.6, 4.0), (36, 0.477, 45.85)):
-        P, d, c = gap_terms(n, p, s)
+        P, d, c, _ = gap_terms(n, p, s)
         Rm = (P * d * c).sum() / ((P * d).sum() * (ell(p) - lbar(p, s)))
         worst = max(worst, abs(Rm - margin(n, p, s)))
     print(f"R from the martingale sum against R from differences, six points: largest difference {worst:.1e}")
-    rng = np.random.default_rng(193); cases = up_f = lo_f = neg = 0
+    rng = np.random.default_rng(193); cases = up_f = lo_f = neg = suf_f = pre_f = 0
     while cases < 3000:
         n = int(rng.integers(3, 41)); p = float(rng.uniform(0.02, 0.98)); s = float(10 ** rng.uniform(-2, 2.5))
-        P, d, c = gap_terms(n, p, s)
+        P, d, c, tt = gap_terms(n, p, s)
         if len(P) == 0: continue
         cases += 1; tot = (P * np.abs(d)).sum(); neg += (P * d * c).sum() < -1e-12 * tot * c.max()
         up_f += np.cumsum((P * d)[np.argsort(-c)]).min() < -1e-12 * tot; lo_f += np.cumsum((P * d)[np.argsort(c)]).min() < -1e-12 * tot
+        by_t = np.bincount(np.unique(tt, return_inverse=True)[1], P * d * c)   # (OA) sum at each time
+        suf_f += np.cumsum(by_t[::-1]).min() < -1e-12 * tot * c.max(); pre_f += np.cumsum(by_t).min() < -1e-12 * tot * c.max()
     print(f"{cases} random (n, p, s) with 3 <= n <= 40: martingale sum of (OA) negative at {neg}; sum of P d over "
           f"{{c <= gamma}} negative at {lo_f}, over {{c >= gamma}} negative at {up_f}")
+    print(f"same priors: (OA) sum over the records at times >= t negative for some t at {suf_f}, over times <= t at {pre_f}")
     n, p = 64, 0.07344871618; lp = ell(p)
     for x in (2.40, 2.466, 2.485, 2.495, 2.52):
         s = x / n; S = stay(n, p * s, (1 - p) * s, p); v0 = root_values(n, p * s, (1 - p) * s, p)[1]; D = advantage(n, p, s)
