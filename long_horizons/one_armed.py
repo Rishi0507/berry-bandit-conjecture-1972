@@ -10,7 +10,7 @@ weight P, d = m_x - p and c = l(p) - L_x + 1/S_x; R equals sum P d c / (sum P d 
 the level sets {c <= gamma} and {c >= gamma} are tested. Last, the corner window at n = 64, and the window found by bisection
 at n = 128 and 256 against the heuristic limit corner_limit. Then the least R at s = 1 for n = 32, 64 and 128, with the
 longest run of losses from the start that each rule pulls through. Then Claim E+ at random priors with any mean. Then the least R at s = 0.1 to 30 for n = 64 and 128, on a log grid in p. Then the Poisson limit:
-x = n / s and a = p s fixed while s grows. Last, the two-armed windows at s1 = 1, n = 32 and 64. About 90 s."""
+x = n / s and a = p s fixed while s grows. Last, the two-armed windows at s1 = 1, n = 32 and 64. About 75 s."""
 from decimal import Decimal, getcontext
 from fractions import Fraction as Fr
 import numpy as np
