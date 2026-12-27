@@ -208,7 +208,7 @@ python long_horizons/static_index.py   # lag of an index rule that ignores the t
 python long_horizons/opening_runs.py   # the lag as opening runs plus a small excess from cycles, PROOF.md Step 28 (50 s)
 python long_horizons/long_kb.py        # Lemma KB for the optimal rule at 64 to 128 pulls, PROOF.md Step 28 (35 s)
 python long_horizons/long_spread.py    # the spreading claim at 48 to 128 pulls, and its opening-run part, PROOF.md Step 28 (50 s)
-python long_horizons/one_armed.py      # the one-armed limit (OA) of the spreading claim: level inequality, martingale form, corner and fixed-s margins, PROOF.md Step 28 (25 s)
+python long_horizons/one_armed.py      # the one-armed limit (OA) of the spreading claim: level inequality, martingale form, corner and fixed-s margins, Claim E+, PROOF.md Step 28 (35 s)
 python long_horizons/every_rule.py     # every rule of that class up to 6 pulls, random ones at 10, Lemma KB, PROOF.md Step 28 (40 s)
 python long_horizons/level_orbits.py   # the spreading claim by likelihood level, any mean, PROOF.md Step 28 (45 s)
 python long_horizons/identical.py      # one pair of levels, and the lag at identical priors, PROOF.md Step 28 (30 s)
