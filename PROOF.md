@@ -2810,7 +2810,7 @@ the signed average of $c$ over these records, divided by $\ell(p) - \bar\ell(s)$
 
 *Where the lag is monotone (proven).* Fix the rules on an interval of $s$. If the lag $g$ is nondecreasing in $\theta$, then $`R^{(1)} \ge 1`$ there: $`D^{(1)}_n`$ does not increase with $s$, which is more than (OA). This covers every $s$ where the rules for horizons $n$ and $n - 1$ agree at each record before the last pull. There $g(\theta)$ is the chance that the common rule is still pulling at the last pull with a posterior mean of at least $p$. That is an increasing event in the results: the gain from going on rises with the number of wins at a fixed time (by induction on the pulls left), so the region where the rule goes on is increasing in wins, and a win in place of a loss raises the record at every later time.
 
-*Proof.* By the substitution of the Levels paragraph, $k = \mathrm{KL}(p \| \theta)$ has prior density proportional to $\mu(k)\,e^{-sk}$, with $`\mu = 1/(\theta_+ - p) + 1/(p - \theta_-)`$, so $`\ell(p) - \bar\ell(s)`$ is the mean of $k$ under that density. Write $`H(k) = g(\theta_+(k)) - g(\theta_-(k))`$. By the Levels identity and the envelope argument,
+*Proof.* By the substitution of the Levels paragraph, $`k = \mathrm{KL}(p \| \theta)`$ has prior density proportional to $`\mu(k)\,e^{-sk}`$, with $`\mu = 1/(\theta_+ - p) + 1/(p - \theta_-)`$, so $`\ell(p) - \bar\ell(s)`$ is the mean of $k$ under that density. Write $`H(k) = g(\theta_+(k)) - g(\theta_-(k))`$. By the Levels identity and the envelope argument,
 
 ```math
 R^{(1)} = \frac{\int k H e^{-sk}\,dk \,\big/ \int H e^{-sk}\,dk}{\int k \mu\, e^{-sk}\,dk \,\big/ \int \mu\, e^{-sk}\,dk},
