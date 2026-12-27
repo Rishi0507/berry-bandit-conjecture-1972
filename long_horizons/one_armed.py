@@ -214,7 +214,10 @@ if __name__ == "__main__":
     k3, lo3, out3 = exact_counterexample(36, Fr(477, 1000), Fr(917, 20), Fr(423, 500))
     print(f"exact, n = 36, p = 477/1000, s = 917/20, level {k3:.4f} (th+ = 0.846, th- = {lo3:.4f}): g(th+) - g(th-) <= "
           f"{float(out3[0][0]):.4f} (ties to machine 1), {float(out3[1][0]):.4f} (ties to machine 2)")
-    assert all(o[0] < 0 for o in out + out2 + out3)
+    k4, lo4, out4 = exact_counterexample(25, Fr(1, 2), Fr(10), Fr(963281, 10 ** 6))
+    print(f"exact, n = 25, p = 1/2, s = 10, level {k4:.4f} (th+ = 0.963281, th- = {lo4:.6f}): g(th+) - g(th-) <= "
+          f"{float(out4[0][0]):.4f} (ties to machine 1), {float(out4[1][0]):.4f} (ties to machine 2)")
+    assert all(o[0] < 0 for o in out + out2 + out3 + out4)
     worst = 0.0
     for n, p, s in ((16, 0.03217939107, 0.1654331364), (32, 0.04093842619, 0.07539728478), (64, 0.07344871618, 0.03844649402),
                     (12, 0.3, 1.5), (20, 0.6, 4.0), (36, 0.477, 45.85)):
