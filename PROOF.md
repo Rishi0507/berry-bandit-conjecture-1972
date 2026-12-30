@@ -147,7 +147,7 @@ flowchart LR
 
 Strict dominance is the case of equal concentration: there $p > q$ means $a_1 > a_2$ and $b_1 < b_2$.
 
-The proof uses Berry's monotonicity theorem (Berry 1972, Theorem 5.1, quoted as Theorem 1 in Zhang and Wu 2023, for real parameters). $D_n$ never falls when machine 1 gains pseudo-wins, and never rises when machine 1 gains pseudo-losses. Swapping the machines negates $D_n$, so $D_n$ never rises when machine 2 gains pseudo-wins and never falls when machine 2 gains pseudo-losses.
+The proof uses Berry's monotonicity theorem (Berry 1972, Theorem 5.1, quoted as Theorem 1 in Zhang and Wu 2023; Berry's Section 2, p. 874, allows real parameters). The theorem's condition on posterior means holds automatically for a move that adds only pseudo-wins or only pseudo-losses, so such moves need no check. $D_n$ never falls when machine 1 gains pseudo-wins, and never rises when machine 1 gains pseudo-losses. Swapping the machines negates $D_n$, so $D_n$ never rises when machine 2 gains pseudo-wins and never falls when machine 2 gains pseudo-losses.
 
 **Proof.** Induction on $n$, with the claim for every pair of priors that meets the conditions. At $n = 1$, $D_1 = p - q$. The mean $a/(a+b)$ rises with $a$ and falls with $b$, strictly, and the priors differ, so $p > q$. For $n \ge 2$, use the identity of Step 2.
 
@@ -171,7 +171,7 @@ For a prior with mean $m$ and concentration $t$, write $m^+ = \frac{mt + 1}{t + 
 
 **n = 2.** The identity gives $D_2 = p(p^+ - q)^+ + (1-p)(p^- - q)^+ - q(q^+ - p)^+ - (1-q)(q^- - p)^+$. With $p \ge q$, $p^+ > q$ and $q^- < p$, so $D_2 \ge p(p^+ - q) - q(q^+ - p)^+$. If $q^+ \le p$, this is positive. Otherwise $D_2 \ge p p^+ - q q^+ = \mathrm{E}[\theta_1^2] - \mathrm{E}[\theta_2^2]$. $\mathrm{E}[\theta^2] = \frac{m(mt + 1)}{t + 1}$ rises with $m$ and falls with $t$, so $p \ge q$ and $s_1 \le s_2$ make it nonnegative. The criterion of Bradt, Johnson and Karlin gives the same result, since $p \ge q$ and $\mathrm{E}[\theta_1^2] \ge \mathrm{E}[\theta_2^2]$ are enough for it. $\square$
 
-**n = 3.** Zhang and Wu's Theorem 3 reduces the conjecture to equal means. The reduction works one horizon at a time through Berry's Theorem 5.1, used as in Step 4. With $\theta = (p - q) s_2$, add $\theta$ pseudo-wins to machine 2, then remove $\theta$ pseudo-losses. Neither step raises $D_n$, and together they move $B$ to $\mathrm{Beta}(p s_2, (1 - p) s_2)$. So take $q = p$ and $s_1 \le s_2$.
+**n = 3.** Zhang and Wu's Theorem 3 reduces the conjecture to equal means. The reduction holds at each fixed $n$ through Berry's Theorem 5.1, used as in Step 4, with no induction on $n$. With $\theta = (p - q) s_2$, add $\theta$ pseudo-wins to machine 2, then remove $\theta$ pseudo-losses. Neither step raises $D_n$, and together they move $B$ to $\mathrm{Beta}(p s_2, (1 - p) s_2)$. So take $q = p$ and $s_1 \le s_2$.
 
 - $B^-$ has a mean below $p$ and concentration $s_2 + 1 > s_1$, so the case $n = 2$ gives $D_2(A, B^-) \ge 0$, and the loss term of $T_2$ vanishes.
 - With $q^+ \le p^+$ and $q^- < p$, the formula for $D_2$ gives $D_2(A^+, B) = p^+(p^{++} - p) + (1 - p^+)(p^{+-} - p)^+ > 0$.
