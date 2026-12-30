@@ -275,7 +275,7 @@ $$F_h(c, d) = D_h(A + c, B + d) + D_h(A + d, B + c).$$
 
 Then $K_n = F_{n-1}((1, 0), 0)$, and $F_1(c, d) = (x_c - y_c) + (x_d - y_d) \ge 0$ for good $c$ and $d$.
 
-> **Lemma F.** Let $c$ and $d$ be good. Then $F_h(c, d) \ge 0$ if two things hold at horizon $h - 1$. First, $F_{h-1} \ge 0$ at $(c, d)$, $(c^+, d)$ and $(d^+, c)$. Second, $F_{h-1}(c^-, d) \ge 0$ if $c^-$ is good, and $D_{h-1}(A + d, B + c^-) \ge 0$ if $c^-$ is bad, with the same for $d^-$ and the roles of $c$ and $d$ swapped.
+> **Lemma F.** Let $h \ge 2$, let $A$ and $B$ have equal means with $a \le b$, and let $c$ and $d$ be good. Then $F_h(c, d) \ge 0$ if two things hold at horizon $h - 1$. First, $F_{h-1} \ge 0$ at $(c, d)$, $(c^+, d)$ and $(d^+, c)$. Second, $F_{h-1}(c^-, d) \ge 0$ if $c^-$ is good, and $D_{h-1}(A + d, B + c^-) \ge 0$ if $c^-$ is bad, with the same for $d^-$ and the roles of $c$ and $d$ swapped.
 
 *Proof.* Write $M(u, v)$ and $N(u, v)$ for $\max(D_{h-1}(A + u, B + v), 0)$ and $\max(-D_{h-1}(A + u, B + v), 0)$. The identity, applied to both terms of $F_h(c, d)$ and grouped by the offset that moves, gives $F_h(c, d) = \Sigma_c + \Sigma_d$ with
 
@@ -363,7 +363,7 @@ Lemma F asks for its conditions at every pair it reaches, but most of those pair
 - $(h - 1, u, v)$ is needed if $D_{h-1}(A + v, B + u^-) < 0$, and so is $(h - 1, u^-, v)$ if $u^-$ is good;
 - $(h - 1, c, d)$ is needed if the HM step below is used at $(h, c, d)$.
 
-Both offsets of a needed triple are good. Every needed triple also satisfies $D_h(A + d, B + c) \le 0$, those of the third rule given HM. For the first triple and the first two rules, this is the rule's own condition or follows from it by Berry's Theorem 5.1, since $B + u^-$ has one more pseudo-loss than $B + u$. For the third rule it is what HM gives in the HM step.
+Both offsets of a needed triple are good. Every needed triple also satisfies $D_h(A + d, B + c) \le 0$, those of the third rule given HM. The first triple and those of the first two rules satisfy it strictly. For the first triple and the first two rules, this is the rule's own condition or follows from it by Berry's Theorem 5.1, since $B + u^-$ has one more pseudo-loss than $B + u$. For the third rule it is what HM gives in the HM step.
 
 > **Lemma N.** Let $h \ge 2$. Suppose $F_{h-1} \ge 0$ at every needed triple of horizon $h - 1$, and every needed $(h, c, d)$ satisfies, for both choices of $(u, v)$, $D_{h-1}(A + v, B + u^-) \ge 0$ whenever $u^-$ is bad. Then $F_h \ge 0$ at every needed triple of horizon $h$.
 
@@ -372,7 +372,7 @@ Both offsets of a needed triple are good. Every needed triple also satisfies $D_
 **Bad-branch conditions.** Each condition $D_{h-1}(A + v, B + u^-) \ge 0$ compares $A + v$, whose mean is at least $p$, with $B + u^-$, whose mean is below $p$. Four cases cover them.
 
 1. If $a + |v| \le b + |u| + 1$, then $A + v$ has no more data than $B + u^-$, and the conjecture at horizon $h - 1 < n$ gives the condition.
-2. If, after any common data of size at most $h - 2$, the posterior mean of $A + v$ is at least that of $B + u^-$, then Berry and Fristedt (1985, Corollary 4.3.7) give it.
+2. If, after the same $i$ wins and $j$ losses are added to both $A + v$ and $B + u^-$, for every $i + j \le h - 2$, the posterior mean of $A + v$ is at least that of $B + u^-$, then Berry and Fristedt (1985, Corollary 4.3.7) give it.
 3. Otherwise, if $u = d$ and $v = c$, the HM step gives it.
 4. Otherwise $u = c$ and $v = d$. Call this a corner condition. It is open.
 
