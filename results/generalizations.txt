@@ -2,3 +2,4 @@ weight form at Beta sequences, n = 5: 0.09918292646779783 (matches the Beta solv
 (a) nonincreasing weights, w1 <= w2, n = 8, p = 0.2097: D = -0.00024283566267996407
 (b) fusion of the two lowest atoms, same mean, n = 10: D = -0.007957912809797458
 pseudo-data tilts with mean(B) <= mean(A), n 2-10, 3-6 atoms (tested, D < 0): {'both < 0': (6699, 333), 'both >= 0': (26368, 0), 'one < 0': (26823, 0)}
+unimodal ratio dB/dA with mean(B) <= mean(A), n 2-10, 3-6 atoms: 30060 tested, D < 0 at 0
