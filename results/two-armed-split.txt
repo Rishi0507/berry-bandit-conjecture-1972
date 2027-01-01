@@ -3,3 +3,6 @@ two-armed split: 1500 priors, n 3-10, p 0.02-0.98, 0.05 <= s1 <= s2 <= 200
   closes with f > 0: 327 at 150 priors; spreads with G < 0: 11 at 11 priors
   largest |closes with f > 0 and spreads with G < 0| / the other terms: 0.079
   closes where the machine 1 result pi2 lacks is a win: 0
+  paired closes: largest |paired sum - close sum| / sum|terms| 6.3e-15; loss partners short of mass: 0
+  largest |negative paired close pieces| / (positive pieces and spreads with G >= 0): 0.0060
+  spreads with G < 0 occur at (pull, union record) [(1, (0, 1, 1, 0)), (2, (0, 2, 1, 0))], p <= 0.151, s2/s1 >= 3.6
