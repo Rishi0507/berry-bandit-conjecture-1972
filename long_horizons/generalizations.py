@@ -3,7 +3,8 @@
    chance w_k p + (1 - w_k) W/k with w_k = s/(s + k) is replaced by any nonincreasing sequence and w1 <= w2; (b) convex
    order, B a fusion of A (same mean, B <=_cx A).
 2. Random tests of the pseudo-data form: A a discrete prior with 3 to 6 atoms, B proportional to A th^al (1 - th)^be,
-   mean(B) <= mean(A), split by the signs of al and be. About 20 s."""
+   mean(B) <= mean(A), split by the signs of al and be.
+3. Random tests of a unimodal ratio dB/dA with mean(B) <= mean(A). About 30 s."""
 import numpy as np
 from fractions import Fraction as F
 from numba import njit
@@ -94,3 +95,14 @@ if __name__ == "__main__":
         count[key] = count.get(key, 0) + 1
         bad[key] = bad.get(key, 0) + (atoms(n, t, a, t, b) < -1e-10)
     print("pseudo-data tilts with mean(B) <= mean(A), n 2-10, 3-6 atoms (tested, D < 0):", {k: (count[k], bad[k]) for k in sorted(count)})
+    tested = failed = 0
+    for _ in range(60000):
+        n, m = int(rng.integers(2, 11)), int(rng.integers(3, 7))
+        t = np.sort(rng.uniform(0.01, 0.99, m)); a = rng.dirichlet(np.ones(m)); k = int(rng.integers(0, m))
+        up, dn = np.sort(rng.uniform(0.01, 1, k + 1)), np.sort(rng.uniform(0.01, 1, m - k))[::-1]
+        L = np.concatenate([up[:-1], [max(up[-1], dn[0])], dn[1:]])          # a unimodal sequence of multipliers
+        b = a * L; b /= b.sum()
+        if b @ t > a @ t:
+            continue
+        tested += 1; failed += atoms(n, t, a, t, b) < -1e-10
+    print(f"unimodal ratio dB/dA with mean(B) <= mean(A), n 2-10, 3-6 atoms: {tested} tested, D < 0 at {failed}")
