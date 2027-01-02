@@ -1,7 +1,7 @@
 """PROOF.md Step 29: which structure Berry's conjecture needs. Machine 1 has prior A, machine 2 prior B, n pulls.
 1. Exact (rational) counterexamples to two broader claims: (a) predictive weights, where a Beta arm's next-pull win
    chance w_k p + (1 - w_k) W/k with w_k = s/(s + k) is replaced by any nonincreasing sequence and w1 <= w2; (b) convex
-   order, B a fusion of A (same mean, B <=_cx A).
+   order, B a fusion of A (same mean, B <=_cx A); (c) stochastic order with a ratio dB/dA that is not unimodal.
 2. Random tests of the pseudo-data form: A a discrete prior with 3 to 6 atoms, B proportional to A th^al (1 - th)^be,
    mean(B) <= mean(A), split by the signs of al and be.
 3. Random tests of a unimodal ratio dB/dA with mean(B) <= mean(A). About 30 s."""
@@ -84,6 +84,8 @@ if __name__ == "__main__":
     tb = [(a[0] * t[0] + a[1] * t[1]) / (a[0] + a[1]), t[2], t[3]]; b = [a[0] + a[1], a[2], a[3]]
     assert sum(x * y for x, y in zip(t, a)) == sum(x * y for x, y in zip(tb, b))
     print("(b) fusion of the two lowest atoms, same mean, n = 10: D =", float(exact_atoms(10, t, a, tb, b)))
+    t = [F(3, 200), F(53, 200), F(39, 50)]; a = [F(39, 200), F(217, 1000), F(147, 250)]; b = [F(423, 1000), F(0), F(577, 1000)]
+    print("(c) B <=_st A, lower mean, ratio dB/dA not unimodal (middle atom removed), n = 6: D =", float(exact_atoms(6, t, a, t, b)))
     rng = np.random.default_rng(29); count = {}; bad = {}
     for _ in range(120000):
         n, m = int(rng.integers(2, 11)), int(rng.integers(3, 7))
